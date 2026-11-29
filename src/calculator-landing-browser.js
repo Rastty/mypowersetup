@@ -6,7 +6,7 @@ import { invalidateCalculatedResult } from "./calculator-result-visibility.js";
 import { applyCalculatorHandoffPrefill, buildCalculatorHandoffUrl, calculatorHandoffTarget } from "./calculator-handoff.js?v=20261129-fridge-capacity1";
 import { mountMpptCalculatorBuyers } from "./mppt-calculator-offers-browser.js?v=20261129-mppt-card1";
 import { mountBatteryCalculatorBuyers } from "./battery-calculator-offers-browser.js?v=20261128-battery-card1";
-import { mountInverterCalculatorBuyers } from "./inverter-calculator-offers-browser.js?v=20261128-market-inverter1";
+import { mountInverterCalculatorBuyers } from "./inverter-calculator-offers-browser.js?v=20261129-inverter-card1";
 import { mountSolarCalculatorBuyers } from "./solar-calculator-offers-browser.js?v=20261129-solar-card1";
 
 const root = document.querySelector("[data-calculator-landing]");
@@ -252,7 +252,7 @@ if (root) {
       // focus on the form until a visitor explicitly requests a calculation.
       if (userInitiated) {
         resultPanel.focus({ preventScroll: true });
-        if((intent==="voltage-system" && result.comparison)||batteryBuyers) resultPanel.scrollIntoView({block:"start",behavior:"auto"});
+        if((intent==="voltage-system" && result.comparison)||batteryBuyers||inverterBuyers) resultPanel.scrollIntoView({block:"start",behavior:"auto"});
         track("calculation_completed", { source: "seo_landing" });
         // Only a real, submitted calculation can unlock fresh merchant offers.
         // The initial static/SEO preview never creates a purchase link.
