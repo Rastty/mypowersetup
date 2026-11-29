@@ -20,7 +20,7 @@
       {
         "@type": "WebApplication",
         "name": "Kalkulačka kapacity baterie do karavanu",
-        "dateModified": "2026-11-28",
+        "dateModified": "2026-11-29",
         "url": "https://mypowersetup.com/kalkulacky/kapacita-baterie/",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Web",
@@ -77,7 +77,7 @@
       <p>Zadejte svou průměrnou denní spotřebu a počet dnů, které chcete vydržet bez dobíjení. Výsledek používá stejný výpočetní engine jako kompletní MyPowerSetup Builder a zahrnuje rezervu i rozdíl mezi LiFePO₄ a AGM.</p>
     </section>
 
-    <section class="calculator-grid" data-calculator-landing data-calculator-intent="battery-capacity" data-calculator-locale="cs" aria-label="Kalkulačka kapacity baterie">
+    <section id="battery-capacity-calculator" class="calculator-grid" data-calculator-landing data-calculator-intent="battery-capacity" data-calculator-locale="cs" aria-label="Kalkulačka kapacity baterie">
       <div class="calculator-card">
         <h2>Zadejte svůj provoz</h2>
         <form class="calculator-form" data-calculator-form>
@@ -174,7 +174,17 @@
         </article>
       </div>
     </section>
-  </main>
+  
+<section class="calculator-section calculator-content-card" id="capacity-comparison" aria-labelledby="capacity-comparison-title" data-calculator-continuation-section="battery_capacity_reference"><h2 id="capacity-comparison-title">Kolik Ah potřebuji na jeden, dva nebo tři dny?</h2><p>Rychlé srovnání pro karavan bez dobíjení: víkendový provoz 550 Wh/den, rodinná dovolená 880 Wh/den a vyšší komfort 1 400 Wh/den. Jde o modelové příklady, nikoli odhad vaší skutečné spotřeby.</p><div class="calculator-table-scroll"><table class="calculator-reference-table"><caption>Minimální jmenovitá kapacita podle stejného modelu jako kalkulačka</caption><thead><tr><th scope="col">Spotřeba za den</th><th scope="col">Dny bez dobíjení</th><th scope="col">LiFePO₄ 12 V</th><th scope="col">LiFePO₄ 24 V</th><th scope="col">AGM 12 V</th><th scope="col">AGM 24 V</th></tr></thead><tbody><tr><th scope="row">550 Wh</th><td>1</td><td>70 Ah</td><td>40 Ah</td><td>110 Ah</td><td>60 Ah</td></tr>
+<tr><th scope="row">550 Wh</th><td>2</td><td>140 Ah</td><td>70 Ah</td><td>220 Ah</td><td>110 Ah</td></tr>
+<tr><th scope="row">550 Wh</th><td>3</td><td>200 Ah</td><td>100 Ah</td><td>320 Ah</td><td>160 Ah</td></tr>
+<tr><th scope="row">880 Wh</th><td>1</td><td>110 Ah</td><td>60 Ah</td><td>180 Ah</td><td>90 Ah</td></tr>
+<tr><th scope="row">880 Wh</th><td>2</td><td>220 Ah</td><td>110 Ah</td><td>350 Ah</td><td>180 Ah</td></tr>
+<tr><th scope="row">880 Wh</th><td>3</td><td>320 Ah</td><td>160 Ah</td><td>510 Ah</td><td>260 Ah</td></tr>
+<tr><th scope="row">1400 Wh</th><td>1</td><td>180 Ah</td><td>90 Ah</td><td>280 Ah</td><td>140 Ah</td></tr>
+<tr><th scope="row">1400 Wh</th><td>2</td><td>350 Ah</td><td>180 Ah</td><td>550 Ah</td><td>280 Ah</td></tr>
+<tr><th scope="row">1400 Wh</th><td>3</td><td>510 Ah</td><td>260 Ah</td><td>810 Ah</td><td>410 Ah</td></tr></tbody></table></div><p>Jak číst tabulku: denní spotřebu násobíme počtem dnů a rezervou 1,15; dělíme využitelností (0,8 pro LiFePO₄, 0,5 pro AGM). Energii zaokrouhlujeme nahoru na 100 Wh, poté kapacitu při zvoleném jmenovitém napětí nahoru na 10 Ah. Napětí 12 a 24 V jsou návrhové hodnoty, nikoli skutečné nabíjecí napětí.</p><p><strong>Příklad: 550 Wh/den × 2 dny → 140 Ah LiFePO₄ nebo 220 Ah AGM při 12 V. Pokud máte k dispozici jen 100 Ah, nepočítejte automaticky s celým víkendem bez dobíjení. Ověřte skutečnou výdrž, případně zvyšte kapacitu nebo doplňte nabíjení.</strong></p><p>Před objednáním: nevybírejte jen podle Ah. Zkontrolujte napětí, trvalé a špičkové proudy BMS, nabíjecí profil, teplotní limity, rozměry a hmotnost. Větší baterie sama neřeší výkon měniče ani dobíjení. U AGM ovlivňuje využitelnou energii i vybíjecí proud. V kalkulačce výše zadejte vlastní hodnoty a teprve poté zobrazte nabídky.</p><div class="calculator-actions"><a class="calculator-cta" href="#battery-capacity-calculator">Zadat vlastní spotřebu a zobrazit baterie</a><a class="calculator-cta calculator-cta-secondary" href="/kalkulacky/vydrz-baterie/">Ověřit výdrž existující baterie</a><a class="calculator-cta calculator-cta-secondary" href="/kalkulacky/solarni-panely/">Spočítat potřebný solární výkon</a></div></section>
+</main>
 
   <script type="module" src="/src/calculator-landing-browser.js?v=20261129-fridge-capacity1"></script>
 </body>
