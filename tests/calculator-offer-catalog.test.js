@@ -161,7 +161,7 @@ test("release wiring shares the compact loader and generates it in existing dail
     assert.doesNotMatch(source,/fetchImpl\("\/data\/products\.json"/);
     assert.match(source,/calculator-offer-catalog\.js\?v=20261109-lightweight-cz1/);
   }
-  assert.match(mpptHtml,/calculator-landing-browser\.js\?v=20261115-placement-events1/);
+  assert.match(mpptHtml,/calculator-landing-browser\.js\?v=20261129-mppt-card1/);
   assert.match(batteryHtml,/calculator-landing-browser\.js\?v=20261129-fridge-capacity1/);
   assert.match(sync,/projectCalculatorOffers\(fullCatalog/);
   assert.match(sync,/data\/calculator-offers-cz\.json/);

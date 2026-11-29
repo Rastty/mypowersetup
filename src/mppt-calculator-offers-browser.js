@@ -37,6 +37,24 @@ const LOCAL=Object.freeze({
     "link": "Sprawdź cenę i parametry →"
   }
 });
+// Exact SKU photos from the approved full catalog snapshots of 2026-11-29.
+// Bluetooth distinction: VictronConnect compatible products documentation.
+const PHOTOS=Object.freeze({
+  "vselektro:victron-smartsolar-100-20":"https://vselektro.eu/solarni-regulator-victron-energy-mppt-smartsolar-100v-20a-145158--0-wm0.jpg",
+  "vselektro:victron-smartsolar-100-30":"https://vselektro.eu/solarni-regulator-victron-energy-mppt-smartsolar-30a-868777--0-wm0.jpg",
+  "vselektro:victron-smartsolar-100-50":"https://vselektro.eu/solarni-regulator-victron-energy-mppt-smartsolar-100v-50a-173640--0-wm0.jpg",
+  "padabo_sk:24828":"https://data.svetkaravanu.cz/data/tmp/102/3/145093_102.jpg?1704378888_1",
+  "padabo_pl:24828":"https://data.svetkaravanu.cz/data/tmp/102/3/145093_102.jpg?1704378888_1",
+  "padabo_sk:101984":"https://data.svetkaravanu.cz/data/tmp/102/4/167404_102.jpg?1723110413_1",
+  "padabo_pl:101984":"https://data.svetkaravanu.cz/data/tmp/102/4/167404_102.jpg?1723110413_1",
+  "padabo_sk:101985":"https://data.svetkaravanu.cz/data/tmp/102/0/167410_102.jpg?1723111301_1",
+  "padabo_pl:101985":"https://data.svetkaravanu.cz/data/tmp/102/0/167410_102.jpg?1723111301_1"
+});
+const CARD=Object.freeze({
+ cs:{merchant:"VSelektro.eu",lowest:"Nejnižší cena ze zobrazených",output:"Nabíjecí proud",headroom:"Nad vypočtený proud",pv:"FV výkon při zvoleném napětí",voc:"Max. PV Voc",isc:"Max. PV Isc",smart:"Integrovaný Bluetooth",blue:"Bluetooth vyžaduje samostatný VE.Direct adaptér",note:"Ověřte Voc v mrazu, Isc, zapojení panelů, nabíjecí limit a profil baterie. Výběr podle proudu a Wp není ověření instalace. Affiliate odkaz."},
+ sk:{merchant:"Padabo.sk",lowest:"Najnižšia cena zo zobrazených",output:"Nabíjací prúd",headroom:"Nad vypočítaný prúd",pv:"FV výkon pri zvolenom napätí",voc:"Max. PV Voc",isc:"Max. PV Isc",smart:"Integrovaný Bluetooth",blue:"Bluetooth vyžaduje samostatný VE.Direct adaptér",note:"Overte Voc v mraze, Isc, zapojenie panelov, nabíjací limit a profil batérie. Výber podľa prúdu a Wp nie je overenie inštalácie. Affiliate odkaz."},
+ pl:{merchant:"Padabo.pl",lowest:"Najniższa cena spośród pokazanych",output:"Prąd ładowania",headroom:"Ponad obliczony prąd",pv:"Moc PV przy wybranym napięciu",voc:"Maks. PV Voc",isc:"Maks. PV Isc",smart:"Wbudowany Bluetooth",blue:"Bluetooth wymaga osobnego adaptera VE.Direct",note:"Sprawdź Voc na mrozie, Isc, połączenie paneli, limit ładowania i profil akumulatora. Dobór według prądu i Wp nie potwierdza instalacji. Link afiliacyjny."}
+});
 function addText(parent, tag, content, className) {
   const element = parent.ownerDocument.createElement(tag);
   if (className) element.className = className;
@@ -115,22 +133,40 @@ export function mountMpptCalculatorBuyers(root, {
       return;
     }
 
+    const copy=CARD[locale];
+    const validOffers=offers.filter(o=>{const exp=market?marketMpptExpiresAt(payload):mpptOfferExpiresAt(payload,o);return Number.isFinite(exp)&&exp>current;});
+    const lowest=Math.min(...validOffers.map(o=>o.priceCzk));
     let earliestExpiry = Infinity;
-    for (const offer of offers) {
+    for (const offer of validOffers) {
       const expiresAt = market ? marketMpptExpiresAt(payload) : mpptOfferExpiresAt(payload, offer);
       if (!Number.isFinite(expiresAt) || expiresAt <= current) continue;
       earliestExpiry = Math.min(earliestExpiry, expiresAt);
       const item = documentRoot.createElement("li");
-      addText(item, "strong", offer.name);
+      item.className="mppt-product-card";
+      addText(item, "strong", offer.name,"mppt-product-title");
+      const photo=Object.hasOwn(PHOTOS,offer.id)?PHOTOS[offer.id]:null;
+      if(photo){const img=documentRoot.createElement("img");img.className="mppt-product-photo";img.width=112;img.height=112;img.alt=offer.name;img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";img.addEventListener("error",()=>img.remove(),{once:true});item.append(img);img.src=photo;}
       addText(item, "span",
         market ? offer.specs.currentA+market.nominal+offer.specs.maxPvWattsBySystemVoltage[calculation.systemVoltage]+market.at+calculation.systemVoltage+market.pv+offer.specs.maxPvVocV+market.isc+offer.specs.maxPvIscA+" A" : offer.specs.currentA + " A · FV limit " +
           offer.specs.maxPvWattsBySystemVoltage[calculation.systemVoltage] + " Wp při " +
           calculation.systemVoltage + " V",
-        "calculator-mppt-offer-facts");
+        "calculator-mppt-offer-facts mppt-product-summary");
       addText(item, "span", new Intl.NumberFormat(market?.numberLocale || "cs-CZ", {
         style: "currency", currency: market?.currency || "CZK", maximumFractionDigits: market ? 2 : 0,
       }).format(offer.priceCzk) + (market?.price || " · cena dle poslední ověřené nabídky"),
-      "calculator-mppt-offer-facts");
+      "calculator-mppt-offer-facts mppt-product-price");
+      addText(item,"small",copy.merchant,"mppt-product-merchant");
+      if(validOffers.length>1&&offer.priceCzk===lowest)addText(item,"small",copy.lowest,"mppt-product-lowest");
+      const facts=documentRoot.createElement("dl");facts.className="mppt-product-facts";
+      const metric=(label,value)=>{const entry=documentRoot.createElement("div");addText(entry,"dt",label);addText(entry,"dd",value);facts.append(entry);};
+      metric(copy.output,offer.specs.currentA+" A");
+      metric(copy.headroom,"+"+(offer.specs.currentA-calculation.controllerAmps)+" A");
+      metric(copy.pv,offer.specs.maxPvWattsBySystemVoltage[calculation.systemVoltage]+" Wp / "+calculation.systemVoltage+" V");
+      metric(copy.voc,offer.specs.maxPvVocV+" V");
+      metric(copy.isc,offer.specs.maxPvIscA+" A");
+      item.append(facts);
+      if(photo)addText(item,"small",offer.id.endsWith(":101984")?copy.blue:copy.smart,"mppt-product-connectivity");
+      addText(item,"small",copy.note,"mppt-product-note");
 
       const link = addText(item, "a", market?.link || "Ověřit aktuální cenu a parametry →", "calculator-mppt-offer-link");
       link.href = decorateAwinAffiliateUrl(offer.affiliateUrl, {
