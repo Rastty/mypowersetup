@@ -105,8 +105,9 @@ test("twenty CZ, SK, PL and HU buyer pages, exact JS and catalogs are public-evi
   assert.ok(result.browserVersions.mppt_calculator.includes("20261129-mppt-card1"));
   for (const kind of ["battery_capacity", "sk_battery_capacity", "pl_battery_capacity"])
     assert.ok(result.browserVersions[kind].includes("20261129-fridge-capacity1"), kind);
-  for (const kind of ["solar_calculator", "sk_solar_calculator", "pl_solar_calculator", "hu_solar_calculator"])
-    assert.ok(result.browserVersions[kind].includes("20261129-solar-card1"), kind);
+  for (const kind of ["solar_calculator", "sk_solar_calculator", "pl_solar_calculator"])
+    assert.ok(result.browserVersions[kind].includes("20261129-fridge-solar1"), kind);
+  assert.ok(result.browserVersions.hu_solar_calculator.includes("20261129-solar-card1"));
   assert.ok(result.assets.some(row => row.asset === "src/battery-calculator-offers-browser.js" &&
     row.servedPath.includes("?v=20261128-battery-card1")));
   assert.ok(result.assets.some(row => row.asset === "src/mppt-calculator-offers-browser.js" &&
