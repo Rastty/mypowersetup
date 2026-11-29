@@ -14,3 +14,12 @@
 .fridge-estimator .fridge-next-actions a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:12px;border:1px solid var(--forest);border-radius:8px;font-weight:750;text-decoration:none;color:var(--forest);background:white}
 .fridge-estimator .fridge-next-actions a[data-fridge-capacity-handoff]{background:var(--forest);color:white}
 @media(max-width:600px){.fridge-estimator .fridge-next-actions{grid-template-columns:minmax(0,1fr)}}
+
+.fridge-mode-label{display:grid;gap:6px;margin:12px 0 16px;font-weight:750}
+.fridge-mode-label select{font-weight:650}
+.article .fridge-mode-help{font-size:14px;line-height:1.55;margin:0 0 12px}
+.fridge-other-field{margin-top:12px}
+.fridge-estimator button{width:100%}
+[data-fridge-result-heading]{scroll-margin-top:18px;margin-top:22px}
+.article .fridge-mode-result{font-size:14px;font-weight:650;color:var(--soft);margin:0 0 8px}
+.article .fridge-transfer{padding:10px 12px;background:#eef4e9;border-radius:8px;font-size:15px}
