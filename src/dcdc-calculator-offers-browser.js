@@ -1,3 +1,4 @@
+import { appendDcdcPhoto,appendDcdcFacts } from "./dcdc-product-card.js?v=20261129-dcdc-card1";
 import { buildAttributedAffiliateParameters } from "./affiliate-analytics.js?v=20261115-placement-events1";
 import { decorateAwinAffiliateUrl } from "./awin-attribution.js?v=20261115-placement-subids1";
 import { createVerifiedGuideImpressionTracker } from "./guide-offer-impressions.js?v=20261115-placement-events1";
@@ -88,21 +89,25 @@ export function mountDcdcCalculatorBuyers(root, {
       return outcome;
     }
 
+    const validOffers=offers.filter(o=>{const exp=dcdcCalculatorOfferExpiresAt(payload,o);return dcdcReviewedModel(o.id)&&dcdcOfferDriveTime(result,o)&&Number.isFinite(exp)&&exp>current;});
+    const lowest=Math.min(...validOffers.map(o=>o.priceCzk));
     let earliestExpiry = Infinity;
-    for (const offer of offers) {
+    for (const offer of validOffers) {
       const model = dcdcReviewedModel(offer.id);
       const timing = dcdcOfferDriveTime(result, offer);
       const expiresAt = dcdcCalculatorOfferExpiresAt(payload, offer);
       if (!model || !timing || !Number.isFinite(expiresAt) || expiresAt <= current) continue;
       earliestExpiry = Math.min(earliestExpiry, expiresAt);
       const item = documentRoot.createElement("li");
-      appendText(item, "strong", offer.name);
+      item.className="dcdc-product-card";
+      appendText(item, "strong", offer.name,"dcdc-product-title");
+      appendDcdcPhoto(item,offer);
       appendText(item, "span",
         model.outputA + " A výstup · 12→12 V · " + model.isolation + " · pouze model k porovnání",
-        "calculator-mppt-offer-facts");
+        "calculator-mppt-offer-facts dcdc-product-summary");
       appendText(item, "span",
         formatter.format(offer.priceCzk) + " · poslední ověřená cena z feedu",
-        "calculator-mppt-offer-facts");
+        "calculator-mppt-offer-facts dcdc-product-price");
       const timingText = timing.meetsIdealTarget
         ? "Ideální dolní odhad dobití: nejméně " + formatHours.format(timing.displayedMinimumHours)
           + " h. Do cíle " + formatHours.format(timing.targetDriveHours)
@@ -113,6 +118,7 @@ export function mountDcdcCalculatorBuyers(root, {
           + " h; skutečné dobíjení může trvat déle.";
       const timingLine = appendText(item, "span", timingText, "calculator-mppt-offer-facts");
       timingLine.dataset.dcdcTimeFit = timing.meetsIdealTarget ? "ideal-only" : "too-slow";
+      appendDcdcFacts(item,{locale:"cs",offer,result,amps:model.outputA,input:12,output:12,hours:timing.displayedMinimumHours,meets:timing.meetsIdealTarget,lowest,showLowest:validOffers.length>1});
 
       const link = appendText(item, "a", "Ověřit cenu, profil a vstupní proud →", "calculator-mppt-offer-link");
       link.href = decorateAwinAffiliateUrl(offer.affiliateUrl, {
@@ -142,7 +148,6 @@ export function mountDcdcCalculatorBuyers(root, {
       };
       link.addEventListener("click", click);
       link.addEventListener("auxclick", click);
-      item.append(link);
       list.append(item);
     }
     if (!list.childElementCount) {
