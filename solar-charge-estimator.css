@@ -41,3 +41,19 @@
 .article .shore-form-assumptions{font-size:14px;margin:4px 0 10px;font-weight:650}
 [data-shore-result-heading]{scroll-margin-top:20px;margin-top:24px}
 @media(max-width:480px){.shore-form-step,.shore-form-advanced{padding:10px}.shore-form-step legend{font-size:15px}}
+
+/* Scenario sensitivity is separate from the selected, validated buyer offers. */
+[data-charge-result-heading]{scroll-margin-top:20px;margin-top:24px}
+.article .solar-weather-comparison{margin:22px 0 0;padding-top:12px;border-top:1px solid #c6d8cc}
+.article .solar-weather-comparison>p{font-size:14px;line-height:1.55}
+.solar-weather-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px}
+.solar-weather-card{display:flex;flex-direction:column;gap:4px;min-width:0;padding:12px;border:1px solid #b8cdbf;border-radius:10px;background:white;overflow-wrap:anywhere}
+.solar-weather-card.is-current{border:2px solid #638d69;background:#e5efce}
+.solar-weather-card .solar-weather-hours{font-size:24px;color:var(--forest)}
+.solar-weather-card .solar-weather-current{font-size:13px;font-weight:700;color:var(--forest)}
+.solar-weather-card dl{margin:6px 0 12px}
+.solar-weather-card dt{font-size:13px;color:var(--soft)}
+.solar-weather-card dd{margin:0 0 7px;font-size:16px;font-weight:700}
+.solar-weather-card button{margin-top:auto;font-size:14px;min-height:44px;padding:8px;line-height:1.3}
+@media(max-width:480px){.solar-weather-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.solar-weather-card{padding:9px}}
+@media(max-width:340px){.solar-weather-grid{grid-template-columns:1fr}}
