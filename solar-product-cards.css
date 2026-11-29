@@ -1,0 +1,17 @@
+.calculator-mppt-offer-list .solar-product-card{display:grid;grid-template-columns:112px minmax(0,1fr);gap:8px 14px;align-items:start;padding:16px;border:1px solid #b8cdbf;border-radius:12px;background:#fff;min-width:0;box-shadow:0 2px 6px #143b2410}
+.article .solar-charge-buyers .calculator-mppt-offer-list .solar-product-card{display:grid;grid-template-columns:112px minmax(0,1fr);background:#fff;gap:8px 14px}
+.solar-product-card>*{grid-column:1/-1;min-width:0;overflow-wrap:anywhere}
+.solar-product-card:has(.solar-product-photo) .solar-product-title{grid-column:2;grid-row:1}
+.solar-product-card .solar-product-photo{grid-column:1;grid-row:1/5;display:block;width:112px;height:112px;object-fit:contain;background:#fff;max-width:100%}
+.solar-product-card:has(.solar-product-photo) :is(.solar-product-power,.solar-product-price,.solar-product-merchant){grid-column:2}
+.solar-product-card .solar-product-title{font-size:18px;line-height:1.35}
+.solar-product-card .solar-product-price{font-size:19px;font-weight:800;color:#17563e;line-height:1.35}
+.solar-product-card .solar-product-lowest{font-size:13px;font-weight:750;color:#17563e}
+.solar-product-card .solar-product-merchant{font-size:14px;font-weight:650}
+.solar-product-card .solar-product-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0}
+.solar-product-facts>div{background:#eef4e9;border-radius:8px;padding:8px;min-width:0}
+.solar-product-facts dt{font-size:12px;line-height:1.3}
+.solar-product-facts dd{font-size:16px;font-weight:750;margin:4px 0 0;line-height:1.35}
+.solar-product-note{font-size:12px;line-height:1.5}
+.solar-product-card .calculator-mppt-offer-link{display:block;text-align:center;min-height:48px;padding:12px;font-weight:750}
+@media(max-width:480px){.calculator-mppt-offer-list .solar-product-card,.article .solar-charge-buyers .calculator-mppt-offer-list .solar-product-card{grid-template-columns:80px minmax(0,1fr);padding:12px;gap:8px 10px}.solar-product-card .solar-product-photo{width:80px;height:80px}.solar-product-card .solar-product-price{font-size:17px}}

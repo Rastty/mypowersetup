@@ -69,6 +69,24 @@ const MARKETS = Object.freeze({
   }),
 });
 
+// Exact SKU photographs from approved full catalog snapshots 2026-11-29.
+// Dimensions verified on the corresponding merchant product pages; no inference
+// between sellers, variants or similar products. Display only, not a roof-fit gate.
+const PANEL_CARD = Object.freeze({
+  "solarimport:E8722": {photo:"https://cdn.myshoptet.com/usr/www.solar-import.cz/user/shop/orig/3437-2_victron-mono-130w-2025-09.jpg?68b6e629",mm:[1200,668,30]},
+  "solarimport:E8934": {photo:"https://cdn.myshoptet.com/usr/www.solar-import.cz/user/shop/orig/3865-2_victron-mono-190w.jpg?6a38ee32",mm:[1485,668,30]},
+  "padabo_sk:104344": {photo:"https://data.svetkaravanu.cz/data/tmp/102/2/180312_102.jpg?1741342404_1",mm:[1727,416,60]},
+  "padabo_sk:109069": {photo:"https://data.svetkaravanu.cz/data/tmp/102/1/196671_102.jpg?1785940567_1",mm:[1485,668,30]},
+  "padabo_pl:109069": {photo:"https://data.svetkaravanu.cz/data/tmp/102/1/196671_102.jpg?1785940567_1",mm:[1485,668,30]},
+  "padabo_hu:109069": {photo:"https://data.svetkaravanu.cz/data/tmp/102/1/196671_102.jpg?1785940567_1",mm:[1485,668,30]},
+});
+const CARD_COPY = Object.freeze({
+  cs:{merchant:"Solar-import.cz",lowest:"Nejnižší cena ze zobrazených",unit:"Cena za panel",perWp:"Cena za Wp",dimensions:"Rozměry jednoho panelu",area:"Plocha samotných panelů",extra:"Nad cílový výkon",note:"Bez montážních mezer, držáků a stínů; ověřte rozložení, Voc/Isc a dostupnost všech kusů u prodejce. Affiliate odkaz."},
+  sk:{merchant:"Padabo.sk",lowest:"Najnižšia cena zo zobrazených",unit:"Cena za panel",perWp:"Cena za Wp",dimensions:"Rozmery jedného panela",area:"Plocha samotných panelov",extra:"Nad cieľový výkon",note:"Bez montážnych medzier, držiakov a tieňov; overte rozloženie, Voc/Isc a dostupnosť všetkých kusov u predajcu. Affiliate odkaz."},
+  pl:{merchant:"Padabo.pl",lowest:"Najniższa cena spośród pokazanych",unit:"Cena za panel",perWp:"Cena za Wp",dimensions:"Wymiary jednego panelu",area:"Powierzchnia samych paneli",extra:"Ponad moc docelową",note:"Bez odstępów montażowych, uchwytów i zacienienia; sprawdź układ, Voc/Isc i dostępność wszystkich sztuk u sprzedawcy. Link afiliacyjny."},
+  hu:{merchant:"Padabo.hu",lowest:"A megjelenítettek közül a legalacsonyabb ár",unit:"Panelenkénti ár",perWp:"Ár Wp-onként",dimensions:"Egy panel méretei",area:"A panelek saját területe",extra:"A célérték feletti teljesítmény",note:"Szerelési hézagok, tartók és árnyékok nélkül; ellenőrizd az elrendezést, a Voc/Isc értékeket és az összes darab elérhetőségét. Partnerlink."},
+});
+
 const add = (parent, tag, content, className) => {
   const element = parent.ownerDocument.createElement(tag);
   if (className) element.className = className;
@@ -134,13 +152,39 @@ export function mountSolarCalculatorBuyers(root, {
       noOffers(market.expired);
       return;
     }
+    const copy = CARD_COPY[root.dataset.calculatorLocale];
+    const lowest = Math.min(...offers.map(o => o.recommendedQuantity * o.priceCzk));
+    const currency = new Intl.NumberFormat(market.numberLocale, {style:"currency",currency:market.currency,maximumFractionDigits:["EUR","PLN"].includes(market.currency)?2:0});
+    const perWp = new Intl.NumberFormat(market.numberLocale, {style:"currency",currency:market.currency,minimumFractionDigits:2,maximumFractionDigits:2});
+    const number = new Intl.NumberFormat(market.numberLocale,{maximumFractionDigits:2});
     for (const offer of offers) {
       const item = doc.createElement("li");
-      add(item, "strong", offer.name);
-      add(item, "span", `${offer.recommendedQuantity} × ${offer.specs.powerW} Wp = ${offer.recommendedQuantity * offer.specs.powerW} Wp ${market.count}`, "calculator-mppt-offer-facts");
-      add(item, "span", new Intl.NumberFormat(market.numberLocale, {
-        style: "currency", currency: market.currency, maximumFractionDigits: market.currency === "EUR" ? 2 : 0,
-      }).format(offer.recommendedQuantity * offer.priceCzk) + ` ${market.price}`, "calculator-mppt-offer-facts");
+      item.className = "solar-product-card";
+      const metadata = Object.hasOwn(PANEL_CARD,offer.id) ? PANEL_CARD[offer.id] : null;
+      const watts = offer.recommendedQuantity * offer.specs.powerW;
+      const total = offer.recommendedQuantity * offer.priceCzk;
+      add(item, "strong", offer.name, "solar-product-title");
+      if(metadata){
+        const img=doc.createElement("img");
+        img.className="solar-product-photo";img.width=112;img.height=112;img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";img.alt=offer.name;
+        img.addEventListener("error",()=>img.remove(),{once:true});
+        item.append(img);img.src=metadata.photo;
+      }
+      add(item, "span", `${offer.recommendedQuantity} × ${offer.specs.powerW} Wp = ${watts} Wp ${market.count}`, "calculator-mppt-offer-facts solar-product-power");
+      add(item, "span", currency.format(total) + ` · ${market.price}`, "calculator-mppt-offer-facts solar-product-price");
+      add(item,"small",copy.merchant,"solar-product-merchant");
+      if(offers.length>1&&total===lowest)add(item,"small",copy.lowest,"solar-product-lowest");
+      const facts=doc.createElement("dl");facts.className="solar-product-facts";
+      const metric=(label,value)=>{const entry=doc.createElement("div");add(entry,"dt",label);add(entry,"dd",value);facts.append(entry);};
+      metric(copy.unit,currency.format(offer.priceCzk));
+      metric(copy.perWp,perWp.format(offer.priceCzk/offer.specs.powerW)+"/Wp");
+      metric(copy.extra,"+"+number.format(watts-result.solarWatts)+" Wp");
+      if(metadata){
+        metric(copy.dimensions,metadata.mm.join(" × ")+" mm");
+        metric(copy.area,number.format(metadata.mm[0]*metadata.mm[1]*offer.recommendedQuantity/1e6)+" m²");
+      }
+      item.append(facts);
+      add(item,"small",copy.note,"solar-product-note");
       const link = add(item, "a", market.link, "calculator-mppt-offer-link");
       link.href = decorateAwinAffiliateUrl(offer.affiliateUrl, {
         market: market.analyticsMarket, category: "solar_panel", source: "product-card", placement: "solar_calculator",

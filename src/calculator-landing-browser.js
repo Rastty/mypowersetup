@@ -7,7 +7,7 @@ import { applyCalculatorHandoffPrefill, buildCalculatorHandoffUrl, calculatorHan
 import { mountMpptCalculatorBuyers } from "./mppt-calculator-offers-browser.js?v=20261128-market-mppt1";
 import { mountBatteryCalculatorBuyers } from "./battery-calculator-offers-browser.js?v=20261128-battery-card1";
 import { mountInverterCalculatorBuyers } from "./inverter-calculator-offers-browser.js?v=20261128-market-inverter1";
-import { mountSolarCalculatorBuyers } from "./solar-calculator-offers-browser.js?v=20261115-plhu-solar1";
+import { mountSolarCalculatorBuyers } from "./solar-calculator-offers-browser.js?v=20261129-solar-card1";
 
 const root = document.querySelector("[data-calculator-landing]");
 
