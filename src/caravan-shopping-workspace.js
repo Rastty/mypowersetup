@@ -56,7 +56,8 @@ export function mountCaravanShoppingWorkspace(root=document){
    index++;
    const source=sourceGroups.get(merchant);
    const name=source?.querySelector("strong")?.textContent?.trim()||copy.shop(index);
-   const amount=source?.querySelector(".caravan-store-amount")?.textContent?.trim();
+   const sourceCount=Number(source?.querySelector("span")?.textContent?.match(/^\d+/)?.[0]);
+   const amount=sourceCount===items.length?source?.querySelector(".caravan-store-amount")?.textContent?.trim():null;
    const group=element(doc,"li","caravan-shopping-shop");
    const head=element(doc,"div","caravan-shopping-shop-head");
    head.append(element(doc,"strong","",name));

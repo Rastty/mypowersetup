@@ -339,6 +339,26 @@ async function smokeMarket(client, market) {
   assert(Boolean(result.recommendationHeading), `${market.locale}: recommendation heading is empty`);
   assert(result.scrollWidth <= result.width + 2, `${market.locale}: result view overflows horizontally`);
 
+  // Exercise the new controls on the existing mobile Builder journey only.
+  if (["cs","sk","pl"].includes(market.lang)) {
+    const ready = await evaluate(client, 'document.querySelectorAll("#caravan-buyer-checklist .is-ready a.caravan-buying-plan-link[data-affiliate-click]").length');
+    if(ready > 0) {
+      await waitFor(async()=>await evaluate(client,'Boolean(document.querySelector(".caravan-shopping-workspace"))'));
+      const shopping = await evaluate(client, `(() => {
+        const panel=document.querySelector(".caravan-shopping-workspace"), meter=panel.querySelector("progress");
+        const checks=[...document.querySelectorAll(".caravan-shopping-check input")];
+        const before=meter.value;
+        panel.querySelector(".caravan-shopping-next").click();
+        const focused=document.activeElement?.classList.contains("caravan-buying-plan-link");
+        checks[0].click();const after=meter.value;
+        const marked=checks[0].closest("li").classList.contains("is-shopping-done");
+        checks[0].click();
+        return {count:checks.length,before,after,marked,focused,reset:meter.value,overflow:document.documentElement.scrollWidth>innerWidth+2};
+      })()`);
+      assert(shopping.count===ready && shopping.before===0 && shopping.after===1 && shopping.marked && shopping.focused && shopping.reset===0 && !shopping.overflow,`${market.locale}: shopping workspace controls or mobile layout broken`);
+    }
+  }
+
   const guideResponse = await fetch(`${origin}${market.guide}`);
   assert(guideResponse.ok, `${market.locale}: guide hub returned HTTP ${guideResponse.status}`);
   const guideHtml = await guideResponse.text();
