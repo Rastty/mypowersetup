@@ -20,15 +20,25 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/styles.css?v=20260902-product-roles1">
   <link rel="stylesheet" href="/kalkulacky/calculator.css?v=20261108-mppt-reference1">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Kalkulator czasu pracy akumulatora","url":"https://mypowersetup.com/pl/kalkulatory/czas-pracy-akumulatora/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","isAccessibleForFree":true,"inLanguage":"pl-PL"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyPowerSetup","item":"https://mypowersetup.com/pl/"},{"@type":"ListItem","position":2,"name":"Kalkulatory","item":"https://mypowersetup.com/pl/kalkulatory/"},{"@type":"ListItem","position":3,"name":"Kalkulator czasu pracy akumulatora","item":"https://mypowersetup.com/pl/kalkulatory/czas-pracy-akumulatora/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ile godzin pracuje akumulator 100 Ah LiFePO₄?","acceptedAnswer":{"@type":"Answer","text":"Przy 12 V i 600 Wh/dzień bez ładowania wynik to około 33 godziny, z 80% użytecznej pojemności i 15% zapasu projektowego."}},{"@type":"Question","name":"Co jeśli nie znam dobowego zużycia?","acceptedAnswer":{"@type":"Answer","text":"W pełnym Builderze wybierz lodówkę, oświetlenie, pompę i pozostałe urządzenia wraz z czasem pracy."}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","dateModified":"2026-11-29","name":"Kalkulator czasu pracy akumulatora","url":"https://mypowersetup.com/pl/kalkulatory/czas-pracy-akumulatora/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","isAccessibleForFree":true,"inLanguage":"pl-PL"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyPowerSetup","item":"https://mypowersetup.com/pl/"},{"@type":"ListItem","position":2,"name":"Kalkulatory","item":"https://mypowersetup.com/pl/kalkulatory/"},{"@type":"ListItem","position":3,"name":"Kalkulator czasu pracy akumulatora","item":"https://mypowersetup.com/pl/kalkulatory/czas-pracy-akumulatora/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ile godzin pracuje akumulator 100 Ah LiFePO₄?","acceptedAnswer":{"@type":"Answer","text":"Przy 12 V i 600 Wh/dzień bez ładowania wynik to około 33 godziny, z 80% użytecznej pojemności i 15% zapasu projektowego."}},{"@type":"Question","name":"Co jeśli nie znam dobowego zużycia?","acceptedAnswer":{"@type":"Answer","text":"W pełnym Builderze wybierz lodówkę, oświetlenie, pompę i pozostałe urządzenia wraz z czasem pracy."}}]}]}</script>
 </head>
 <body>
 <header class="site-header"><a class="brand" href="/pl/">MyPowerSetup</a><nav class="header-nav"><a class="header-link" href="/pl/kalkulatory/">Kalkulatory</a><a class="header-link" href="/pl/poradnik/">Poradniki</a></nav></header>
 <main class="calculator-page">
   <nav class="calculator-breadcrumbs"><a href="/pl/">MyPowerSetup</a> / <a href="/pl/kalkulatory/">Kalkulatory</a> / Czas pracy akumulatora</nav>
   <section class="calculator-hero"><h1>Na ile wystarczy akumulator w kamperze?</h1><p>Podaj pojemność posiadanego akumulatora, napięcie i całkowite dobowe zużycie energii. Otrzymasz orientacyjny czas pracy w godzinach i dniach bez ładowania, z tym samym zapasem co w MyPowerSetup Builder.</p></section>
-  <section class="calculator-grid" data-calculator-landing data-calculator-intent="battery-autonomy" data-calculator-locale="pl">
-    <div class="calculator-card"><h2>Podaj parametry akumulatora</h2><form class="calculator-form" data-calculator-form>
+  <section id="battery-runtime-calculator" class="calculator-grid" data-calculator-landing data-calculator-intent="battery-autonomy" data-calculator-locale="pl">
+    <div class="calculator-card"><h2>Podaj parametry akumulatora</h2>
+        <details data-runtime-power hidden style="margin-bottom:1rem"><summary><strong>Znam moc w W, ale nie zużycie dobowe</strong></summary>
+          <form class="calculator-form" data-runtime-power-form>
+            <div class="calculator-field"><label for="runtimePowerWatts">Łączna średnia moc pobierana z akumulatora (W)</label><input id="runtimePowerWatts" type="number" min="1" max="5000" step="1" inputmode="numeric" value="100" required></div>
+            <div class="calculator-field"><label for="runtimePowerHours">Czas pracy na dobę (h)</label><input id="runtimePowerHours" type="number" min="0.1" max="24" step="0.1" inputmode="decimal" value="24" required></div>
+            <p class="calculator-help">Uwzględnij straty przetwornicy i jej pobór własny. Dla pracy ciągłej wpisz 24 h. Wynik to czas kalendarzowy, a nie czas włączenia urządzenia przy pracy przerywanej.</p>
+            <button type="submit" class="calculator-button">Przenieś do kalkulatora czasu pracy</button>
+            <p class="calculator-help" data-runtime-power-status role="status" aria-live="polite"></p>
+          </form>
+        </details>
+        <form class="calculator-form" data-calculator-form>
       <div class="calculator-field"><label for="batteryCapacityAh">Pojemność akumulatora (Ah)</label><input id="batteryCapacityAh" name="batteryCapacityAh" type="number" inputmode="decimal" min="10" max="2000" step="1" value="100" required></div>
       <div class="calculator-field"><label for="systemVoltage">Napięcie akumulatora</label><select id="systemVoltage" name="systemVoltage"><option value="12">12 V</option><option value="24">24 V</option></select></div>
       <div class="calculator-field"><label for="batteryType">Typ akumulatora</label><select id="batteryType" name="batteryType"><option value="lifepo4">LiFePO₄</option><option value="lead">AGM / kwasowo-ołowiowy</option></select></div>
@@ -63,8 +73,18 @@
 <tr><th scope="row"><a href="/pl/poradnik/praca-z-kampera-zasilanie-laptopa/">Praca z kampera</a></th><td>1050</td><td>19 h</td><td>38 h</td></tr>
 <tr><th scope="row"><a href="/pl/poradnik/zasilanie-kampera-zima/">Zima</a></th><td>1050</td><td>19 h</td><td>38 h</td></tr>
 <tr><th scope="row"><a href="/pl/poradnik/zasilanie-kampera-wiekszy-komfort/">Większy komfort</a></th><td>1400</td><td>14 h</td><td>29 h</td></tr></tbody></table></div><p>Model zimowy uwzględnia pobór prądu przez ogrzewanie paliwowe, a nie ogrzewanie elektryczne. Niska temperatura i limity prądowe BMS mogą skrócić czas pracy.</p><p><a href="/pl/poradnik/zuzycie-lodowki-kompresorowej/">Masz lodówkę kompresorową? Oblicz jej własne zużycie.</a></p></section>
+
+<section class="calculator-section calculator-content-card" id="runtime-power-reference" aria-labelledby="runtime-power-reference-title">
+<h2 id="runtime-power-reference-title">Na ile wystarczy akumulator 100 Ah przy poborze 50 W, 100 W lub 200 W?</h2><p>Przy stałym poborze czas pracy w godzinach to energia dostępna do planowania w Wh podzielona przez łączną moc pobieraną z akumulatora w W. Dla 12 V i 100 Ah LiFePO₄ jest to około 835 Wh po uwzględnieniu 80% wykorzystania i 15% zapasu projektowego. Dla AGM około 522 Wh przy 50% wykorzystania.</p>
+<div class="calculator-table-scroll"><table class="calculator-reference-table" aria-label="Przykładowy czas pracy w godzinach przy stałym poborze, 12 V i bez ładowania"><caption>Przykładowy czas pracy w godzinach przy stałym poborze, 12 V i bez ładowania</caption><thead><tr><th scope="col">Stały pobór</th><th scope="col">100 Ah LiFePO₄</th><th scope="col">100 Ah AGM</th><th scope="col">200 Ah LiFePO₄</th></tr></thead><tbody><tr><th scope="row">25 W</th><td>33,4 h</td><td>20,9 h</td><td>66,8 h</td></tr>
+<tr><th scope="row">50 W</th><td>16,7 h</td><td>10,4 h</td><td>33,4 h</td></tr>
+<tr><th scope="row">100 W</th><td>8,3 h</td><td>5,2 h</td><td>16,7 h</td></tr>
+<tr><th scope="row">200 W</th><td>4,2 h</td><td>2,6 h</td><td>8,3 h</td></tr>
+<tr><th scope="row">500 W</th><td>1,7 h</td><td>1,0 h</td><td>3,3 h</td></tr></tbody></table></div>
+<p>Przykładowo 100 W przez całą dobę oznacza 2400 Wh/dzień i około 8,3 godziny z akumulatora LiFePO₄ 100 Ah. Jeżeli urządzenie działa tylko 3 godziny dziennie, zużywa 300 Wh/dzień; kalkulator pokazuje wtedy czas kalendarzowy. Dodaj pozostałe dobowe odbiory. Przy urządzeniach 230 V nie utożsamiaj mocy znamionowej AC z rzeczywistym poborem z akumulatora: uwzględnij sprawność oraz pobór własny przetwornicy.</p><p>Obliczenie dotyczy energii, a nie możliwości bezpiecznego dostarczenia danej mocy. Sprawdź prąd ciągły i szczytowy BMS, przetwornicę, przewody, bezpiecznik i warunki producenta; w AGM duży prąd może dodatkowo zmniejszyć dostępną pojemność.</p><div class="calculator-actions"><a class="calculator-cta" href="#battery-runtime-calculator">Wprowadź własną moc i akumulator</a><a class="calculator-cta calculator-cta-secondary" href="/pl/kalkulatory/moc-przetwornicy/">Sprawdź wymaganą moc przetwornicy</a></div>
+</section>
 </main>
 <script type="module" src="/src/calculator-landing-browser.js?v=20261127-fridge-estimate1"></script>
-<script type="module" src="/src/battery-runtime-scenarios.js?v=20261128-1"></script>
+<script type="module" src="/src/battery-runtime-scenarios.js?v=20261129-power1"></script>
 </body>
 </html>

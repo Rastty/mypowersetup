@@ -20,15 +20,25 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/styles.css?v=20260902-product-roles1">
   <link rel="stylesheet" href="/kalkulacky/calculator.css?v=20261108-mppt-reference1">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Kalkulačka výdrže batérie","url":"https://mypowersetup.com/sk/kalkulacky/vydrz-baterie/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","isAccessibleForFree":true,"inLanguage":"sk-SK"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyPowerSetup","item":"https://mypowersetup.com/sk/"},{"@type":"ListItem","position":2,"name":"Kalkulačky","item":"https://mypowersetup.com/sk/kalkulacky/"},{"@type":"ListItem","position":3,"name":"Kalkulačka výdrže batérie","item":"https://mypowersetup.com/sk/kalkulacky/vydrz-baterie/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Koľko hodín vydrží 100 Ah LiFePO₄?","acceptedAnswer":{"@type":"Answer","text":"Pri 12 V a 600 Wh/deň bez dobíjania vychádza približne 33 hodín, s 80 % využiteľnou kapacitou a 15 % návrhovou rezervou."}},{"@type":"Question","name":"Čo ak nepoznám dennú spotrebu?","acceptedAnswer":{"@type":"Answer","text":"V hlavnom Builderi vyberte chladničku, svetlá, čerpadlo a ďalšie spotrebiče podľa času používania."}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","dateModified":"2026-11-29","name":"Kalkulačka výdrže batérie","url":"https://mypowersetup.com/sk/kalkulacky/vydrz-baterie/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","isAccessibleForFree":true,"inLanguage":"sk-SK"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyPowerSetup","item":"https://mypowersetup.com/sk/"},{"@type":"ListItem","position":2,"name":"Kalkulačky","item":"https://mypowersetup.com/sk/kalkulacky/"},{"@type":"ListItem","position":3,"name":"Kalkulačka výdrže batérie","item":"https://mypowersetup.com/sk/kalkulacky/vydrz-baterie/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Koľko hodín vydrží 100 Ah LiFePO₄?","acceptedAnswer":{"@type":"Answer","text":"Pri 12 V a 600 Wh/deň bez dobíjania vychádza približne 33 hodín, s 80 % využiteľnou kapacitou a 15 % návrhovou rezervou."}},{"@type":"Question","name":"Čo ak nepoznám dennú spotrebu?","acceptedAnswer":{"@type":"Answer","text":"V hlavnom Builderi vyberte chladničku, svetlá, čerpadlo a ďalšie spotrebiče podľa času používania."}}]}]}</script>
 </head>
 <body>
 <header class="site-header"><a class="brand" href="/sk/">MyPowerSetup</a><nav class="header-nav"><a class="header-link" href="/sk/kalkulacky/">Kalkulačky</a><a class="header-link" href="/sk/sprievodca/">Návody</a></nav></header>
 <main class="calculator-page">
   <nav class="calculator-breadcrumbs"><a href="/sk/">MyPowerSetup</a> / <a href="/sk/kalkulacky/">Kalkulačky</a> / Výdrž batérie</nav>
   <section class="calculator-hero"><h1>Ako dlho vydrží batéria v karavane?</h1><p>Zadajte kapacitu existujúcej batérie, napätie a celkovú dennú spotrebu. Získate odhad hodín a dní bez dobíjania s rovnakou rezervou ako v hlavnom návrhu MyPowerSetup.</p></section>
-  <section class="calculator-grid" data-calculator-landing data-calculator-intent="battery-autonomy" data-calculator-locale="sk">
-    <div class="calculator-card"><h2>Zadajte batériu a spotrebu</h2><form class="calculator-form" data-calculator-form>
+  <section id="battery-runtime-calculator" class="calculator-grid" data-calculator-landing data-calculator-intent="battery-autonomy" data-calculator-locale="sk">
+    <div class="calculator-card"><h2>Zadajte batériu a spotrebu</h2>
+        <details data-runtime-power hidden style="margin-bottom:1rem"><summary><strong>Poznám príkon vo W, nie dennú spotrebu</strong></summary>
+          <form class="calculator-form" data-runtime-power-form>
+            <div class="calculator-field"><label for="runtimePowerWatts">Celkový priemerný príkon na strane batérie (W)</label><input id="runtimePowerWatts" type="number" min="1" max="5000" step="1" inputmode="numeric" value="100" required></div>
+            <div class="calculator-field"><label for="runtimePowerHours">Čas prevádzky za deň (h)</label><input id="runtimePowerHours" type="number" min="0.1" max="24" step="0.1" inputmode="decimal" value="24" required></div>
+            <p class="calculator-help">Zahrňte aj straty meniča a jeho vlastnú spotrebu. Pri nepretržitej prevádzke zadajte 24 h. Výsledná výdrž je kalendárny čas, nie čas zapnutia spotrebiča pri prerušovanej prevádzke.</p>
+            <button type="submit" class="calculator-button">Preniesť do kalkulačky výdrže</button>
+            <p class="calculator-help" data-runtime-power-status role="status" aria-live="polite"></p>
+          </form>
+        </details>
+        <form class="calculator-form" data-calculator-form>
       <div class="calculator-field"><label for="batteryCapacityAh">Kapacita batérie (Ah)</label><input id="batteryCapacityAh" name="batteryCapacityAh" type="number" inputmode="decimal" min="10" max="2000" step="1" value="100" required></div>
       <div class="calculator-field"><label for="systemVoltage">Napätie batérie</label><select id="systemVoltage" name="systemVoltage"><option value="12">12 V</option><option value="24">24 V</option></select></div>
       <div class="calculator-field"><label for="batteryType">Typ batérie</label><select id="batteryType" name="batteryType"><option value="lifepo4">LiFePO₄</option><option value="lead">AGM / olovo</option></select></div>
@@ -63,8 +73,18 @@
 <tr><th scope="row"><a href="/sk/sprievodca/praca-z-karavanu-elektrina/">Práca z karavanu</a></th><td>1050</td><td>19 h</td><td>38 h</td></tr>
 <tr><th scope="row"><a href="/sk/sprievodca/zimny-karavan-spotreba/">Zimná prevádzka</a></th><td>1050</td><td>19 h</td><td>38 h</td></tr>
 <tr><th scope="row"><a href="/sk/sprievodca/vyssi-komfort-karavan/">Vyšší komfort</a></th><td>1400</td><td>14 h</td><td>29 h</td></tr></tbody></table></div><p>Zimný model zahŕňa elektrický odber palivového kúrenia, nie elektrické vykurovanie. Chlad a prúdové limity BMS môžu výdrž obmedziť.</p><p><a href="/sk/sprievodca/spotreba-kompresorovej-chladnicky/">Máte kompresorovú chladničku? Vypočítajte jej vlastnú spotrebu.</a></p></section>
+
+<section class="calculator-section calculator-content-card" id="runtime-power-reference" aria-labelledby="runtime-power-reference-title">
+<h2 id="runtime-power-reference-title">Ako dlho vydrží 100 Ah batéria pri odbere 50 W, 100 W alebo 200 W?</h2><p>Pri nepretržitom odbere je výdrž v hodinách rovná plánovateľnej energii vo Wh delenej celkovým príkonom na strane batérie vo W. Pri 12 V a 100 Ah LiFePO₄ je to približne 835 Wh po započítaní 80 % využitia a 15 % návrhovej rezervy. Pre AGM je to asi 522 Wh pri 50 % využití.</p>
+<div class="calculator-table-scroll"><table class="calculator-reference-table" aria-label="Modelová výdrž v hodinách pri stálom odbere, 12 V a bez dobíjania"><caption>Modelová výdrž v hodinách pri stálom odbere, 12 V a bez dobíjania</caption><thead><tr><th scope="col">Trvalý odber</th><th scope="col">100 Ah LiFePO₄</th><th scope="col">100 Ah AGM</th><th scope="col">200 Ah LiFePO₄</th></tr></thead><tbody><tr><th scope="row">25 W</th><td>33,4 h</td><td>20,9 h</td><td>66,8 h</td></tr>
+<tr><th scope="row">50 W</th><td>16,7 h</td><td>10,4 h</td><td>33,4 h</td></tr>
+<tr><th scope="row">100 W</th><td>8,3 h</td><td>5,2 h</td><td>16,7 h</td></tr>
+<tr><th scope="row">200 W</th><td>4,2 h</td><td>2,6 h</td><td>8,3 h</td></tr>
+<tr><th scope="row">500 W</th><td>1,7 h</td><td>1,0 h</td><td>3,3 h</td></tr></tbody></table></div>
+<p>Napríklad 100 W nepretržite znamená 2 400 Wh/deň a približne 8,3 hodiny z 100Ah LiFePO₄. Ak spotrebič pracuje iba 3 hodiny denne, spotrebuje 300 Wh/deň; kalkulačka potom ukazuje kalendárnu výdrž. Pripočítajte ostatné denné odbery. Pri spotrebiči na 230 V nezamieňajte menovitý AC príkon za skutočný odber z batérie: zahrňte účinnosť aj vlastnú spotrebu meniča.</p><p>Výpočet rieši energiu, nie schopnosť bezpečne dodávať daný výkon. Overte trvalý aj špičkový prúd BMS, menič, kabeláž, poistku a podmienky výrobcu; pri AGM môže vysoký prúd ďalej znížiť využiteľnú kapacitu.</p><div class="calculator-actions"><a class="calculator-cta" href="#battery-runtime-calculator">Zadať vlastný príkon a batériu</a><a class="calculator-cta calculator-cta-secondary" href="/sk/kalkulacky/vykon-menica/">Overiť potrebný výkon meniča</a></div>
+</section>
 </main>
 <script type="module" src="/src/calculator-landing-browser.js?v=20261127-fridge-estimate1"></script>
-<script type="module" src="/src/battery-runtime-scenarios.js?v=20261128-1"></script>
+<script type="module" src="/src/battery-runtime-scenarios.js?v=20261129-power1"></script>
 </body>
 </html>
