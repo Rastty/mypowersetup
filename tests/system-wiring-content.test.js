@@ -50,8 +50,13 @@ test("system wiring pillars are indexable, reciprocal and conversion-ready", asy
     assert.match(html, /Petr Gálík/);
     assert.match(html, /DC–DC/);
     assert.match(html, /600/);
-    assert.match(html, /0,90/);
-    assert.match(html, /28 A/);
+    // Output current is calculated at nominal battery voltage; conversion
+    // efficiency is applied separately to the estimated source current.
+    assert.match(html, /25 A/);
+    assert.match(html, /34,3 A/);
+    assert.match(html, /150 Ah LiFePO₄/);
+    assert.match(html, /250 Wp/);
+    assert.match(html, /class="architecture-flow"/);
     for (const needle of variant.localNeedles) assert.ok(html.includes(needle), `${variant.market}:${needle}`);
     for (const [lang, href] of alternates) {
       assert.ok(html.includes(`hreflang="${lang}" href="${href}"`), `${variant.market}:${lang}`);
