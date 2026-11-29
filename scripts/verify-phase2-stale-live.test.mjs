@@ -14,7 +14,7 @@ const js = [
   'form.addEventListener("submit", (event) => render(event));',
   'dcdcBuyers?.invalidate();',
   'void dcdcBuyers?.update(result);',
-  'import { mountDcdcCalculatorBuyers } from "./dcdc-calculator-offers-browser.js?v=20261115-placement-events1";',
+  'import { mountDcdcCalculatorBuyers } from "./dcdc-calculator-offers-browser.js?v=20261129-dcdc-card1";',
 ].join("\n");
 const buyerJs = [
   "loadDcdcGuideOffers(fetchImpl);",
@@ -101,7 +101,7 @@ test("both actual CZ routes and the same served versioned JS are verified", asyn
   assert.equal(result.modelModuleVerified, true);
   assert.equal(result.impressionModuleVerified, true);
   assert.ok(result.buyerModuleVersion.includes("dcdc-calculator-offers-browser.js?v=" + VERSION));
-  assert.equal(IMPRESSION_SCRIPT, "/src/guide-offer-impressions.js?v=" + VERSION);
+  assert.equal(IMPRESSION_SCRIPT, "/src/guide-offer-impressions.js?v=20261115-placement-events1");
   assert.ok(fetchImpl.calls.some(url => url.endsWith(IMPRESSION_SCRIPT)));
   assert.ok(fetchImpl.calls.some(url => url.endsWith("?v=" + VERSION)));
 });
