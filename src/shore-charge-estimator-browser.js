@@ -10,14 +10,19 @@ if(root){
  const down=(n)=>Math.floor(n*100+1e-8)/100;
  const write=(key,value)=>root.querySelector('[data-shore-value="'+key+'"]').textContent=value;
  function clear(){buyers?.clear();result.hidden=true;error.hidden=true;}
+ const advanced=root.querySelector("[data-shore-advanced]"),assumptions=root.querySelector("[data-shore-assumptions]");
+ function refreshAssumptions(){if(assumptions){const v=name=>form.elements.namedItem(name).value;const show=(name,unit)=>v(name)===""?"—":fmt(Number(v(name)),unit);assumptions.textContent=show("chargeVoltage","V")+" · "+show("efficiency","%")+" · PF "+(v("pf")===""?"—":f.format(Number(v("pf"))));}}
+ form.addEventListener("input",refreshAssumptions);
+ form.addEventListener("change",refreshAssumptions);
+ form.addEventListener("invalid",event=>{if(advanced?.contains(event.target))advanced.open=true;},true);
  form.addEventListener("input",clear);
  form.addEventListener("change",clear);
- form.elements.namedItem("systemVoltage").addEventListener("change",()=>{const v=form.elements.namedItem("systemVoltage").value;form.elements.namedItem("chargeVoltage").value=v==="24"?"28.8":"14.4";});
+ form.elements.namedItem("systemVoltage").addEventListener("change",()=>{const v=form.elements.namedItem("systemVoltage").value;form.elements.namedItem("chargeVoltage").value=v==="24"?"28.8":"14.4";refreshAssumptions();});
  form.addEventListener("submit",event=>{
   event.preventDefault();clear();
   const input=Object.fromEntries(new FormData(form));
   const e=estimateShoreCharge(input);
-  if(!e){error.hidden=false;return;}
+  if(!e){if(advanced)advanced.open=true;error.hidden=false;return;}
   write("hours",e.minimumHours===null?"—":fmt(up(e.minimumHours),"h"));
   write("missing",fmt(e.missingAh,"Ah"));
   write("required",fmt(up(e.requiredA),"A"));
@@ -29,7 +34,10 @@ if(root){
   status.textContent=!e.within?root.dataset.over:e.netA<=0?root.dataset.noCharge:e.targetMet?root.dataset.met:root.dataset.slow;
   status.classList.toggle("note",!e.targetMet);
   result.hidden=false;
+  const heading=root.querySelector("[data-shore-result-heading]");
+  if(heading){heading.focus({preventScroll:true});heading.scrollIntoView({block:"start",behavior:"auto"});}
   void buyers?.update(input);
  });
+ refreshAssumptions();
  form.hidden=false;
 }
