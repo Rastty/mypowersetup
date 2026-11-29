@@ -271,7 +271,7 @@ test("public wiring isolates comparisons to the 12V DC-DC route and never hardco
   assert.match(protection, /phase2-calculator-browser\.js\?v=20261115-placement-events1/);
   assert.doesNotMatch(protection, /data-dcdc-buyers/);
   assert.doesNotMatch(calc, /ehub\.cz\/system\/scripts\/click/);
-  assert.match(browser, /if \(intent === "dcdc-sizing"\) void dcdcBuyers\?\.update\(result\)/);
+  assert.match(browser, /if \(intent === "dcdc-sizing"\) \{\s*void dcdcBuyers\?\.update\(result\)/);
   assert.match(browser, /function invalidateResult\(\) \{\s*dcdcBuyers\?\.invalidate\(\)/);
 });
 
