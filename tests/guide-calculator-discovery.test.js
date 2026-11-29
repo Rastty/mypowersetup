@@ -36,7 +36,7 @@ test("changed Czech guide URLs have matching semantic and sitemap modification d
   for (const [path, modified] of [
     ["pruvodce/", "2026-11-28"],
     ["pruvodce/schema-elektroinstalace-karavanu/", "2026-11-17"],
-    ["pruvodce/power-station-nebo-pevna-instalace-karavan/", "2026-11-15"],
+    ["pruvodce/power-station-nebo-pevna-instalace-karavan/", "2026-11-29"],
   ]) {
     const html = await read(`${path}index.html`);
     assert.ok(html.includes(`"dateModified":"${modified}"`), path);

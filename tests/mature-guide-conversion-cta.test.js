@@ -63,6 +63,12 @@ const TECHNICAL_ONLY_CTA = new Map([
   ["/hu/utmutatok/12-v-vagy-24-v-lakoauto/", "Hasonlítsd össze az áramerősséget"],
 ]);
 
+const QUALIFIED_BUILDER_CTA = new Map([
+  ["/pruvodce/power-station-nebo-pevna-instalace-karavan/", "Výpočet je zdarma a bez registrace; po výsledku můžete porovnat dostupné ověřené nabídky podle vypočtených parametrů; úplnou kompatibilitu ověřte zvlášť."],
+  ["/sk/sprievodca/power-station-alebo-pevna-instalacia-karavan/", "Výpočet je bezplatný a bez registrácie; po výsledku môžete porovnať dostupné overené ponuky podľa vypočítaných parametrov; úplnú kompatibilitu overte osobitne."],
+  ["/pl/poradnik/power-station-czy-stala-instalacja-kamper/", "Obliczenie jest bezpłatne i nie wymaga rejestracji; po wyniku możesz porównać dostępne zweryfikowane oferty według obliczonych parametrów; pełną zgodność sprawdź osobno."],
+]);
+
 const CAPACITY_ONLY_CTA = new Map([
   ["/pruvodce/kapacita-baterie-do-karavanu/", "při čerstvých údajích se zobrazí odpovídající nabídky kapacity. Výsledek nepotvrzuje celou instalaci."],
   ["/sk/sprievodca/kapacita-baterie-do-karavanu/", "pri aktuálnych údajoch sa zobrazia ponuky zodpovedajúce kapacite. Výsledok nepotvrdzuje celú inštaláciu."],
@@ -84,6 +90,9 @@ test("mature-market guide CTAs stay truthful and point to recognized calculator 
       if (technicalOnlyCopy) {
         assert.ok(cta.includes(technicalOnlyCopy), `${file} is missing the technical-only safety promise`);
         assert.ok(!cta.includes(market.promise), `${file} must not promise product matching from a technical-only calculator`);
+      } else if (QUALIFIED_BUILDER_CTA.has(route)) {
+        assert.ok(cta.includes(QUALIFIED_BUILDER_CTA.get(route)), `${file} must qualify offer availability and compatibility`);
+        assert.ok(!cta.includes(market.promise), `${file} must not promise unconditional product matching`);
       } else if (CAPACITY_ONLY_CTA.has(route)) {
         assert.ok(cta.includes(CAPACITY_ONLY_CTA.get(route)), `${file} must qualify offer matching and installation approval`);
         assert.ok(!cta.includes(market.promise), `${file} must not promise unconditional product matching`);
