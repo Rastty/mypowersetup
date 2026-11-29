@@ -34,9 +34,9 @@ test("a substantive new MPPT buyer verification route updates both published sit
     readFile(path,"utf8"),readFile("sitemap.xml","utf8"),
     readFile("sitemap-calculators.xml","utf8"),
   ]);
-  assert.match(html,/"dateModified":"2026-11-10"/);
+  assert.match(html,/"dateModified":"2026-11-29"/);
   for(const xml of [sitemap,calculators]){
-    assert.ok(xml.includes(`<loc>${expectedCanonical}</loc><lastmod>2026-11-10</lastmod>`),
+    assert.ok(xml.includes(`<loc>${expectedCanonical}</loc><lastmod>2026-11-29</lastmod>`),
       "the real content change must be reflected in sitemap lastmod");
     assert.equal(xml.split(`<loc>${expectedCanonical}</loc>`).length-1,1);
   }
