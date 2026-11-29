@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { estimateFridgeConsumption } from "../src/fridge-estimator.js";
-import { buildFridgeEstimateAutonomyUrl,applyCalculatorHandoffPrefill } from "../src/calculator-handoff.js";
+import { buildFridgeEstimateAutonomyUrl,buildFridgeEstimateSolarUrl,applyCalculatorHandoffPrefill } from "../src/calculator-handoff.js";
 import { classifyGuideCalculatorLink } from "../src/analytics-links.js";
 const defaults={voltage:12,amps:5,duty:40,otherWh:100};
 test("duty-cycle estimate preserves total energy and rounds transfer UP",()=>{
@@ -37,4 +37,12 @@ test("calculated estimate links are local, Wh-only and reject unknown or injecte
  }
  for(const v of [0,49,681,20010,NaN])assert.equal(buildFridgeEstimateAutonomyUrl(v,"cs"),null);
  assert.equal(buildFridgeEstimateAutonomyUrl(680,"hu"),null);
+ for(const [locale,pathname] of [["cs","/kalkulacky/solarni-panely/"],["sk","/sk/kalkulacky/solarne-panely/"],["pl","/pl/kalkulatory/panele-solarne/"]]){
+  const href=buildFridgeEstimateSolarUrl(530,locale),fields={dailyWh:{value:"1200"},systemVoltage:{value:"24"},batteryType:{value:"lead"},season:{value:"winter"}},form={elements:{namedItem:k=>fields[k]}};
+  assert.equal(href,pathname+"?mps_from=fridge-solar&dailyWh=530");
+  assert.equal(applyCalculatorHandoffPrefill({form,intent:"solar-sizing",locale,pathname,search:new URL(href,"https://mypowersetup.com").search})?.from,"fridge-solar");
+  assert.deepEqual(Object.values(fields).map(f=>f.value),["530","24","lead","winter"]);
+  assert.equal(applyCalculatorHandoffPrefill({form,intent:"solar-sizing",locale,pathname,search:"?mps_from=fridge-solar&dailyWh=530&systemVoltage=12"}),null);
+ }
+ assert.equal(buildFridgeEstimateSolarUrl(530,"hu"),null);
 });

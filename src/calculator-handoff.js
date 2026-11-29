@@ -21,6 +21,13 @@ const FRIDGE_GUIDE_WH = Object.freeze([270, 560]);
 const FRIDGE_BATTERY_PATH = ROUTES.cs["battery-autonomy"];
 const FRIDGE_ESTIMATE_SOURCE = "fridge-estimate";
 const FRIDGE_CAPACITY_SOURCE = "fridge-capacity";
+const FRIDGE_SOLAR_SOURCE = "fridge-solar";
+
+export function buildFridgeEstimateSolarUrl(dailyWh, locale) {
+  const route = ["cs", "sk", "pl"].includes(locale) && ROUTES[locale]["solar-sizing"];
+  const wh = validSizingNumber(dailyWh, 50, 20000);
+  return route && wh !== null ? route + "?" + new URLSearchParams({ mps_from: FRIDGE_SOLAR_SOURCE, dailyWh: String(wh) }) : null;
+}
 
 export function buildFridgeEstimateCapacityUrl(dailyWh, locale) {
   const route = ["cs", "sk", "pl"].includes(locale) && ROUTES[locale]["battery-capacity"];
@@ -47,8 +54,9 @@ export function buildFridgeGuideAutonomyUrl(dailyWh) {
 function applyFridgeGuidePrefill({ form, intent, locale, pathname, params }) {
   const source = params.get("mps_from");
   const capacity = source === FRIDGE_CAPACITY_SOURCE;
-  const estimate = source === FRIDGE_ESTIMATE_SOURCE || capacity;
-  const targetIntent = capacity ? "battery-capacity" : "battery-autonomy";
+  const solar = source === FRIDGE_SOLAR_SOURCE;
+  const estimate = source === FRIDGE_ESTIMATE_SOURCE || capacity || solar;
+  const targetIntent = solar ? "solar-sizing" : capacity ? "battery-capacity" : "battery-autonomy";
   const route = estimate && ["cs", "sk", "pl"].includes(locale)
     ? ROUTES[locale][targetIntent] : (!estimate && locale === "cs" ? FRIDGE_BATTERY_PATH : null);
   if (intent !== targetIntent || !route || pathname !== route) return null;
@@ -123,7 +131,7 @@ export function applyCalculatorHandoffPrefill({ form, intent, locale, pathname, 
   try { params = new URLSearchParams(String(search || "").replace(/^\?/, "")); } catch { return null; }
   const sourceIntent = params.get("mps_from");
   if (!sourceIntent || params.getAll("mps_from").length !== 1) return null;
-  if (sourceIntent === FRIDGE_GUIDE_SOURCE || sourceIntent === FRIDGE_ESTIMATE_SOURCE || sourceIntent === FRIDGE_CAPACITY_SOURCE)
+  if (sourceIntent === FRIDGE_GUIDE_SOURCE || sourceIntent === FRIDGE_ESTIMATE_SOURCE || sourceIntent === FRIDGE_CAPACITY_SOURCE || sourceIntent === FRIDGE_SOLAR_SOURCE)
     return applyFridgeGuidePrefill({ form, intent, locale, pathname, params });
   const expected = calculatorHandoffTarget(sourceIntent, locale);
   if (!expected || expected.intent !== intent || expected.path !== pathname) return null;

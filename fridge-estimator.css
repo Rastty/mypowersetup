@@ -23,3 +23,6 @@
 [data-fridge-result-heading]{scroll-margin-top:18px;margin-top:22px}
 .article .fridge-mode-result{font-size:14px;font-weight:650;color:var(--soft);margin:0 0 8px}
 .article .fridge-transfer{padding:10px 12px;background:#eef4e9;border-radius:8px;font-size:15px}
+
+.fridge-estimator .fridge-next-actions{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:720px){.fridge-estimator .fridge-next-actions{grid-template-columns:minmax(0,1fr)}}
