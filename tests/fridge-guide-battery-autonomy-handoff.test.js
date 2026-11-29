@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFile } from "node:fs/promises";
-import { buildFridgeGuideAutonomyUrl, applyCalculatorHandoffPrefill } from "../src/calculator-handoff.js";
+import { buildFridgeGuideAutonomyUrl, buildFridgeEstimateCapacityUrl, applyCalculatorHandoffPrefill } from "../src/calculator-handoff.js";
 import { calculateLanding } from "../src/calculator-landing.js";
 import { classifyGuideCalculatorLink } from "../src/analytics-links.js";
 import { getCalculatorCopy } from "../src/calculator-copy.js";
@@ -137,6 +137,26 @@ test("real community guide click carries its bounded attribution without discard
     assert.equal(outcome, null, broken);
     assert.equal(form.values.dailyWh.value, "600");
   }
+});
+
+test("fridge estimate reaches new battery sizing without inheriting voltage or autonomy", () => {
+  for (const [locale, pathname] of [["cs", "/kalkulacky/kapacita-baterie/"], ["sk", "/sk/kalkulacky/kapacita-baterie/"], ["pl", "/pl/kalkulatory/pojemnosc-akumulatora/"]]) {
+    const href = buildFridgeEstimateCapacityUrl(680, locale);
+    assert.equal(href, pathname + "?mps_from=fridge-capacity&dailyWh=680");
+    const form = fakeForm();
+    form.values.autonomyDays = {value: "2"};
+    const search = new URL(href, "https://mypowersetup.com").search;
+    assert.equal(applyCalculatorHandoffPrefill({form, intent:"battery-capacity", locale, pathname, search})?.from, "fridge-capacity");
+    assert.equal(form.values.dailyWh.value, "680");
+    assert.equal(form.values.systemVoltage.value, "12");
+    assert.equal(form.values.batteryType.value, "lifepo4");
+    assert.equal(form.values.autonomyDays.value, "2");
+    for (const extra of ["&systemVoltage=24", "&autonomyDays=7", "&dailyWh=900"]) {
+      assert.equal(applyCalculatorHandoffPrefill({form, intent:"battery-capacity", locale, pathname, search:search+extra}), null);
+    }
+    assert.equal(buildFridgeEstimateCapacityUrl(677, locale), null);
+  }
+  assert.equal(buildFridgeEstimateCapacityUrl(680, "hu"), null);
 });
 
 test("guide prefill notice and versioned browser are truthful without auto-submit", async () => {
