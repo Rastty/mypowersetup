@@ -7,7 +7,7 @@ import {
 } from "./calculator-attribution.js";
 import { classifyCalculatorContinuation } from "./calculator-copy.js";
 import { calculateDcDcCharger } from "./dc-dc-charger.js";
-import { mountMarketDcdcBuyers } from "./market-dcdc-calculator-offers-browser.js?v=20261128-market-dcdc1";
+import { mountMarketDcdcBuyers } from "./market-dcdc-calculator-offers-browser.js?v=20261129-dcdc-card1";
 
 // One shared electrical engine for all markets. Only the explanation is localized.
 // SK/PL use independently reviewed local offers; HU has no buyer block.
@@ -106,6 +106,7 @@ if (root) {
         void buyers?.update(result);
         // Do not move focus during the SEO preview; only after explicit input.
         resultPanel.focus({ preventScroll: true });
+        if(buyers)resultPanel.scrollIntoView?.({block:"start",behavior:"auto"});
         const completed = track("calculation_completed", { source: "seo_landing" });
         if (completed) rememberCalculatorResultContext({ sourcePath, intent, locale, result, storage: window.sessionStorage });
         root.dispatchEvent(new CustomEvent("mypowersetup:calculator-result", { bubbles: true, detail: { intent, locale, userInitiated: true } }));

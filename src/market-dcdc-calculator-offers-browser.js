@@ -1,3 +1,4 @@
+import { appendDcdcPhoto,appendDcdcFacts } from "./dcdc-product-card.js?v=20261129-dcdc-card1";
 import { buildAttributedAffiliateParameters } from "./affiliate-analytics.js?v=20261115-placement-events1";
 import { decorateAwinAffiliateUrl } from "./awin-attribution.js?v=20261115-placement-subids1";
 import { createVerifiedGuideImpressionTracker } from "./guide-offer-impressions.js?v=20261115-placement-events1";
@@ -26,13 +27,16 @@ export function mountMarketDcdcBuyers(root,{fetchImpl=globalThis.fetch,now=Date.
   if(token!==generation||!active)return;
   const offers=selectMarketDcdcOffers(locale,payload,result,now()),expiry=marketDcdcExpiresAt(payload);
   if(!offers.length||!Number.isFinite(expiry)||expiry<=now()){empty(copy.empty);return;}
+  const lowest=Math.min(...offers.map(o=>o.priceCzk));
   for(const offer of offers){
    const m=offer.model,t=marketDcdcTiming(result,offer),item=doc.createElement("li");
-   append(item,"strong",offer.name);
-   append(item,"span",m.input+" → "+m.output+" V · "+m.amps+copy.output+" · "+(m.isolated?copy.isolated:copy.nonisolated),"calculator-mppt-offer-facts");
-   append(item,"span",price.format(offer.priceCzk)+copy.price,"calculator-mppt-offer-facts");
+   item.className="dcdc-product-card";
+   append(item,"strong",offer.name,"dcdc-product-title");appendDcdcPhoto(item,offer);
+   append(item,"span",m.input+" → "+m.output+" V · "+m.amps+copy.output+" · "+(m.isolated?copy.isolated:copy.nonisolated),"calculator-mppt-offer-facts dcdc-product-summary");
+   append(item,"span",price.format(offer.priceCzk)+copy.price,"calculator-mppt-offer-facts dcdc-product-price");
    append(item,"span",copy.timing+number.format(t.minimumHours)+(t.meets?copy.fit:copy.slow),"calculator-mppt-offer-facts");
-   if(m.variant)append(item,"span",copy.variant,"calculator-mppt-offer-facts");
+   appendDcdcFacts(item,{locale,offer,result,amps:m.amps,input:m.input,output:m.output,hours:t.minimumHours,meets:t.meets,lowest,showLowest:offers.length>1});
+   if(m.variant)append(item,"span",copy.variant,"calculator-mppt-offer-facts dcdc-product-variant");
    const link=append(item,"a",copy.link,"calculator-mppt-offer-link");
    link.href=decorateAwinAffiliateUrl(offer.affiliateUrl,{market:locale,category:"dc_charger",source:"product-card",placement:"dcdc_calculator"});
    link.target="_blank";link.rel="sponsored noopener noreferrer";link.dataset.affiliateClick="";link.dataset.productId=offer.id;link.dataset.merchant=merchant;link.dataset.category="dc_charger";link.dataset.source="dcdc-calculator-compare";link.dataset.ctaVariant=t.meets?"dcdc-ideal-target-only":"dcdc-longer-drive";link.dataset.offerExpiresAt=String(expiry);

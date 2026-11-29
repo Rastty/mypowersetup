@@ -2,7 +2,7 @@ import "./analytics.js";
 import { buildCalculatorLandingAnalyticsParameters, rememberCalculatorAttribution, rememberCalculatorResultContext, clearCalculatorResultContext } from "./calculator-attribution.js";
 import { classifyCalculatorContinuation } from "./calculator-copy.js";
 import { calculateDcDcCharger } from "./dc-dc-charger.js";
-import { mountDcdcCalculatorBuyers } from "./dcdc-calculator-offers-browser.js?v=20261115-placement-events1";
+import { mountDcdcCalculatorBuyers } from "./dcdc-calculator-offers-browser.js?v=20261129-dcdc-card1";
 import { calculateDcProtectionPlan } from "./dc-protection-planner.js";
 
 const root = document.querySelector("[data-phase2-calculator]");
@@ -135,7 +135,10 @@ if (root) {
           });
         }
         // Product discovery uses this explicit result, never the SEO preview.
-        if (intent === "dcdc-sizing") void dcdcBuyers?.update(result);
+        if (intent === "dcdc-sizing") {
+          void dcdcBuyers?.update(result);
+          resultPanel.scrollIntoView?.({block:"start",behavior:"auto"});
+        }
         root.dispatchEvent(new CustomEvent("mypowersetup:calculator-result", {
           bubbles: true,
           detail: { intent, locale, userInitiated: true },
