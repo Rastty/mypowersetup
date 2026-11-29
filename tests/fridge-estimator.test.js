@@ -7,6 +7,9 @@ import { classifyGuideCalculatorLink } from "../src/analytics-links.js";
 const defaults={voltage:12,amps:5,duty:40,otherWh:100};
 test("duty-cycle estimate preserves total energy and rounds transfer UP",()=>{
  assert.deepEqual(estimateFridgeConsumption(defaults),{fridgeWh:576,totalWh:676,handoffWh:680});
+ assert.deepEqual(estimateFridgeConsumption({mode:"measured",measuredEnergy:0.85,energyUnit:"kwh",measuredHours:48,otherWh:100}),{fridgeWh:425,totalWh:525,handoffWh:530});
+ assert.deepEqual(estimateFridgeConsumption({mode:"measured",measuredEnergy:850,energyUnit:"wh",measuredHours:48,otherWh:100}),{fridgeWh:425,totalWh:525,handoffWh:530});
+ assert.equal(estimateFridgeConsumption({mode:"measured",measuredEnergy:1,energyUnit:"kwh",measuredHours:12,otherWh:0}),null);
  assert.equal(estimateFridgeConsumption({...defaults,voltage:24}).fridgeWh,1152);
  assert.equal(estimateFridgeConsumption({voltage:12,amps:5,duty:25,otherWh:0}).handoffWh,360);
  assert.equal(estimateFridgeConsumption({...defaults,duty:0,otherWh:0}).handoffWh,null);

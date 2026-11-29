@@ -1,4 +1,4 @@
-import { estimateFridgeConsumption } from "./fridge-estimator.js?v=20261127-fridge-estimate1";
+import { estimateFridgeConsumption } from "./fridge-estimator.js?v=20261129-measured1";
 import { buildFridgeEstimateAutonomyUrl, buildFridgeEstimateCapacityUrl } from "./calculator-handoff.js?v=20261129-fridge-capacity1";
 const root = document.querySelector("[data-fridge-estimator]");
 if (root) {
@@ -10,8 +10,21 @@ if (root) {
   const limit = root.querySelector("[data-fridge-limit]");
   const locale = root.dataset.fridgeLocale;
   const format = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
+  const mode=form.elements.namedItem("mode"), estimateFields=root.querySelector("[data-fridge-estimate-fields]"), measuredFields=root.querySelector("[data-fridge-measured-fields]");
+  const modeResult=root.querySelector("[data-fridge-mode-result]"),transfer=root.querySelector("[data-fridge-transfer]");
+  function syncMode(){
+    if(!mode||!estimateFields||!measuredFields)return;
+    const measured=mode.value==="measured";
+    for(const [group,active] of [[estimateFields,!measured],[measuredFields,measured]]){
+      group.hidden=!active;group.querySelectorAll("input,select").forEach(field=>{field.disabled=!active;});
+    }
+    const unit=form.elements.namedItem("energyUnit"),energy=form.elements.namedItem("measuredEnergy");
+    energy.max=unit.value==="kwh"?"140":"140000";
+    energy.placeholder=unit.value==="kwh"?"0.85":"850";
+  }
   function clear() {
     panel.hidden = true;
+    if(transfer)transfer.hidden=true;
     link.hidden = true;
     link.removeAttribute("href");
     if (capacityLink) { capacityLink.hidden = true; capacityLink.removeAttribute("href"); }
@@ -19,7 +32,8 @@ if (root) {
     limit.hidden = true;
   }
   form.addEventListener("input", clear);
-  form.addEventListener("change", clear);
+  form.addEventListener("change", () => {syncMode();clear();});
+  syncMode();
   form.addEventListener("submit", event => {
     event.preventDefault();
     clear();
@@ -34,7 +48,11 @@ if (root) {
       const capacityHref = buildFridgeEstimateCapacityUrl(result.handoffWh, locale);
       if (capacityHref) { capacityLink.href = capacityHref; capacityLink.hidden = false; }
     }
+    if(modeResult)modeResult.textContent=mode?.value==="measured"?modeResult.dataset.measured:modeResult.dataset.estimate;
+    if(transfer&&result.handoffWh!==null){transfer.querySelector("[data-fridge-transfer-wh]").textContent=format.format(result.handoffWh)+" Wh";transfer.hidden=false;}
     panel.hidden = false;
+    const heading=root.querySelector("[data-fridge-result-heading]");
+    if(heading){heading.focus({preventScroll:true});heading.scrollIntoView({block:"start",behavior:"auto"});}
   });
   form.hidden = false;
 }
