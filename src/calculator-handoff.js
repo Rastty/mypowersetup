@@ -20,6 +20,13 @@ const FRIDGE_GUIDE_SOURCE = "fridge-guide";
 const FRIDGE_GUIDE_WH = Object.freeze([270, 560]);
 const FRIDGE_BATTERY_PATH = ROUTES.cs["battery-autonomy"];
 const FRIDGE_ESTIMATE_SOURCE = "fridge-estimate";
+const FRIDGE_CAPACITY_SOURCE = "fridge-capacity";
+
+export function buildFridgeEstimateCapacityUrl(dailyWh, locale) {
+  const route = ["cs", "sk", "pl"].includes(locale) && ROUTES[locale]["battery-capacity"];
+  const wh = validSizingNumber(dailyWh, 50, 20000);
+  return route && wh !== null ? route + "?" + new URLSearchParams({ mps_from: FRIDGE_CAPACITY_SOURCE, dailyWh: String(wh) }) : null;
+}
 
 // A calculated estimate is separate from the two fixed measured manufacturer cases.
 // Accept only a local, explicit Wh estimate; never transfer battery voltage, capacity or chemistry.
@@ -39,10 +46,12 @@ export function buildFridgeGuideAutonomyUrl(dailyWh) {
 
 function applyFridgeGuidePrefill({ form, intent, locale, pathname, params }) {
   const source = params.get("mps_from");
-  const estimate = source === FRIDGE_ESTIMATE_SOURCE;
+  const capacity = source === FRIDGE_CAPACITY_SOURCE;
+  const estimate = source === FRIDGE_ESTIMATE_SOURCE || capacity;
+  const targetIntent = capacity ? "battery-capacity" : "battery-autonomy";
   const route = estimate && ["cs", "sk", "pl"].includes(locale)
-    ? ROUTES[locale]["battery-autonomy"] : (!estimate && locale === "cs" ? FRIDGE_BATTERY_PATH : null);
-  if (intent !== "battery-autonomy" || !route || pathname !== route) return null;
+    ? ROUTES[locale][targetIntent] : (!estimate && locale === "cs" ? FRIDGE_BATTERY_PATH : null);
+  if (intent !== targetIntent || !route || pathname !== route) return null;
   if (params.getAll("mps_from").length !== 1 || params.getAll("dailyWh").length !== 1)
     return null;
   // The shared guide click tracker can carry an existing, validated community
@@ -114,7 +123,7 @@ export function applyCalculatorHandoffPrefill({ form, intent, locale, pathname, 
   try { params = new URLSearchParams(String(search || "").replace(/^\?/, "")); } catch { return null; }
   const sourceIntent = params.get("mps_from");
   if (!sourceIntent || params.getAll("mps_from").length !== 1) return null;
-  if (sourceIntent === FRIDGE_GUIDE_SOURCE || sourceIntent === FRIDGE_ESTIMATE_SOURCE)
+  if (sourceIntent === FRIDGE_GUIDE_SOURCE || sourceIntent === FRIDGE_ESTIMATE_SOURCE || sourceIntent === FRIDGE_CAPACITY_SOURCE)
     return applyFridgeGuidePrefill({ form, intent, locale, pathname, params });
   const expected = calculatorHandoffTarget(sourceIntent, locale);
   if (!expected || expected.intent !== intent || expected.path !== pathname) return null;
