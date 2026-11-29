@@ -9,3 +9,8 @@
 .fridge-estimator [hidden]{display:none!important}
 .fridge-estimator :focus-visible{outline:3px solid #176b4c;outline-offset:3px}
 @media(max-width:480px){.fridge-estimator-fields{grid-template-columns:minmax(0,1fr)}.fridge-estimator-metrics dd{font-size:20px}}
+
+.fridge-estimator .fridge-next-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.fridge-estimator .fridge-next-actions a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:12px;border:1px solid var(--forest);border-radius:8px;font-weight:750;text-decoration:none;color:var(--forest);background:white}
+.fridge-estimator .fridge-next-actions a[data-fridge-capacity-handoff]{background:var(--forest);color:white}
+@media(max-width:600px){.fridge-estimator .fridge-next-actions{grid-template-columns:minmax(0,1fr)}}

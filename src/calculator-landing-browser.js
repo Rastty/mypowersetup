@@ -3,7 +3,7 @@ import { buildCalculatorLandingAnalyticsParameters, rememberCalculatorAttributio
 import { calculateLanding } from "./calculator-landing.js?v=20261128-voltage1";
 import { classifyCalculatorContinuation, classifyCalculatorSpecialistHandoff, getCalculatorCopy } from "./calculator-copy.js?v=20261127-fridge-estimate1";
 import { invalidateCalculatedResult } from "./calculator-result-visibility.js";
-import { applyCalculatorHandoffPrefill, buildCalculatorHandoffUrl, calculatorHandoffTarget } from "./calculator-handoff.js?v=20261128-voltage1";
+import { applyCalculatorHandoffPrefill, buildCalculatorHandoffUrl, calculatorHandoffTarget } from "./calculator-handoff.js?v=20261129-fridge-capacity1";
 import { mountMpptCalculatorBuyers } from "./mppt-calculator-offers-browser.js?v=20261128-market-mppt1";
 import { mountBatteryCalculatorBuyers } from "./battery-calculator-offers-browser.js?v=20261128-battery-card1";
 import { mountInverterCalculatorBuyers } from "./inverter-calculator-offers-browser.js?v=20261128-market-inverter1";
@@ -54,7 +54,8 @@ if (root) {
     notice.className = "calculator-help";
     notice.setAttribute("role", "status");
     const voltagePrefill = {cs:"Převzali jsme spotřebu, dny, napětí a chemii. Zkontrolujte je a spusťte výpočet; proudový limit baterie ověřte zvlášť.",sk:"Prevzali sme spotrebu, dni, napätie a typ batérie. Skontrolujte údaje a spustite výpočet; prúdový limit overte samostatne.",pl:"Przeniesiono zużycie, dni, napięcie i technologię. Sprawdź dane i oblicz ponownie; limit prądu zweryfikuj osobno."};
-    notice.textContent = prefill.from === "voltage-system" ? voltagePrefill[locale] : prefill.from === "fridge-guide" ? copy.guidePrefillNote : prefill.from === "fridge-estimate" ? copy.estimatePrefillNote : copy.prefillNote;
+    const fridgeCapacityNote = {cs:"Převzali jsme celkovou denní spotřebu z kalkulačky lednice. Zvolte počet dní bez dobíjení, napětí a chemii baterie a spusťte výpočet. Napětí lednice se nepřenáší.",sk:"Prevzali sme celkovú dennú spotrebu z kalkulačky chladničky. Zvoľte počet dní bez dobíjania, napätie a typ batérie a spustite výpočet. Napätie chladničky sa neprenáša.",pl:"Przeniesiono całkowite dobowe zużycie z kalkulatora lodówki. Wybierz liczbę dni bez ładowania, napięcie i technologię akumulatora, a następnie oblicz. Napięcie lodówki nie jest przenoszone."};
+    notice.textContent = prefill.from === "fridge-capacity" ? fridgeCapacityNote[locale] : prefill.from === "voltage-system" ? voltagePrefill[locale] : prefill.from === "fridge-guide" ? copy.guidePrefillNote : prefill.from === "fridge-estimate" ? copy.estimatePrefillNote : copy.prefillNote;
     form.insertAdjacentElement("afterbegin", notice);
   }
 

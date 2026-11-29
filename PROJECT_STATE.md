@@ -209,6 +209,10 @@ Připraveno: 3 lokalizované responzivní formuláře s příklady, skutečnou d
 
 Připraveno: skutečné responzivní produktové karty po výpočtu (cena, prodejce, kapacitní rezerva v Ah, doložený nešpičkový proud, modelová autonomie, nejnižší cena pouze mezi zobrazenými, výrazné CTA, označení affiliate a podsedadlových modelů). 14 přesně přiřazených foto URL z existujících schválených CZ/SK/PL feedů (3 Sunstone, 7 SK, 4 PL); 10 unikátních adres. České fotografie potvrzeny z plného Git blobu fb20de3d5b8b985576cdc8f5502a8fc33bbc11fa. Chybějící či nefunkční obrázek neblokuje produkt; žádné zástupné obrázky. Snapshot 3/7/4 záznamů, nezměněný výběr, freshness, expirační a click guard, lokální měna. Automatický posun na výsledek po submit, nikoli při vstupu, vstupní příklady, aktualizace sitemapy a CZ WebApplication dateModified. Žádné nové partnery ani URL. Nasazení #33 zatím neověřeno.
 
+## TURBO cyklus #34 — Z odhadu spotřeby lednice přímo k nákupu baterie (2026-11-29)
+
+Připraveno: CZ/SK/PL existující kalkulátor lednice nabízí po výpočtu dvě odlišné akce: vybrat novou baterii podle vypočtené celkové denní spotřeby nebo ověřit výdrž vlastní baterie. Primární nákupní CTA, mobilní jednosloupcové uspořádání, přenos pouze validovaných Wh zaokrouhlených nahoru, bez předpokladu napětí, chemie či autonomie, bez automatického spuštění. Obě akce se při změně vstupů zneplatní. Návaznost na již doručené kapacitní nákupní karty, lokální měnu a stávající affiliate pravidla. [PR #749](https://github.com/Rastty/mypowersetup/pull/749). Původní tři cache kontrakty aktualizovány, jedna stávající sada rozšířena o hranice nového handoffu. Merge/nasazení ověřit podle přesného SHA; návštěvnost a tržby neověřeny.
+
 ## BLOKACE / nezaměňovat za tržby
 
 - **GA4 návštěvnost, consented impressions/prokliky, skutečné objednávky, schválené a vyplacené provize a zisk: NEOVĚŘENO, nikoli nula.** Organická viditelnost GSC je samostatně doložena výše. Není zde validovaný výpis GA4 a affiliate financí pro MyPowerSetup.
