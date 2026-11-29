@@ -212,8 +212,8 @@ test("all twelve receiving and sending pages reference the current handoff modul
     const html = await readFile(new URL("../" + path.slice(1) + "index.html", import.meta.url), "utf8");
     const expectedVersion = ["/kalkulacky/kapacita-baterie/", "/sk/kalkulacky/kapacita-baterie/", "/pl/kalkulatory/pojemnosc-akumulatora/"].includes(path)
       ? "20261129-fridge-capacity1"
-      : ["/sk/kalkulacky/mppt-regulator/", "/pl/kalkulatory/regulator-mppt/"].includes(path)
-      ? "20261128-market-mppt1"
+      : ["/kalkulacky/mppt-regulator/", "/sk/kalkulacky/mppt-regulator/", "/pl/kalkulatory/regulator-mppt/"].includes(path)
+      ? "20261129-mppt-card1"
       : ["/pl/kalkulatory/panele-solarne/", "/hu/kalkulatorok/napelem-teljesitmeny/", "/kalkulacky/solarni-panely/", "/sk/kalkulacky/solarne-panely/"].includes(path)
       ? "20261129-solar-card1"
       : ["/hu/kalkulatorok/mppt-szabalyozo/"].includes(path)
