@@ -1,6 +1,6 @@
 import { estimateSolarCharge } from "./solar-charge-estimator.js?v=20261128-1";
 import { buildCalculatorHandoffUrl } from "./calculator-handoff.js?v=20261127-fridge-estimate1";
-import { mountSolarCalculatorBuyers } from "./solar-calculator-offers-browser.js?v=20261115-plhu-solar1";
+import { mountSolarCalculatorBuyers } from "./solar-calculator-offers-browser.js?v=20261129-solar-card1";
 const root=document.querySelector("[data-solar-charge-estimator]");
 if(root){
   const form=root.querySelector("form"),result=root.querySelector("[data-charge-result]"),error=root.querySelector("[data-charge-error]");
