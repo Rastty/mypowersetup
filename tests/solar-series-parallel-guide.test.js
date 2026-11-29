@@ -60,5 +60,5 @@ test("Czech guide hub ItemList includes solar wiring route once in the same visi
   }
   assert.deepEqual(list.itemListElement.map(x => x.item),visible.map(x => `https://mypowersetup.com${x}`));
   assert.ok(sitemap.includes("<loc>https://mypowersetup.com/pruvodce/kolik-w-solarnich-panelu/</loc><lastmod>2026-11-29</lastmod>"));
-  assert.ok(neighbor.includes('"dateModified":"2026-11-28"'));
+  assert.ok(neighbor.includes('"dateModified":"2026-11-29"'));
 });
