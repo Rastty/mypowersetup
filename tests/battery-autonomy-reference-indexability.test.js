@@ -45,13 +45,13 @@ test("comparison retains the interactive calculator and communicates assumptions
   assert.match(html, /<link rel="canonical" href="https:\/\/mypowersetup\.com\/kalkulacky\/vydrz-baterie\/"/);
   const json = html.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)?.[1];
   const graph = JSON.parse(json)["@graph"];
-  assert.equal(graph.find(item => item["@type"] === "WebApplication").dateModified, "2026-11-09");
+  assert.equal(graph.find(item => item["@type"] === "WebApplication").dateModified, "2026-11-29");
 });
 
 test("real substantive update has exact sitemap lastmod in both sitemap files", async () => {
   for (const name of ["sitemap.xml", "sitemap-calculators.xml"]) {
     const xml = await read(name);
-    const matches = xml.match(/<loc>https:\/\/mypowersetup\.com\/kalkulacky\/vydrz-baterie\/<\/loc><lastmod>2026-11-09<\/lastmod>/g);
+    const matches = xml.match(/<loc>https:\/\/mypowersetup\.com\/kalkulacky\/vydrz-baterie\/<\/loc><lastmod>2026-11-29<\/lastmod>/g);
     assert.equal(matches?.length, 1, name);
   }
 });
