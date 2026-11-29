@@ -31,3 +31,13 @@
 .article .solar-charge-buyers .calculator-mppt-offer-link{margin-top:auto;display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:10px;border-radius:8px;background:var(--forest);color:white;font-weight:750;text-decoration:none}
 .solar-charge-decision{padding:12px;border:1px solid #b8cdbf;border-radius:8px;background:white;font-weight:650}
 @media(max-width:480px){.article .solar-charge-buyers{padding:12px}.article .solar-charge-buyers h3{font-size:20px}}
+
+/* Shore charging: keep safety inputs visible; disclose editable model assumptions. */
+.shore-form-step{min-width:0;margin:0 0 14px;padding:12px;border:1px solid #b8cdbf;border-radius:10px;background:#fff}
+.shore-form-step legend{padding:0 6px;font-size:16px;font-weight:750;color:var(--forest)}
+.article .shore-form-help{font-size:14px;line-height:1.45;margin:0 0 12px;color:var(--ink)}
+.shore-form-advanced{min-width:0;background:#fff;border:1px solid #b8cdbf;border-radius:10px;padding:12px}
+.shore-form-advanced summary{cursor:pointer;min-height:44px;font-weight:700;color:var(--forest)}
+.article .shore-form-assumptions{font-size:14px;margin:4px 0 10px;font-weight:650}
+[data-shore-result-heading]{scroll-margin-top:20px;margin-top:24px}
+@media(max-width:480px){.shore-form-step,.shore-form-advanced{padding:10px}.shore-form-step legend{font-size:15px}}
