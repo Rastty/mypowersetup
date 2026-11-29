@@ -1,0 +1,25 @@
+.caravan-shopping-workspace{margin:16px 0;padding:16px;border:1px solid #c4d9cb;border-radius:12px;background:#fff;min-width:0}
+.caravan-shopping-title{font-size:17px;font-weight:800;line-height:1.35;margin:0 0 8px;color:#153c30}
+.caravan-shopping-progress-text{font-size:14px;font-weight:750;margin:0 0 6px}
+.caravan-shopping-progress{width:100%;height:12px;accent-color:#17563e}
+.caravan-shopping-missing{font-size:13px;font-weight:700;color:#81510b;margin:8px 0}
+.caravan-shopping-shops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;list-style:none;padding:0;margin:12px 0}
+.caravan-shopping-shop{padding:10px;border:1px solid #d5e4d8;border-radius:9px;background:#f7faf7;min-width:0}
+.caravan-shopping-shop-head{display:flex;justify-content:space-between;gap:6px;align-items:baseline;font-size:13px;color:#244936}
+.caravan-shopping-shop-head strong{overflow-wrap:anywhere}
+.caravan-shopping-shop-count{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:750}
+.caravan-shopping-shop-amount{font-weight:750;font-size:13px;margin:6px 0;overflow-wrap:anywhere}
+.caravan-shopping-shop-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.caravan-shopping-jump,.caravan-shopping-next{font:inherit;font-size:13px;font-weight:700;line-height:1.35;min-height:44px;border:1px solid #9dbdaa;border-radius:8px;color:#153c30;background:#fff;padding:7px 10px;cursor:pointer;text-align:left;overflow-wrap:anywhere}
+.caravan-shopping-jump:hover,.caravan-shopping-next:hover{background:#e8f1e7}
+.caravan-shopping-jump:focus-visible,.caravan-shopping-next:focus-visible,.caravan-shopping-check input:focus-visible{outline:3px solid #779846;outline-offset:2px}
+.caravan-shopping-jump.is-shopping-done{background:#e1eee3;text-decoration:line-through}
+.caravan-shopping-next{display:block;width:100%;text-align:center;background:#153c30;color:#fff}
+.caravan-shopping-next:hover{background:#0d2b23}
+.caravan-shopping-next:disabled{background:#e8f1e7;color:#375846;cursor:default}
+.caravan-shopping-note{font-size:12px;line-height:1.5;color:#51665a;margin:8px 0 0}
+.caravan-shopping-check{grid-column:2/-1;display:flex;align-items:center;gap:9px;min-height:44px;width:fit-content;font-size:13px;font-weight:700;cursor:pointer;color:#153c30}
+.caravan-shopping-check input{width:20px;height:20px;margin:0;flex:none;accent-color:#17563e}
+.caravan-buying-plan-rows>li.is-shopping-done{border-color:#9bbba4;background:#f0f7f1}
+.caravan-buying-plan-rows>li{scroll-margin-top:100px}
+@media(max-width:450px){.caravan-shopping-workspace{padding:12px}.caravan-shopping-shop-links{display:grid;grid-template-columns:1fr 1fr}.caravan-shopping-jump{min-width:0}}
