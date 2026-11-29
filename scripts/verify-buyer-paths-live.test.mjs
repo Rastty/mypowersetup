@@ -100,12 +100,12 @@ test("twenty CZ, SK, PL and HU buyer pages, exact JS and catalogs are public-evi
   assert.equal(result.skSolarCatalog.commissionVerified, false);
   assert.ok(result.browserVersions.battery_runtime.includes("fridge-estimate1"));
   assert.ok(result.browserVersions.pl_s400_guide.includes("20261121-s400-compact1"));
-  for (const kind of ["mppt_calculator", "inverter_calculator", "solar_calculator", "sk_solar_calculator", "dcdc_calculator"])
+  for (const kind of ["mppt_calculator", "inverter_calculator", "dcdc_calculator"])
     assert.ok(result.browserVersions[kind].includes("20261115-placement-events1"), kind);
   for (const kind of ["battery_capacity", "sk_battery_capacity", "pl_battery_capacity"])
     assert.ok(result.browserVersions[kind].includes("20261129-fridge-capacity1"), kind);
-  for (const kind of ["pl_solar_calculator", "hu_solar_calculator"])
-    assert.ok(result.browserVersions[kind].includes("20261115-plhu-solar1"), kind);
+  for (const kind of ["solar_calculator", "sk_solar_calculator", "pl_solar_calculator", "hu_solar_calculator"])
+    assert.ok(result.browserVersions[kind].includes("20261129-solar-card1"), kind);
   assert.ok(result.assets.some(row => row.asset === "src/battery-calculator-offers-browser.js" &&
     row.servedPath.includes("?v=20261128-battery-card1")));
   assert.ok(result.assets.some(row => row.asset === "src/mppt-calculator-offers-browser.js" &&
@@ -113,7 +113,7 @@ test("twenty CZ, SK, PL and HU buyer pages, exact JS and catalogs are public-evi
   assert.ok(result.assets.some(row => row.asset === "src/inverter-calculator-offers-browser.js" &&
     row.servedPath.includes("?v=20261128-market-inverter1")));
   assert.ok(result.assets.some(row => row.asset === "src/solar-calculator-offers-browser.js" &&
-    row.servedPath.includes("?v=20261115-plhu-solar1")));
+    row.servedPath.includes("?v=20261129-solar-card1")));
   assert.ok(result.assets.some(row => row.asset === "src/dcdc-calculator-offers-browser.js" &&
     row.servedPath.includes("?v=20261115-placement-events1")));
   assert.ok(result.assets.some(row => row.asset === "src/awin-attribution.js" &&

@@ -145,7 +145,7 @@ for (const config of configs) {
     const copy = row.children.filter(c => c.tag === "span");
     assert.match(copy[0].textContent, /3 × 190 Wp = 570 Wp/);
     assert.ok(copy[1].textContent.includes(new Intl.NumberFormat(config.market === "pl" ? "pl-PL" : "hu-HU",
-      { style: "currency", currency: config.currency, maximumFractionDigits: 0 }).format(config.price * 3)));
+      { style: "currency", currency: config.currency, maximumFractionDigits: config.market === "pl" ? 2 : 0 }).format(config.price * 3)));
     const link = row.children.find(c => c.tag === "a");
     assert.equal(new URL(link.href).searchParams.get("a_bid"), config.bid);
     assert.equal(link.dataset.merchant, `padabo_${config.market}`);
