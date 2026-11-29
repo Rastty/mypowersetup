@@ -22,7 +22,8 @@
   <section class="calculator-hero"><p><strong>Batéria podľa vašej skutočnej spotreby</strong></p><h1>Koľko Ah batérie do karavanu naozaj potrebujete?</h1><p>Zadajte priemernú dennú spotrebu a počet dní, ktoré chcete vydržať bez dobíjania. Výpočet používa rovnaký engine ako hlavný Builder a zohľadňuje rezervu aj rozdiel medzi LiFePO₄ a AGM.</p></section>
   <section class="calculator-grid" data-calculator-landing data-calculator-intent="battery-capacity" data-calculator-locale="sk">
     <div class="calculator-card"><h2>Zadajte svoj režim</h2><form class="calculator-form" data-calculator-form>
-      <div class="calculator-field"><label for="dailyWh">Denná spotreba (Wh/deň)</label><input id="dailyWh" name="dailyWh" type="number" inputmode="decimal" min="50" max="20000" step="10" value="900" required></div>
+      <div class="calculator-field"><label for="dailyWh">Denná spotreba (Wh/deň)</label><input id="dailyWh" name="dailyWh" type="number" inputmode="decimal" min="50" max="20000" step="10" value="900" required>
+<span class="calculator-help"><a href="/sk/sprievodca/spotreba-kompresorovej-chladnicky/#fridge-estimator">Nepoznáte dennú spotrebu? Vypočítajte ju z chladničky a ostatných zariadení.</a></span></div>
       <div class="calculator-field"><label for="autonomyDays">Koľko dní bez dobíjania?</label><input id="autonomyDays" name="autonomyDays" type="number" inputmode="numeric" min="1" max="7" step="1" value="2" required></div>
       <div class="calculator-field"><label for="batteryType">Typ batérie</label><select id="batteryType" name="batteryType"><option value="lifepo4" selected>LiFePO₄</option><option value="lead">AGM / olovo</option></select></div>
       <div class="calculator-field"><label for="systemVoltage">Napätie systému</label><select id="systemVoltage" name="systemVoltage"><option value="auto" selected>Auto – odporučiť 12/24 V</option><option value="12">12 V</option><option value="24">24 V</option></select></div>
