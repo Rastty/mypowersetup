@@ -214,8 +214,9 @@ test("all twelve receiving and sending pages reference the current handoff modul
       ? "20261129-fridge-capacity1"
       : ["/kalkulacky/mppt-regulator/", "/sk/kalkulacky/mppt-regulator/", "/pl/kalkulatory/regulator-mppt/"].includes(path)
       ? "20261129-mppt-card1"
-      : ["/pl/kalkulatory/panele-solarne/", "/hu/kalkulatorok/napelem-teljesitmeny/", "/kalkulacky/solarni-panely/", "/sk/kalkulacky/solarne-panely/"].includes(path)
-      ? "20261129-solar-card1"
+      : ["/pl/kalkulatory/panele-solarne/", "/kalkulacky/solarni-panely/", "/sk/kalkulacky/solarne-panely/"].includes(path)
+      ? "20261129-fridge-solar1"
+      : path === "/hu/kalkulatorok/napelem-teljesitmeny/" ? "20261129-solar-card1"
       : ["/hu/kalkulatorok/mppt-szabalyozo/"].includes(path)
       ? "20261115-placement-events1"
       : ["/kalkulacky/mppt-regulator/", "/kalkulacky/kapacita-baterie/"].includes(path)

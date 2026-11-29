@@ -1,11 +1,12 @@
 import { estimateFridgeConsumption } from "./fridge-estimator.js?v=20261129-measured1";
-import { buildFridgeEstimateAutonomyUrl, buildFridgeEstimateCapacityUrl } from "./calculator-handoff.js?v=20261129-fridge-capacity1";
+import { buildFridgeEstimateAutonomyUrl, buildFridgeEstimateCapacityUrl, buildFridgeEstimateSolarUrl } from "./calculator-handoff.js?v=20261129-fridge-solar1";
 const root = document.querySelector("[data-fridge-estimator]");
 if (root) {
   const form = root.querySelector("[data-fridge-form]");
   const panel = root.querySelector("[data-fridge-result]");
   const link = root.querySelector("[data-fridge-handoff]");
   const capacityLink = root.querySelector("[data-fridge-capacity-handoff]");
+  const solarLink = root.querySelector("[data-fridge-solar-handoff]");
   const error = root.querySelector("[data-fridge-error]");
   const limit = root.querySelector("[data-fridge-limit]");
   const locale = root.dataset.fridgeLocale;
@@ -28,11 +29,12 @@ if (root) {
     link.hidden = true;
     link.removeAttribute("href");
     if (capacityLink) { capacityLink.hidden = true; capacityLink.removeAttribute("href"); }
+    if(solarLink){solarLink.hidden=true;solarLink.removeAttribute("href");}
     error.hidden = true;
     limit.hidden = true;
   }
   form.addEventListener("input", clear);
-  form.addEventListener("change", () => {syncMode();clear();});
+  form.addEventListener("change", event => {if(event.target.name==="energyUnit")form.elements.namedItem("measuredEnergy").value="";syncMode();clear();});
   syncMode();
   form.addEventListener("submit", event => {
     event.preventDefault();
@@ -48,6 +50,7 @@ if (root) {
       const capacityHref = buildFridgeEstimateCapacityUrl(result.handoffWh, locale);
       if (capacityHref) { capacityLink.href = capacityHref; capacityLink.hidden = false; }
     }
+    if(solarLink&&result.handoffWh!==null){const href=buildFridgeEstimateSolarUrl(result.handoffWh,locale);if(href){solarLink.href=href;solarLink.hidden=false;}}
     if(modeResult)modeResult.textContent=mode?.value==="measured"?modeResult.dataset.measured:modeResult.dataset.estimate;
     if(transfer&&result.handoffWh!==null){transfer.querySelector("[data-fridge-transfer-wh]").textContent=format.format(result.handoffWh)+" Wh";transfer.hidden=false;}
     panel.hidden = false;

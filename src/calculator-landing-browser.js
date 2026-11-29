@@ -3,7 +3,7 @@ import { buildCalculatorLandingAnalyticsParameters, rememberCalculatorAttributio
 import { calculateLanding } from "./calculator-landing.js?v=20261128-voltage1";
 import { classifyCalculatorContinuation, classifyCalculatorSpecialistHandoff, getCalculatorCopy } from "./calculator-copy.js?v=20261127-fridge-estimate1";
 import { invalidateCalculatedResult } from "./calculator-result-visibility.js";
-import { applyCalculatorHandoffPrefill, buildCalculatorHandoffUrl, calculatorHandoffTarget } from "./calculator-handoff.js?v=20261129-fridge-capacity1";
+import { applyCalculatorHandoffPrefill, buildCalculatorHandoffUrl, calculatorHandoffTarget } from "./calculator-handoff.js?v=20261129-fridge-solar1";
 import { mountMpptCalculatorBuyers } from "./mppt-calculator-offers-browser.js?v=20261129-mppt-card1";
 import { mountBatteryCalculatorBuyers } from "./battery-calculator-offers-browser.js?v=20261128-battery-card1";
 import { mountInverterCalculatorBuyers } from "./inverter-calculator-offers-browser.js?v=20261129-inverter-card1";
@@ -55,7 +55,8 @@ if (root) {
     notice.setAttribute("role", "status");
     const voltagePrefill = {cs:"Převzali jsme spotřebu, dny, napětí a chemii. Zkontrolujte je a spusťte výpočet; proudový limit baterie ověřte zvlášť.",sk:"Prevzali sme spotrebu, dni, napätie a typ batérie. Skontrolujte údaje a spustite výpočet; prúdový limit overte samostatne.",pl:"Przeniesiono zużycie, dni, napięcie i technologię. Sprawdź dane i oblicz ponownie; limit prądu zweryfikuj osobno."};
     const fridgeCapacityNote = {cs:"Převzali jsme celkovou denní spotřebu z kalkulačky lednice. Zvolte počet dní bez dobíjení, napětí a chemii baterie a spusťte výpočet. Napětí lednice se nepřenáší.",sk:"Prevzali sme celkovú dennú spotrebu z kalkulačky chladničky. Zvoľte počet dní bez dobíjania, napätie a typ batérie a spustite výpočet. Napätie chladničky sa neprenáša.",pl:"Przeniesiono całkowite dobowe zużycie z kalkulatora lodówki. Wybierz liczbę dni bez ładowania, napięcie i technologię akumulatora, a następnie oblicz. Napięcie lodówki nie jest przenoszone."};
-    notice.textContent = prefill.from === "fridge-capacity" ? fridgeCapacityNote[locale] : prefill.from === "voltage-system" ? voltagePrefill[locale] : prefill.from === "fridge-guide" ? copy.guidePrefillNote : prefill.from === "fridge-estimate" ? copy.estimatePrefillNote : copy.prefillNote;
+    const fridgeSolarNote={cs:"Převzali jsme celkovou denní spotřebu z kalkulačky lednice. Zvolte sezónu, napětí a chemii baterie a spusťte výpočet. Napětí lednice se nepřenáší.",sk:"Prevzali sme celkovú dennú spotrebu z kalkulačky chladničky. Zvoľte sezónu, napätie a typ batérie a spustite výpočet. Napätie chladničky sa neprenáša.",pl:"Przeniesiono całkowite dobowe zużycie z kalkulatora lodówki. Wybierz porę roku, napięcie i technologię akumulatora, a następnie oblicz. Napięcie lodówki nie jest przenoszone."};
+    notice.textContent = prefill.from === "fridge-solar" ? fridgeSolarNote[locale] : prefill.from === "fridge-capacity" ? fridgeCapacityNote[locale] : prefill.from === "voltage-system" ? voltagePrefill[locale] : prefill.from === "fridge-guide" ? copy.guidePrefillNote : prefill.from === "fridge-estimate" ? copy.estimatePrefillNote : copy.prefillNote;
     form.insertAdjacentElement("afterbegin", notice);
   }
 
@@ -252,7 +253,7 @@ if (root) {
       // focus on the form until a visitor explicitly requests a calculation.
       if (userInitiated) {
         resultPanel.focus({ preventScroll: true });
-        if((intent==="voltage-system" && result.comparison)||batteryBuyers||inverterBuyers) resultPanel.scrollIntoView({block:"start",behavior:"auto"});
+        if((intent==="voltage-system" && result.comparison)||batteryBuyers||inverterBuyers||solarBuyers||mpptBuyers) resultPanel.scrollIntoView({block:"start",behavior:"auto"});
         track("calculation_completed", { source: "seo_landing" });
         // Only a real, submitted calculation can unlock fresh merchant offers.
         // The initial static/SEO preview never creates a purchase link.
