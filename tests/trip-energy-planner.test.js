@@ -1,0 +1,6 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {planTripEnergy} from "../src/trip-energy-planner.js";
+const defaults={capacityWh:1280,startPct:80,reservePct:20,panelWp:200,efficiency:75,days:[{loadWh:550,sunHours:2,driveWh:0,shoreWh:0},{loadWh:550,sunHours:1,driveWh:300,shoreWh:0},{loadWh:550,sunHours:4,driveWh:0,shoreWh:600}]};
+test("trip ledger caps surplus, preserves daily order and tracks minimum",()=>{const p=planTripEnergy(defaults);assert.deepEqual(p.rows.map(r=>r.endWh),[774,674,1280]);assert.equal(p.totalSpillWh,44);assert.equal(p.minimumWh,674);assert.equal(p.totalUnservedWh,0);assert.equal(p.belowReserve,false);});
+test("unserved demand is retained even after later recharge and starting reserve is checked",()=>{const p=planTripEnergy({...defaults,startPct:10,days:[{loadWh:550,sunHours:0,driveWh:0,shoreWh:0},{loadWh:0,sunHours:0,driveWh:0,shoreWh:1280}]});assert.equal(p.totalUnservedWh,422);assert.equal(p.endWh,1280);assert.equal(p.belowReserve,true);assert.equal(p.minimumWh,0);for(const invalid of [{capacityWh:""},{days:[]},{days:Array(8).fill(defaults.days[0])},{efficiency:95}])assert.equal(planTripEnergy({...defaults,...invalid}),null);});
