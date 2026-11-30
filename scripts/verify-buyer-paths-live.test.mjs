@@ -47,13 +47,13 @@ test("twenty CZ, SK, PL and HU buyer pages, exact JS and catalogs are public-evi
   assert.equal(result.status, "PUBLIC_BUYER_HTML_JS_AND_CATALOG_VERIFIED");
   assert.equal(result.pages.length, PAGES.length);
   assert.equal(result.pages.length, 20);
-  assert.equal(result.assets.length, ASSETS.length + 5, "six landing browser versions including local battery, MPPT and fridge-to-solar");
+  assert.equal(result.assets.length, ASSETS.length + 4, "five landing browser versions including shared battery runtime/capacity");
   assert.equal(result.productionActions, 0);
   assert.equal(result.browserInteractionsVerified, false);
   assert.equal(result.seoUpliftMeasured, false);
   assert.equal(result.transientRetries, 0);
   const dcdcPublished = await dcdcReady();
-  assert.equal(fetchImpl.calls.length, PAGES.length + ASSETS.length + 14 + Number(dcdcPublished));
+  assert.equal(fetchImpl.calls.length, PAGES.length + ASSETS.length + 13 + Number(dcdcPublished));
   assert.equal(result.dcdcCatalog.status, dcdcPublished
     ? "PUBLIC_DCDC_CATALOG_VERIFIED" : "LEGACY_FULL_CATALOG_UNTIL_FIRST_SYNC");
   if (dcdcPublished) {
@@ -98,13 +98,13 @@ test("twenty CZ, SK, PL and HU buyer pages, exact JS and catalogs are public-evi
   assert.ok(result.skSolarCatalog.eligible12v450wp <= 2);
   assert.equal(result.skSolarCatalog.eligible24v450wp, 0);
   assert.equal(result.skSolarCatalog.commissionVerified, false);
-  assert.ok(result.browserVersions.battery_runtime.includes("fridge-estimate1"));
+  assert.ok(result.browserVersions.battery_runtime.includes("20261130-runtime-goal1"));
   assert.ok(result.browserVersions.pl_s400_guide.includes("20261121-s400-compact1"));
   assert.ok(result.browserVersions.inverter_calculator.includes("20261129-inverter-card1"));
   assert.ok(result.browserVersions.dcdc_calculator.includes("20261129-dcdc-card1"));
   assert.ok(result.browserVersions.mppt_calculator.includes("20261129-mppt-card1"));
   for (const kind of ["battery_capacity", "sk_battery_capacity", "pl_battery_capacity"])
-    assert.ok(result.browserVersions[kind].includes("20261129-fridge-capacity1"), kind);
+    assert.ok(result.browserVersions[kind].includes("20261130-runtime-goal1"), kind);
   for (const kind of ["solar_calculator", "sk_solar_calculator", "pl_solar_calculator"])
     assert.ok(result.browserVersions[kind].includes("20261129-fridge-solar1"), kind);
   assert.ok(result.browserVersions.hu_solar_calculator.includes("20261129-solar-card1"));
@@ -153,7 +153,7 @@ test("missing precise fridge links and wrong calculator script cache key both fa
   } }) }), /PUBLIC_FRIDGE_SCENARIO_MISSING:560/);
   await assert.rejects(verifyBuyerPathsLive({ fetchImpl: mockFetch({ mutate: async ({ url, file }) => {
     if (url.pathname !== "/kalkulacky/vydrz-baterie/") return null;
-    const body = (await local(file)).replace("20261127-fridge-estimate1", "old-version");
+    const body = (await local(file)).replace("20261130-runtime-goal1", "old-version");
     return mockResponse(url.href, body);
   } }) }), /PUBLIC_CALCULATOR_VERSION_DRIFT/);
 });
@@ -200,7 +200,7 @@ test("bounded 503 retries recover once, while permanent 502 fails closed", async
   const success = await verifyBuyerPathsLive({ fetchImpl: transient, sleep: async ms => { delays.push(ms); } });
   assert.equal(success.transientRetries, 1);
   assert.deepEqual(delays, [250]);
-  assert.equal(transient.calls.length, PAGES.length + ASSETS.length + 15 + Number(await dcdcReady()));
+  assert.equal(transient.calls.length, PAGES.length + ASSETS.length + 14 + Number(await dcdcReady()));
   let calls = 0;
   await assert.rejects(verifyBuyerPathsLive({ sleep: async () => {}, fetchImpl: async input => {
     calls++;

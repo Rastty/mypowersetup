@@ -33,7 +33,7 @@ test("comparison retains the interactive calculator and communicates assumptions
   assert.match(html, /data-calculator-intent="battery-autonomy"/);
   assert.match(html, /name="batteryCapacityAh"/);
   assert.match(html, /name="dailyWh"/);
-  assert.match(html, /src="\/src\/calculator-landing-browser\.js\?v=20261127-fridge-estimate1"/);
+  assert.match(html, /src="\/src\/calculator-landing-browser\.js\?v=20261130-runtime-goal1"/);
   assert.ok(html.indexOf('data-calculator-intent="battery-autonomy"') < html.indexOf('id="priklady-vydrze"'));
   for (const term of ["600 Wh", "80%", "50 %", "15%", "bez dobíjení", "BMS", "24 V"]) {
     assert.ok(html.includes(term), "missing assumption " + term);
@@ -45,13 +45,13 @@ test("comparison retains the interactive calculator and communicates assumptions
   assert.match(html, /<link rel="canonical" href="https:\/\/mypowersetup\.com\/kalkulacky\/vydrz-baterie\/"/);
   const json = html.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)?.[1];
   const graph = JSON.parse(json)["@graph"];
-  assert.equal(graph.find(item => item["@type"] === "WebApplication").dateModified, "2026-11-29");
+  assert.equal(graph.find(item => item["@type"] === "WebApplication").dateModified, "2026-11-30");
 });
 
 test("real substantive update has exact sitemap lastmod in both sitemap files", async () => {
   for (const name of ["sitemap.xml", "sitemap-calculators.xml"]) {
     const xml = await read(name);
-    const matches = xml.match(/<loc>https:\/\/mypowersetup\.com\/kalkulacky\/vydrz-baterie\/<\/loc><lastmod>2026-11-29<\/lastmod>/g);
+    const matches = xml.match(/<loc>https:\/\/mypowersetup\.com\/kalkulacky\/vydrz-baterie\/<\/loc><lastmod>2026-11-30<\/lastmod>/g);
     assert.equal(matches?.length, 1, name);
   }
 });
@@ -89,5 +89,5 @@ test("autonomy calculator can continue to capacity for two explicitly editable d
   assert.match(browser, /intent === "battery-autonomy" \? copy\.nextBattery/);
   assert.match(copy, /nextBattery: "Spočítat potřebnou baterii na 2 dny/);
   assert.match(target, /name="autonomyDays"[^>]*value="2"/);
-  assert.match(target, /src="\/src\/calculator-landing-browser\.js\?v=20261129-fridge-capacity1"/);
+  assert.match(target, /src="\/src\/calculator-landing-browser\.js\?v=20261130-runtime-goal1"/);
 });

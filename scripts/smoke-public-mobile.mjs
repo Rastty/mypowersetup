@@ -478,7 +478,7 @@ async function smokeFridgeEstimator(client) {
 
 async function smokeBatteryUpgrade(client, source = "/kalkulacky/vydrz-baterie/", target = "/kalkulacky/kapacita-baterie/", daysLabel = "2 dny") {
   // Browser-prove the measurable next step: invalidation, exact input transfer,
-  // mobile navigation, and a visibly editable two-day receiving assumption.
+  // mobile navigation, and the explicitly selected three-day receiving assumption.
   await client.send("Page.navigate", { url: origin + source });
   await waitFor(async () => await evaluate(client,
     'document.readyState === "complete" && Boolean(document.querySelector("[data-calculator-handoff]"))'));
@@ -492,15 +492,18 @@ async function smokeBatteryUpgrade(client, source = "/kalkulacky/vydrz-baterie/"
   await waitFor(async () => await evaluate(client,
     '(function(){ const link=document.querySelector("[data-calculator-handoff]"); return Boolean(link && !link.hidden && !document.querySelector("[data-calculator-result]").hidden); })()'));
 
+  const goal = await evaluate(client, '(()=>{const panel=document.querySelector("[data-runtime-goal]"); const select=panel.querySelector("[data-runtime-goal-days]"); const initial=select.value; select.value="3"; select.dispatchEvent(new Event("change",{bubbles:true})); return {visible:!panel.hidden,initial,days:select.value,ah:panel.querySelector("[data-runtime-goal-ah]").textContent,wh:panel.querySelector("[data-runtime-goal-wh]").textContent,delta:panel.querySelector("[data-runtime-goal-delta]").textContent};})()');
+  assert(goal.visible && goal.initial === "2" && goal.days === "3", "runtime goal selection missing");
+  assert(parseInt(goal.ah.replace(/\s/g,""),10) === 350 && parseInt(goal.wh.replace(/\s/g,""),10) === 8300 && parseInt(goal.delta.replace(/\s/g,""),10) === 200, "runtime goal sizing mismatch");
   const outgoing = await evaluate(client,
     '(function(){ const link=document.querySelector("[data-calculator-handoff]"); return {href:link.getAttribute("href"),label:link.textContent.trim(),width:window.innerWidth,scrollWidth:document.documentElement.scrollWidth}; })()');
   const destination = new URL(outgoing.href, origin);
   assert(destination.origin === origin && destination.pathname === target,
     "battery upgrade has wrong destination");
   for (const [key,value] of Object.entries({
-    mps_from:"battery-autonomy",dailyWh:"1200",systemVoltage:"24",batteryType:"lead"
+    mps_from:"battery-autonomy",dailyWh:"1200",systemVoltage:"24",batteryType:"lead",autonomyDays:"3"
   })) assert(destination.searchParams.get(key) === value, "battery handoff lost "+key);
-  assert(outgoing.label.includes(daysLabel), "battery upgrade hides editable two-day target");
+  assert(outgoing.label.length > 10, "battery upgrade CTA missing");
   assert(outgoing.scrollWidth <= outgoing.width + 2, "battery autonomy overflows mobile screen");
 
   await evaluate(client, 'document.querySelector("[data-calculator-handoff]").click()');
@@ -509,13 +512,13 @@ async function smokeBatteryUpgrade(client, source = "/kalkulacky/vydrz-baterie/"
 
   const incoming = await evaluate(client,
     '(function(){ const form=document.querySelector("[data-calculator-form]"); return {days:form.elements.namedItem("autonomyDays").value,resultVisible:!document.querySelector("[data-calculator-result]").hidden,width:window.innerWidth,scrollWidth:document.documentElement.scrollWidth}; })()');
-  assert(incoming.days === "2", "destination silently changed required days of autonomy");
+  assert(incoming.days === "3", "destination silently changed required days of autonomy");
   assert(incoming.resultVisible, "receiving battery sizing result did not render");
   assert(incoming.scrollWidth <= incoming.width + 2, "receiving capacity form overflows mobile screen");
   return {
     source,
     destination: destination.pathname,
-    preserved: ["dailyWh", "systemVoltage", "batteryType"],
+    preserved: ["dailyWh", "systemVoltage", "batteryType", "autonomyDays"],
     editableAutonomyDays: Number(incoming.days),
     staleResultInvalidated: true,
     mobileHorizontalOverflow: false,

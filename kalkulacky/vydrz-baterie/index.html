@@ -38,7 +38,7 @@
         "operatingSystem":"Web",
         "isAccessibleForFree":true,
         "description":"Konzervativní výpočet výdrže baterie v hodinách a dnech podle kapacity Ah, napětí, chemie a denní spotřeby.",
-        "dateModified":"2026-11-29"
+        "dateModified":"2026-11-30"
       },
       {
         "@type":"BreadcrumbList",
@@ -71,7 +71,7 @@
     ]
   }
   </script>
-</head>
+<link rel="stylesheet" href="/runtime-goal.css?v=20261130-1"></head>
 <body>
   <header class="site-header">
     <a class="brand" href="/" aria-label="MyPowerSetup – domů">MyPowerSetup</a>
@@ -151,7 +151,8 @@
         <p data-result-summary>Vyplňte hodnoty a spusťte výpočet.</p>
         <p class="calculator-help" data-result-reserve></p>
         <ul data-result-warnings hidden></ul>
-        <div class="calculator-actions">
+        <section data-runtime-goal data-next-label="Vybrat baterii pro zvolenou výdrž →" class="runtime-goal-panel" aria-labelledby="runtime-goal-title" hidden><h3 id="runtime-goal-title">Jak velkou baterii potřebuji pro svoji cestu?</h3><div class="calculator-field"><label for="runtimeGoalDays">Požadovaná výdrž bez dobíjení (dny)</label><select id="runtimeGoalDays" data-runtime-goal-days><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></div><div class="calculator-metrics" aria-live="polite"><div class="calculator-metric"><span>Potřebná kapacita</span><strong data-runtime-goal-ah>—</strong></div><div class="calculator-metric"><span>Jmenovitá energie</span><strong data-runtime-goal-wh>—</strong></div><div class="calculator-metric"><span>Rozdíl proti stávající kapacitě</span><strong data-runtime-goal-delta>—</strong></div></div><p class="calculator-help">Rozdíl je do zaokrouhleného návrhového cíle, nikoli doporučení připojit další baterii. Zkontrolujte BMS a kompatibilitu. Pokračováním přenesete spotřebu, napětí, chemii a zvolený počet dní; nabídky se načtou až po novém výpočtu.</p></section>
+<div class="calculator-actions">
           <a class="calculator-cta" href="/#kalkulator">Spočítat celou sestavu</a>
           <a class="calculator-cta calculator-cta-secondary" href="/pruvodce/kapacita-baterie-do-karavanu/">Jak správně dimenzovat baterii</a>
         </div>
@@ -160,7 +161,7 @@
 
     <section class="calculator-section calculator-content-card" aria-labelledby="method">
       <h2 id="method">Jak se výdrž počítá</h2>
-      <p>Pokud vám současná baterie nestačí, ve výsledku výše můžete pokračovat do výpočtu potřebné kapacity pro <strong>2 dny bez dobíjení</strong>. Přeneseme jen denní spotřebu, napětí a typ baterie; požadovaný počet dnů si na další stránce můžete změnit.</p>
+      <p>Po výpočtu zvolte výdrž od 1 do 7 dní (výchozí 2 dny bez dobíjení). Přeneseme denní spotřebu, napětí, typ baterie a požadovanou výdrž; požadovaný počet dnů si na další stránce můžete změnit.</p>
       <p>Nejprve převedeme Ah na jmenovitou energii ve Wh: <strong>Ah × V</strong>. Potom zohledníme využitelnou hloubku vybití — v konzervativním modelu MyPowerSetup 80 % pro LiFePO₄ a 50 % pro AGM/olovo. Nakonec použijeme stejnou 15% návrhovou rezervu jako při výpočtu potřebné velikosti baterie.</p>
       <p><strong>Výdrž ve dnech = Ah × V × využitelný podíl ÷ 1,15 ÷ denní spotřeba Wh.</strong> Jde tedy o matematicky inverzní výpočet ke kalkulačce potřebné kapacity, ne o samostatnou druhou metodiku.</p>
       <div class="calculator-actions">
@@ -240,7 +241,7 @@
 </section>
 </main>
 
-  <script type="module" src="/src/calculator-landing-browser.js?v=20261127-fridge-estimate1"></script>
+  <script type="module" src="/src/calculator-landing-browser.js?v=20261130-runtime-goal1"></script>
 <script type="module" src="/src/battery-runtime-scenarios.js?v=20261129-power1"></script>
 </body>
 </html>
