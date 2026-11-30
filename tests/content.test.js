@@ -282,7 +282,8 @@ test("Polish inverter and cable guides preserve shared sizing boundaries", async
   assert.ok(hub.includes('href="/pl/poradnik/przewody-i-bezpieczniki-12-v/"'));
   for (const value of ["1,25", "90%", "111 A", "185 A", "1200 W", "15 sekund"]) assert.ok(inverter.includes(value));
   for (const value of ["0,0175", "2,5%", "3%", "19,4 mm²", "25 mm²", "6 mm²"]) assert.ok(cable.includes(value));
-  assert.match(cable, /nie określa obciążalności, wartości bezpiecznika ani bezpieczeństwa montażu/i);
+  assert.match(cable, /osobny kalkulator zabezpieczeń szuka wyłącznie kandydata liczbowego według podanych zweryfikowanych limitów/i);
+  assert.match(cable, /Żaden nie określa rzeczywistej obciążalności, zdolności wyłączania, ochrony AC ani bezpieczeństwa montażu/i);
 });
 
 test("Polish guide hub reaches complete CZ and SK topic parity", async () => {
