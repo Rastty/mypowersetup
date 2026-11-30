@@ -270,8 +270,8 @@ if (root) {
       // The initial SEO preview is not a user action: keep keyboard/screen-reader
       // focus on the form until a visitor explicitly requests a calculation.
       if (userInitiated) {
-        if (runtimeGoal) { runtimeSnapshot = {result,inputs:data}; updateRuntimeGoal(); }
         resultPanel.focus({ preventScroll: true });
+        if (runtimeGoal) { runtimeSnapshot = {result,inputs:data}; updateRuntimeGoal(); }
         if((intent==="voltage-system" && result.comparison)||batteryBuyers||inverterBuyers||solarBuyers||mpptBuyers) resultPanel.scrollIntoView({block:"start",behavior:"auto"});
         track("calculation_completed", { source: "seo_landing" });
         // Only a real, submitted calculation can unlock fresh merchant offers.
