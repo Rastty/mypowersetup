@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-11-30T03:29:09.096Z",
+  "generatedAt": "2026-11-30T18:57:29.049Z",
   "market": "hu-HU",
   "currency": "EUR",
   "sources": {
     "padabo_hu": {
       "status": "ok",
-      "parsedProducts": 12371,
-      "relevantProducts": 159
+      "parsedProducts": 12396,
+      "relevantProducts": 158
     },
     "ampul_hu": {
       "status": "ok",
@@ -1983,7 +1983,7 @@
       "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Feszültségátalakítók",
       "category": "inverter",
       "brand": "Dometic",
-      "priceCzk": 473000,
+      "priceCzk": 488920,
       "priceCurrency": "HUF",
       "available": true,
       "productUrl": "https://www.padabo.hu/dometic-sinepower-dsp-t-szinuszos-feszultsegatalakito_z19287/",
@@ -1994,6 +1994,39 @@
         "capacityAh": null,
         "capacityWh": null,
         "powerW": 3200,
+        "currentA": null,
+        "chargingVoltagesV": [
+          24
+        ],
+        "chargingInputVoltagesV": [
+          24
+        ],
+        "chargingBatteryTypes": [],
+        "batteryType": null,
+        "pureSine": true,
+        "solarInputW": null,
+        "dcOutputA": null
+      }
+    },
+    {
+      "id": "padabo_hu:19287_21292",
+      "merchant": "padabo_hu",
+      "name": "Dometic SinePower DSP-T szinuszos feszültségátalakító állandó/csúcsteljesítmény 2300 / 4000 W feszültség 24 V",
+      "description": "Áram átalakítása 12 V-ról 230 V-ra Dometic szinuszos feszültségátalakítóval A Dometic SinePower DSP-T szinuszos feszültségátalakítót úgy tervezték, hogy a 12 V-os akkumulátorból származó áramot 230 V-os váltakozó feszültségűre alakítsa. Ez biztosítja az akár 1200 wattos elektromos készülékek megbízható működését, ha a jármű akkumulátoráról kapják az áramot. Az intelligens hálózati prioritású áramkör biztosítja a zökkenőmentes átkapcsolást az akkumulátorról a hálózati áramra, amint a járművet a h",
+      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Feszültségátalakítók",
+      "category": "inverter",
+      "brand": "Dometic",
+      "priceCzk": 763040,
+      "priceCurrency": "HUF",
+      "available": true,
+      "productUrl": "https://www.padabo.hu/dometic-sinepower-dsp-t-szinuszos-feszultsegatalakito_z19287/",
+      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fdometic-sinepower-dsp-t-szinuszos-feszultsegatalakito_z19287%2F",
+      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/8/183588_102.jpg?1746377752_1",
+      "specs": {
+        "voltageV": 24,
+        "capacityAh": null,
+        "capacityWh": null,
+        "powerW": 4000,
         "currentA": null,
         "chargingVoltagesV": [
           24
@@ -2332,7 +2365,7 @@
       "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Akkumulátorok | LiFePO4 akkumulátorok",
       "category": "battery",
       "brand": "Victron Energy",
-      "priceCzk": 643285,
+      "priceCzk": 714760,
       "priceCurrency": "HUF",
       "available": true,
       "productUrl": "https://www.padabo.hu/victron-energy-lifepo4-12-8v-300ah-ng-akkumulator_z107353/",
@@ -2818,35 +2851,6 @@
       }
     },
     {
-      "id": "padabo_hu:107312_33733",
-      "merchant": "padabo_hu",
-      "name": "Renogy ShadowFlux napelem névleges teljesítmény (wp) 120",
-      "description": "Árnyékban is működő napelem A Renogy ShadowFlux napelem megbízható és gazdaságos energiaforrás lakóautók és lakókocsik számára. Kompakt kialakításával, fejlett technológiájával és a kedvezőtlen időjárási körülményekkel szembeni ellenálló képességével ez a panel ideális a hálózaton kívüli alkalmazásokhoz, ahol függetleníteni szeretné magát a külső energiától. A Renogy ShadowFlux napelem legfontosabb jellemzői: A napelem elegendő energiát biztosít a lakóautó vagy lakókocsi alapvető eszközeinek műk",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Napelemek és kiegészítők | Fotovoltaikus panelek",
-      "category": "solar_panel",
-      "brand": "Renogy",
-      "priceCzk": 69960,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/renogy-shadowflux-napelem_z107312/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Frenogy-shadowflux-napelem_z107312%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/6/190976_102.jpg?1772443593_1",
-      "specs": {
-        "voltageV": 24,
-        "capacityAh": null,
-        "capacityWh": null,
-        "powerW": 120,
-        "currentA": 4.57,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [],
-        "batteryType": null,
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
       "id": "padabo_hu:105599",
       "merchant": "padabo_hu",
       "name": "LiFePO4 Leuchtwert lítium akkumulátor",
@@ -3257,7 +3261,7 @@
       "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Akkumulátorok | AGM akkumulátorok",
       "category": "battery",
       "brand": "Optima Batteries",
-      "priceCzk": 156485,
+      "priceCzk": 173870,
       "priceCurrency": "HUF",
       "available": true,
       "productUrl": "https://www.padabo.hu/optima-12-v-agm-akkumulator_z50/",
@@ -4031,7 +4035,7 @@
       "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Akkumulátorok | AGM akkumulátorok",
       "category": "battery",
       "brand": "Carbest",
-      "priceCzk": 95850,
+      "priceCzk": 97245,
       "priceCurrency": "HUF",
       "available": true,
       "productUrl": "https://www.padabo.hu/carbest-agm-power-line-munkaakkumulator_z25851/",
@@ -4217,7 +4221,7 @@
       "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Akkumulátorok | AGM akkumulátorok",
       "category": "battery",
       "brand": "Carbest",
-      "priceCzk": 117720,
+      "priceCzk": 123660,
       "priceCurrency": "HUF",
       "available": true,
       "productUrl": "https://www.padabo.hu/carbest-agm-t-power-line-munkaakkumulator-100-ah_z25852/",
@@ -4946,39 +4950,6 @@
         ],
         "batteryType": "lead",
         "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_hu:19287_21292",
-      "merchant": "padabo_hu",
-      "name": "Dometic SinePower DSP-T szinuszos feszültségátalakító feszültség 24 V állandó/csúcsteljesítmény 2300 / 4000 W",
-      "description": "Áram átalakítása 12 V-ról 230 V-ra Dometic szinuszos feszültségátalakítóval A Dometic SinePower DSP-T szinuszos feszültségátalakítót úgy tervezték, hogy a 12 V-os akkumulátorból származó áramot 230 V-os váltakozó feszültségűre alakítsa. Ez biztosítja az akár 1200 wattos elektromos készülékek megbízható működését, ha a jármű akkumulátoráról kapják az áramot. Az intelligens hálózati prioritású áramkör biztosítja a zökkenőmentes átkapcsolást az akkumulátorról a hálózati áramra, amint a járművet a h",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Feszültségátalakítók",
-      "category": "inverter",
-      "brand": "Dometic",
-      "priceCzk": 763040,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/dometic-sinepower-dsp-t-szinuszos-feszultsegatalakito_z19287/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fdometic-sinepower-dsp-t-szinuszos-feszultsegatalakito_z19287%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/8/183588_102.jpg?1746377752_1",
-      "specs": {
-        "voltageV": 24,
-        "capacityAh": null,
-        "capacityWh": null,
-        "powerW": 4000,
-        "currentA": null,
-        "chargingVoltagesV": [
-          24
-        ],
-        "chargingInputVoltagesV": [
-          24
-        ],
-        "chargingBatteryTypes": [],
-        "batteryType": null,
-        "pureSine": true,
         "solarInputW": null,
         "dcOutputA": null
       }
