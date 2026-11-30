@@ -67,8 +67,9 @@ test("guide hub sitemap lastmod matches CollectionPage.dateModified", async () =
   }
 });
 
-test("recently changed CZ and SK homes expose truthful lastmod", async () => {
+test("recently changed CZ, SK and PL homes expose truthful lastmod", async () => {
   const entries = sitemapEntries(await readFile("sitemap.xml", "utf8"));
-  assert.equal(entries.get("/"), "2026-11-28");
-  assert.equal(entries.get("/sk/"), "2026-11-28");
+  assert.equal(entries.get("/"), "2026-11-30");
+  assert.equal(entries.get("/sk/"), "2026-11-30");
+  assert.equal(entries.get("/pl/"), "2026-11-30");
 });
