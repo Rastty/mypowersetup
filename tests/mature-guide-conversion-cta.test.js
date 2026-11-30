@@ -64,6 +64,9 @@ const TECHNICAL_ONLY_CTA = new Map([
 ]);
 
 const QUALIFIED_BUILDER_CTA = new Map([
+  ["/pruvodce/spotreba-kompresorove-lednice/", "Výpočet je zdarma a bez registrace; po výsledku můžete porovnat dostupné ověřené nabídky podle vypočtených parametrů; úplnou kompatibilitu ověřte zvlášť."],
+  ["/sk/sprievodca/spotreba-kompresorovej-chladnicky/", "Výpočet je bezplatný a bez registrácie; po výsledku môžete porovnať dostupné overené ponuky podľa vypočítaných parametrov; úplnú kompatibilitu overte osobitne."],
+  ["/pl/poradnik/zuzycie-lodowki-kompresorowej/", "Obliczenie jest bezpłatne i nie wymaga rejestracji; po wyniku możesz porównać dostępne zweryfikowane oferty według obliczonych parametrów; pełną zgodność sprawdź osobno."],
   ["/pruvodce/schema-elektroinstalace-karavanu/", "Výpočet je zdarma a bez registrace; po výsledku můžete porovnat dostupné ověřené nabídky podle vypočtených parametrů; úplnou kompatibilitu ověřte zvlášť."],
   ["/sk/sprievodca/schema-elektroinstalacie-karavanu/", "Výpočet je bezplatný a bez registrácie; po výsledku môžete porovnať dostupné overené ponuky podľa vypočítaných parametrov; úplnú kompatibilitu overte osobitne."],
   ["/pl/poradnik/schemat-instalacji-elektrycznej-kampera/", "Obliczenie jest bezpłatne i nie wymaga rejestracji; po wyniku możesz porównać dostępne zweryfikowane oferty według obliczonych parametrów; pełną zgodność sprawdź osobno."],
