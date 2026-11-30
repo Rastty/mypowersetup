@@ -3,7 +3,7 @@ import { buildCalculatorLandingAnalyticsParameters, rememberCalculatorAttributio
 import { calculateLanding } from "./calculator-landing.js?v=20261128-voltage1";
 import { classifyCalculatorContinuation, classifyCalculatorSpecialistHandoff, getCalculatorCopy } from "./calculator-copy.js?v=20261127-fridge-estimate1";
 import { invalidateCalculatedResult } from "./calculator-result-visibility.js";
-import { applyCalculatorHandoffPrefill, buildCalculatorHandoffUrl, calculatorHandoffTarget } from "./calculator-handoff.js?v=20261129-fridge-solar1";
+import { applyCalculatorHandoffPrefill, buildCalculatorHandoffUrl, calculatorHandoffTarget } from "./calculator-handoff.js?v=20261130-runtime-goal1";
 import { mountMpptCalculatorBuyers } from "./mppt-calculator-offers-browser.js?v=20261129-mppt-card1";
 import { mountBatteryCalculatorBuyers } from "./battery-calculator-offers-browser.js?v=20261128-battery-card1";
 import { mountInverterCalculatorBuyers } from "./inverter-calculator-offers-browser.js?v=20261129-inverter-card1";
@@ -27,6 +27,8 @@ if (root) {
   const intent = root.dataset.calculatorIntent || "battery-capacity";
   const locale = root.dataset.calculatorLocale || "cs";
   const copy = getCalculatorCopy(locale);
+  const runtimeGoal = intent === "battery-autonomy" ? root.querySelector("[data-runtime-goal]") : null;
+  let runtimeSnapshot = null;
   const landingPath = window.location.pathname;
   const landingParameters = buildCalculatorLandingAnalyticsParameters({ sourcePath: landingPath, intent, locale });
   const mpptBuyers = intent === "mppt-sizing" && ["cs","sk","pl"].includes(locale)
@@ -56,7 +58,8 @@ if (root) {
     const voltagePrefill = {cs:"Převzali jsme spotřebu, dny, napětí a chemii. Zkontrolujte je a spusťte výpočet; proudový limit baterie ověřte zvlášť.",sk:"Prevzali sme spotrebu, dni, napätie a typ batérie. Skontrolujte údaje a spustite výpočet; prúdový limit overte samostatne.",pl:"Przeniesiono zużycie, dni, napięcie i technologię. Sprawdź dane i oblicz ponownie; limit prądu zweryfikuj osobno."};
     const fridgeCapacityNote = {cs:"Převzali jsme celkovou denní spotřebu z kalkulačky lednice. Zvolte počet dní bez dobíjení, napětí a chemii baterie a spusťte výpočet. Napětí lednice se nepřenáší.",sk:"Prevzali sme celkovú dennú spotrebu z kalkulačky chladničky. Zvoľte počet dní bez dobíjania, napätie a typ batérie a spustite výpočet. Napätie chladničky sa neprenáša.",pl:"Przeniesiono całkowite dobowe zużycie z kalkulatora lodówki. Wybierz liczbę dni bez ładowania, napięcie i technologię akumulatora, a następnie oblicz. Napięcie lodówki nie jest przenoszone."};
     const fridgeSolarNote={cs:"Převzali jsme celkovou denní spotřebu z kalkulačky lednice. Zvolte sezónu, napětí a chemii baterie a spusťte výpočet. Napětí lednice se nepřenáší.",sk:"Prevzali sme celkovú dennú spotrebu z kalkulačky chladničky. Zvoľte sezónu, napätie a typ batérie a spustite výpočet. Napätie chladničky sa neprenáša.",pl:"Przeniesiono całkowite dobowe zużycie z kalkulatora lodówki. Wybierz porę roku, napięcie i technologię akumulatora, a następnie oblicz. Napięcie lodówki nie jest przenoszone."};
-    notice.textContent = prefill.from === "fridge-solar" ? fridgeSolarNote[locale] : prefill.from === "fridge-capacity" ? fridgeCapacityNote[locale] : prefill.from === "voltage-system" ? voltagePrefill[locale] : prefill.from === "fridge-guide" ? copy.guidePrefillNote : prefill.from === "fridge-estimate" ? copy.estimatePrefillNote : copy.prefillNote;
+    const runtimeDaysNote = {cs:"Převzali jsme spotřebu, napětí, typ baterie a požadovaný počet dní. Zkontrolujte hodnoty a spusťte výpočet pro dostupné ověřené nabídky.",sk:"Prevzali sme spotrebu, napätie, typ batérie a požadovaný počet dní. Skontrolujte hodnoty a spustite výpočet pre dostupné overené ponuky.",pl:"Przeniesiono zużycie, napięcie, technologię i wybraną liczbę dni. Sprawdź wartości i oblicz, aby zobaczyć dostępne zweryfikowane oferty."};
+    notice.textContent = prefill.from === "battery-autonomy" && prefill.values.autonomyDays ? runtimeDaysNote[locale] : prefill.from === "fridge-solar" ? fridgeSolarNote[locale] : prefill.from === "fridge-capacity" ? fridgeCapacityNote[locale] : prefill.from === "voltage-system" ? voltagePrefill[locale] : prefill.from === "fridge-guide" ? copy.guidePrefillNote : prefill.from === "fridge-estimate" ? copy.estimatePrefillNote : copy.prefillNote;
     form.insertAdjacentElement("afterbegin", notice);
   }
 
@@ -102,12 +105,12 @@ if (root) {
     });
   }
 
-  function updateHandoffLink(result, inputs) {
+  function updateHandoffLink(result, inputs, desiredAutonomyDays) {
     if (intent === "voltage-system") return;
     const target = calculatorHandoffTarget(intent, locale);
     const actions = resultPanel.querySelector(".calculator-actions");
     if (!target || !actions) return;
-    const href = buildCalculatorHandoffUrl({ intent, locale, result, inputs });
+    const href = buildCalculatorHandoffUrl({ intent, locale, result, inputs, desiredAutonomyDays });
     // Reuse CZ's existing MPPT continuation rather than showing duplicate CTAs.
     let link = actions.querySelector("[data-calculator-handoff]")
       || actions.querySelector(`a[href="${target.path}"]`);
@@ -123,9 +126,24 @@ if (root) {
     link.setAttribute("data-calculator-handoff", "");
     link.textContent = intent === "battery-autonomy" ? copy.nextBattery
       : intent === "battery-capacity" ? copy.nextSolar : copy.nextMppt;
+    if (intent === "battery-autonomy" && desiredAutonomyDays !== undefined && runtimeGoal) link.textContent = runtimeGoal.dataset.nextLabel;
     link.setAttribute("href", href);
     link.hidden = false;
   }
+
+  function updateRuntimeGoal() {
+    if (!runtimeGoal || !runtimeSnapshot) return;
+    const days = runtimeGoal.querySelector("[data-runtime-goal-days]").value;
+    if (!/^[1-7]$/.test(days)) { runtimeGoal.hidden = true; return; }
+    const {result,inputs} = runtimeSnapshot;
+    const goal = calculateLanding("battery-capacity", {dailyWh:result.dailyWh,systemVoltage:result.systemVoltage,batteryType:inputs.batteryType,autonomyDays:days},locale).result;
+    runtimeGoal.querySelector("[data-runtime-goal-ah]").textContent = n(goal.batteryAh) + " Ah";
+    runtimeGoal.querySelector("[data-runtime-goal-wh]").textContent = n(goal.batteryWh) + " Wh";
+    runtimeGoal.querySelector("[data-runtime-goal-delta]").textContent = n(Math.max(0,goal.batteryAh-Number(inputs.batteryCapacityAh))) + " Ah";
+    updateHandoffLink(result,inputs,days);
+    runtimeGoal.hidden = false;
+  }
+  runtimeGoal?.querySelector("[data-runtime-goal-days]")?.addEventListener("change", updateRuntimeGoal);
 
   function setText(selector, value) {
     const element = root.querySelector(selector);
@@ -252,6 +270,7 @@ if (root) {
       // The initial SEO preview is not a user action: keep keyboard/screen-reader
       // focus on the form until a visitor explicitly requests a calculation.
       if (userInitiated) {
+        if (runtimeGoal) { runtimeSnapshot = {result,inputs:data}; updateRuntimeGoal(); }
         resultPanel.focus({ preventScroll: true });
         if((intent==="voltage-system" && result.comparison)||batteryBuyers||inverterBuyers||solarBuyers||mpptBuyers) resultPanel.scrollIntoView({block:"start",behavior:"auto"});
         track("calculation_completed", { source: "seo_landing" });
@@ -267,6 +286,8 @@ if (root) {
         }));
       }
     } catch (error) {
+      runtimeSnapshot = null;
+      if (runtimeGoal) runtimeGoal.hidden = true;
       mpptBuyers?.invalidate();
       batteryBuyers?.invalidate();
       inverterBuyers?.invalidate();
@@ -281,6 +302,8 @@ if (root) {
   // The initial SEO preview is valid only for the initial input values.
   // After a change, never leave a previous electrical recommendation clickable.
   const invalidateResult = () => {
+    runtimeSnapshot = null;
+    if (runtimeGoal) runtimeGoal.hidden = true;
     invalidateCalculatedResult({ resultPanel, errorPanel, staleNotice });
     mpptBuyers?.invalidate();
     batteryBuyers?.invalidate();

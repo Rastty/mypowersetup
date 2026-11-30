@@ -107,7 +107,7 @@ export function calculatorHandoffTarget(intent, locale) {
   return target ? Object.freeze({ path: target, intent: nextIntent }) : null;
 }
 
-export function buildCalculatorHandoffUrl({ intent, locale, result, inputs } = {}) {
+export function buildCalculatorHandoffUrl({ intent, locale, result, inputs, desiredAutonomyDays } = {}) {
   const destination = calculatorHandoffTarget(intent, locale);
   if (!destination) return null;
   // Reuse observed Wh, voltage and chemistry. Never infer desired days of autonomy:
@@ -120,7 +120,9 @@ export function buildCalculatorHandoffUrl({ intent, locale, result, inputs } = {
   // This advisor explicitly asks for autonomy; preserve it, never infer it.
   const days = Number(result?.autonomyDays);
   if (intent === "voltage-system" && (!Number.isInteger(days) || days < 1 || days > 7 || !result?.comparison)) return null;
-  const params = new URLSearchParams({ mps_from: intent, ...values, ...(intent === "voltage-system" ? {autonomyDays:String(days)} : {}) });
+  const explicitRuntimeDays = intent === "battery-autonomy" && desiredAutonomyDays !== undefined;
+  if (desiredAutonomyDays !== undefined && (!explicitRuntimeDays || !/^[1-7]$/.test(String(desiredAutonomyDays)))) return null;
+  const params = new URLSearchParams({ mps_from: intent, ...values, ...(intent === "voltage-system" ? {autonomyDays:String(days)} : explicitRuntimeDays ? {autonomyDays:String(desiredAutonomyDays)} : {}) });
   return `${destination.path}?${params.toString()}`;
 }
 
@@ -136,13 +138,14 @@ export function applyCalculatorHandoffPrefill({ form, intent, locale, pathname, 
   const expected = calculatorHandoffTarget(sourceIntent, locale);
   if (!expected || expected.intent !== intent || expected.path !== pathname) return null;
   const key = INPUT_KEYS[intent];
-  const keys = [key, "systemVoltage", "batteryType", ...(sourceIntent === "voltage-system" ? ["autonomyDays"] : [])];
+  const transfersDays = sourceIntent === "voltage-system" || (sourceIntent === "battery-autonomy" && params.has("autonomyDays"));
+  const keys = [key, "systemVoltage", "batteryType", ...(transfersDays ? ["autonomyDays"] : [])];
   if (keys.some((name) => params.getAll(name).length !== 1)) return null;
   const raw = Object.fromEntries(keys.map((name) => [name, params.get(name)]));
   const checked = validatedValues(intent, raw);
   if (!checked) return null;
-  if (sourceIntent === "voltage-system" && (!/^[1-7]$/.test(raw.autonomyDays) || [...params.keys()].some(k=>!["mps_from",...keys].includes(k)))) return null;
-  const values = Object.freeze({...checked,...(sourceIntent === "voltage-system"?{autonomyDays:raw.autonomyDays}:{})});
+  if (transfersDays && (!/^[1-7]$/.test(raw.autonomyDays) || [...params.keys()].some(k=>!["mps_from",...keys].includes(k)))) return null;
+  const values = Object.freeze({...checked,...(transfersDays?{autonomyDays:raw.autonomyDays}:{})});
   const fields = keys.map((name) => form?.elements?.namedItem?.(name));
   if (fields.some((field) => !field || typeof field.value !== "string")) return null;
   // All form fields are known on these routes; commit only after the entire
