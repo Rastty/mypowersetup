@@ -36,10 +36,13 @@ for (const page of pages) {
     assert.match(title, page.title);
     assert.match(html, page.decision);
     assert.match(html, new RegExp(`id=["']${page.section}["']`));
-    assert.ok(html.includes(`"dateModified":"${page.market === 'HU' ? '2026-09-12' : '2026-11-29'}"`), 'Article dateModified must be current');
+    assert.ok(html.includes(`"dateModified":"${page.market === 'HU' ? '2026-09-12' : '2026-11-30'}"`), 'Article dateModified must be current');
 
     for (const token of page.mustContain) {
       assert.ok(html.toLocaleLowerCase().includes(token.toLocaleLowerCase()), `missing required token: ${token}`);
     }
   });
 }
+
+import {compareShoreCurrents} from "../src/shore-charge-estimator.js";
+test("shore current comparison shares exact limits and time model",()=>{const input={capacityAh:200,from:50,to:100,systemVoltage:12,chargeVoltage:14.4,chargerA:25,hours:5,dcLoadA:5,batteryMaxA:40,otherChargeA:5,shoreA:6,otherAcA:2,reserveA:1,efficiency:90,pf:.9};const rows=compareShoreCurrents(input);assert.deepEqual(rows.map(x=>x.amps),[10,20,25,30,40,50]);assert.equal(rows.find(x=>x.amps===25).selected,true);assert.equal(rows.find(x=>x.amps===20).targetMet,false);assert.equal(rows.find(x=>x.amps===30).minimumHours,4);assert.equal(rows.find(x=>x.amps===30).targetMet,true);assert.equal(rows.find(x=>x.amps===40).within,false);assert.equal(rows.find(x=>x.amps===40).minimumHours,null);assert.equal(compareShoreCurrents({...input,to:50}),null);});
