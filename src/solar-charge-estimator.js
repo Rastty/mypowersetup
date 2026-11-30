@@ -20,3 +20,18 @@ export function estimateSolarCharge(input={}){
   const minimumWp=Math.ceil((missingMilliWh*2+dailyWh*1000*daysHalf)*200/(1000*daysHalf*sunHalf*efficiency*10))*10;
   return Object.freeze({missingWh,productionWh,surplusWh,days:surplusWh>0?missingWh/surplusWh:null,minimumWp,panelWp,systemVoltage:voltage,batteryType:chemistry,additionalWp:Math.max(0,minimumWp-panelWp)});
 }
+
+// Compare theoretical upgrades, not actual panel compatibility or offers.
+export function compareSolarUpgrades(input={}) {
+  const current=estimateSolarCharge(input);
+  if(!current)return null;
+  const target=Number(input.targetDays), demand=Number(input.dailyWh);
+  const maxDailyWhRaw=current.productionWh-current.missingWh/target;
+  const maxDailyWh=maxDailyWhRaw<0?null:Math.floor(maxDailyWhRaw);
+  const reductionWh=maxDailyWh===null?null:Math.max(0,demand-maxDailyWh);
+  const options=[0,100,200,400].filter(add=>current.panelWp+add<=5000).map(add=>{
+    const result=estimateSolarCharge({...input,panelWp:current.panelWp+add});
+    return Object.freeze({additionalWp:add,totalWp:result.panelWp,surplusWh:result.surplusWh,days:result.days,meetsTarget:result.panelWp>=result.minimumWp});
+  });
+  return Object.freeze({maxDailyWh,reductionWh,options:Object.freeze(options)});
+}

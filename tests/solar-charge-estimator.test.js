@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {estimateSolarCharge} from "../src/solar-charge-estimator.js";
+import {estimateSolarCharge,compareSolarUpgrades} from "../src/solar-charge-estimator.js";
 import {buildCalculatorHandoffUrl,applyCalculatorHandoffPrefill} from "../src/calculator-handoff.js";
 const defaults={capacityAh:100,systemVoltage:12,batteryType:"lifepo4",from:50,to:100,panelWp:200,sunHours:4,efficiency:75,dailyWh:550,targetDays:2};
 test("solar charge estimator matches article, handles deficit and rounds target upward",()=>{
@@ -19,3 +19,5 @@ test("solar charge estimator matches article, handles deficit and rounds target 
   assert.equal(fields.panelWatts.value,"290");
  }
 });
+
+test("upgrade scenarios compare current and extra Wp with conservative daily reduction",()=>{const a=compareSolarUpgrades(defaults);assert.equal(a.maxDailyWh,280);assert.equal(a.reductionWh,270);assert.deepEqual(a.options.map(x=>[x.additionalWp,x.totalWp,x.surplusWh,x.meetsTarget]),[[0,200,50,false],[100,300,350,true],[200,400,650,true],[400,600,1250,true]]);assert.equal(compareSolarUpgrades({...defaults,sunHours:1}).maxDailyWh,null);assert.equal(compareSolarUpgrades({...defaults,panelWp:4900}).options.length,2);assert.equal(compareSolarUpgrades({...defaults,panelWp:400}).reductionWh,0);assert.equal(compareSolarUpgrades({...defaults,to:50}),null);});
