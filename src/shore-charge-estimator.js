@@ -32,3 +32,10 @@ export function estimateShoreCharge(raw={}){
  const minimumHours=within&&netA>0?missingAh/netA:null;
  return Object.freeze({missingAh,requiredA,outputCeiling,candidateA,inputW,inputA,acRemainingA,batteryRemainingA,minimumHours,within,targetMet:minimumHours!==null&&minimumHours<=hours+1e-9,netA});
 }
+
+// Compare common charger classes using the same explicitly entered limits.
+export function compareShoreCurrents(input={}) {
+ const current=estimateShoreCharge(input);
+ if(!current)return null;
+ return Object.freeze([...new Set([10,20,30,40,50,Number(input.chargerA)])].sort((a,b)=>a-b).map(amps=>Object.freeze({amps,selected:amps===Number(input.chargerA),...estimateShoreCharge({...input,chargerA:amps})})));
+}
