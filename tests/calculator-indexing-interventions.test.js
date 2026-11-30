@@ -43,10 +43,12 @@ test("changed calculator surfaces carry current lastmod in both calculator and p
     read("sitemap.xml"),
   ]);
   const urls = [
+    "https://mypowersetup.com/kalkulacky/",
+    "https://mypowersetup.com/sk/kalkulacky/",
     "https://mypowersetup.com/pl/kalkulatory/",
   ];
   for (const url of urls) {
-    const needle = `<loc>${url}</loc><lastmod>2026-09-25</lastmod>`;
+    const needle = `<loc>${url}</loc><lastmod>2026-11-30</lastmod>`;
     assert.ok(calculatorSitemap.includes(needle), `calculator sitemap missing ${url}`);
     assert.ok(primarySitemap.includes(needle), `primary sitemap missing ${url}`);
   }

@@ -341,6 +341,10 @@ Připraveno: tři existující průvodce z 758/655/647 na 1932/1751/1784 slov (o
 
 Připraveno: tři hlavní centra průvodců s šestikategoriovým responzivním rozhodovacím rozcestníkem, 12 existujících nástrojů plus Builder na každý trh, přímé lokální odkazy včetně anchorů estimatorů, statické HTML bez JS, viditelný focus a min. 44px ovládací prvky. Ověřeno 39 cílových souborů v repozitáři; anchory převzaty ze stávajících kalkulačkových hubů. Opraven osiřelý český řádek série/paralela, zachována ItemList schema a stávající seznamy článků; CollectionPage dateModified a sitemap, dva datumové kontrakty. Bez nové URL, partnera, katalogu, analytiky či engine. CI a nasazení zatím neověřeny.
 
+## TURBO cyklus #67 — Centra kalkulaček CZ/SK/PL (2026-11-30)
+
+Připraveno: sjednocený rozhodovací UX na třech existujících centrech, všech 36 původních nástrojových odkazů zachováno právě jednou v kartách, pět tematických sekcí, přímá navigace na téma, vstupní požadavky u každého nástroje, Builder zvýrazněn před výběrem. Statické HTML bez JS, plně klikatelné karty, responzivní rozložení 3/2/1, viditelný focus. Zachovány canonical/hreflang, analytika, původní metodika a lokální odkazy; aktualizovány oba sitemapy pouze pro změněná centra. Bez změny výpočetního engine, partnerů nebo katalogu. CI a nasazení zatím neověřeny. Předchozí #66: [PR #782](https://github.com/Rastty/mypowersetup/pull/782) po [CI PASS](https://github.com/Rastty/mypowersetup/actions/runs/46486134818) sloučen do main `48786c7103ce021452c3d612390b5fc37105d266`; produkční workflow v době přípravy #67 probíhalo.
+
 ## BLOKACE / nezaměňovat za tržby
 
 - **GA4 návštěvnost, consented impressions/prokliky, skutečné objednávky, schválené a vyplacené provize a zisk: NEOVĚŘENO, nikoli nula.** Organická viditelnost GSC je samostatně doložena výše. Není zde validovaný výpis GA4 a affiliate financí pro MyPowerSetup.
