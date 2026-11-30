@@ -1,4 +1,4 @@
-import { estimateSolarCharge } from "./solar-charge-estimator.js?v=20261128-1";
+import { estimateSolarCharge, compareSolarUpgrades } from "./solar-charge-estimator.js?v=20261130-upgrade1";
 import { buildCalculatorHandoffUrl } from "./calculator-handoff.js?v=20261127-fridge-estimate1";
 import { mountSolarCalculatorBuyers } from "./solar-calculator-offers-browser.js?v=20261129-solar-card1";
 const root=document.querySelector("[data-solar-charge-estimator]");
@@ -53,6 +53,33 @@ if(root){
       }
     }
   }
+  const upgradeCompare=root.querySelector("[data-solar-upgrade-compare]");
+  const upgradeLabels={
+    cs:{current:"Stávající sestava",add:"Navíc",total:"Celkem",net:"Přebytek / deficit",days:"Doba dobití",yes:"Splňuje cíl v modelu",no:"Nesplňuje cíl",select:"Použít celkový výkon",reduce:"Snižte spotřebu alespoň o",max:"Nejvýše",impossible:"Ani nulová spotřeba v modelu nestačí na požadovaný čas. Potřebujete více výroby, delší čas nebo jiný zdroj.",enough:"Stávající panely v tomto modelu stačí; spotřebu nemusíte snižovat."},
+    sk:{current:"Existujúca zostava",add:"Navyše",total:"Spolu",net:"Prebytok / deficit",days:"Čas dobitia",yes:"Spĺňa cieľ v modeli",no:"Nespĺňa cieľ",select:"Použiť celkový výkon",reduce:"Znížte spotrebu aspoň o",max:"Najviac",impossible:"Ani nulová spotreba v modeli nestačí na požadovaný čas. Potrebujete viac výroby, dlhší čas alebo iný zdroj.",enough:"Existujúce panely v tomto modeli stačia; spotrebu nemusíte znižovať."},
+    pl:{current:"Obecny zestaw",add:"Dodatkowo",total:"Łącznie",net:"Nadwyżka / deficyt",days:"Czas ładowania",yes:"Spełnia cel w modelu",no:"Nie spełnia celu",select:"Użyj łącznej mocy",reduce:"Zmniejsz zużycie co najmniej o",max:"Maksymalnie",impossible:"Nawet zerowe zużycie w modelu nie pozwala osiągnąć celu. Potrzebujesz większej produkcji, dłuższego czasu lub innego źródła.",enough:"Obecne panele wystarczają w tym modelu; nie musisz zmniejszać zużycia."}
+  }[root.dataset.locale];
+  function renderUpgrades(input){
+    if(!upgradeCompare||!upgradeLabels)return;
+    const comparison=compareSolarUpgrades(input);if(!comparison)return;
+    const summary=upgradeCompare.querySelector("[data-upgrade-saving]");
+    summary.textContent=comparison.reductionWh===null?upgradeLabels.impossible:comparison.reductionWh===0?upgradeLabels.enough:upgradeLabels.reduce+" "+fmt(comparison.reductionWh,"Wh")+" / "+root.dataset.dayUnit+". "+upgradeLabels.max+" "+fmt(comparison.maxDailyWh,"Wh")+" / "+root.dataset.dayUnit+".";
+    const grid=upgradeCompare.querySelector("[data-upgrade-options]");grid.replaceChildren();
+    function add(parent,tag,value,cls){const node=document.createElement(tag);node.textContent=value;if(cls)node.className=cls;parent.append(node);return node;}
+    for(const option of comparison.options){
+      const card=document.createElement("div");card.className="solar-upgrade-card";grid.append(card);
+      add(card,"small",option.additionalWp?upgradeLabels.add+" +"+fmt(option.additionalWp,"Wp"):upgradeLabels.current);
+      add(card,"strong",fmt(option.totalWp,"Wp"),"solar-upgrade-total");
+      add(card,"span",option.meetsTarget?upgradeLabels.yes:upgradeLabels.no,"solar-upgrade-status "+(option.meetsTarget?"is-met":"is-missed"));
+      const details=document.createElement("dl");card.append(details);
+      add(details,"dt",upgradeLabels.net);add(details,"dd",(option.surplusWh>0?"+":"")+fmt(option.surplusWh,"Wh"));
+      add(details,"dt",upgradeLabels.days);add(details,"dd",option.days===null?root.dataset.noCharge:fmt(Math.ceil(option.days*100-1e-8)/100,root.dataset.dayUnit));
+      if(option.additionalWp){
+        const button=add(card,"button",upgradeLabels.select);button.type="button";
+        button.addEventListener("click",()=>{const field=form.elements.namedItem("panelWp");field.value=String(option.totalWp);field.dispatchEvent(new Event("input",{bubbles:true}));field.focus();});
+      }
+    }
+  }
   function write(key,value){root.querySelector('[data-charge-value="'+key+'"]').textContent=value;}
   form.addEventListener("input",clear);form.addEventListener("change",clear);
   form.addEventListener("submit",event=>{
@@ -66,6 +93,7 @@ if(root){
     write("minimum",fmt(e.minimumWp,"Wp"));write("additional",fmt(e.additionalWp,"Wp"));
     showLink(current,e.panelWp,e);
     if(e.additionalWp>0&&!showLink(upgrade,e.minimumWp,e))limit.hidden=false;
+    renderUpgrades(input);
     renderWeather(input);
     result.hidden=false;
     const heading=root.querySelector("[data-charge-result-heading]");
