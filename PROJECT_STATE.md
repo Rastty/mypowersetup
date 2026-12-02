@@ -361,6 +361,10 @@ Připraveno: tři existující nabíjecí poradce s modelovým srovnáním souč
 
 Připraveno: tři existující shore poradce s přehledným srovnáním 10/20/30/40/50 A a zadaného proudu, stejná estimateShoreCharge logika, čas bez absorpce, modelový AC proud, zbývající rezerva přípojky nad zadanou rezervou i baterie/BMS po ostatních zdrojích, stav splnění cíle. Překročení limitu nesmí nabídnout výběr varianty; u ostatních volba pouze předvyplní proud, invaliduje výsledek i nabídky, nutný nový submit. Příklad 100 Ah k doplnění, 5A DC odběr, 5h cíl, 35A bateriový strop: 20A 6,67h, 30A 4h při dostatečné přípojce, 40A mimo limit. Zachovány stávající ověřené nákupní nabídky, katalog, affiliate guardy, lokality a bezpečnostní podmínky. Aktualizovány tři články, cache, sitemap, jeden stávající test. CI a nasazení zatím neověřeny.
 
+## TURBO cyklus #72 — Přímý výběr MPPT a DC–DC z homepage CZ/SK/PL (2026-12-02)
+
+Doručeno: [PR #789](https://github.com/Rastty/mypowersetup/pull/789), šest lokalizovaných odkazů na existující MPPT a DC–DC poradce, stávající responzivní karty bez změny výpočtů, katalogu nebo affiliate pravidel. Cíle ověřeny proti lokálním centrům kalkulaček. [PR Test PASS](https://github.com/Rastty/mypowersetup/actions/runs/46657048788), merge `38d5b5de134bed4078a500a6dc08d1db3f741b4d`. Produkční readback všech tří homepage z webového nástroje nedostupný; Pages nasazení a vizuální kontrola zatím nepotvrzeny. Dopad na prokliky a příjmy neověřen.
+
 ## BLOKACE / nezaměňovat za tržby
 
 - **GA4 návštěvnost, consented impressions/prokliky, skutečné objednávky, schválené a vyplacené provize a zisk: NEOVĚŘENO, nikoli nula.** Organická viditelnost GSC je samostatně doložena výše. Není zde validovaný výpis GA4 a affiliate financí pro MyPowerSetup.
