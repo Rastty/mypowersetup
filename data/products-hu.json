@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-01T03:35:53.831Z",
+  "generatedAt": "2026-12-03T02:31:11.360Z",
   "market": "hu-HU",
   "currency": "EUR",
   "sources": {
     "padabo_hu": {
       "status": "ok",
-      "parsedProducts": 12382,
-      "relevantProducts": 158
+      "parsedProducts": 7310,
+      "relevantProducts": 115
     },
     "ampul_hu": {
       "status": "ok",
@@ -180,35 +180,6 @@
       }
     },
     {
-      "id": "padabo_hu:101985",
-      "merchant": "padabo_hu",
-      "name": "MPPT napelemes vezérlő Victron Energy SmartSolar 100/50",
-      "description": "Intelligens töltésvezérlés ultragyors MPPT-vel és Bluetooth-kapcsolattalHa maximális energiát szeretne kinyerni napelemtábláiból és meghosszabbítani az akkumulátor élettartamát, a Victron Energy SmartSolar 100/50 MPPT napelemszabályozó a megfelelő választás. Ez a nagy teljesítményű vezérlő biztosítja a hatékony töltést és az energia optimalizálását, még változó napfényviszonyok mellett is. Az MPPT napelemvezérlő egy olyan eszköz, amely feldolgozza a napelemekből származó energiát, és akkumulátor",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Töltésvezérlők",
-      "category": "controller",
-      "brand": "Victron Energy",
-      "priceCzk": 153050,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/mppt-napelemes-vezerlo-victron-energy-smartsolar-100-50_z101985/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fmppt-napelemes-vezerlo-victron-energy-smartsolar-100-50_z101985%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/0/167410_102.jpg?1723111301_1",
-      "specs": {
-        "voltageV": 24,
-        "capacityAh": null,
-        "capacityWh": null,
-        "powerW": 700,
-        "currentA": 50,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [],
-        "batteryType": null,
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
       "id": "padabo_hu:104292_30464",
       "merchant": "padabo_hu",
       "name": "Dometic SinePower DPSI 12 V vagy 24 V-os feszültségátalakító állandó/csúcsteljesítmény 150 / 300 W feszültség 12 V",
@@ -227,40 +198,6 @@
         "capacityAh": null,
         "capacityWh": null,
         "powerW": 300,
-        "currentA": null,
-        "chargingVoltagesV": [
-          12,
-          24
-        ],
-        "chargingInputVoltagesV": [
-          12
-        ],
-        "chargingBatteryTypes": [],
-        "batteryType": null,
-        "pureSine": true,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_hu:104292_30465",
-      "merchant": "padabo_hu",
-      "name": "Dometic SinePower DPSI 12 V vagy 24 V-os feszültségátalakító állandó/csúcsteljesítmény 350 / 700 W feszültség 12 V",
-      "description": "Szinuszfeszültség átalakító érzékeny eszközökhözA Dometic SinePower DPSI feszültségátalakító tiszta szinuszos feszültséget állít elő, amely alkalmas az érzékeny 230 V-os készülékek számára. Széles bemeneti feszültségtartományának köszönhetően kompatibilis az intelligens generátorral ellátott modern Euro 6-os járművekkel is. A kompakt készülék kényelmesen vezérelhető a kijelző, a Dometic Power alkalmazás vagy a mellékelt távirányító segítségével. A Dometic SinePower DPSI feszültségátalakító legfo",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Feszültségátalakítók",
-      "category": "inverter",
-      "brand": "Dometic",
-      "priceCzk": 71535,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/dometic-sinepower-dpsi-12-v-vagy-24-v-os-feszultsegatalakito_z104292/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fdometic-sinepower-dpsi-12-v-vagy-24-v-os-feszultsegatalakito_z104292%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/1/180081_102.jpg?1740987730_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": null,
-        "capacityWh": null,
-        "powerW": 700,
         "currentA": null,
         "chargingVoltagesV": [
           12,
@@ -886,37 +823,6 @@
       }
     },
     {
-      "id": "padabo_hu:104333_30515",
-      "merchant": "padabo_hu",
-      "name": "AGM akkumulátor Dometic NDS Greenpower GP NDS Greenpower GP kapacitás 90 Ah",
-      "description": "Akkumulátorok lakóautókhozA Dometic NDS Greenpower GP AGM akkumulátor az első lakóautókban való használatra tervezett és kifejlesztett mélyciklusú akkumulátor. Ez az AGM akkumulátor speciális ólom/acél ötvözetű lemezeket tartalmaz, és extra hosszú, 4-7 éves élettartamot kínál , akár 1200 ciklussal. A speciális üvegszálas elválasztók felszívják az elektrolitot, megakadályozva a szivárgást, és lehetővé téve, hogy az akkumulátor bármilyen helyzetben és/vagy szögben, karbantartás nélkül telepíthető ",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Akkumulátorok | AGM akkumulátorok",
-      "category": "battery",
-      "brand": "Dometic",
-      "priceCzk": 134160,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/agm-akkumulator-dometic-nds-greenpower-gp-nds-greenpower-gp_z104333/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fagm-akkumulator-dometic-nds-greenpower-gp-nds-greenpower-gp_z104333%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/7/180277_102.jpg?1741254929_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": 90,
-        "capacityWh": null,
-        "powerW": null,
-        "currentA": null,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [
-          "lead"
-        ],
-        "batteryType": "lead",
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
       "id": "padabo_hu:104333_30516",
       "merchant": "padabo_hu",
       "name": "AGM akkumulátor Dometic NDS Greenpower GP NDS Greenpower GP kapacitás 250 Ah",
@@ -1053,35 +959,6 @@
         "capacityAh": null,
         "capacityWh": 340,
         "powerW": 100,
-        "currentA": 4.8,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [],
-        "batteryType": null,
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_hu:104343_30549",
-      "merchant": "padabo_hu",
-      "name": "Napelem Dometic Büttner Solenergy PSM napkollektor névleges teljesítmény (wp) 120",
-      "description": "Napelemek zord körülményekhezA Dometic Büttner Solenergy PSM napelem nagy teljesítményű monokristályos cellákból készül, kiváló minőségű üvegbevonattal. Többrétegű felépítésének köszönhetően a legmostohább körülményeknek is ellenáll. Speciális bypass diódák védik a cellákat a túlfeszültségtől, és lehetővé teszik , hogy a napelemmodul árnyékban vagy a PV-cellák véletlen törése esetén is tovább működjön. A Dometic Büttner Solenergy PSM napelemek legfontosabb jellemzői: A kiváló minőségű üvegbevona",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Napelemek és kiegészítők | Fotovoltaikus panelek",
-      "category": "solar_panel",
-      "brand": "Dometic",
-      "priceCzk": 112995,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/napelem-dometic-buttner-solenergy-psm-napkollektor_z104343/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fnapelem-dometic-buttner-solenergy-psm-napkollektor_z104343%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/1/180311_102.jpg?1741341000_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": null,
-        "capacityWh": 340,
-        "powerW": 120,
         "currentA": 4.8,
         "chargingVoltagesV": [],
         "chargingInputVoltagesV": [],
@@ -1444,64 +1321,6 @@
       }
     },
     {
-      "id": "padabo_hu:105298",
-      "merchant": "padabo_hu",
-      "name": "Napelem EcoFlow 175 W",
-      "description": "Nagy hatékonyságú fix napelemAz EcoFlow 175 W-os napelem nagy hatékonyságú monokristályos szilíciumcellákkal van felszerelve, így alkalmas a házra vagy lakókocsira történő állandó kültéri telepítésre. A panel nagy hatékonyságának köszönhetően kényelmesen feltöltheti például az akkumulátorállomást, a Power Kit rendszer akkumulátorait és így tovább. Gyors újratöltés HatékonyságA legmodernebb N-Type TOPCon napelemes technológiát alkalmazva ez a 175 W-os merev napelem panel akár 25%-os hatékonyságga",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Napelemek és kiegészítők | Fotovoltaikus panelek",
-      "category": "solar_panel",
-      "brand": "EcoFlow",
-      "priceCzk": 66305,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/napelem-ecoflow-175-w_z105298/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fnapelem-ecoflow-175-w_z105298%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/0/184800_102.jpg?1748943827_1",
-      "specs": {
-        "voltageV": 48,
-        "capacityAh": null,
-        "capacityWh": null,
-        "powerW": 175,
-        "currentA": 8.3,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [],
-        "batteryType": null,
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_hu:105299",
-      "merchant": "padabo_hu",
-      "name": "EcoFlow 100 W-os napelem",
-      "description": "Rugalmas napelem A 100 Wp EcoFlow napelem könnyen felszerelhető ívelt felületekre, hogy a lehető legjobban kihasználja a lakókocsiján vagy lakóautóján rendelkezésre álló helyet. A 23%-os hatásfokkal rendelkező, nagy hatékonyságú és a külső hatásoktól védett napelem prémium MC4-es napelemcsatlakozókkal van felszerelve. Ezt a könnyű és rugalmas napelemet úgy tervezték, hogy tökéletesen illeszkedjen a furgon vagy lakóautó tetejének görbületéhez, és lehetővé tegye a Power Kits rendszer vagy az EcoFl",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Napelemek és kiegészítők | Fotovoltaikus panelek",
-      "category": "solar_panel",
-      "brand": "EcoFlow",
-      "priceCzk": 52305,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/ecoflow-100-w-os-napelem_z105299/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fecoflow-100-w-os-napelem_z105299%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/8/184828_102.jpg?1748952823_1",
-      "specs": {
-        "voltageV": 48,
-        "capacityAh": null,
-        "capacityWh": null,
-        "powerW": 100,
-        "currentA": 6.3,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [],
-        "batteryType": null,
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
       "id": "padabo_hu:105300",
       "merchant": "padabo_hu",
       "name": "EcoFlow 45 W-os összecsukható napelem",
@@ -1620,42 +1439,6 @@
         "chargingBatteryTypes": [],
         "batteryType": null,
         "pureSine": true,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_hu:106299",
-      "merchant": "padabo_hu",
-      "name": "Renogy DC-DC akkumulátortöltő, 12V/60A",
-      "description": "Háromfokozatú töltő minden akkumulátortípushoz A Renogy DC-DC akkumulátortöltő az egyik leghatékonyabb módja annak, hogy a kompresszor akkumulátorokat a motor működése közben töltse. A töltő számos generátortípussal kompatibilis, és megfelelő töltést biztosít AGM, vontatási, zselés és mélyciklusú lítium akkumulátorok számára. A többszörös elektronikus védelemmel ellátott háromfokozatú töltő rendkívül megbízható, és segít biztosítani, hogy az akkumulátor optimálisan és automatikusan töltődjön. To",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Töltők és boosterek | Akkumulátor töltők",
-      "category": "dc_charger",
-      "brand": "Renogy",
-      "priceCzk": 91125,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/renogy-dc-dc-akkumulatortolto-12v-60a_z106299/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Frenogy-dc-dc-akkumulatortolto-12v-60a_z106299%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/1/187901_102.jpg?1759387751_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": null,
-        "capacityWh": null,
-        "powerW": 750,
-        "currentA": 60,
-        "chargingVoltagesV": [
-          12
-        ],
-        "chargingInputVoltagesV": [
-          12
-        ],
-        "chargingBatteryTypes": [
-          "lifepo4",
-          "lead"
-        ],
-        "batteryType": "lifepo4",
-        "pureSine": null,
         "solarInputW": null,
         "dcOutputA": null
       }
@@ -1818,126 +1601,6 @@
         ],
         "batteryType": "lifepo4",
         "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_hu:19284_21277",
-      "merchant": "padabo_hu",
-      "name": "Dometic SinePower DSP szinuszos feszültségátalakító feszültség 24 V állandó/csúcsteljesítmény 1000 / 2000 W",
-      "description": "Áramellátás érzékeny 230 V-os készülékek számára A Dometic SinePower DSP szinuszos feszültségátalakító főbb jellemzői: A Dometic SinePower DSP szinuszos feszültségátalakító paraméterei:",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Feszültségátalakítók",
-      "category": "inverter",
-      "brand": "Dometic",
-      "priceCzk": 218305,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/dometic-sinepower-dsp-szinuszos-feszultsegatalakito_z19284/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fdometic-sinepower-dsp-szinuszos-feszultsegatalakito_z19284%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/0/183580_102.jpg?1746376154_1",
-      "specs": {
-        "voltageV": 24,
-        "capacityAh": null,
-        "capacityWh": null,
-        "powerW": 2000,
-        "currentA": null,
-        "chargingVoltagesV": [
-          24
-        ],
-        "chargingInputVoltagesV": [
-          24
-        ],
-        "chargingBatteryTypes": [],
-        "batteryType": null,
-        "pureSine": true,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_hu:25872_27340",
-      "merchant": "padabo_hu",
-      "name": "Carbest PS szinuszos feszültségátalakító opció PS300U",
-      "description": "Carbest feszültségátalakító érzékeny készülékekhez A Carbest feszültségátalakító az érzékeny készülékekhez 12 V-ról 230 V-ra alakítja a feszültséget. A tiszta szinuszhullámnak köszönhetően alkalmas számítógépes berendezések és más, feszültségingadozásra érzékeny készülékek táplálására. Automatikusan érzékeli a terhelési szintet. Ha egy perc elteltével nem vesz fel áramot, az inverter energiatakarékos üzemmódba kapcsol. Az alumínium fedél lehetővé teszi a szinuszos inverter rugalmas telepítését. ",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Feszültségátalakítók",
-      "category": "inverter",
-      "brand": "Carbest",
-      "priceCzk": 174570,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/carbest-ps-szinuszos-feszultsegatalakito_z25872/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fcarbest-ps-szinuszos-feszultsegatalakito_z25872%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/6/183406_102.jpg?1746259641_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": 0.6,
-        "capacityWh": null,
-        "powerW": 300,
-        "currentA": null,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [],
-        "batteryType": null,
-        "pureSine": true,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_hu:25872_27342",
-      "merchant": "padabo_hu",
-      "name": "Carbest PS szinuszos feszültségátalakító opció PS1000U",
-      "description": "Carbest feszültségátalakító érzékeny készülékekhez A Carbest feszültségátalakító az érzékeny készülékekhez 12 V-ról 230 V-ra alakítja a feszültséget. A tiszta szinuszhullámnak köszönhetően alkalmas számítógépes berendezések és más, feszültségingadozásra érzékeny készülékek táplálására. Automatikusan érzékeli a terhelési szintet. Ha egy perc elteltével nem vesz fel áramot, az inverter energiatakarékos üzemmódba kapcsol. Az alumínium fedél lehetővé teszi a szinuszos inverter rugalmas telepítését. ",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Feszültségátalakítók",
-      "category": "inverter",
-      "brand": "Carbest",
-      "priceCzk": 218305,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/carbest-ps-szinuszos-feszultsegatalakito_z25872/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fcarbest-ps-szinuszos-feszultsegatalakito_z25872%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/6/183406_102.jpg?1746259641_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": 0.6,
-        "capacityWh": null,
-        "powerW": 300,
-        "currentA": null,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [],
-        "batteryType": null,
-        "pureSine": true,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_hu:25872_27344",
-      "merchant": "padabo_hu",
-      "name": "Carbest PS szinuszos feszültségátalakító opció PS2000U",
-      "description": "Carbest feszültségátalakító érzékeny készülékekhez A Carbest feszültségátalakító az érzékeny készülékekhez 12 V-ról 230 V-ra alakítja a feszültséget. A tiszta szinuszhullámnak köszönhetően alkalmas számítógépes berendezések és más, feszültségingadozásra érzékeny készülékek táplálására. Automatikusan érzékeli a terhelési szintet. Ha egy perc elteltével nem vesz fel áramot, az inverter energiatakarékos üzemmódba kapcsol. Az alumínium fedél lehetővé teszi a szinuszos inverter rugalmas telepítését. ",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Feszültségátalakítók",
-      "category": "inverter",
-      "brand": "Carbest",
-      "priceCzk": 218305,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/carbest-ps-szinuszos-feszultsegatalakito_z25872/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fcarbest-ps-szinuszos-feszultsegatalakito_z25872%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/6/183406_102.jpg?1746259641_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": 0.6,
-        "capacityWh": null,
-        "powerW": 300,
-        "currentA": null,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [],
-        "batteryType": null,
-        "pureSine": true,
         "solarInputW": null,
         "dcOutputA": null
       }
@@ -2329,66 +1992,6 @@
       }
     },
     {
-      "id": "padabo_hu:101984",
-      "merchant": "padabo_hu",
-      "name": "MPPT napelemes vezérlő Victron Energy BlueSolar 100/30",
-      "description": "A napenergia maximális kihasználása az akkumulátorok számáraEz a napelemvezérlő egy olyan eszköz, amely lehetővé teszi a napelemekből származó energia hatékony átalakítását és akkumulátorokban való tárolását. Segít maximalizálni a napenergia nyereségét, fenntartja az akkumulátor optimális állapotát , és jelentősen meghosszabbítja az élettartamát. Fejlett MPPT technológiaA BlueSolar szabályozót úgy tervezték, hogy optimalizálja a napelemes rendszer teljesítményét. Figyeli a panelek feszültségét é",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Töltésvezérlők",
-      "category": "controller",
-      "brand": "Victron Energy",
-      "priceCzk": 55090,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/mppt-napelemes-vezerlo-victron-energy-bluesolar-100-30_z101984/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fmppt-napelemes-vezerlo-victron-energy-bluesolar-100-30_z101984%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/4/167404_102.jpg?1723110413_1",
-      "specs": {
-        "voltageV": 6,
-        "capacityAh": null,
-        "capacityWh": null,
-        "powerW": 440,
-        "currentA": 30,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [],
-        "batteryType": null,
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_hu:107353",
-      "merchant": "padabo_hu",
-      "name": "Victron Energy LiFePO4 12,8V/300Ah NG akkumulátor",
-      "description": "Új generációs LiFePO4 akkumulátor A Victron Energy LiFePO4 12.8V/300Ah NG egy új generációs lítiumvas-foszfát (LiFePO4 vagy LFP) akkumulátor 12.8V névleges feszültséggel. Az akkumulátorok sorosan, párhuzamosan vagy soros-párhuzamosan csatlakoztathatók, így 12 V, 24 V vagy 48 V rendszerfeszültségű akkumulátor-rendszer építhető ki. Az akkumulátorok maximális száma egy rendszerben 50 darab, a maximális tárolókapacitás pedig 12 V-os rendszerek esetén 192 kWh, 24 V-os és 48 V-os rendszerek esetén ped",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Akkumulátorok | LiFePO4 akkumulátorok",
-      "category": "battery",
-      "brand": "Victron Energy",
-      "priceCzk": 714760,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/victron-energy-lifepo4-12-8v-300ah-ng-akkumulator_z107353/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fvictron-energy-lifepo4-12-8v-300ah-ng-akkumulator_z107353%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/4/191104_102.jpg?1772719234_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": 300,
-        "capacityWh": 3840,
-        "powerW": null,
-        "currentA": 300,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [
-          "lifepo4"
-        ],
-        "batteryType": "lifepo4",
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
       "id": "padabo_hu:107358",
       "merchant": "padabo_hu",
       "name": "Victron Energy LiFePO Lithium SuperPack 25,6V/100Ah NG akkumulátor",
@@ -2485,38 +2088,6 @@
       }
     },
     {
-      "id": "padabo_hu:107385",
-      "merchant": "padabo_hu",
-      "name": "Victron Energy MultiPlus-II 48/6k5/100-50 GX inverter és töltő",
-      "description": "DC-AC hibrid inverter, töltő és GX egység A Victron Energy MultiPlus-II 48/6k5/100-50 GX egy nagy teljesítményű, többfunkciós DC-AC hibrid inverter tiszta szinuszos kimenettel, integrált adaptív akkumulátortöltővel és ultragyors áramforrás-átkapcsolóval (akkumulátor/külső AC tápegység), GX egység, amely a PowerControl és PowerAssist funkciókat bővítő külső áramérzékelővel is kiegészíthető. Ideális sziget- és ESS-rendszerekben való használatra. A MultiGrid egység jellemzőivel is rendelkezik, a vá",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Feszültségátalakítók",
-      "category": "inverter",
-      "brand": "Victron Energy",
-      "priceCzk": 522685,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/victron-energy-multiplus-ii-48-6k5-100-50-gx-inverter-es-tolto_z107385/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fvictron-energy-multiplus-ii-48-6k5-100-50-gx-inverter-es-tolto_z107385%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/7/191187_102.jpg?1773133388_1",
-      "specs": {
-        "voltageV": null,
-        "capacityAh": null,
-        "capacityWh": null,
-        "powerW": 28,
-        "currentA": 50,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [
-          "lifepo4",
-          "lead"
-        ],
-        "batteryType": "lifepo4",
-        "pureSine": true,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
       "id": "padabo_hu:107356_32721",
       "merchant": "padabo_hu",
       "name": "Victron Energy LiFePO Lithium SuperPack 12,8 V NG akkumulátor kapacitás 100 Ah",
@@ -2567,39 +2138,6 @@
         "capacityAh": null,
         "capacityWh": null,
         "powerW": 55,
-        "currentA": null,
-        "chargingVoltagesV": [
-          12
-        ],
-        "chargingInputVoltagesV": [
-          12
-        ],
-        "chargingBatteryTypes": [],
-        "batteryType": null,
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_hu:107393_32740",
-      "merchant": "padabo_hu",
-      "name": "Victron Energy 12 V Mono napelem névleges teljesítmény (wp) 95",
-      "description": "Monokristályos napelem A Victron Energy 12 V Mono monokristályos napelemes panel alkalmas egy kis napelemes rendszer kiépítésére. A kiváló minőségű és remek paraméterekkel rendelkező panel 36 cellából áll. A Victron Energy 12 V Mono napelem legfontosabb jellemzői: Az alacsony feszültség-hőmérséklet együttható javítja a magas hőmérsékleten való működést. Kivételes gyenge fényviszonyok és nagy fényérzékenység a teljes napspektrumban. A lezárt, vízálló, többfunkciós csatlakozódoboz magas szintű biz",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Napelemek és kiegészítők | Fotovoltaikus panelek",
-      "category": "solar_panel",
-      "brand": "Victron Energy",
-      "priceCzk": 38650,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/victron-energy-12-v-mono-napelem_z107393/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fvictron-energy-12-v-mono-napelem_z107393%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/6/191226_102.jpg?1773236195_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": null,
-        "capacityWh": null,
-        "powerW": 95,
         "currentA": null,
         "chargingVoltagesV": [
           12
@@ -2791,66 +2329,6 @@
       }
     },
     {
-      "id": "padabo_hu:25872_27345",
-      "merchant": "padabo_hu",
-      "name": "Carbest PS szinuszos feszültségátalakító opció PS3000U",
-      "description": "Carbest feszültségátalakító érzékeny készülékekhez A Carbest feszültségátalakító az érzékeny készülékekhez 12 V-ról 230 V-ra alakítja a feszültséget. A tiszta szinuszhullámnak köszönhetően alkalmas számítógépes berendezések és más, feszültségingadozásra érzékeny készülékek táplálására. Automatikusan érzékeli a terhelési szintet. Ha egy perc elteltével nem vesz fel áramot, az inverter energiatakarékos üzemmódba kapcsol. Az alumínium fedél lehetővé teszi a szinuszos inverter rugalmas telepítését. ",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Feszültségátalakítók",
-      "category": "inverter",
-      "brand": "Carbest",
-      "priceCzk": 374515,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/carbest-ps-szinuszos-feszultsegatalakito_z25872/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fcarbest-ps-szinuszos-feszultsegatalakito_z25872%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/6/183406_102.jpg?1746259641_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": 0.6,
-        "capacityWh": null,
-        "powerW": 300,
-        "currentA": null,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [],
-        "batteryType": null,
-        "pureSine": true,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_hu:108152",
-      "merchant": "padabo_hu",
-      "name": "Lithiová baterie ECTIVE x Clesana LC4CS, 4 Ah",
-      "description": "Baterie pro menší domy, obytné vozy a karavany Lithiová baterie ECTIVE x Clesana LC4CS s kapacitou 4 Ah (51,2 W) poskytuje jednoduché a bezpečné napájení se spolehlivou technologií LiFePO₄. Baterie poskytuje dostatek energie až pro 36 použití toalety – kompaktní, robustní a připravená k okamžitému použití. ECTIVE LC4CS je speciálně navržena pro utěsněnou toaletu Clesana C1. Její služby využijí především majitelé obytných vozů, karavanů, menších domů a lokalit bez kanalizace. Vyznačuje se snadným",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Akkumulátorok | LiFePO4 akkumulátorok",
-      "category": "battery",
-      "brand": "ECTIVE",
-      "priceCzk": 46695,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/lithiova-baterie-ective-x-clesana-lc4cs-4-ah_z108152/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Flithiova-baterie-ective-x-clesana-lc4cs-4-ah_z108152%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/0/193720_102.jpg?1779637453_1",
-      "specs": {
-        "voltageV": null,
-        "capacityAh": 4,
-        "capacityWh": null,
-        "powerW": 51.2,
-        "currentA": null,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [
-          "lifepo4"
-        ],
-        "batteryType": "lifepo4",
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
       "id": "padabo_hu:105599",
       "merchant": "padabo_hu",
       "name": "LiFePO4 Leuchtwert lítium akkumulátor",
@@ -2876,68 +2354,6 @@
           "lifepo4"
         ],
         "batteryType": "lifepo4",
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_hu:108760",
-      "merchant": "padabo_hu",
-      "name": "Mestic MAB-170 AGM vontatóakkumulátor",
-      "description": "Megbízható, karbantartásmentes és strapabíró akkumulátor, hosszú élettartammal A nagy teljesítményű Mestic MAB-170 vontatási akkumulátor, amely a fejlett AGM ( Absorbent Glass Mat) technológiát alkalmazza , ideális energiaellátást biztosít lakóautókhoz, lakókocsikhoz, hajókhoz és napenergia-rendszerekhez egyaránt. Az elektrolitot teljes mértékben felszívó üvegszálas szerkezetének köszönhetően az akkumulátor teljesen karbantartásmentes, hermetikusan zárt, és rendkívül ellenálló a folyadék szivárg",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Akkumulátorok | AGM akkumulátorok",
-      "category": "battery",
-      "brand": "Mestic",
-      "priceCzk": 180165,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/mestic-mab-170-agm-vontatoakkumulator_z108760/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fmestic-mab-170-agm-vontatoakkumulator_z108760%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/3/196033_102.jpg?1783579826_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": 170,
-        "capacityWh": null,
-        "powerW": null,
-        "currentA": null,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [
-          "lead"
-        ],
-        "batteryType": "lead",
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_hu:108761",
-      "merchant": "padabo_hu",
-      "name": "Mestic MAB-85 AGM vontatóakkumulátor",
-      "description": "Kompakt és megbízható akkumulátor szűk helyekre A megbízható Mestic MAB-85 vontatási akkumulátor, amely a modern AGM ( Absorbent Glass Mat) technológiát alkalmazza , kiváló választás kisebb lakókocsik, lakóautók és hajók fedélzeti rendszereinek áramellátásához, illetve napelemek energiatárolójaként. Az akkumulátor elektrolitja teljes mértékben felszívódik az üvegszálas nem szőtt szövetbe, ami alapvető előnyökkel jár: az akkumulátor 100%-ban karbantartásmentes, hermetikusan zárt, és nem áll fenn ",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Akkumulátorok | AGM akkumulátorok",
-      "category": "battery",
-      "brand": "Mestic",
-      "priceCzk": 96200,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/mestic-mab-85-agm-vontatoakkumulator_z108761/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fmestic-mab-85-agm-vontatoakkumulator_z108761%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/4/196034_102.jpg?1783580615_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": 85,
-        "capacityWh": null,
-        "powerW": null,
-        "currentA": null,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [
-          "lead"
-        ],
-        "batteryType": "lead",
         "pureSine": null,
         "solarInputW": null,
         "dcOutputA": null
@@ -3060,37 +2476,6 @@
       }
     },
     {
-      "id": "padabo_hu:108875",
-      "merchant": "padabo_hu",
-      "name": "Victron Energy Caravan (PWM) 190 Wp napelem-rendszer",
-      "description": "Napenergia-rendszer 12 V-os akkumulátorok feltöltéséhez lakókocsiban A 190 Wp-os Victron Energy Caravan (PWM) napenergia-rendszer megfizethető és megbízható megoldás a lakókocsi, lakóautó vagy kisteherautó 12 V-os fedélzeti akkumulátorának feltöltésére. A készlet két 95 Wp teljesítményű Victron Energy monokristályos napelemet, egy kiváló minőségű BlueSolar LCD&USB 20A PWM szabályzót, valamint a könnyű telepítéshez szükséges, MC4 csatlakozókkal ellátott teljes kábelezést tartalmaz. A PWM-szabályo",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Napelemes szettek",
-      "category": "solar_panel",
-      "brand": "Victron Energy",
-      "priceCzk": 76430,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/victron-energy-caravan-pwm-190-wp-napelem-rendszer_z108875/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fvictron-energy-caravan-pwm-190-wp-napelem-rendszer_z108875%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/2/196212_102.jpg?1784281803_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": null,
-        "capacityWh": null,
-        "powerW": 190,
-        "currentA": 20,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [
-          "lead"
-        ],
-        "batteryType": "lead",
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
       "id": "padabo_hu:109017",
       "merchant": "padabo_hu",
       "name": "Tiszta szinuszos inverter Victron Energy 12 V/1600 VA VE.Direct",
@@ -3149,39 +2534,6 @@
           "lifepo4"
         ],
         "batteryType": "lifepo4",
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_hu:109069",
-      "merchant": "padabo_hu",
-      "name": "Victron Energy BlueSolar 190 Wp Mono 12 V napelem",
-      "description": "Nagy hatékonyságú monokristályos napelem 12 V-os rendszerekhez monokristályos napelemA Victron Energy BlueSolar 190 Wp-osnapelemet a lakókocsikban , lakóautókban, hajókban, valamint szigeti fotovoltaikus rendszerek ben található 12 V-os akkumulátoros rendszerek megbízható feltöltésére tervezték. 190 Wp teljesítményének köszönhetően elegendő energiát biztosít a szokásos fedélzeti fogyasztók áramellátásához és az akkumulátorok hatékony feltöltéséhez. A panel nagy hatékonyságú monokristályos cellák",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Napelemek és kiegészítők | Fotovoltaikus panelek",
-      "category": "solar_panel",
-      "brand": "Victron Energy",
-      "priceCzk": 46165,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/victron-energy-bluesolar-190-wp-mono-12-v-napelem_z109069/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fvictron-energy-bluesolar-190-wp-mono-12-v-napelem_z109069%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/1/196671_102.jpg?1785940567_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": null,
-        "capacityWh": null,
-        "powerW": 190,
-        "currentA": null,
-        "chargingVoltagesV": [
-          12
-        ],
-        "chargingInputVoltagesV": [
-          12
-        ],
-        "chargingBatteryTypes": [],
-        "batteryType": null,
         "pureSine": null,
         "solarInputW": null,
         "dcOutputA": null
@@ -3382,68 +2734,6 @@
       }
     },
     {
-      "id": "padabo_hu:22313_22215",
-      "merchant": "padabo_hu",
-      "name": "VARTA Professional AGM munkaakkumulátor kapacitás 80 Ah",
-      "description": "VARTA kettős funkciójú akkumulátor szabadidős használatra A VARTA gyártmányú Varta Professional AGM kettős rendeltetésű akkumulátor alkalmas szabadidős célokra olyan járművekben vagy hajókban, ahol közepes teljesítményigény merül fel. Használható a motor indításához, illetve egyéb berendezések és fedélzeti elektronika áramellátásához. Ideális szezonális üzemeltetéshez is, így amikor a hajót vagy a lakókocsit felébreszti a téli álomból, az akkumulátor feltöltés nélkül azonnal működésbe lép. A VAR",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Akkumulátorok | AGM akkumulátorok",
-      "category": "battery",
-      "brand": "VARTA",
-      "priceCzk": 143080,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/varta-professional-agm-munkaakkumulator_z22313/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fvarta-professional-agm-munkaakkumulator_z22313%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/5/156005_102.jpg?1704380136_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": 80,
-        "capacityWh": null,
-        "powerW": null,
-        "currentA": 800,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [
-          "lead"
-        ],
-        "batteryType": "lead",
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_hu:22313_22216",
-      "merchant": "padabo_hu",
-      "name": "VARTA Professional AGM munkaakkumulátor kapacitás 95 Ah",
-      "description": "VARTA kettős funkciójú akkumulátor szabadidős használatra A VARTA gyártmányú Varta Professional AGM kettős rendeltetésű akkumulátor alkalmas szabadidős célokra olyan járművekben vagy hajókban, ahol közepes teljesítményigény merül fel. Használható a motor indításához, illetve egyéb berendezések és fedélzeti elektronika áramellátásához. Ideális szezonális üzemeltetéshez is, így amikor a hajót vagy a lakókocsit felébreszti a téli álomból, az akkumulátor feltöltés nélkül azonnal működésbe lép. A VAR",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Akkumulátorok | AGM akkumulátorok",
-      "category": "battery",
-      "brand": "VARTA",
-      "priceCzk": 164075,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/varta-professional-agm-munkaakkumulator_z22313/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fvarta-professional-agm-munkaakkumulator_z22313%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/6/156006_102.jpg?1704380136_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": 95,
-        "capacityWh": null,
-        "powerW": null,
-        "currentA": 800,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [
-          "lead"
-        ],
-        "batteryType": "lead",
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
       "id": "padabo_hu:22577_23136",
       "merchant": "padabo_hu",
       "name": "LiFePO4 Büttner MT Li lítium-akkumulátor kapacitás 85 Ah",
@@ -3525,277 +2815,6 @@
         "capacityWh": null,
         "powerW": null,
         "currentA": null,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [
-          "lead"
-        ],
-        "batteryType": "lead",
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_hu:24826_27955",
-      "merchant": "padabo_hu",
-      "name": "Victron Energy BlueSolar LCD&USB PWM napelem szabályozó jelenlegi 20 A",
-      "description": "Kompakt szabályozó kis szigetrendszerekhez, LCD-kijelzővel és USB-kimenetekkel A Victron Energy BlueSolar LCD&USB PWM szabályozó segít a napenergia begyűjtésében, és főként annak elosztásában a csatlakoztatott, feltöltendő eszközök felé. A szabályozó LCD-kijelzővel rendelkezik az állapot figyelemmel kíséréséhez és a paraméterek beállításához, ami megkönnyíti a kezelését. A készüléken 2 db 5 A-es USB-kimenet is található, amelyek például mobiltelefonok töltésére alkalmasak. A szabályozó így kiseb",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Töltésvezérlők",
-      "category": "solar_panel",
-      "brand": "Victron Energy",
-      "priceCzk": 17130,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/victron-energy-bluesolar-lcd-usb-pwm-napelem-szabalyozo_z24826/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fvictron-energy-bluesolar-lcd-usb-pwm-napelem-szabalyozo_z24826%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/8/160048_102.jpg?1704380278_1",
-      "specs": {
-        "voltageV": 24,
-        "capacityAh": null,
-        "capacityWh": null,
-        "powerW": 240,
-        "currentA": 20,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [
-          "lifepo4",
-          "lead"
-        ],
-        "batteryType": "lifepo4",
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_hu:24826_27956",
-      "merchant": "padabo_hu",
-      "name": "Victron Energy BlueSolar LCD&USB PWM napelem szabályozó jelenlegi 30 A",
-      "description": "Kompakt szabályozó kis szigetrendszerekhez, LCD-kijelzővel és USB-kimenetekkel A Victron Energy BlueSolar LCD&USB PWM szabályozó segít a napenergia begyűjtésében, és főként annak elosztásában a csatlakoztatott, feltöltendő eszközök felé. A szabályozó LCD-kijelzővel rendelkezik az állapot figyelemmel kíséréséhez és a paraméterek beállításához, ami megkönnyíti a kezelését. A készüléken 2 db 5 A-es USB-kimenet is található, amelyek például mobiltelefonok töltésére alkalmasak. A szabályozó így kiseb",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Töltésvezérlők",
-      "category": "solar_panel",
-      "brand": "Victron Energy",
-      "priceCzk": 22200,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/victron-energy-bluesolar-lcd-usb-pwm-napelem-szabalyozo_z24826/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fvictron-energy-bluesolar-lcd-usb-pwm-napelem-szabalyozo_z24826%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/9/160049_102.jpg?1704380278_1",
-      "specs": {
-        "voltageV": 24,
-        "capacityAh": null,
-        "capacityWh": null,
-        "powerW": 240,
-        "currentA": 30,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [
-          "lifepo4",
-          "lead"
-        ],
-        "batteryType": "lifepo4",
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_hu:24827_26595",
-      "merchant": "padabo_hu",
-      "name": "Victron Energy SmartSolar MPPT 75–100 V napelem szabályozó opció 75/10",
-      "description": "Victron Energy MPPT napelem szabályozó A Victron Energy SmartSolar MPPT 75–100 W szabályozó a világ legjobbjai közé tartozik. A szabályozó kiváló kiegészítője a napenergia-rendszernek, mivel maximalizálja a napenergia-termelést (felhős égbolt esetén 30%-kal többet, mint a PWM típusú szabályozók, és 10%-kal többet, mint más MPPT szabályozók), és intelligensen osztja el azt a töltendő eszközök között, hogy a lehető leghatékonyabb és leggyorsabb töltés valósuljon meg. A teljesítmény szabályozása és",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Töltésvezérlők",
-      "category": "solar_panel",
-      "brand": "Victron Energy",
-      "priceCzk": 30425,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/victron-energy-smartsolar-mppt-75-100-v-napelem-szabalyozo_z24827/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fvictron-energy-smartsolar-mppt-75-100-v-napelem-szabalyozo_z24827%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/8/158728_102.jpg?1704380233_1",
-      "specs": {
-        "voltageV": 48,
-        "capacityAh": null,
-        "capacityWh": null,
-        "powerW": 100,
-        "currentA": 10,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [],
-        "batteryType": null,
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_hu:24827_26596",
-      "merchant": "padabo_hu",
-      "name": "Victron Energy SmartSolar MPPT 75–100 V napelem szabályozó opció 75/15",
-      "description": "Victron Energy MPPT napelem szabályozó A Victron Energy SmartSolar MPPT 75–100 W szabályozó a világ legjobbjai közé tartozik. A szabályozó kiváló kiegészítője a napenergia-rendszernek, mivel maximalizálja a napenergia-termelést (felhős égbolt esetén 30%-kal többet, mint a PWM típusú szabályozók, és 10%-kal többet, mint más MPPT szabályozók), és intelligensen osztja el azt a töltendő eszközök között, hogy a lehető leghatékonyabb és leggyorsabb töltés valósuljon meg. A teljesítmény szabályozása és",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Töltésvezérlők",
-      "category": "solar_panel",
-      "brand": "Victron Energy",
-      "priceCzk": 33225,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/victron-energy-smartsolar-mppt-75-100-v-napelem-szabalyozo_z24827/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fvictron-energy-smartsolar-mppt-75-100-v-napelem-szabalyozo_z24827%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/9/158729_102.jpg?1704380233_1",
-      "specs": {
-        "voltageV": 48,
-        "capacityAh": null,
-        "capacityWh": null,
-        "powerW": 100,
-        "currentA": 15,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [],
-        "batteryType": null,
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_hu:24827_26597",
-      "merchant": "padabo_hu",
-      "name": "Victron Energy SmartSolar MPPT 75–100 V napelem szabályozó opció 100/15",
-      "description": "Victron Energy MPPT napelem szabályozó A Victron Energy SmartSolar MPPT 75–100 W szabályozó a világ legjobbjai közé tartozik. A szabályozó kiváló kiegészítője a napenergia-rendszernek, mivel maximalizálja a napenergia-termelést (felhős égbolt esetén 30%-kal többet, mint a PWM típusú szabályozók, és 10%-kal többet, mint más MPPT szabályozók), és intelligensen osztja el azt a töltendő eszközök között, hogy a lehető leghatékonyabb és leggyorsabb töltés valósuljon meg. A teljesítmény szabályozása és",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Töltésvezérlők",
-      "category": "solar_panel",
-      "brand": "Victron Energy",
-      "priceCzk": 37770,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/victron-energy-smartsolar-mppt-75-100-v-napelem-szabalyozo_z24827/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fvictron-energy-smartsolar-mppt-75-100-v-napelem-szabalyozo_z24827%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/0/158730_102.jpg?1704380234_1",
-      "specs": {
-        "voltageV": 48,
-        "capacityAh": null,
-        "capacityWh": null,
-        "powerW": 100,
-        "currentA": 15,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [],
-        "batteryType": null,
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_hu:24827_26598",
-      "merchant": "padabo_hu",
-      "name": "Victron Energy SmartSolar MPPT 75–100 V napelem szabályozó opció 100/20",
-      "description": "Victron Energy MPPT napelem szabályozó A Victron Energy SmartSolar MPPT 75–100 W szabályozó a világ legjobbjai közé tartozik. A szabályozó kiváló kiegészítője a napenergia-rendszernek, mivel maximalizálja a napenergia-termelést (felhős égbolt esetén 30%-kal többet, mint a PWM típusú szabályozók, és 10%-kal többet, mint más MPPT szabályozók), és intelligensen osztja el azt a töltendő eszközök között, hogy a lehető leghatékonyabb és leggyorsabb töltés valósuljon meg. A teljesítmény szabályozása és",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Töltésvezérlők",
-      "category": "solar_panel",
-      "brand": "Victron Energy",
-      "priceCzk": 44420,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/victron-energy-smartsolar-mppt-75-100-v-napelem-szabalyozo_z24827/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fvictron-energy-smartsolar-mppt-75-100-v-napelem-szabalyozo_z24827%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/1/158731_102.jpg?1704380234_1",
-      "specs": {
-        "voltageV": 48,
-        "capacityAh": null,
-        "capacityWh": null,
-        "powerW": 100,
-        "currentA": 20,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [],
-        "batteryType": null,
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_hu:24828",
-      "merchant": "padabo_hu",
-      "name": "Victron SmartSolar 100/30 MPPT napelem szabályozó",
-      "description": "Megbízható MPPT-megoldás Bluetooth-kapcsolattal és akár 98 %-os hatékonysággal A Victron Energy SmartSolar MPPT 100/30 napelem töltésszabályozó a napenergia-hasznosító eszközök világszintű élvonalába került. Legfőbb előnye, hogy felhős égbolt esetén, amikor a besugárzás intenzitása gyakran változik, a Victron szabályozók napenergia-hozama 30%-kal magasabb a hagyományos PWM-szabályozókhoz képest, illetve 10%-kal magasabb más MPPT-szabályozókhoz viszonyítva. A szabályozó emellett intelligens funkc",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Töltésvezérlők",
-      "category": "solar_panel",
-      "brand": "Victron Energy",
-      "priceCzk": 63310,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/victron-smartsolar-100-30-mppt-napelem-szabalyozo_z24828/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fvictron-smartsolar-100-30-mppt-napelem-szabalyozo_z24828%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/3/145093_102.jpg?1704378888_1",
-      "specs": {
-        "voltageV": 24,
-        "capacityAh": null,
-        "capacityWh": null,
-        "powerW": 440,
-        "currentA": 30,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [],
-        "batteryType": null,
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_hu:24831_26605",
-      "merchant": "padabo_hu",
-      "name": "Victron Energy AGM Super Cycle napelem akkumulátor kapacitás 125 Ah",
-      "description": "Karbantartásmentes AGM akkumulátor a Victron Energy-től A Victron Energy AGM Super Cycle napelemes akkumulátorok karbantartásmentesek, és rendkívül alacsony belső ellenállással rendelkeznek, ami alkalmassá teszi őket nagy kisülési áramot igénylő berendezések, például inverterek, orrkormányok, csörlők és egyebek meghajtására. Az akkumulátor a legmodernebb technológiák alkalmazásával készül, ennek köszönhetően kisebb és könnyebb, mint a hagyományos AGM akkumulátorok. Az AGM akkumulátor elengedhete",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Akkumulátorok | AGM akkumulátorok",
-      "category": "battery",
-      "brand": "Victron Energy",
-      "priceCzk": 174395,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/victron-energy-agm-super-cycle-napelem-akkumulator_z24831/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fvictron-energy-agm-super-cycle-napelem-akkumulator_z24831%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/8/158738_102.jpg?1704380234_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": 125,
-        "capacityWh": null,
-        "powerW": null,
-        "currentA": 13,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [
-          "lead"
-        ],
-        "batteryType": "lead",
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_hu:24831_26606",
-      "merchant": "padabo_hu",
-      "name": "Victron Energy AGM Super Cycle napelem akkumulátor kapacitás 170 Ah",
-      "description": "Karbantartásmentes AGM akkumulátor a Victron Energy-től A Victron Energy AGM Super Cycle napelemes akkumulátorok karbantartásmentesek, és rendkívül alacsony belső ellenállással rendelkeznek, ami alkalmassá teszi őket nagy kisülési áramot igénylő berendezések, például inverterek, orrkormányok, csörlők és egyebek meghajtására. Az akkumulátor a legmodernebb technológiák alkalmazásával készül, ennek köszönhetően kisebb és könnyebb, mint a hagyományos AGM akkumulátorok. Az AGM akkumulátor elengedhete",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Akkumulátorok | AGM akkumulátorok",
-      "category": "battery",
-      "brand": "Victron Energy",
-      "priceCzk": 213580,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/victron-energy-agm-super-cycle-napelem-akkumulator_z24831/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fvictron-energy-agm-super-cycle-napelem-akkumulator_z24831%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/9/158739_102.jpg?1704380234_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": 170,
-        "capacityWh": null,
-        "powerW": null,
-        "currentA": 13,
         "chargingVoltagesV": [],
         "chargingInputVoltagesV": [],
         "chargingBatteryTypes": [
@@ -3901,67 +2920,6 @@
       }
     },
     {
-      "id": "padabo_hu:25105",
-      "merchant": "padabo_hu",
-      "name": "Büttner Elektronik MT 324 PP napelem szabályozó",
-      "description": "A lakóautó akkumulátorainak hatékony és biztonságos töltése A Büttner Elektronik MT 324 PP napelemes szabályozót kifejezetten a lakóautók igényes körülményeihez tervezték, és az összes típusú fedélzeti akkumulátor – a folyadékos, zselés, AGM és a modern LiFePO4 akkumulátorok – optimális töltését biztosítja. Az intelligens töltésvezérlő technológiát túltöltés elleni védelem, beépített hálózati szűrő és a gyújtásakkumulátor töltésére szolgáló kiegészítő kimenet egészíti ki. A csomagban található h",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Töltésvezérlők",
-      "category": "solar_panel",
-      "brand": "Büttner Elektronik",
-      "priceCzk": 66460,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/buttner-elektronik-mt-324-pp-napelem-szabalyozo_z25105/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fbuttner-elektronik-mt-324-pp-napelem-szabalyozo_z25105%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/4/145904_102.jpg?1704378909_1",
-      "specs": {
-        "voltageV": 24,
-        "capacityAh": null,
-        "capacityWh": null,
-        "powerW": 300,
-        "currentA": null,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [
-          "lifepo4",
-          "lead"
-        ],
-        "batteryType": "lifepo4",
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_hu:25297_26952",
-      "merchant": "padabo_hu",
-      "name": "Victron Energy SmartSolar VE.Can MPPT napelem szabályozó modell MPPT 150/85-Tr",
-      "description": "MPPT-szabályozó VE.Can interfésszel és több töltő intelligens kezelésével A Victron Energy SmartSolar VE.Can MPPT napelem szabályozó a legújabb és leggyorsabb technológiát alkalmazza a napelemekből származó energia optimális tárolására a csatlakoztatott akkumulátorokban és egyéb eszközökben. A szabályozó még a jelentősen lemerült eszközök feltöltését is lehetővé teszi, mivel akár 0 V-os akkumulátor-feszültség mellett is képes működni, feltéve, hogy az akkumulátorcellák nem süllyedtek tartósan sz",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Töltésvezérlők",
-      "category": "solar_panel",
-      "brand": "Victron Energy",
-      "priceCzk": 329205,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/victron-energy-smartsolar-ve-can-mppt-napelem-szabalyozo_z25297/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fvictron-energy-smartsolar-ve-can-mppt-napelem-szabalyozo_z25297%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/6/159226_102.jpg?1704380250_1",
-      "specs": {
-        "voltageV": 48,
-        "capacityAh": null,
-        "capacityWh": null,
-        "powerW": 1200,
-        "currentA": 85,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [],
-        "batteryType": null,
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
       "id": "padabo_hu:25768_28263",
       "merchant": "padabo_hu",
       "name": "Carbest CB Silver 12 V napelem névleges teljesítmény (wp) 135 modell CB sorozat ezüst",
@@ -4028,68 +2986,6 @@
       }
     },
     {
-      "id": "padabo_hu:25851_27314",
-      "merchant": "padabo_hu",
-      "name": "Carbest AGM Power Line munkaakkumulátor kapacitás 80 Ah",
-      "description": "Carbest AGM Power Line akkumulátorok – Megbízható energiaforrás lakóautókhoz A Carbest AGM Power Line munkaakkumulátor kifejezetten szabadidőjárművek szervizakkumulátoraként lett kifejlesztve. Nagyon jó ciklusstabilitása és alacsony önkisülése miatt ideális lakóautókban és hajókban való használatra. Kompakt méreteinek köszönhetően elfér a szokásos akkumulátortároló rekeszekben. Az akkumulátor teljesen karbantartásmentes és -40 °C-ig fagyálló. Különböző pozíciókban, pl. oldalra vagy függőlegesen ",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Akkumulátorok | AGM akkumulátorok",
-      "category": "battery",
-      "brand": "Carbest",
-      "priceCzk": 97245,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/carbest-agm-power-line-munkaakkumulator_z25851/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fcarbest-agm-power-line-munkaakkumulator_z25851%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/6/160166_102.jpg?1704380282_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": 80,
-        "capacityWh": null,
-        "powerW": null,
-        "currentA": 600,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [
-          "lead"
-        ],
-        "batteryType": "lead",
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_hu:25851_27315",
-      "merchant": "padabo_hu",
-      "name": "Carbest AGM Power Line munkaakkumulátor kapacitás 100 Ah",
-      "description": "Carbest AGM Power Line akkumulátorok – Megbízható energiaforrás lakóautókhoz A Carbest AGM Power Line munkaakkumulátor kifejezetten szabadidőjárművek szervizakkumulátoraként lett kifejlesztve. Nagyon jó ciklusstabilitása és alacsony önkisülése miatt ideális lakóautókban és hajókban való használatra. Kompakt méreteinek köszönhetően elfér a szokásos akkumulátortároló rekeszekben. Az akkumulátor teljesen karbantartásmentes és -40 °C-ig fagyálló. Különböző pozíciókban, pl. oldalra vagy függőlegesen ",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Akkumulátorok | AGM akkumulátorok",
-      "category": "battery",
-      "brand": "Carbest",
-      "priceCzk": 109845,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/carbest-agm-power-line-munkaakkumulator_z25851/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fcarbest-agm-power-line-munkaakkumulator_z25851%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/7/160167_102.jpg?1704380282_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": 100,
-        "capacityWh": null,
-        "powerW": null,
-        "currentA": 600,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [
-          "lead"
-        ],
-        "batteryType": "lead",
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
       "id": "padabo_hu:25851_28121",
       "merchant": "padabo_hu",
       "name": "Carbest AGM Power Line munkaakkumulátor kapacitás 60 Ah",
@@ -4137,37 +3033,6 @@
       "specs": {
         "voltageV": 12,
         "capacityAh": 90,
-        "capacityWh": null,
-        "powerW": null,
-        "currentA": 600,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [
-          "lead"
-        ],
-        "batteryType": "lead",
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_hu:25851_28123",
-      "merchant": "padabo_hu",
-      "name": "Carbest AGM Power Line munkaakkumulátor kapacitás 120 Ah",
-      "description": "Carbest AGM Power Line akkumulátorok – Megbízható energiaforrás lakóautókhoz A Carbest AGM Power Line munkaakkumulátor kifejezetten szabadidőjárművek szervizakkumulátoraként lett kifejlesztve. Nagyon jó ciklusstabilitása és alacsony önkisülése miatt ideális lakóautókban és hajókban való használatra. Kompakt méreteinek köszönhetően elfér a szokásos akkumulátortároló rekeszekben. Az akkumulátor teljesen karbantartásmentes és -40 °C-ig fagyálló. Különböző pozíciókban, pl. oldalra vagy függőlegesen ",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Akkumulátorok | AGM akkumulátorok",
-      "category": "battery",
-      "brand": "Carbest",
-      "priceCzk": 139760,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/carbest-agm-power-line-munkaakkumulator_z25851/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fcarbest-agm-power-line-munkaakkumulator_z25851%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/0/160170_102.jpg?1704380282_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": 120,
         "capacityWh": null,
         "powerW": null,
         "currentA": 600,
@@ -4292,35 +3157,6 @@
         "capacityAh": null,
         "capacityWh": null,
         "powerW": 200,
-        "currentA": 50,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [],
-        "batteryType": null,
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_hu:26747",
-      "merchant": "padabo_hu",
-      "name": "Carbest HC130 összecsukható napelem – 130 W",
-      "description": "Carbest HC130 összecsukható napelem A Carbest HC 130 W összecsukható napelem nagy teljesítményű monokristályos napelemcellákkal van felszerelve. A napelemcellákat nagy fényáteresztő képességű, strapabíró ETFE-bevonat borítja. A panel széleit alumínium lécek védik. A panel hátoldalán 2 felhajtható támasztóláb található a felállításhoz és a kábelek csatlakoztatásához. A panel fogantyúi mágneses zárral rendelkeznek, amely összecsukott állapotban rögzíti a panelt. A csomag egy hosszabbító kábelt, eg",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Napelemek és kiegészítők | Hordozható napelemes rendszerek",
-      "category": "solar_panel",
-      "brand": "Carbest",
-      "priceCzk": 196435,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/carbest-hc130-osszecsukhato-napelem-130-w_z26747/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fcarbest-hc130-osszecsukhato-napelem-130-w_z26747%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/1/152511_102.jpg?1704379090_1",
-      "specs": {
-        "voltageV": 24,
-        "capacityAh": null,
-        "capacityWh": null,
-        "powerW": 130,
         "currentA": 50,
         "chargingVoltagesV": [],
         "chargingInputVoltagesV": [],
@@ -4533,64 +3369,6 @@
       }
     },
     {
-      "id": "padabo_hu:26939_32735",
-      "merchant": "padabo_hu",
-      "name": "Victron Energy napelem névleges teljesítmény (wp) 130",
-      "description": "Victron Energy fotovoltaikus panel lakókocsikhoz és lakóautókhoz A Victron Energy napelem ideális kisebb napenergia rendszerekhez, és különösen alkalmas lakókocsikra vagy lakóautókra való felszerelésre. A polikristályos panel 36 napelemcellából áll, és 12 V-os feszültségű rendszerekben működik. A Victron panel kivételes teljesítményt nyújt alacsony fényerősség mellett, és a teljes napspektrumban nagy fényérzékenységgel rendelkezik. A feszültség hőmérsékletfüggésének alacsony együtthatója növeli ",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Napelemek és kiegészítők | Fotovoltaikus panelek",
-      "category": "solar_panel",
-      "brand": "Victron Energy",
-      "priceCzk": 35500,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/victron-energy-napelem_z26939/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fvictron-energy-napelem_z26939%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/2/152942_102.jpg?1704379104_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": null,
-        "capacityWh": null,
-        "powerW": 130,
-        "currentA": null,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [],
-        "batteryType": null,
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_hu:26939_32736",
-      "merchant": "padabo_hu",
-      "name": "Victron Energy napelem névleges teljesítmény (wp) 45",
-      "description": "Victron Energy fotovoltaikus panel lakókocsikhoz és lakóautókhoz A Victron Energy napelem ideális kisebb napenergia rendszerekhez, és különösen alkalmas lakókocsikra vagy lakóautókra való felszerelésre. A polikristályos panel 36 napelemcellából áll, és 12 V-os feszültségű rendszerekben működik. A Victron panel kivételes teljesítményt nyújt alacsony fényerősség mellett, és a teljes napspektrumban nagy fényérzékenységgel rendelkezik. A feszültség hőmérsékletfüggésének alacsony együtthatója növeli ",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Napelemek és kiegészítők | Fotovoltaikus panelek",
-      "category": "solar_panel",
-      "brand": "Victron Energy",
-      "priceCzk": 20280,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/victron-energy-napelem_z26939/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fvictron-energy-napelem_z26939%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/2/152942_102.jpg?1704379104_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": null,
-        "capacityWh": null,
-        "powerW": 45,
-        "currentA": null,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [],
-        "batteryType": null,
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
       "id": "padabo_hu:26939_32737",
       "merchant": "padabo_hu",
       "name": "Victron Energy napelem névleges teljesítmény (wp) 30",
@@ -4682,37 +3460,6 @@
       }
     },
     {
-      "id": "padabo_hu:26961_28354",
-      "merchant": "padabo_hu",
-      "name": "Victron Energy AGM Super Cycle napelemes akkumulátor kapacitás 60 Ah",
-      "description": "AGM napelemes akkumulátor, Victron Energy Super Cycle A Victron Energy AGM Super Cycle napelemes akkumulátor kisebb akkumulátoros rendszerekhez alkalmas. Jól bírja a gyakori mélykisüléseket. Az elektrolitban található új adalékanyagok csökkentik az akkumulátor szulfátosodását. A pozitív lemezek pasztája kevésbé érzékeny a lágyulásra. Az akkumulátor legalább 300 ciklust bír ki 100%-os lemerülés mellett. Az akkumulátor új kémiai összetétele kisebb méretet és alacsonyabb súlyt biztosít a hagyományo",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Akkumulátorok | AGM akkumulátorok",
-      "category": "battery",
-      "brand": "Victron Energy",
-      "priceCzk": 76080,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/victron-energy-agm-super-cycle-napelemes-akkumulator_z26961/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fvictron-energy-agm-super-cycle-napelemes-akkumulator_z26961%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/1/160241_102.jpg?1704380285_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": 60,
-        "capacityWh": null,
-        "powerW": null,
-        "currentA": null,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [
-          "lead"
-        ],
-        "batteryType": "lead",
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
       "id": "padabo_hu:26961_28355",
       "merchant": "padabo_hu",
       "name": "Victron Energy AGM Super Cycle napelemes akkumulátor kapacitás 100 Ah",
@@ -4738,35 +3485,6 @@
           "lead"
         ],
         "batteryType": "lead",
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_hu:103503",
-      "merchant": "padabo_hu",
-      "name": "EcoFlow állítható napelem-tartó",
-      "description": "Eco Flow napelem-tartó Ezzel az állítható állvánnyal könnyedén növelheti napelemének teljesítményét. Ez a strapabíró acél állvány kifejezetten az EcoFlow 400 W-os napelemhez lett tervezve, és bármilyen sík felületre könnyen felszerelhető. A 0° és 90° közötti állítható dőlésszögnek köszönhetően az aktuális fényviszonyokhoz igazíthatja a napenergia-termelést. A napelem-tartó műszaki adatai: anyag: acél teherbírás: 10 kg állítható dőlésszög: 0°-90° méretek (Ma x Sz x Mé): 17,5 x 268,5 x 15,4 cm súl",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Napelemek és kiegészítők | Hordozható napelemes rendszerek",
-      "category": "solar_panel",
-      "brand": "EcoFlow",
-      "priceCzk": 139770,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/ecoflow-allithato-napelem-tarto_z103503/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fecoflow-allithato-napelem-tarto_z103503%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/5/174345_102.jpg?1732379373_1",
-      "specs": {
-        "voltageV": null,
-        "capacityAh": null,
-        "capacityWh": null,
-        "powerW": 400,
-        "currentA": null,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [],
-        "batteryType": null,
         "pureSine": null,
         "solarInputW": null,
         "dcOutputA": null
@@ -4949,37 +3667,6 @@
           "lead"
         ],
         "batteryType": "lead",
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_hu:103559",
-      "merchant": "padabo_hu",
-      "name": "Mestic Power Station MPS-1800 töltőállomás",
-      "description": "Nagy teljesítményű, hosszú élettartamú energiaforrás A Mestic Power Station MPS-1800 töltőállomás szinte az összes háztartási készülékét képes árammal ellátni, még akkor is, ha a villamoshálózat nincs hatótávolságán belül. 1800 W-os teljesítményének köszönhetően az energiaigényesebb készülékekkel is megbirkózik. Ha napelemhez csatlakoztatja, saját zöld energiát nyer, amelyet bárhol felhasználhat. A Mestic 1800 W-os töltőállomás megbízható teljesítménye több órára elegendő energiát biztosít minde",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Akkumulátorok | Töltőállomások",
-      "category": "power_station",
-      "brand": "Mestic",
-      "priceCzk": 474050,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/mestic-power-station-mps-1800-toltoallomas_z103559/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fmestic-power-station-mps-1800-toltoallomas_z103559%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/3/175253_102.jpg?1732972504_1",
-      "specs": {
-        "voltageV": null,
-        "capacityAh": null,
-        "capacityWh": 1226,
-        "powerW": 1800,
-        "currentA": 1800,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [
-          "lifepo4"
-        ],
-        "batteryType": "lifepo4",
         "pureSine": null,
         "solarInputW": null,
         "dcOutputA": null
@@ -6014,7 +4701,7 @@
       "id": "powerqueen_eu:15452515238108",
       "merchant": "powerqueen_eu",
       "name": "Power Queen 12V 100Ah Dual Purpose Group 24 LiFePO4 Outboard Motor Battery",
-      "description": "All-round power for your fishing boat: Replaces your heavy lead-acid starter battery 1:1 (Group 24) – for full ignition power at the outboard motor at all times and effortless echo sounder operation all day and beyond. Powerful engine start (1000A MCA / 900A CCA): Reliable ignition on cold mornings: Extremely high impulse currents of 1000A MCA (0°C) and 900A CCA (-10°C) start gasoline outboard motors from Yamaha, Mercury, Suzuki, and Honda with absolute ease. With its standardized Group 24 fit , this battery replaces your heavy lead-acid starter battery directly in the existing battery compartment. True dual-purpose use: Starter power &amp; power supply in one: No second battery needed: This versatile battery provides the necessary peak power to start the main engine and also reliably supplies your on-board electronics such as echo sounders, navigation devices or lighting with constant deep-cycle energy. Intelligent protection &amp; app emergency start: Never get stranded on the water again! Safety for your boat trip: If the battery level drops below approximately 25% SOC, the battery automatically stops discharging to consumers to reserve enough energy to start the engine. Should it nevertheless run out completely, you can easily activate the discharge process via the \"Emergency Start\" button in the Bluetooth app to return safely to shore. Automatic self-heating: Problem-free charging at sub-zero temperatures: Perfect for spring &amp; late autumn fishing: The integrated heating function activates automatically in sub-zero temperatures as soon as a charging source is connected. This effectively protects the cells from cold damage when charging via the outboard motor's alternator or shore power. Smart Bluetooth 5.0 BMS: Full control directly on your smartphone: Real-time data at a glance: Easily monitor charge level (SOC), voltage, temperature, and system status via Bluetooth app. This eliminates the need for an expensive external battery monitor, ensuring you always maintain full control on the water. Certified marine quality according to ABYC standard &amp; Mercury compliance: Certified safety at sea: Meets the strict guidelines of the American Boat and Yacht Council (ABYC) for lithium batteries on watercraft as well as the requirements of modern Mercury outboard motors for lithium starter batteries. Extremely lightweight, durable &amp; maintenance-free (5-year warranty): Up to 70% less weight than old lead-acid batteries for improved boat trim and performance. Designed for over 5.000 engine starts (or over 4.000 cycles in pure energy storage mode) including a 5-year manufacturer's warranty. IP67 Waterproof &amp; Vibration Resistant for Harsh Conditions: The robust, IP67-rated housing easily withstands splashing water and vibrations in rough seas. (Tip: For maximum lifespan, we recommend mounting it in a dry, slightly elevated location on the boat).",
+      "description": "All-round power for your fishing boat: Replaces your heavy lead-acid starter battery 1:1 (Group 24) – for full ignition power at the outboard motor at all times and effortless echo sounder operation all day and beyond. Powerful engine start (1000A MCA / 900A CCA): Reliable ignition on cold mornings: Extremely high impulse currents of 1000A MCA (0°C) and 900A CCA (-10°C) start gasoline outboard motors from Yamaha, Mercury, Suzuki, and Honda with absolute ease. With its standardized Group 24 fit , this battery replaces your heavy lead-acid starter battery directly in the existing battery compartment. True dual-purpose use: Starter power &amp; power supply in one: No second battery needed: This versatile battery provides the necessary peak power to start the main engine and also reliably supplies your on-board electronics such as echo sounders, navigation devices or lighting with constant deep-cycle energy. Intelligent protection &amp; app emergency start: Never be stranded on the water again! Safety for your boat trip: If the battery level drops below approximately 25% SOC, the battery automatically stops discharging to consumers to reserve enough energy to start the engine. Should it nevertheless run out completely, you can easily activate the discharge process via the \"Emergency Start\" button in the Bluetooth app to return safely to shore. Automatic self-heating: Problem-free charging at sub-zero temperatures: Perfect for spring &amp; late autumn fishing: The integrated heating function activates automatically in sub-zero temperatures as soon as a charging source is connected. This effectively protects the cells from cold damage when charging via the outboard motor's alternator or shore power. Smart Bluetooth 5.0 BMS: Full control directly on your smartphone: Real-time data at a glance: Easily monitor charge level (SOC), voltage, temperature, and system status via Bluetooth app. This eliminates the need for an expensive external battery monitor, ensuring you always maintain full control on the water. Certified marine quality according to ABYC standard &amp; Mercury compliance: Certified safety at sea: Meets the strict guidelines of the American Boat and Yacht Council (ABYC) for lithium batteries on watercraft as well as the requirements of modern Mercury outboard motors for lithium starter batteries. Extremely lightweight, durable &amp; maintenance-free (5-year warranty): Up to 70% less weight than old lead-acid batteries for improved boat trim and performance. Designed for over 5.000 engine starts (or over 4.000 cycles in pure energy storage mode) including a 5-year manufacturer's warranty. IP67 Waterproof &amp; Vibration Resistant for Harsh Conditions: The robust, IP67-rated housing easily withstands splashing water and vibrations in rough seas. (Tip: For maximum lifespan, we recommend mounting it in a dry, slightly elevated location on the boat).",
       "categoryPath": "Batteries",
       "category": "battery",
       "brand": "PQ-DE",
@@ -6124,7 +4811,7 @@
       "categoryPath": "Batteries",
       "category": "battery",
       "brand": "PQ-DE",
-      "priceCzk": 559.99,
+      "priceCzk": 569.99,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://www.ipowerqueen.de/en/products/power-queen-24v-125ah-smart-lifepo4-bootsbatterie-mit-selbstheizung",
@@ -6229,7 +4916,7 @@
       "categoryPath": "Batteries",
       "category": "battery",
       "brand": "PQ-DE",
-      "priceCzk": 227.99,
+      "priceCzk": 259.99,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://www.ipowerqueen.de/en/products/power-queen-lifepo4-12v-100ah-190h-smart-motorhome-battery",
@@ -6264,7 +4951,7 @@
       "categoryPath": "Batteries",
       "category": "battery",
       "brand": "PQ-DE",
-      "priceCzk": 466.66,
+      "priceCzk": 475.99,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://www.ipowerqueen.de/en/products/power-queen-lifepo4-24v-100ah-smart-solar-battery-with-bluetooth",
@@ -6440,7 +5127,7 @@
       "categoryPath": "Batteries",
       "category": "battery",
       "brand": "PQ-DE",
-      "priceCzk": 1022.22,
+      "priceCzk": 1059.99,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://www.ipowerqueen.de/en/products/power-queen-24v-200ah-lifepo4-solar-battery-with-200a-bms",
@@ -6476,7 +5163,7 @@
       "categoryPath": "Batteries",
       "category": "battery",
       "brand": "PQ-DE",
-      "priceCzk": 439.99,
+      "priceCzk": 455.99,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://www.ipowerqueen.de/en/products/power-queen-lifepo4-24v-100ah-deep-cycle-solar-battery",

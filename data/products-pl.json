@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-01T03:35:44.486Z",
+  "generatedAt": "2026-12-03T02:31:00.991Z",
   "market": "pl-PL",
   "currency": "mixed",
   "sources": {
     "padabo_pl": {
       "status": "ok",
-      "parsedProducts": 16346,
-      "relevantProducts": 200
+      "parsedProducts": 16368,
+      "relevantProducts": 199
     },
     "powerqueen_eu": {
       "status": "ok",
@@ -655,6 +655,37 @@
       "specs": {
         "voltageV": null,
         "capacityAh": 140,
+        "capacityWh": 2400,
+        "powerW": null,
+        "currentA": null,
+        "chargingVoltagesV": [],
+        "chargingInputVoltagesV": [],
+        "chargingBatteryTypes": [
+          "lead"
+        ],
+        "batteryType": "lead",
+        "pureSine": null,
+        "solarInputW": null,
+        "dcOutputA": null
+      }
+    },
+    {
+      "id": "padabo_pl:22317_22230",
+      "merchant": "padabo_pl",
+      "name": "Akumulator żelowy EXIDE Equipment ES pojemność 210 Ah wersja ES 2400",
+      "description": "Bezobsługowy akumulator trakcyjny o wysokiej żywotnościAkumulator żelowy EXIDE Equipment Gel ES jest odpowiedni do kamperów i przyczep kempingowych. Jego konstrukcja zapewnia wyjątkową elastyczność w zakresie instalacji. Zintegrowana technologia żelowa ze stopem wapnia i odpowietrzaniem sterowanym zaworem obejmuje zakres mocy od 650 do 2400 Wh, a tym samym oferuje szeroki zakres zastosowań w najnowszych i najbardziej wymagających kamperach. Akumulator żelowy EXIDE zapewnia najwyższą możliwą stab",
+      "categoryPath": "Elektryka do przyczepek, kamperów i vanów | Akumulatory | Akumulatory żelowe",
+      "category": "battery",
+      "brand": "EXIDE",
+      "priceCzk": 2676.06,
+      "priceCurrency": "PLN",
+      "available": true,
+      "productUrl": "https://www.padabo.pl/akumulator-zelowy-exide-equipment-es_z22317/",
+      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=95d61abf&desturl=https%3A%2F%2Fwww.padabo.pl%2Fakumulator-zelowy-exide-equipment-es_z22317%2F",
+      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/7/156017_102.jpg?1704380137_1",
+      "specs": {
+        "voltageV": null,
+        "capacityAh": 210,
         "capacityWh": 2400,
         "powerW": null,
         "currentA": null,
@@ -1892,37 +1923,6 @@
       }
     },
     {
-      "id": "padabo_pl:25851_27315",
-      "merchant": "padabo_pl",
-      "name": "Akumulator głębokiego cyklu Carbest AGM Power Line pojemność 100 Ah",
-      "description": "Carbest AGM Power Line - Niezawodne źródło zasilania dla samochodów kempingowychAkumulator głębokiego cyklu Carbest AGM Power Line został specjalnie opracowany jako akumulator serwisowy do pojazdów rekreacyjnych. Jego bardzo dobra stabilność cyklu i niski poziom samorozładowania sprawiają, że idealnie nadaje się do użytku w kamperach i łodziach. Dzięki kompaktowym wymiarom mieści się w typowych schowkach na akumulatory. Akumulator jest całkowicie bezobsługowy i odporny na mróz do -40°C. Można go",
-      "categoryPath": "Elektryka do przyczepek, kamperów i vanów | Akumulatory | Akumulatory AGM",
-      "category": "battery",
-      "brand": "Carbest",
-      "priceCzk": 1160.51,
-      "priceCurrency": "PLN",
-      "available": true,
-      "productUrl": "https://www.padabo.pl/akumulator-glebokiego-cyklu-carbest-agm-power-line_z25851/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=95d61abf&desturl=https%3A%2F%2Fwww.padabo.pl%2Fakumulator-glebokiego-cyklu-carbest-agm-power-line_z25851%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/7/160167_102.jpg?1704380282_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": 100,
-        "capacityWh": null,
-        "powerW": null,
-        "currentA": 600,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [
-          "lead"
-        ],
-        "batteryType": "lead",
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
       "id": "padabo_pl:25851_28121",
       "merchant": "padabo_pl",
       "name": "Akumulator głębokiego cyklu Carbest AGM Power Line pojemność 60 Ah",
@@ -2528,35 +2528,6 @@
         "capacityAh": null,
         "capacityWh": null,
         "powerW": 130,
-        "currentA": null,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [],
-        "batteryType": null,
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_pl:26939_32736",
-      "merchant": "padabo_pl",
-      "name": "Panel słoneczny Victron Energy moc nominalna (wp) 45",
-      "description": "Panel fotowoltaiczny Victron Energy do przyczep kempingowych i kamperów Panel słoneczny Victron Energy jest idealny do mniejszych systemów solarnych i szczególnie nadaje się do montażu na przyczepach kempingowych lub kamperach. Panel polikrystaliczny składa się z 36 ogniw słonecznych i działa w systemach 12 V. Panel Victron wykazuje wyjątkową wydajność przy słabym oświetleniu i ma wysoką czułość na światło w całym spektrum słonecznym. Niewielki współczynnik zależności napięcia od temperatury zwi",
-      "categoryPath": "Elektryka do przyczepek, kamperów i vanów | Panele słoneczne i akcesoria | Panele fotowoltaiczne",
-      "category": "solar_panel",
-      "brand": "Victron",
-      "priceCzk": 214.2,
-      "priceCurrency": "PLN",
-      "available": true,
-      "productUrl": "https://www.padabo.pl/panel-sloneczny-victron-energy_z26939/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=95d61abf&desturl=https%3A%2F%2Fwww.padabo.pl%2Fpanel-sloneczny-victron-energy_z26939%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/2/152942_102.jpg?1704379104_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": null,
-        "capacityWh": null,
-        "powerW": 45,
         "currentA": null,
         "chargingVoltagesV": [],
         "chargingInputVoltagesV": [],
@@ -4361,37 +4332,6 @@
       }
     },
     {
-      "id": "padabo_pl:104333_30515",
-      "merchant": "padabo_pl",
-      "name": "Akumulator AGM Dometic NDS Greenpower GP pojemność 90 Ah",
-      "description": "Akumulatory do samochodów kempingowychAkumulator Dometic NDS Greenpower GP AGM to pierwszy akumulator o głębokim cyklu zaprojektowany i opracowany do użytku w pojazdach kempingowych. Ten akumulator AGM zawiera specjalne płyty ze stopu ołowiu i stali i oferuje wyjątkowo długą żywotność wynoszącą od 4 do 7 lat przy 1200 cyklach. Specjalne separatory z włókna szklanego pochłaniają elektrolit, zapobiegając wyciekom i umożliwiając montaż akumulatora w dowolnej pozycji i/lub pod dowolnym kątem bez kon",
-      "categoryPath": "Elektryka do przyczepek, kamperów i vanów | Akumulatory | Akumulatory AGM",
-      "category": "battery",
-      "brand": "Dometic",
-      "priceCzk": 1417.42,
-      "priceCurrency": "PLN",
-      "available": true,
-      "productUrl": "https://www.padabo.pl/akumulator-agm-dometic-nds-greenpower-gp_z104333/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=95d61abf&desturl=https%3A%2F%2Fwww.padabo.pl%2Fakumulator-agm-dometic-nds-greenpower-gp_z104333%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/7/180277_102.jpg?1741254929_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": 90,
-        "capacityWh": null,
-        "powerW": null,
-        "currentA": null,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [
-          "lead"
-        ],
-        "batteryType": "lead",
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
       "id": "padabo_pl:104333_30516",
       "merchant": "padabo_pl",
       "name": "Akumulator AGM Dometic NDS Greenpower GP pojemność 250 Ah",
@@ -5954,6 +5894,38 @@
       }
     },
     {
+      "id": "padabo_pl:107543_32888",
+      "merchant": "padabo_pl",
+      "name": "Bateria litowa BullTron Polar pod siedzeniem pojemność 700 Ah",
+      "description": "Kompaktowa bateria litowa ze zintegrowanym inteligentnym systemem zarządzania baterią BullTron Polar to kompaktowy akumulator litowy umieszczony pod siedzeniem w Fiacie Ducato. Jego główne zalety to wysoka wydajność, długa żywotność i nowoczesna technologia. Zintegrowany inteligentny system zarządzania akumulatorem z aktywnym balanserem 5A zapewnia maksymalną wydajność i bezpieczeństwo. Wszystkie parametry można monitorować za pomocą smartfona i Bluetooth 4.0. Bateria litowa BullTron umożliwia i",
+      "categoryPath": "Elektryka do przyczepek, kamperów i vanów | Akumulatory | Akumulatory LiFePO4",
+      "category": "battery",
+      "brand": "BullTron",
+      "priceCzk": 25409.34,
+      "priceCurrency": "PLN",
+      "available": true,
+      "productUrl": "https://www.padabo.pl/bateria-litowa-bulltron-polar-pod-siedzeniem_z107543/",
+      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=95d61abf&desturl=https%3A%2F%2Fwww.padabo.pl%2Fbateria-litowa-bulltron-polar-pod-siedzeniem_z107543%2F",
+      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/2/191842_102.jpg?1774456502_1",
+      "specs": {
+        "voltageV": 12,
+        "capacityAh": 700,
+        "capacityWh": null,
+        "powerW": null,
+        "currentA": 5,
+        "chargingVoltagesV": [],
+        "chargingInputVoltagesV": [],
+        "chargingBatteryTypes": [
+          "lifepo4",
+          "lead"
+        ],
+        "batteryType": "lifepo4",
+        "pureSine": null,
+        "solarInputW": null,
+        "dcOutputA": null
+      }
+    },
+    {
       "id": "padabo_pl:107544",
       "merchant": "padabo_pl",
       "name": "Bateria litowa BullTron dla Clesana C1",
@@ -6501,7 +6473,7 @@
       "categoryPath": "Batteries",
       "category": "battery",
       "brand": "PQ-DE",
-      "priceCzk": 559.99,
+      "priceCzk": 569.99,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://www.ipowerqueen.de/en/products/power-queen-24v-125ah-smart-lifepo4-bootsbatterie-mit-selbstheizung",
@@ -6606,7 +6578,7 @@
       "categoryPath": "Batteries",
       "category": "battery",
       "brand": "PQ-DE",
-      "priceCzk": 227.99,
+      "priceCzk": 259.99,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://www.ipowerqueen.de/en/products/power-queen-lifepo4-12v-100ah-190h-smart-motorhome-battery",
@@ -6641,7 +6613,7 @@
       "categoryPath": "Batteries",
       "category": "battery",
       "brand": "PQ-DE",
-      "priceCzk": 466.66,
+      "priceCzk": 475.99,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://www.ipowerqueen.de/en/products/power-queen-lifepo4-24v-100ah-smart-solar-battery-with-bluetooth",
@@ -6817,7 +6789,7 @@
       "categoryPath": "Batteries",
       "category": "battery",
       "brand": "PQ-DE",
-      "priceCzk": 1022.22,
+      "priceCzk": 1059.99,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://www.ipowerqueen.de/en/products/power-queen-24v-200ah-lifepo4-solar-battery-with-200a-bms",
@@ -6853,7 +6825,7 @@
       "categoryPath": "Batteries",
       "category": "battery",
       "brand": "PQ-DE",
-      "priceCzk": 439.99,
+      "priceCzk": 455.99,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://www.ipowerqueen.de/en/products/power-queen-lifepo4-24v-100ah-deep-cycle-solar-battery",

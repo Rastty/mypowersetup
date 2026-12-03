@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-01T03:35:34.933Z",
+  "generatedAt": "2026-12-03T02:30:49.807Z",
   "market": "sk-SK",
   "currency": "EUR",
   "sources": {
     "padabo_sk": {
       "status": "ok",
-      "parsedProducts": 16329,
-      "relevantProducts": 242
+      "parsedProducts": 16352,
+      "relevantProducts": 241
     },
     "allpowers_eu": {
       "status": "ok",
@@ -496,7 +496,7 @@
     {
       "id": "padabo_sk:19287_21292",
       "merchant": "padabo_sk",
-      "name": "Sínusový menič Dometic SinePower DSP-T stály / špičkový výkon 2300 W / 4000 W napätie 24 V",
+      "name": "Sínusový menič Dometic SinePower DSP-T napätie 24 V stály / špičkový výkon 2300 W / 4000 W",
       "description": "Konverzia prúdu z 12 V na 230 V pomocou sínusového meniča DometicSínusový menič napätia DSP-T Dometic SinePower je určený na premenu prúdu z 12 V batérie na 230 V AC. To zabezpečuje spoľahlivú prevádzku elektrických spotrebičov s výkonom až 1200 W pri napájaní z akumulátora vozidla. Inteligentný sieťový prioritný obvod zabezpečuje plynulé prepínanie z napájania z batérie na napájanie zo siete hneď po pripojení vozidla k sieti. Keď je zaťaženie nižšie, dôjde k automatickému prepnutiu do energetic",
       "categoryPath": "Elektro pre karavany, obytné autá a dodávky | Meniče napätia",
       "category": "inverter",
@@ -787,6 +787,37 @@
       "specs": {
         "voltageV": null,
         "capacityAh": 140,
+        "capacityWh": 2400,
+        "powerW": null,
+        "currentA": null,
+        "chargingVoltagesV": [],
+        "chargingInputVoltagesV": [],
+        "chargingBatteryTypes": [
+          "lead"
+        ],
+        "batteryType": "lead",
+        "pureSine": null,
+        "solarInputW": null,
+        "dcOutputA": null
+      }
+    },
+    {
+      "id": "padabo_sk:22317_22230",
+      "merchant": "padabo_sk",
+      "name": "Zariadenia EXIDE Gélová batéria ES kapacita 210 Ah variant ES 2400",
+      "description": "Bezúdržbová trakčná batéria s vysokou životnosťouGélovábatéria EXIDE Equipment Gel ES je vhodná pre obytné vozidlá a karavany. Jej konštrukcia poskytuje mimoriadnu flexibilitu z hľadiska inštalácie. Integrovaná gélová technológia so zliatinou vápnika a ventilom riadeným odvzdušňovaním pokrýva rozsah výkonu od 650 do 2400 Wh, a tak ponúka široké možnosti použitia v najnovších a najnáročnejších obytných vozidlách. Gélová batéria EXIDE poskytuje najvyššiu možnú stabilitu cyklov: pri hĺbke vybitia 5",
+      "categoryPath": "Elektro pre karavany, obytné autá a dodávky | Batérie | Gélové batérie",
+      "category": "battery",
+      "brand": "EXIDE",
+      "priceCzk": 600.74,
+      "priceCurrency": "EUR",
+      "available": true,
+      "productUrl": "https://www.padabo.sk/zariadenia-exide-gelova-bateria-es_z22317/",
+      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=7aed5c13&desturl=https%3A%2F%2Fwww.padabo.sk%2Fzariadenia-exide-gelova-bateria-es_z22317%2F",
+      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/7/156017_102.jpg?1704380137_1",
+      "specs": {
+        "voltageV": null,
+        "capacityAh": 210,
         "capacityWh": 2400,
         "powerW": null,
         "currentA": null,
@@ -2051,37 +2082,6 @@
       }
     },
     {
-      "id": "padabo_sk:25851_27315",
-      "merchant": "padabo_sk",
-      "name": "Hlbokotlaková batéria Carbest AGM Power Line kapacita 100 Ah",
-      "description": "Batéria Carbest AGM Power Line - spoľahlivý zdroj energie pre obytné vozidláHlbokotlaková batéria Carbest AGM Power Line je špeciálne vyvinutá ako servisná batéria pre rekreačné vozidlá. Vďaka veľmi dobrej cyklickej stabilite a nízkemu samovybíjaniu je ideálna na použitie v obytných vozidlách a lodiach. Vďaka svojim kompaktným rozmerom sa zmestí do bežných úložných priestorov pre batérie. Batéria je úplne bezúdržbová a mrazuvzdorná až do -40 °C. Možno ju inštalovať v rôznych polohách, napr. na b",
-      "categoryPath": "Elektro pre karavany, obytné autá a dodávky | Batérie | Batérie AGM",
-      "category": "battery",
-      "brand": "Carbest",
-      "priceCzk": 260.53,
-      "priceCurrency": "EUR",
-      "available": true,
-      "productUrl": "https://www.padabo.sk/hlbokotlakova-bateria-carbest-agm-power-line_z25851/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=7aed5c13&desturl=https%3A%2F%2Fwww.padabo.sk%2Fhlbokotlakova-bateria-carbest-agm-power-line_z25851%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/7/160167_102.jpg?1704380282_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": 100,
-        "capacityWh": null,
-        "powerW": null,
-        "currentA": 600,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [
-          "lead"
-        ],
-        "batteryType": "lead",
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
       "id": "padabo_sk:25851_28121",
       "merchant": "padabo_sk",
       "name": "Hlbokotlaková batéria Carbest AGM Power Line kapacita 60 Ah",
@@ -2963,35 +2963,6 @@
         "capacityAh": null,
         "capacityWh": null,
         "powerW": 130,
-        "currentA": null,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [],
-        "batteryType": null,
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_sk:26939_32736",
-      "merchant": "padabo_sk",
-      "name": "Solárny panel Victron Energy nominálny výkon (wp) 45",
-      "description": "Fotovoltaický panel Victron Energy pre karavany a obytné vozidlá Solárny panel Victron Energy je ideálny pre menšie solárne systémy a je vhodný najmä na montáž na karavany alebo obytné vozidlá. Polykryštalický panel sa skladá z 36 solárnych článkov a funguje na 12 V systémoch. Panel Victron vykazuje výnimočný výkon pri slabom osvetlení a vysokú citlivosť na svetlo v celom slnečnom spektre. Malý koeficient závislosti napätia od teploty zvyšuje účinnosť prevádzky pri vysokých teplotách. Jeho pevný",
-      "categoryPath": "Elektro pre karavany, obytné autá a dodávky | Solárne panely a príslušenstvo | Fotovoltaické panely",
-      "category": "solar_panel",
-      "brand": "Victron Energy",
-      "priceCzk": 48.09,
-      "priceCurrency": "EUR",
-      "available": true,
-      "productUrl": "https://www.padabo.sk/solarny-panel-victron-energy_z26939/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=7aed5c13&desturl=https%3A%2F%2Fwww.padabo.sk%2Fsolarny-panel-victron-energy_z26939%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/2/152942_102.jpg?1704379104_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": null,
-        "capacityWh": null,
-        "powerW": 45,
         "currentA": null,
         "chargingVoltagesV": [],
         "chargingInputVoltagesV": [],
@@ -5178,37 +5149,6 @@
       }
     },
     {
-      "id": "padabo_sk:104333_30515",
-      "merchant": "padabo_sk",
-      "name": "AGM batéria Dometic NDS Greenpower GP kapacita 90 Ah",
-      "description": "Batérie pre obytné automobilyBatéria Dometic NDS Greenpower GP AGM je prvá batéria s hlbokým cyklom navrhnutá a vyvinutá na použitie v obytných vozidlách. Tento akumulátor AGM obsahuje špeciálne dosky zo zliatiny olova a ocele a ponúka mimoriadne dlhú životnosť 4 až 7 rokov s až 1 200 cyklami. Špeciálne separátory zo sklených vlákien absorbujú elektrolyt, čím zabraňujú jeho úniku a umožňujú inštaláciu batérie v akejkoľvek polohe a/alebo uhle bez potreby údržby. Kľúčové vlastnosti batérie AGM Dom",
-      "categoryPath": "Elektro pre karavany, obytné autá a dodávky | Batérie | Batérie AGM",
-      "category": "battery",
-      "brand": "Dometic",
-      "priceCzk": 318.19,
-      "priceCurrency": "EUR",
-      "available": true,
-      "productUrl": "https://www.padabo.sk/agm-bateria-dometic-nds-greenpower-gp_z104333/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=7aed5c13&desturl=https%3A%2F%2Fwww.padabo.sk%2Fagm-bateria-dometic-nds-greenpower-gp_z104333%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/7/180277_102.jpg?1741254929_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": 90,
-        "capacityWh": null,
-        "powerW": null,
-        "currentA": 4,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [
-          "lead"
-        ],
-        "batteryType": "lead",
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
       "id": "padabo_sk:104333_30516",
       "merchant": "padabo_sk",
       "name": "AGM batéria Dometic NDS Greenpower GP kapacita 250 Ah",
@@ -7139,6 +7079,37 @@
       }
     },
     {
+      "id": "padabo_sk:107543_32888",
+      "merchant": "padabo_sk",
+      "name": "Lítiová batéria pod sedadlo BullTron Polar kapacita 700 Ah",
+      "description": "Kompaktná lítiová batéria s integrovaným inteligentným systémom správy batérie BullTron Polar je kompaktná lithiová batéria umiestnená pod sedadlom vo vozidle Fiat Ducato. Jej hlavnou prednosťou je vysoký výkon, dlhá životnosť a moderné technológie. Integrovaný inteligentný systém správy batérie s aktívnym 5A balancerom zaisťuje maximálnu účinnosť a bezpečnosť. Všetky parametre je možné sledovať prostredníctvom smartfónu a Bluetooth 4.0 . Lítiová batéria značky BullTron ponúka zvislú či vodorovn",
+      "categoryPath": "Elektro pre karavany, obytné autá a dodávky | Batérie | Batérie LiFePO4",
+      "category": "battery",
+      "brand": "BullTron",
+      "priceCzk": 5704.14,
+      "priceCurrency": "EUR",
+      "available": true,
+      "productUrl": "https://www.padabo.sk/litiova-bateria-pod-sedadlo-bulltron-polar_z107543/",
+      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=7aed5c13&desturl=https%3A%2F%2Fwww.padabo.sk%2Flitiova-bateria-pod-sedadlo-bulltron-polar_z107543%2F",
+      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/2/191842_102.jpg?1774456502_1",
+      "specs": {
+        "voltageV": 12,
+        "capacityAh": 700,
+        "capacityWh": null,
+        "powerW": null,
+        "currentA": 5,
+        "chargingVoltagesV": [],
+        "chargingInputVoltagesV": [],
+        "chargingBatteryTypes": [
+          "lifepo4"
+        ],
+        "batteryType": "lifepo4",
+        "pureSine": null,
+        "solarInputW": null,
+        "dcOutputA": null
+      }
+    },
+    {
       "id": "padabo_sk:107544",
       "merchant": "padabo_sk",
       "name": "Lítiová batéria BullTron pre Clesana C1",
@@ -8394,7 +8365,7 @@
       "categoryPath": "Batteries",
       "category": "battery",
       "brand": "PQ-DE",
-      "priceCzk": 559.99,
+      "priceCzk": 569.99,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://www.ipowerqueen.de/en/products/power-queen-24v-125ah-smart-lifepo4-bootsbatterie-mit-selbstheizung",
@@ -8499,7 +8470,7 @@
       "categoryPath": "Batteries",
       "category": "battery",
       "brand": "PQ-DE",
-      "priceCzk": 227.99,
+      "priceCzk": 259.99,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://www.ipowerqueen.de/en/products/power-queen-lifepo4-12v-100ah-190h-smart-motorhome-battery",
@@ -8534,7 +8505,7 @@
       "categoryPath": "Batteries",
       "category": "battery",
       "brand": "PQ-DE",
-      "priceCzk": 466.66,
+      "priceCzk": 475.99,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://www.ipowerqueen.de/en/products/power-queen-lifepo4-24v-100ah-smart-solar-battery-with-bluetooth",
@@ -8710,7 +8681,7 @@
       "categoryPath": "Batteries",
       "category": "battery",
       "brand": "PQ-DE",
-      "priceCzk": 1022.22,
+      "priceCzk": 1059.99,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://www.ipowerqueen.de/en/products/power-queen-24v-200ah-lifepo4-solar-battery-with-200a-bms",
@@ -8746,7 +8717,7 @@
       "categoryPath": "Batteries",
       "category": "battery",
       "brand": "PQ-DE",
-      "priceCzk": 439.99,
+      "priceCzk": 455.99,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://www.ipowerqueen.de/en/products/power-queen-lifepo4-24v-100ah-deep-cycle-solar-battery",
