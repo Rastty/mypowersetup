@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T04:35:12.680Z",
+  "generatedAt": "2026-12-05T12:17:12.209Z",
   "market": "ro-RO",
   "currency": "EUR",
   "private": false,
@@ -186,7 +186,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-04"
+      "verifiedAt": "2026-12-05"
     },
     {
       "id": "allpowers_eu:8205919715635",
@@ -217,7 +217,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-04"
+      "verifiedAt": "2026-12-05"
     },
     {
       "id": "allpowers_eu:10143263129907",
@@ -248,7 +248,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-04"
+      "verifiedAt": "2026-12-05"
     },
     {
       "id": "allpowers_eu:10143246418227",
@@ -279,7 +279,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-04"
+      "verifiedAt": "2026-12-05"
     },
     {
       "id": "allpowers_eu:9948837937459",
@@ -310,7 +310,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-04"
+      "verifiedAt": "2026-12-05"
     },
     {
       "id": "allpowers_eu:9875554074931",
@@ -341,7 +341,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-04"
+      "verifiedAt": "2026-12-05"
     },
     {
       "id": "allpowers_eu:9801383051571",
@@ -372,7 +372,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-04"
+      "verifiedAt": "2026-12-05"
     },
     {
       "id": "allpowers_eu:9763001073971",
@@ -387,7 +387,7 @@
       "available": true,
       "productUrl": "https://iallpowers.eu/products/allpowers-r1500-lite-portable-power-station",
       "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=38934&awinaffid=3044971&ued=https%3A%2F%2Fiallpowers.eu%2Fproducts%2Fallpowers-r1500-lite-portable-power-station",
-      "imageUrl": "https://cdn.shopify.com/s/files/1/0747/3135/6467/files/ALLPOWERS-R1500-LITE-Portable-Power-Station-1600W-1056Wh-ALLPOWERS-105261974.jpg?v=1762504857",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0747/3135/6467/files/ALLPOWERS-R1500-LITE-Portable-Power-Station-1600W-1056Wh-ALLPOWERS-123505459.webp?v=1783440328",
       "specs": {
         "voltageV": 12,
         "capacityAh": null,
@@ -469,7 +469,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-04"
+      "verifiedAt": "2026-12-05"
     },
     {
       "id": "allpowers_eu:8431037645107",
@@ -500,7 +500,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-04"
+      "verifiedAt": "2026-12-05"
     },
     {
       "id": "allpowers_eu:8300246663475",
@@ -531,7 +531,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-04"
+      "verifiedAt": "2026-12-05"
     },
     {
       "id": "allpowers_eu:8205920469299",
@@ -562,7 +562,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-04"
+      "verifiedAt": "2026-12-05"
     },
     {
       "id": "allpowers_eu:8205916733747",
@@ -593,7 +593,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-04"
+      "verifiedAt": "2026-12-05"
     },
     {
       "id": "allpowers_eu:8205905887539",
@@ -624,7 +624,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-04"
+      "verifiedAt": "2026-12-05"
     },
     {
       "id": "allpowers_eu:8205901234483",
@@ -655,7 +655,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-04"
+      "verifiedAt": "2026-12-05"
     },
     {
       "id": "allpowers_eu:8205897105715",
@@ -686,7 +686,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-04"
+      "verifiedAt": "2026-12-05"
     },
     {
       "id": "allpowers_eu:8205889012019",
@@ -717,7 +717,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-04"
+      "verifiedAt": "2026-12-05"
     },
     {
       "id": "allpowers_eu:8205880623411",
@@ -732,7 +732,7 @@
       "available": true,
       "productUrl": "https://iallpowers.eu/products/allpowers-r4000-portable-power-station-4000w-3600wh",
       "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=38934&awinaffid=3044971&ued=https%3A%2F%2Fiallpowers.eu%2Fproducts%2Fallpowers-r4000-portable-power-station-4000w-3600wh",
-      "imageUrl": "https://cdn.shopify.com/s/files/1/0747/3135/6467/files/ALLPOWERS-R4000-V2-Portable-Power-Station-4000W-2880Wh-ALLPOWERS-130199139.jpg?v=1794300657",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0747/3135/6467/files/ALLPOWERS-R4000-Portable-Power-Station-4000W-3456Wh-ALLPOWERS-115573173.jpg?v=1775664236",
       "specs": {
         "voltageV": 12,
         "capacityAh": null,
