@@ -8,6 +8,7 @@ const PRIORITY_RANK = Object.freeze({ P0: 0, P1: 1, P2: 2, P3: 3 });
 export function buildCurrentCommercialSystemVerificationQueue(backlogs = [], {
   ampulMarketVerification = null,
   ampulSourceCatalog = null,
+  now = Date.now(),
 } = {}) {
   const backlogByMarket = new Map((backlogs || []).map((backlog) => [backlog.market, backlog]));
   const groups = new Map();
@@ -62,7 +63,7 @@ export function buildCurrentCommercialSystemVerificationQueue(backlogs = [], {
         );
       }
       if (ampulSourceCatalog) {
-        group.sourceStock.set(candidate.id, resolveAmpulSourceStock(ampulSourceCatalog, candidate.id));
+        group.sourceStock.set(candidate.id, resolveAmpulSourceStock(ampulSourceCatalog, candidate.id, now));
       }
     }
 
