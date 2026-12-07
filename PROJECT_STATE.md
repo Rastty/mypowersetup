@@ -369,6 +369,12 @@ Připraveno: nový společný denní model 1–7 dní na třech existujících p
 
 Doručeno: [PR #789](https://github.com/Rastty/mypowersetup/pull/789), šest lokalizovaných odkazů na existující MPPT a DC–DC poradce, stávající responzivní karty bez změny výpočtů, katalogu nebo affiliate pravidel. Cíle ověřeny proti lokálním centrům kalkulaček. [PR Test PASS](https://github.com/Rastty/mypowersetup/actions/runs/46657048788), merge `38d5b5de134bed4078a500a6dc08d1db3f741b4d`. Produkční readback všech tří homepage z webového nástroje nedostupný; Pages nasazení a vizuální kontrola zatím nepotvrzeny. Dopad na prokliky a příjmy neověřen.
 
+## TURBO cyklus #73 — Dokončení otevřených produktových balíků (2026-12-07)
+
+- [PR #790](https://github.com/Rastty/mypowersetup/pull/790) sloučen do main `41d44e2f9092a9975fe67813c6af286a3fa89323`: 9 přímých lokalizovaných pokračování z MPPT (solární bilance, DC–DC, jištění). Všechny cílové soubory a tři fragmenty ověřeny v main před merge. Bez změny výpočtů či affiliate.
+- [PR #788](https://github.com/Rastty/mypowersetup/pull/788) sloučen do main `07d9491085201b7310431a851f9ec443c0446cac`: denní energetický plánovač 1–7 dní CZ/SK/PL, vstupy z kalkulačkových hubů, rezervy a nepokrytá energie. Oba nové modelové testy PASS i na main. Denní model neověřuje průběh uvnitř dne ani elektrickou bezpečnost.
+- Původní PR CI obou balíků PASS, následný main Test [#790](https://github.com/Rastty/mypowersetup/actions/runs/47906087384) 1847/1855 a [#788](https://github.com/Rastty/mypowersetup/actions/runs/47906208884) 1849/1857, stejných 8 chyb: dva pevné počty CZ compact katalogu (5 namísto 6), celkový počet affiliate řádků pod očekávaným 2000, pět AMPUL stock assertions na snapshot starší než 72 h (generatedAt 2026-12-03). Neobnovovat staré nabídky, neoslabovat freshness či affiliate guardy. Priorita: autorizované obnovení katalogů, oddělit testovací čas od skutečné čerstvosti, zkontrolovat rozsah úbytku a ověřit kompletní main/Pages/parity. Přímý veřejný readback nedostupný; produkční nasazení nepotvrzeno. Žádné měřené tržby.
+
 ## BLOKACE / nezaměňovat za tržby
 
 - **GA4 návštěvnost, consented impressions/prokliky, skutečné objednávky, schválené a vyplacené provize a zisk: NEOVĚŘENO, nikoli nula.** Organická viditelnost GSC je samostatně doložena výše. Není zde validovaný výpis GA4 a affiliate financí pro MyPowerSetup.
