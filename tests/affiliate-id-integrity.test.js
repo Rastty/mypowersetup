@@ -13,7 +13,16 @@ test("all eight public product snapshots have the exact approved publisher and c
   assert.equal(report.status, "PASS", JSON.stringify(report.failures.slice(0, 4)));
   assert.equal(report.checked, report.valid);
   assert.equal(report.markets.length, PUBLIC_CATALOGS.length);
-  assert.ok(report.checked >= 2000, "a zero-row or tiny fixture must not masquerade as a complete audit");
+  // Validate every row in every real committed catalog, not a historical
+  // inventory size. Empty/missing catalogs still fail the production audit.
+  const expected = await Promise.all(PUBLIC_CATALOGS.map(async file => ({
+    file, count: (await catalog(file)).products.length,
+  })));
+  assert.ok(expected.every(row => row.count > 0), "each public catalog must contain products");
+  assert.deepEqual(report.markets, expected.map(({ file, count }) => ({
+    file, checked: count, valid: count,
+  })));
+  assert.equal(report.checked, expected.reduce((sum, row) => sum + row.count, 0));
   assert.equal(report.commissionVerified, false, "an ID audit is not a confirmed sale");
 });
 
