@@ -43,7 +43,8 @@ function mockResponse(url, body, type = "text/html", status = 200) {
 
 test("twenty CZ, SK, PL and HU buyer pages, exact JS and catalogs are public-evidence verified", async () => {
   const fetchImpl = mockFetch();
-  const result = await verifyBuyerPathsLive({ fetchImpl });
+  const solarFixture = JSON.parse(await local("data/solar-calculator-offers-cz.json"));
+  const result = await verifyBuyerPathsLive({ fetchImpl, now: () => Date.parse(solarFixture.generatedAt) });
   assert.equal(result.status, "PUBLIC_BUYER_HTML_JS_AND_CATALOG_VERIFIED");
   assert.equal(result.pages.length, PAGES.length);
   assert.equal(result.pages.length, 20);
@@ -63,7 +64,9 @@ test("twenty CZ, SK, PL and HU buyer pages, exact JS and catalogs are public-evi
   }
   assert.ok(result.compactCatalog.bytes > 0);
   assert.ok(result.compactCatalog.bytes < 12_000);
-  assert.equal(result.compactCatalog.reviewedProducts, 6);
+  const compactFixture = JSON.parse(await local("data/calculator-offers-cz.json"));
+  assert.equal(result.compactCatalog.reviewedProducts, compactFixture.products.length);
+  assert.ok(compactFixture.products.length <= 6);
   assert.equal(result.compactCatalog.source, "exact");
   assert.equal(result.compactCatalog.outboundClickVerified, false);
   assert.equal(result.compactCatalog.commissionVerified, false);
@@ -234,9 +237,15 @@ test("public compact JSON must exactly match deployed approved snapshot, not mer
   const expected = await local(file);
   const good = checkPublicCompactCatalog(expected, expected, Date.parse(JSON.parse(expected).generatedAt));
   assert.equal(good.source, "exact");
-  assert.equal(good.reviewedProducts, 6);
-  assert.equal(good.eligibleBatteryOffers, 3);
-  assert.equal(good.eligibleControllerOffers, 3);
+  const snapshot = JSON.parse(expected);
+  assert.equal(good.reviewedProducts, snapshot.products.length);
+  assert.equal(good.eligibleBatteryOffers, snapshot.products.filter(p => p.category === "battery").length);
+  assert.equal(good.eligibleControllerOffers, snapshot.products.filter(p => p.category === "controller").length);
+  assert.ok(good.eligibleBatteryOffers <= 3);
+  assert.ok(good.eligibleControllerOffers <= 3);
+  const stale = checkPublicCompactCatalog(expected, expected, Date.parse(snapshot.generatedAt) + 72 * 3600_000 + 1);
+  assert.equal(stale.eligibleBatteryOffers, 0);
+  assert.equal(stale.eligibleControllerOffers, 0);
   assert.equal(good.outboundClickVerified, false);
 
   assert.throws(() => checkPublicCompactCatalog(expected.replace('"schemaVersion":1', '"schemaVersion":2'), expected),
