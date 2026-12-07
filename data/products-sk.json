@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-03T02:30:49.807Z",
+  "generatedAt": "2026-12-07T20:09:20.207Z",
   "market": "sk-SK",
   "currency": "EUR",
   "sources": {
     "padabo_sk": {
       "status": "ok",
-      "parsedProducts": 16352,
+      "parsedProducts": 16364,
       "relevantProducts": 241
     },
     "allpowers_eu": {
@@ -40,7 +40,7 @@
     },
     "ampul_sk": {
       "status": "ok",
-      "parsedProducts": 7758,
+      "parsedProducts": 7757,
       "relevantProducts": 15
     }
   },
@@ -496,7 +496,7 @@
     {
       "id": "padabo_sk:19287_21292",
       "merchant": "padabo_sk",
-      "name": "Sínusový menič Dometic SinePower DSP-T napätie 24 V stály / špičkový výkon 2300 W / 4000 W",
+      "name": "Sínusový menič Dometic SinePower DSP-T stály / špičkový výkon 2300 W / 4000 W napätie 24 V",
       "description": "Konverzia prúdu z 12 V na 230 V pomocou sínusového meniča DometicSínusový menič napätia DSP-T Dometic SinePower je určený na premenu prúdu z 12 V batérie na 230 V AC. To zabezpečuje spoľahlivú prevádzku elektrických spotrebičov s výkonom až 1200 W pri napájaní z akumulátora vozidla. Inteligentný sieťový prioritný obvod zabezpečuje plynulé prepínanie z napájania z batérie na napájanie zo siete hneď po pripojení vozidla k sieti. Keď je zaťaženie nižšie, dôjde k automatickému prepnutiu do energetic",
       "categoryPath": "Elektro pre karavany, obytné autá a dodávky | Meniče napätia",
       "category": "inverter",
@@ -4747,40 +4747,6 @@
       }
     },
     {
-      "id": "padabo_sk:104293_30479",
-      "merchant": "padabo_sk",
-      "name": "Dometic SinePower DPSI-TS 12 V alebo 24 V menič napätia stály / špičkový výkon 2000 W / 4000 W napätie 12 V",
-      "description": "Sinusový menič pre citlivé zariadeniaMenič napätia Dometic SinePower DPSI-TS poskytuje špičkový výkon pre mobilné napájanie a stanovuje štandard v oblasti mobilného napájania. Je navrhnutý na konverziu 12 alebo 24 V napájania z batérie na striedavý prúd 230 V/50 Hz a zabezpečuje spoľahlivú prevádzku elektrických zariadení s výkonom do 3000 W - s napájaním priamo z batérie vozidla. Či už ide o kempovanie alebo mobilné pracoviská - so sériou meničov so sínusovým priebehom DPSI-TS zostanete nezávis",
-      "categoryPath": "Elektro pre karavany, obytné autá a dodávky | Meniče napätia",
-      "category": "inverter",
-      "brand": "Dometic",
-      "priceCzk": 1047.6,
-      "priceCurrency": "EUR",
-      "available": true,
-      "productUrl": "https://www.padabo.sk/dometic-sinepower-dpsi-ts-12-v-alebo-24-v-menic-napatia_z104293/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=7aed5c13&desturl=https%3A%2F%2Fwww.padabo.sk%2Fdometic-sinepower-dpsi-ts-12-v-alebo-24-v-menic-napatia_z104293%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/6/180086_102.jpg?1740996813_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": null,
-        "capacityWh": null,
-        "powerW": 2000,
-        "currentA": null,
-        "chargingVoltagesV": [
-          12,
-          24
-        ],
-        "chargingInputVoltagesV": [
-          12
-        ],
-        "chargingBatteryTypes": [],
-        "batteryType": null,
-        "pureSine": true,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
       "id": "padabo_sk:104293_30480",
       "merchant": "padabo_sk",
       "name": "Dometic SinePower DPSI-TS 12 V alebo 24 V menič napätia stály / špičkový výkon 2000 W / 4000 W napätie 24 V",
@@ -4969,40 +4935,6 @@
         "capacityAh": null,
         "capacityWh": null,
         "powerW": 1500,
-        "currentA": 12,
-        "chargingVoltagesV": [
-          12,
-          24
-        ],
-        "chargingInputVoltagesV": [
-          12
-        ],
-        "chargingBatteryTypes": [],
-        "batteryType": null,
-        "pureSine": true,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_sk:104295_30488",
-      "merchant": "padabo_sk",
-      "name": "Menič napätia Dometic SinePower DPSI-RCD 12 V alebo 24 V stály / špičkový výkon 2000 W / 4000 W napätie 12 V",
-      "description": "12 a 24 V sínusový meničMenič napätia Dometic SinePower DPSI-RCD je vybavený integrovaným prúdovým chráničom, takže pri napájaní existujúcich zásuviek už nie je potrebná inštalácia prúdového chrániča. Možno ho optimálne kombinovať s prioritným sieťovým obvodom Dometic Büttner MT NU 3600 vďaka prídavnému výstupu cez konektor WAGO. Kombinujte menič s multifunkčným displejom TD283 pre pohodlnú obsluhu a dokonalý prehľad alebo s diaľkovým ovládaním DPSI-RC. Výhodou je prioritné prepínanie siete, pri",
-      "categoryPath": "Elektro pre karavany, obytné autá a dodávky | Meniče napätia",
-      "category": "inverter",
-      "brand": "Dometic",
-      "priceCzk": 1094.49,
-      "priceCurrency": "EUR",
-      "available": true,
-      "productUrl": "https://www.padabo.sk/menic-napatia-dometic-sinepower-dpsi-rcd-12-v-alebo-24-v_z104295/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=7aed5c13&desturl=https%3A%2F%2Fwww.padabo.sk%2Fmenic-napatia-dometic-sinepower-dpsi-rcd-12-v-alebo-24-v_z104295%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/9/180089_102.jpg?1741000726_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": null,
-        "capacityWh": null,
-        "powerW": 2000,
         "currentA": 12,
         "chargingVoltagesV": [
           12,
@@ -5238,6 +5170,35 @@
           "lead"
         ],
         "batteryType": "lifepo4",
+        "pureSine": null,
+        "solarInputW": null,
+        "dcOutputA": null
+      }
+    },
+    {
+      "id": "padabo_sk:104338_30526",
+      "merchant": "padabo_sk",
+      "name": "Solárny panel Dometic Büttner MT Power Black Line nominálny výkon (wp) 100",
+      "description": "Vysoko účinné solárne modulySolárny panel Dometic Büttner MT Power Black Line stanovuje nové štandardy v tomto odvetví. Vďaka inovatívnemu sklenenému povrchu a 80 vysoko výkonným článkom dosahujú moduly Dometic Büttner Power Black Line výrazne vyššie výnosy solárnej energie, a to aj pri rozptýlenom svetle alebo pri čiastočnom zatienení konármi, satelitnou anténou alebo otvoreným strešným oknom. Vďaka novému typu zapojenia vytvárajú tieto nové špičkové solárne moduly optimálne podmienky pre regul",
+      "categoryPath": "Elektro pre karavany, obytné autá a dodávky | Solárne panely a príslušenstvo | Fotovoltaické panely",
+      "category": "solar_panel",
+      "brand": "Dometic",
+      "priceCzk": 536.02,
+      "priceCurrency": "EUR",
+      "available": true,
+      "productUrl": "https://www.padabo.sk/solarny-panel-dometic-buttner-mt-power-black-line_z104338/",
+      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=7aed5c13&desturl=https%3A%2F%2Fwww.padabo.sk%2Fsolarny-panel-dometic-buttner-mt-power-black-line_z104338%2F",
+      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/1/180291_102.jpg?1741272539_1",
+      "specs": {
+        "voltageV": 12,
+        "capacityAh": null,
+        "capacityWh": 300,
+        "powerW": 100,
+        "currentA": 3.5,
+        "chargingVoltagesV": [],
+        "chargingInputVoltagesV": [],
+        "chargingBatteryTypes": [],
+        "batteryType": null,
         "pureSine": null,
         "solarInputW": null,
         "dcOutputA": null
@@ -6194,6 +6155,39 @@
         ],
         "batteryType": "lifepo4",
         "pureSine": null,
+        "solarInputW": null,
+        "dcOutputA": null
+      }
+    },
+    {
+      "id": "padabo_sk:106296_33731",
+      "merchant": "padabo_sk",
+      "name": "Menič napätia Renogy 12 V výkon 2000 W",
+      "description": "Výkonný usmerňovač napätia pre širokú škálu spotrebičov Menič napätia Renogy využíva pokročilú technológiu čistej sínusoidy na dosiahnutie maximálnej účinnosti vášho systému. Nastavenie meniča je také jednoduché, že ho zvládne aj úplný laik. Výstup s čistou sínusoidou zabezpečuje plynulé a stabilné napájanie, ktoré plnohodnotne nahrádza napájanie z verejnej siete. Menič je univerzálny a kompatibilný so širokou škálou elektrických spotrebičov, vrátane tých citlivejších, bez akýchkoľvek problémov ",
+      "categoryPath": "Elektro pre karavany, obytné autá a dodávky | Meniče napätia",
+      "category": "inverter",
+      "brand": "Renogy",
+      "priceCzk": 287.08,
+      "priceCurrency": "EUR",
+      "available": true,
+      "productUrl": "https://www.padabo.sk/menic-napatia-renogy-12-v_z106296/",
+      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=7aed5c13&desturl=https%3A%2F%2Fwww.padabo.sk%2Fmenic-napatia-renogy-12-v_z106296%2F",
+      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/9/187879_102.jpg?1759325853_1",
+      "specs": {
+        "voltageV": 12,
+        "capacityAh": null,
+        "capacityWh": null,
+        "powerW": 2000,
+        "currentA": 1,
+        "chargingVoltagesV": [
+          12
+        ],
+        "chargingInputVoltagesV": [
+          12
+        ],
+        "chargingBatteryTypes": [],
+        "batteryType": null,
+        "pureSine": true,
         "solarInputW": null,
         "dcOutputA": null
       }
@@ -7875,7 +7869,7 @@
       "available": true,
       "productUrl": "https://iallpowers.eu/products/allpowers-r1500-lite-portable-power-station",
       "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=38934&awinaffid=3044971&ued=https%3A%2F%2Fiallpowers.eu%2Fproducts%2Fallpowers-r1500-lite-portable-power-station",
-      "imageUrl": "https://cdn.shopify.com/s/files/1/0747/3135/6467/files/ALLPOWERS-R1500-LITE-Portable-Power-Station-1600W-1056Wh-ALLPOWERS-105261974.jpg?v=1762504857",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0747/3135/6467/files/ALLPOWERS-R1500-LITE-Portable-Power-Station-1600W-1056Wh-ALLPOWERS-123505459.webp?v=1783440328",
       "specs": {
         "voltageV": 12,
         "capacityAh": null,
@@ -8200,7 +8194,7 @@
       "available": true,
       "productUrl": "https://iallpowers.eu/products/allpowers-r4000-portable-power-station-4000w-3600wh",
       "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=38934&awinaffid=3044971&ued=https%3A%2F%2Fiallpowers.eu%2Fproducts%2Fallpowers-r4000-portable-power-station-4000w-3600wh",
-      "imageUrl": "https://cdn.shopify.com/s/files/1/0747/3135/6467/files/ALLPOWERS-R4000-V2-Portable-Power-Station-4000W-2880Wh-ALLPOWERS-130199139.jpg?v=1794300657",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0747/3135/6467/files/ALLPOWERS-R4000-Portable-Power-Station-4000W-3456Wh-ALLPOWERS-115573173.jpg?v=1775664236",
       "specs": {
         "voltageV": 12,
         "capacityAh": null,

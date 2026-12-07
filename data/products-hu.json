@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-03T02:31:11.360Z",
+  "generatedAt": "2026-12-07T20:09:43.140Z",
   "market": "hu-HU",
   "currency": "EUR",
   "sources": {
     "padabo_hu": {
       "status": "ok",
-      "parsedProducts": 7310,
-      "relevantProducts": 115
+      "parsedProducts": 7161,
+      "relevantProducts": 114
     },
     "ampul_hu": {
       "status": "ok",
-      "parsedProducts": 7758,
+      "parsedProducts": 7757,
       "relevantProducts": 13
     },
     "allpowers_eu": {
@@ -690,40 +690,6 @@
       }
     },
     {
-      "id": "padabo_hu:104295_30488",
-      "merchant": "padabo_hu",
-      "name": "Feszültség átalakító Dometic SinePower DPSI-RCD 12 V vagy 24 V állandó/csúcsteljesítmény 2000 / 4000 W feszültség 12 V",
-      "description": "12 és 24V-os szinuszos inverterA Dometic SinePower DPSI-RCD feszültségátalakító beépített RCD-vel van felszerelve, így a meglévő konnektorok áramellátásakor már nincs szükség áramvédő beépítésére. A WAGO-csatlakozón keresztüli kiegészítő kimenetnek köszönhetően optimálisan kombinálható a Dometic Büttner MT NU 3600 kiemelt hálózati áramkörrel. Kombinálja az invertert a TD283 multifunkciós kijelzővel a kényelmes kezelés és a tökéletes áttekintés érdekében, vagy a DPSI-RC távirányítóval. Előnyei a ",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Feszültségátalakítók",
-      "category": "inverter",
-      "brand": "Dometic",
-      "priceCzk": 461455,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/feszultseg-atalakito-dometic-sinepower-dpsi-rcd-12-v-vagy-24-v_z104295/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Ffeszultseg-atalakito-dometic-sinepower-dpsi-rcd-12-v-vagy-24-v_z104295%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/9/180089_102.jpg?1741000726_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": null,
-        "capacityWh": null,
-        "powerW": 4000,
-        "currentA": null,
-        "chargingVoltagesV": [
-          12,
-          24
-        ],
-        "chargingInputVoltagesV": [
-          12
-        ],
-        "chargingBatteryTypes": [],
-        "batteryType": null,
-        "pureSine": true,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
       "id": "padabo_hu:104295_30489",
       "merchant": "padabo_hu",
       "name": "Feszültség átalakító Dometic SinePower DPSI-RCD 12 V vagy 24 V állandó/csúcsteljesítmény 1500 / 3000 W feszültség 24 V",
@@ -848,6 +814,35 @@
           "lead"
         ],
         "batteryType": "lead",
+        "pureSine": null,
+        "solarInputW": null,
+        "dcOutputA": null
+      }
+    },
+    {
+      "id": "padabo_hu:104338_30526",
+      "merchant": "padabo_hu",
+      "name": "Napelem Dometic Büttner MT Power Black Line napelem Dometic Büttner MT Power Black Line névleges teljesítmény (wp) 100",
+      "description": "Nagy hatékonyságú napelemmodulokA Dometic Büttner MT Power Black Line napelemes panelje új mércét állít fel az iparágban. Az innovatív üvegfelülettel és 80 nagy teljesítményű cellával a Dometic Büttner Power Black Line modulok jelentősen magasabb napenergia-hozamot érnek el, még diffúz fényben vagy ágak, parabolaantenna vagy nyitott tetőablak által részben árnyékolt esetben is. Az új típusú kábelezésnek köszönhetően ezek az új, csúcskategóriás napelemmodulok optimális feltételeket teremtenek az ",
+      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Napelemek és kiegészítők | Fotovoltaikus panelek",
+      "category": "solar_panel",
+      "brand": "Dometic",
+      "priceCzk": 226000,
+      "priceCurrency": "HUF",
+      "available": true,
+      "productUrl": "https://www.padabo.hu/napelem-dometic-buttner-mt-power-black-line-napelem-dometic-buttner-mt-power-black-line_z104338/",
+      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fnapelem-dometic-buttner-mt-power-black-line-napelem-dometic-buttner-mt-power-black-line_z104338%2F",
+      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/1/180291_102.jpg?1741272539_1",
+      "specs": {
+        "voltageV": 12,
+        "capacityAh": null,
+        "capacityWh": 300,
+        "powerW": 100,
+        "currentA": 3.5,
+        "chargingVoltagesV": [],
+        "chargingInputVoltagesV": [],
+        "chargingBatteryTypes": [],
+        "batteryType": null,
         "pureSine": null,
         "solarInputW": null,
         "dcOutputA": null
@@ -2436,35 +2431,6 @@
         "capacityAh": null,
         "capacityWh": null,
         "powerW": 2000,
-        "currentA": 0.6,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [],
-        "batteryType": null,
-        "pureSine": true,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_hu:108740_33865",
-      "merchant": "padabo_hu",
-      "name": "Carbest PowerWave szinuszos feszültségátalakító, 12/230 V teljesítmény 1000 W",
-      "description": "A legújabb generációs szinuszos kimenetű átalakító hálózati tápellátás-prioritás kapcsolóval A Carbest PowerWave egy szinuszos kimenettel rendelkező, legújabb generációs hálózati tápellátás-prioritáskapcsolóval ellátott áramátalakító. A beépített 230 V-os hálózati tápellátás-prioritás kapcsoló leállítja a működését, amint a lakóautót vagy lakókocsit 230 V-os hálózati tápellátáshoz csatlakoztatják (például egy kempingben). Az inverter működése a külső tápellátásról való leválasztás után újraindul",
-      "categoryPath": "Elektromos berendezések lakókocsikhoz, lakóautókhoz és furgonokhoz | Feszültségátalakítók",
-      "category": "inverter",
-      "brand": "Carbest",
-      "priceCzk": 154975,
-      "priceCurrency": "HUF",
-      "available": true,
-      "productUrl": "https://www.padabo.hu/carbest-powerwave-szinuszos-feszultsegatalakito-12-230-v_z108740/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=0f2a2252&desturl=https%3A%2F%2Fwww.padabo.hu%2Fcarbest-powerwave-szinuszos-feszultsegatalakito-12-230-v_z108740%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/9/195959_102.jpg?1783252344_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": null,
-        "capacityWh": null,
-        "powerW": 1000,
         "currentA": 0.6,
         "chargingVoltagesV": [],
         "chargingInputVoltagesV": [],
@@ -4321,7 +4287,7 @@
       "available": true,
       "productUrl": "https://iallpowers.eu/products/allpowers-r1500-lite-portable-power-station",
       "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=38934&awinaffid=3044971&ued=https%3A%2F%2Fiallpowers.eu%2Fproducts%2Fallpowers-r1500-lite-portable-power-station",
-      "imageUrl": "https://cdn.shopify.com/s/files/1/0747/3135/6467/files/ALLPOWERS-R1500-LITE-Portable-Power-Station-1600W-1056Wh-ALLPOWERS-105261974.jpg?v=1762504857",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0747/3135/6467/files/ALLPOWERS-R1500-LITE-Portable-Power-Station-1600W-1056Wh-ALLPOWERS-123505459.webp?v=1783440328",
       "specs": {
         "voltageV": 12,
         "capacityAh": null,
@@ -4646,7 +4612,7 @@
       "available": true,
       "productUrl": "https://iallpowers.eu/products/allpowers-r4000-portable-power-station-4000w-3600wh",
       "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=38934&awinaffid=3044971&ued=https%3A%2F%2Fiallpowers.eu%2Fproducts%2Fallpowers-r4000-portable-power-station-4000w-3600wh",
-      "imageUrl": "https://cdn.shopify.com/s/files/1/0747/3135/6467/files/ALLPOWERS-R4000-V2-Portable-Power-Station-4000W-2880Wh-ALLPOWERS-130199139.jpg?v=1794300657",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0747/3135/6467/files/ALLPOWERS-R4000-Portable-Power-Station-4000W-3456Wh-ALLPOWERS-115573173.jpg?v=1775664236",
       "specs": {
         "voltageV": 12,
         "capacityAh": null,
