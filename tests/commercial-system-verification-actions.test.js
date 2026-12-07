@@ -3,9 +3,18 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 import {
-  bestCurrentCommercialSystemVerification,
-  buildCurrentCommercialSystemVerificationQueue,
+  bestCurrentCommercialSystemVerification as bestAtTime,
+  buildCurrentCommercialSystemVerificationQueue as queueAtTime,
 } from "../src/commercial-system-verification-actions.js";
+
+// Committed catalog observations are historical fixtures, not proof of today's stock.
+// Production callers omit now and use the real clock. Freshness tests exercise
+// the same 72-hour boundary independently of merchant refresh availability.
+function fixtureOptions(options) {
+  return { ...options, now: Date.parse(options.ampulSourceCatalog.generatedAt) };
+}
+const bestCurrentCommercialSystemVerification = (markets, options) => bestAtTime(markets, fixtureOptions(options));
+const buildCurrentCommercialSystemVerificationQueue = (markets, options) => queueAtTime(markets, fixtureOptions(options));
 
 async function liveInputs() {
   const [report, ampulMarketVerification, ampulSourceCatalog] = await Promise.all([
@@ -301,4 +310,19 @@ test("commercial verification queue cannot mistake a different inverter variant 
   assert.equal(best.sourceStock[0].stockVerified, false);
   assert.equal(best.publishEligible, false);
   assert.deepEqual(best.marketVerification[0].verifiedMarkets, []);
+});
+
+test("queue refuses historical stock at the real freshness boundary", async () => {
+  const { report, ampulMarketVerification, ampulSourceCatalog } = await liveInputs();
+  const options = { ampulMarketVerification, ampulSourceCatalog,
+    now: Date.parse(ampulSourceCatalog.generatedAt) + 72 * 3600_000 + 1 };
+  const actions = queueAtTime(report.markets, options);
+  assert.ok(actions.length > 0);
+  for (const action of actions) {
+    assert.equal(action.publishEligible, false);
+    for (const row of action.sourceStock) {
+      assert.equal(row.state, "source_stale");
+      assert.equal(row.stockVerified, false);
+    }
+  }
 });
