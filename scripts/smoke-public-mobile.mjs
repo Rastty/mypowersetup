@@ -177,6 +177,12 @@ async function smokeTripUpgrades(client) {
     assert(prefilled.days==="2"&&prefilled.start==="100"&&prefilled.pv==="0"&&prefilled.hidden,route+": fixed example must be editable and not autosubmit");
     await evaluate(client,'document.querySelector("[data-trip-example=weekend-solar]").click();document.querySelector("[data-trip-planner] form").requestSubmit()');
     assert(await evaluate(client,'document.querySelector("[data-trip-value=end]").textContent.includes("60")'),route+": solar example mismatch");
+    await client.send("Page.navigate",{url:origin+route+"?trip_example=winter-low-sun#trip-planner"});
+    await waitFor(async()=>await evaluate(client,'location.search.includes("winter-low-sun")&&Boolean(document.querySelector("[data-trip-planner] form:not([hidden])"))'));
+    const winter=await evaluate(client,'(()=>{const f=document.querySelector("[data-trip-planner] form");return {wh:f.elements.namedItem("capacityWh").value,load:f.elements.namedItem("loadWh-0").value,pv:f.elements.namedItem("panelWp").value,sun:f.elements.namedItem("sunHours-0").value,hidden:document.querySelector("[data-trip-result]").hidden};})()');
+    assert(winter.wh==="2560"&&winter.load==="1050"&&winter.pv==="400"&&Number(winter.sun)===0.5&&winter.hidden,route+": winter example must load exact values without calculating");
+    await evaluate(client,'document.querySelector("[data-trip-example=winter-drive]").click();document.querySelector("[data-trip-planner] form").requestSubmit()');
+    assert(await evaluate(client,'document.querySelector("[data-trip-value=end]").textContent.includes("41")&&document.documentElement.scrollWidth<=innerWidth+2'),route+": winter drive result or mobile layout mismatch");
     await client.send("Page.navigate",{url:origin+route});
     await waitFor(async()=>await evaluate(client,'!location.search&&Boolean(document.querySelector("[data-trip-planner] form:not([hidden])"))'));
     await evaluate(client,'document.querySelector("[data-trip-planner] form").requestSubmit()');

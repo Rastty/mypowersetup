@@ -50,3 +50,15 @@ test("fixed weekend examples reproduce the editorial comparison and never accept
  const fresh=tripEditorialExample("weekend-solar");fresh.days[0].loadWh=0;
  assert.equal(tripEditorialExample("weekend-solar").days[0].loadWh,550);
 });
+
+test("winter editorial scenarios match the existing guide and expose only known editable presets",()=>{
+ for(const [id,endWh,below] of [["winter-no-charge",460,true],["winter-low-sun",760,false],["winter-drive",1060,false]]){
+  const raw=tripEditorialExample(id),plan=planTripEnergy(raw);
+  assert.equal(raw.capacityWh,2560);assert.equal(raw.days.length,2);
+  assert.ok(raw.days.every(d=>d.loadWh===1050));assert.equal(plan.endWh,endWh);
+  assert.equal(plan.belowReserve,below);assert.equal(plan.reserveWh,512);
+  assert.equal(readTripEditorialExample("?trip_example="+id),id);
+  assert.equal(readTripEditorialExample("?trip_example="+id+"&trip_example="+id),null);
+ }
+ const drive=tripEditorialExample("winter-drive");assert.equal(drive.days[0].driveWh,0);assert.equal(drive.days[1].driveWh,600);
+});
