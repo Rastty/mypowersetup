@@ -11,6 +11,7 @@ on:
       - scripts/wait-for-pages-deployment.mjs
       - scripts/wait-for-pages-deployment.test.mjs
       - .github/workflows/audit-live-html-parity.yml
+      - scripts/audit-live-html-parity.mjs
   workflow_dispatch:
   workflow_run:
     workflows: ["pages build and deployment"]
@@ -24,6 +25,7 @@ on:
     branches: [main, audit/live-html-parity-20261013]
     paths:
       - .github/workflows/audit-live-html-parity.yml
+      - scripts/audit-live-html-parity.mjs
       - scripts/wait-for-pages-deployment.mjs
       - scripts/wait-for-pages-deployment.test.mjs
       - scripts/verify-buyer-paths-live.mjs
@@ -49,6 +51,14 @@ on:
       - src/expansion-supply-evidence.js
       - src/expansion-line-price.js
       - src/expansion-recommendation-roles.js
+      - index.html
+      - sk/index.html
+      - pl/index.html
+      - hu/index.html
+      - feed.xml
+      - sk/sprievodca/**
+      - sk/kalkulacky/**
+      - pl/kalkulatory/**
       - pt/index.html
       - ro/index.html
       - si/index.html
@@ -87,7 +97,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/wait-for-pages-deployment.mjs
-      - name: Fetch all published HTML routes and compare substantive content
+      - name: Fetch published HTML routes, winter homepage blocks and RSS
         run: node scripts/audit-live-html-parity.mjs
       - name: Test exact-route public readback contract
         run: node --test scripts/verify-phase2-stale-live.test.mjs

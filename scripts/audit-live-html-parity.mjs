@@ -26,6 +26,15 @@ function textContent(html) {
     .replace(/<[^>]*>/g, " ").replace(/&(?:nbsp|amp|quot|apos|lt|gt|#\d+|#x[0-9a-f]+);/gi, " ")
     .replace(/\s+/g, " ").trim();
 }
+const winterHomePaths = new Set(["/", "/sk/", "/pl/"]);
+const verifyPublished = process.env.GITHUB_EVENT_NAME !== "pull_request";
+function winterHomeBlock(html) {
+  const blocks = [...html.matchAll(/<div\b[^>]*\bdata-winter-home-entry\b[^>]*>[\s\S]*?<\/div>/gi)];
+  return blocks.map(block => block[0].replace(/\r\n/g, "\n"));
+}
+function hasRssDiscovery(html) {
+  return /<link\b[^>]*rel=["']alternate["'][^>]*type=["']application\/rss\+xml["'][^>]*href=["']\/feed\.xml["'][^>]*>/i.test(html);
+}
 const h1 = html => (html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 const canonical = html => html.match(/<link\b[^>]*\brel=["']canonical["'][^>]*\bhref=["']([^"']+)/i)?.[1]
   || html.match(/<link\b[^>]*\bhref=["']([^"']+)["'][^>]*\brel=["']canonical["']/i)?.[1] || "";
@@ -66,6 +75,16 @@ async function worker() {
     let liveText = "";
     if (live.html) {
       liveText = textContent(live.html);
+      if (verifyPublished && winterHomePaths.has(entry.path)) {
+        const expected = winterHomeBlock(entry.html);
+        const observed = winterHomeBlock(live.html);
+        if (expected.length > 1 || JSON.stringify(expected) !== JSON.stringify(observed)) issues.push("LIVE_WINTER_HOME_BLOCK_DRIFT");
+      }
+      if (verifyPublished && (entry.path === "/" || entry.path === "/pruvodce/")) {
+        if (!hasRssDiscovery(entry.html) || !hasRssDiscovery(live.html) ||
+            !/<a\b[^>]*href=["']\/feed\.xml["'][^>]*>/i.test(entry.html) || !/<a\b[^>]*href=["']\/feed\.xml["'][^>]*>/i.test(live.html))
+          issues.push("LIVE_RSS_DISCOVERY_MISSING");
+      }
       const hub = ["/pruvodce/", "/pruvodce/modelove-sestavy/", "/sk/sprievodca/", "/pl/poradnik/", "/hu/utmutatok/", "/pt/guias/", "/ro/ghiduri/", "/si/vodici/"].includes(entry.path);
       const minChars = guide ? (hub ? 200 : 900) : 80;
       if (liveText.length < minChars) issues.push("LIVE_TEXT_TOO_SHORT:" + liveText.length);
@@ -88,6 +107,28 @@ async function worker() {
   }
 }
 await Promise.all(Array.from({length:CONCURRENCY}, () => worker()));
+// RSS is not HTML: require the actual published XML bytes and a suitable MIME type.
+if (verifyPublished) {
+const feedIssues = [];
+let feedStatus = null, liveFeedBytes = 0;
+const localFeed = await readFile(join(ROOT, "feed.xml"));
+try {
+  const response = await fetch(ORIGIN + "/feed.xml?mps_audit=1", {
+    headers: { accept: "application/rss+xml, application/xml, text/xml", "user-agent": "MyPowerSetup-content-audit/1.0" },
+    signal: AbortSignal.timeout(16000), redirect: "error", cache: "no-store",
+  });
+  feedStatus = response.status;
+  const served = Buffer.from(await response.arrayBuffer());
+  liveFeedBytes = served.length;
+  if (!response.ok) feedIssues.push("LIVE_RSS_HTTP_" + response.status);
+  if (!/^(?:application\/(?:rss\+xml|xml)|text\/xml)(?:\s*;|$)/i.test(response.headers.get("content-type") || ""))
+    feedIssues.push("LIVE_RSS_MIME_INVALID");
+  if (!served.equals(localFeed)) feedIssues.push("LIVE_RSS_BYTES_DRIFT");
+} catch (error) {
+  feedIssues.push("LIVE_RSS_FETCH_ERROR:" + String(error.message));
+}
+rows.push({path:"/feed.xml",status:feedStatus,localBytes:localFeed.length,liveBytes:liveFeedBytes,issues:feedIssues,warnings:[]});
+}
 rows.sort((a,b)=>a.path.localeCompare(b.path));
 const issues = rows.filter(x=>x.issues.length), warnings=rows.filter(x=>x.warnings.length);
 const result={at:isoDate,site:ORIGIN,checked:rows.length,ok:rows.length-issues.length,errors:issues.length,warnings:warnings.length,unlisted:[...routeSet].filter(x=>!listed.has(x)),issues,warningsDetail:warnings};
