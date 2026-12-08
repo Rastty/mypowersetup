@@ -171,6 +171,14 @@ async function smokeTripUpgrades(client) {
   for(const [route,batteryRoute] of routes){
     await client.send("Page.navigate",{url:origin+route});
     await waitFor(async()=>await evaluate(client,`location.pathname===${JSON.stringify(route)} && document.readyState==="complete" && Boolean(document.querySelector("[data-trip-planner] form:not([hidden])"))`));
+    await client.send("Page.navigate",{url:origin+route+"?trip_example=weekend-no-charge#trip-planner"});
+    await waitFor(async()=>await evaluate(client,'location.search.includes("weekend-no-charge")&&Boolean(document.querySelector("[data-trip-planner] form:not([hidden])"))'));
+    const prefilled=await evaluate(client,'(()=>{const f=document.querySelector("[data-trip-planner] form");return {days:f.elements.namedItem("dayCount").value,start:f.elements.namedItem("startPct").value,pv:f.elements.namedItem("panelWp").value,hidden:document.querySelector("[data-trip-result]").hidden};})()');
+    assert(prefilled.days==="2"&&prefilled.start==="100"&&prefilled.pv==="0"&&prefilled.hidden,route+": fixed example must be editable and not autosubmit");
+    await evaluate(client,'document.querySelector("[data-trip-example=weekend-solar]").click();document.querySelector("[data-trip-planner] form").requestSubmit()');
+    assert(await evaluate(client,'document.querySelector("[data-trip-value=end]").textContent.includes("60")'),route+": solar example mismatch");
+    await client.send("Page.navigate",{url:origin+route});
+    await waitFor(async()=>await evaluate(client,'!location.search&&Boolean(document.querySelector("[data-trip-planner] form:not([hidden])"))'));
     await evaluate(client,'document.querySelector("[data-trip-planner] form").requestSubmit()');
     const adequate=await evaluate(client,'(()=>{const r=document.querySelector("[data-trip-result]");return !r.hidden&&r.querySelector("[data-trip-upgrades] h4")!==null&&r.querySelectorAll(".trip-upgrade-grid article").length===0;})()');
     assert(adequate,route+": adequate trip should not offer unnecessary upgrades");
