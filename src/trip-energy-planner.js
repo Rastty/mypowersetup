@@ -22,3 +22,31 @@ export function planTripEnergy(raw={}){
  }
  return Object.freeze({capacityWh,reserveWh,minimumWh,minimumPct:minimumWh/capacityWh*100,endWh:balanceWh,endPct:balanceWh/capacityWh*100,totalUnservedWh,totalSpillWh,belowReserve:minimumWh<reserveWh,rows:Object.freeze(rows)});
 }
+
+/** Compare isolated, explicitly hypothetical changes using the same daily ledger.
+ * No price, SKU, physical installation or hourly energy availability is inferred.
+ */
+export function compareTripUpgrades(raw={}){
+ const baseline=planTripEnergy(raw);
+ if(!baseline)return null;
+ const meets=p=>!p.belowReserve&&p.totalUnservedWh===0;
+ if(meets(baseline))return Object.freeze({baseline,options:Object.freeze([])});
+ const options=[];
+ const add=(kind,amount,changes)=>{
+  const plan=planTripEnergy({...raw,...changes});
+  if(!plan)return;
+  options.push(Object.freeze({kind,amount,plan,meetsGoal:meets(plan)}));
+ };
+ if(Number(raw.startPct)<100)add("start",100,{startPct:100});
+ for(const pct of [10,20]){
+  const days=raw.days.map(day=>({...day,loadWh:Math.ceil(Number(day.loadWh)*(100-pct)/100)}));
+  if(days.some((day,i)=>day.loadWh<Number(raw.days[i].loadWh)))add("saving",pct,{days});
+ }
+ for(const wp of [200,400]){
+  if(Number(raw.panelWp)+wp<=5000)add("solar",wp,{panelWp:Number(raw.panelWp)+wp});
+ }
+ for(const wh of [640,1280]){
+  if(Number(raw.capacityWh)+wh<=50000)add("battery",wh,{capacityWh:Number(raw.capacityWh)+wh});
+ }
+ return Object.freeze({baseline,options:Object.freeze(options)});
+}
