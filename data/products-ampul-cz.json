@@ -1,48 +1,15 @@
 {
-  "generatedAt": "2026-12-08T09:07:20.283Z",
+  "generatedAt": "2026-12-08T13:40:49.175Z",
   "market": "cs-CZ",
   "currency": "CZK",
   "sources": {
     "ampul_cz": {
       "status": "ok",
       "parsedProducts": 7757,
-      "relevantProducts": 17
+      "relevantProducts": 16
     }
   },
   "products": [
-    {
-      "id": "ampul_cz:5240",
-      "merchant": "ampul_cz",
-      "name": "Napájecí zdroj zásuvkový 36 V, 500 mA, 5,5 x 2,5 mm, nabíječka Li-ion baterií",
-      "description": "Zásuvkový napájecí zdroj 36 V, 500 mA s konektorem 5,5 x 2,5 mm a výstupním výkonem 18 W slouží jako spolehlivá nabíječka Li-ion baterií. Nabízí kabel o délce 100 cm, stupeň krytí IP22 a podporuje vstupní napětí 100-240 V AC.",
-      "categoryPath": "Napájecí zdroje a baterie > Nabíječky > Nabíječky akumulátorů",
-      "category": "shore_charger",
-      "brand": "",
-      "priceCzk": 330,
-      "priceCurrency": "CZK",
-      "available": true,
-      "productUrl": "https://ampul.eu/cs/nabijecky-akumulatoru/5240-napajeci-zdroj-zasuvkovy-36-v-500-ma-55-x-25-mm-nabijecka-li-ion-baterii",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=ddb5edae&desturl=https%3A%2F%2Fampul.eu%2Fcs%2Fnabijecky-akumulatoru%2F5240-napajeci-zdroj-zasuvkovy-36-v-500-ma-55-x-25-mm-nabijecka-li-ion-baterii",
-      "imageUrl": "https://ampul.eu/36071-large_default/napajeci-zdroj-zasuvkovy-36-v-500-ma-55-x-25-mm-nabijecka-li-ion-baterii.jpg",
-      "specs": {
-        "voltageV": 36,
-        "capacityAh": null,
-        "capacityWh": null,
-        "powerW": 18,
-        "currentA": 22,
-        "chargingVoltagesV": [
-          36
-        ],
-        "chargingInputVoltagesV": [
-          36
-        ],
-        "chargingBatteryTypes": [],
-        "batteryType": null,
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
     {
       "id": "ampul_cz:5276",
       "merchant": "ampul_cz",

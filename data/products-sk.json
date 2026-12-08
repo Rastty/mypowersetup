@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-08T09:07:33.217Z",
+  "generatedAt": "2026-12-08T13:41:01.131Z",
   "market": "sk-SK",
   "currency": "EUR",
   "sources": {
     "padabo_sk": {
       "status": "ok",
-      "parsedProducts": 16362,
+      "parsedProducts": 16366,
       "relevantProducts": 241
     },
     "allpowers_eu": {
@@ -258,7 +258,7 @@
         "capacityAh": 70,
         "capacityWh": null,
         "powerW": null,
-        "currentA": 200,
+        "currentA": null,
         "chargingVoltagesV": [],
         "chargingInputVoltagesV": [],
         "chargingBatteryTypes": [
@@ -289,7 +289,7 @@
         "capacityAh": 80,
         "capacityWh": null,
         "powerW": null,
-        "currentA": 200,
+        "currentA": null,
         "chargingVoltagesV": [],
         "chargingInputVoltagesV": [],
         "chargingBatteryTypes": [
@@ -320,7 +320,7 @@
         "capacityAh": 92,
         "capacityWh": null,
         "powerW": null,
-        "currentA": 200,
+        "currentA": null,
         "chargingVoltagesV": [],
         "chargingInputVoltagesV": [],
         "chargingBatteryTypes": [
@@ -1355,7 +1355,7 @@
         "capacityAh": null,
         "capacityWh": null,
         "powerW": 200,
-        "currentA": 40,
+        "currentA": null,
         "chargingVoltagesV": [
           12
         ],
@@ -1388,7 +1388,7 @@
         "capacityAh": null,
         "capacityWh": null,
         "powerW": 200,
-        "currentA": 40,
+        "currentA": null,
         "chargingVoltagesV": [
           12
         ],
@@ -1421,7 +1421,7 @@
         "capacityAh": null,
         "capacityWh": null,
         "powerW": 200,
-        "currentA": 40,
+        "currentA": null,
         "chargingVoltagesV": [
           12
         ],
@@ -1454,7 +1454,7 @@
         "capacityAh": null,
         "capacityWh": null,
         "powerW": 200,
-        "currentA": 40,
+        "currentA": null,
         "chargingVoltagesV": [
           12
         ],
@@ -3397,7 +3397,7 @@
         "capacityAh": null,
         "capacityWh": null,
         "powerW": 700,
-        "currentA": 40,
+        "currentA": null,
         "chargingVoltagesV": [
           12
         ],
@@ -3430,7 +3430,7 @@
         "capacityAh": null,
         "capacityWh": null,
         "powerW": 1000,
-        "currentA": 40,
+        "currentA": null,
         "chargingVoltagesV": [
           12
         ],
@@ -3463,7 +3463,7 @@
         "capacityAh": null,
         "capacityWh": null,
         "powerW": 1300,
-        "currentA": 40,
+        "currentA": null,
         "chargingVoltagesV": [
           12
         ],
@@ -3496,7 +3496,7 @@
         "capacityAh": 2.5,
         "capacityWh": null,
         "powerW": null,
-        "currentA": 1173730001,
+        "currentA": null,
         "chargingVoltagesV": [],
         "chargingInputVoltagesV": [],
         "chargingBatteryTypes": [
@@ -3744,7 +3744,7 @@
         "capacityAh": 90,
         "capacityWh": null,
         "powerW": null,
-        "currentA": 20,
+        "currentA": null,
         "chargingVoltagesV": [],
         "chargingInputVoltagesV": [],
         "chargingBatteryTypes": [
@@ -3775,7 +3775,7 @@
         "capacityAh": 150,
         "capacityWh": null,
         "powerW": null,
-        "currentA": 10,
+        "currentA": null,
         "chargingVoltagesV": [
           12
         ],
@@ -3903,7 +3903,7 @@
         "capacityAh": 200,
         "capacityWh": null,
         "powerW": 1,
-        "currentA": 144,
+        "currentA": 9.999,
         "chargingVoltagesV": [],
         "chargingInputVoltagesV": [],
         "chargingBatteryTypes": [
@@ -3935,7 +3935,7 @@
         "capacityAh": 200,
         "capacityWh": null,
         "powerW": 1,
-        "currentA": 144,
+        "currentA": 9.999,
         "chargingVoltagesV": [],
         "chargingInputVoltagesV": [],
         "chargingBatteryTypes": [
@@ -3967,7 +3967,7 @@
         "capacityAh": 200,
         "capacityWh": null,
         "powerW": 1,
-        "currentA": 144,
+        "currentA": 9.999,
         "chargingVoltagesV": [],
         "chargingInputVoltagesV": [],
         "chargingBatteryTypes": [
@@ -4935,7 +4935,7 @@
         "capacityAh": null,
         "capacityWh": null,
         "powerW": 1500,
-        "currentA": 12,
+        "currentA": null,
         "chargingVoltagesV": [
           12,
           24
@@ -4969,7 +4969,7 @@
         "capacityAh": null,
         "capacityWh": null,
         "powerW": 1500,
-        "currentA": 12,
+        "currentA": null,
         "chargingVoltagesV": [
           12,
           24
@@ -5003,7 +5003,7 @@
         "capacityAh": null,
         "capacityWh": null,
         "powerW": 2000,
-        "currentA": 12,
+        "currentA": null,
         "chargingVoltagesV": [
           12,
           24
@@ -5037,7 +5037,7 @@
         "capacityAh": 150,
         "capacityWh": null,
         "powerW": null,
-        "currentA": 4,
+        "currentA": null,
         "chargingVoltagesV": [],
         "chargingInputVoltagesV": [],
         "chargingBatteryTypes": [
@@ -5068,7 +5068,7 @@
         "capacityAh": 210,
         "capacityWh": null,
         "powerW": null,
-        "currentA": 4,
+        "currentA": null,
         "chargingVoltagesV": [],
         "chargingInputVoltagesV": [],
         "chargingBatteryTypes": [
@@ -5099,7 +5099,7 @@
         "capacityAh": 250,
         "capacityWh": null,
         "powerW": null,
-        "currentA": 4,
+        "currentA": null,
         "chargingVoltagesV": [],
         "chargingInputVoltagesV": [],
         "chargingBatteryTypes": [
@@ -5484,7 +5484,7 @@
         "capacityAh": null,
         "capacityWh": 112,
         "powerW": 105,
-        "currentA": 25,
+        "currentA": 1.3,
         "chargingVoltagesV": [],
         "chargingInputVoltagesV": [],
         "chargingBatteryTypes": [],
@@ -5513,7 +5513,7 @@
         "capacityAh": null,
         "capacityWh": 112,
         "powerW": 25,
-        "currentA": 25,
+        "currentA": 1.3,
         "chargingVoltagesV": [],
         "chargingInputVoltagesV": [],
         "chargingBatteryTypes": [],
@@ -5690,7 +5690,7 @@
         "capacityAh": null,
         "capacityWh": null,
         "powerW": 1200,
-        "currentA": 20,
+        "currentA": null,
         "chargingVoltagesV": [],
         "chargingInputVoltagesV": [],
         "chargingBatteryTypes": [],
@@ -5719,7 +5719,7 @@
         "capacityAh": null,
         "capacityWh": null,
         "powerW": 600,
-        "currentA": 20,
+        "currentA": null,
         "chargingVoltagesV": [],
         "chargingInputVoltagesV": [],
         "chargingBatteryTypes": [],
@@ -5748,7 +5748,7 @@
         "capacityAh": null,
         "capacityWh": null,
         "powerW": 1700,
-        "currentA": 20,
+        "currentA": null,
         "chargingVoltagesV": [],
         "chargingInputVoltagesV": [],
         "chargingBatteryTypes": [],
@@ -5777,7 +5777,7 @@
         "capacityAh": 12.8,
         "capacityWh": 286,
         "powerW": 140,
-        "currentA": 300,
+        "currentA": 3,
         "chargingVoltagesV": [],
         "chargingInputVoltagesV": [],
         "chargingBatteryTypes": [
@@ -5808,7 +5808,7 @@
         "capacityAh": 12.8,
         "capacityWh": 572,
         "powerW": 140,
-        "currentA": 300,
+        "currentA": 3,
         "chargingVoltagesV": [],
         "chargingInputVoltagesV": [],
         "chargingBatteryTypes": [
@@ -5899,7 +5899,7 @@
         "capacityAh": null,
         "capacityWh": null,
         "powerW": 45,
-        "currentA": 2,
+        "currentA": 2.06,
         "chargingVoltagesV": [],
         "chargingInputVoltagesV": [],
         "chargingBatteryTypes": [],
@@ -6281,7 +6281,7 @@
         "capacityAh": 300,
         "capacityWh": 3840,
         "powerW": null,
-        "currentA": 50,
+        "currentA": 300,
         "chargingVoltagesV": [],
         "chargingInputVoltagesV": [],
         "chargingBatteryTypes": [
@@ -6912,7 +6912,7 @@
         "capacityAh": 55,
         "capacityWh": null,
         "powerW": null,
-        "currentA": 0,
+        "currentA": 2000,
         "chargingVoltagesV": [],
         "chargingInputVoltagesV": [],
         "chargingBatteryTypes": [
@@ -7337,7 +7337,7 @@
         "capacityAh": 18,
         "capacityWh": 259,
         "powerW": 65,
-        "currentA": 6,
+        "currentA": 10,
         "chargingVoltagesV": [],
         "chargingInputVoltagesV": [],
         "chargingBatteryTypes": [],
@@ -7575,7 +7575,7 @@
         "capacityAh": null,
         "capacityWh": null,
         "powerW": 1300,
-        "currentA": 40,
+        "currentA": null,
         "chargingVoltagesV": [
           12
         ],
@@ -7641,7 +7641,7 @@
         "capacityAh": 200,
         "capacityWh": 2560,
         "powerW": null,
-        "currentA": 67,
+        "currentA": 200,
         "chargingVoltagesV": [],
         "chargingInputVoltagesV": [],
         "chargingBatteryTypes": [
@@ -7939,7 +7939,7 @@
         "capacityAh": null,
         "capacityWh": null,
         "powerW": 200,
-        "currentA": 200,
+        "currentA": 6.87,
         "chargingVoltagesV": [],
         "chargingInputVoltagesV": [],
         "chargingBatteryTypes": [],
@@ -9876,7 +9876,7 @@
         "capacityAh": null,
         "capacityWh": null,
         "powerW": 9600,
-        "currentA": 485,
+        "currentA": null,
         "chargingVoltagesV": [],
         "chargingInputVoltagesV": [],
         "chargingBatteryTypes": [],
