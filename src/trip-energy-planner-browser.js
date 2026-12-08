@@ -1,4 +1,4 @@
-import {planTripEnergy} from "./trip-energy-planner.js?v=20261130-1";
+import {compareTripUpgrades} from "./trip-energy-planner.js?v=20261208-upgrade1";
 const root=document.querySelector("[data-trip-planner]");
 if(root){
  const form=root.querySelector("form"),result=root.querySelector("[data-trip-result]"),error=root.querySelector("[data-trip-error]"),fields=[...form.querySelectorAll("[data-trip-day]")],count=form.elements.namedItem("dayCount");
@@ -9,6 +9,37 @@ if(root){
   sk:{day:"Deň",start:"Na začiatku",end:"Na konci",solar:"Solár",drive:"Jazda",shore:"Kemp",load:"Spotreba",net:"Bilancia",low:"Pod rezervou",ok:"Nad rezervou alebo na nej",unserved:"Nepokrytá energia",spill:"Nevyužitý prebytok",warning:"V niektorom dni chýba energia alebo klesáte pod zadanú rezervu.",good:"Na konci všetkých modelových dní aj na štarte zostávate aspoň na rezerve. Priebeh vnútri dňa model neoveruje."},
   pl:{day:"Dzień",start:"Na początku",end:"Na końcu",solar:"PV",drive:"Jazda",shore:"Kemping",load:"Zużycie",net:"Bilans",low:"Poniżej rezerwy",ok:"Na poziomie rezerwy lub wyżej",unserved:"Brakująca energia",spill:"Niewykorzystana nadwyżka",warning:"W co najmniej jednym dniu brakuje energii lub stan spada poniżej rezerwy.",good:"Na końcu wszystkich modelowych dni i na starcie pozostaje co najmniej rezerwa. Model nie sprawdza przebiegu w ciągu dnia."}
  }[locale];
+ const upgradeLabels={
+  cs:{title:"Co změnit, aby energie stačila?",good:"V tomto denním modelu není nutný nákup další kapacity. Ověřte ještě průběh uvnitř dne a elektrické limity.",intro:"Porovnáváme vždy jedinou změnu, ostatní vstupy ponecháváme. U větší baterie předpokládáme stejné počáteční procento nabití. Nejde o ceny, doporučení konkrétního výrobku ani potvrzení kompatibility.",start:"Start s plnou baterií",saving:"Snížit denní spotřebu o",solar:"Přidat panely",battery:"Zvětšit jmenovitou kapacitu",yes:"Denní cíl splněn",no:"Denní cíl nesplněn",min:"Minimum včetně startu",missing:"Nepokrytá energie",solarLink:"Ověřit dimenzování soláru →",batteryLink:"Ověřit velikost baterie →",none:"Žádná z těchto jednotlivých změn nestačí. Zkuste upravit více vstupů nebo naplánovat další dobíjení."},
+  sk:{title:"Čo zmeniť, aby energia stačila?",good:"V tomto dennom modeli nie je nutný nákup ďalšej kapacity. Overte ešte priebeh počas dňa a elektrické limity.",intro:"Porovnávame vždy jedinú zmenu, ostatné vstupy ponechávame. Pri väčšej batérii predpokladáme rovnaké počiatočné percento nabitia. Nejde o ceny, odporúčanie konkrétneho výrobku ani potvrdenie kompatibility.",start:"Štart s plnou batériou",saving:"Znížiť dennú spotrebu o",solar:"Pridať panely",battery:"Zväčšiť menovitú kapacitu",yes:"Denný cieľ splnený",no:"Denný cieľ nesplnený",min:"Minimum vrátane štartu",missing:"Nepokrytá energia",solarLink:"Overiť dimenzovanie soláru →",batteryLink:"Overiť veľkosť batérie →",none:"Žiadna z týchto jednotlivých zmien nestačí. Skúste upraviť viac vstupov alebo naplánovať ďalšie nabíjanie."},
+  pl:{title:"Co zmienić, aby wystarczyło energii?",good:"W tym modelu dobowym nie trzeba kupować dodatkowej pojemności. Sprawdź jeszcze przebieg w ciągu dnia i limity elektryczne.",intro:"Porównujemy zawsze jedną zmianę, pozostałe dane bez zmian. Przy większym akumulatorze zakładamy ten sam początkowy procent naładowania. To nie są ceny, rekomendacje konkretnych produktów ani potwierdzenie zgodności.",start:"Start z pełnym akumulatorem",saving:"Zmniejszyć dzienne zużycie o",solar:"Dodać panele",battery:"Zwiększyć pojemność znamionową",yes:"Cel dobowy spełniony",no:"Cel dobowy niespełniony",min:"Minimum wraz ze startem",missing:"Brakująca energia",solarLink:"Sprawdź dobór paneli →",batteryLink:"Sprawdź pojemność akumulatora →",none:"Żadna z tych pojedynczych zmian nie wystarcza. Zmień kilka danych lub zaplanuj dodatkowe ładowanie."}
+ }[locale];
+ const upgradeRoutes={
+  cs:{solar:"/kalkulacky/solarni-panely/",battery:"/kalkulacky/kapacita-baterie/"},
+  sk:{solar:"/sk/kalkulacky/solarne-panely/",battery:"/sk/kalkulacky/kapacita-baterie/"},
+  pl:{solar:"/pl/kalkulatory/panele-solarne/",battery:"/pl/kalkulatory/pojemnosc-akumulatora/"}
+ }[locale];
+ function renderUpgrades(comparison){
+  const area=root.querySelector("[data-trip-upgrades]"), t=upgradeLabels;
+  area.replaceChildren();
+  add(area,"h4",t.title);
+  if(!comparison.baseline.belowReserve&&comparison.baseline.totalUnservedWh===0){add(area,"p",t.good);return;}
+  add(area,"p",t.intro);
+  const grid=add(area,"div","","trip-upgrade-grid");
+  for(const option of comparison.options){
+   const {kind,amount,plan,meetsGoal}=option;
+   const card=add(grid,"article","","trip-day-result");
+   const name=kind==="start"?t.start:kind==="saving"?t.saving+" "+fmt(amount,"%"):t[kind]+" +"+fmt(amount,kind==="solar"?"Wp":"Wh");
+   add(card,"h5",name);
+   add(card,"p",meetsGoal?t.yes:t.no,meetsGoal?"trip-ok":"trip-low");
+   const dl=add(card,"dl","");
+   for(const [key,value] of [[t.min,fmt(plan.minimumPct,"%")],[t.missing,fmt(plan.totalUnservedWh,"Wh")]]){add(dl,"dt",key);add(dl,"dd",value);}
+   if(upgradeRoutes[kind]){
+    const link=add(card,"a",t[kind+"Link"],"trip-upgrade-link");link.href=upgradeRoutes[kind];
+   }
+  }
+  if(!comparison.options.some(option=>option.meetsGoal))add(area,"p",t.none);
+ }
  function clear(){result.hidden=true;error.hidden=true;}
  function showDays(){for(let i=0;i<fields.length;i++){fields[i].hidden=i>=Number(count.value);fields[i].disabled=i>=Number(count.value);}clear();}
  function write(key,value){root.querySelector('[data-trip-value="'+key+'"]').textContent=value;}
@@ -17,7 +48,7 @@ if(root){
  form.addEventListener("submit",event=>{
   event.preventDefault();clear();const data=Object.fromEntries(new FormData(form));
   const days=Array.from({length:Number(count.value)},(_,i)=>Object.fromEntries(["loadWh","sunHours","driveWh","shoreWh"].map(k=>[k,data[k+"-"+i]])));
-  const plan=planTripEnergy({...data,days});if(!plan){error.hidden=false;return;}
+  const comparison=compareTripUpgrades({...data,days});if(!comparison){error.hidden=false;return;}const plan=comparison.baseline;
   write("end",fmt(plan.endPct,"%"));write("minimum",fmt(plan.minimumPct,"%"));write("unserved",fmt(plan.totalUnservedWh,"Wh"));write("spill",fmt(plan.totalSpillWh,"Wh"));
   const status=root.querySelector("[data-trip-status]");status.textContent=plan.belowReserve||plan.totalUnservedWh>0?labels.warning:labels.good;
   const grid=root.querySelector("[data-trip-days]");grid.replaceChildren();
@@ -29,6 +60,7 @@ if(root){
    const dl=document.createElement("dl");card.append(dl);
    for(const [k,v] of [[labels.start,row.startWh],[labels.solar,row.solarWh],[labels.drive,row.driveWh],[labels.shore,row.shoreWh],[labels.load,row.loadWh],[labels.net,row.netWh],[labels.end,row.endWh],[labels.unserved,row.unservedWh],[labels.spill,row.spillWh]]){add(dl,"dt",k);add(dl,"dd",fmt(v,"Wh"));}
   }
+  renderUpgrades(comparison);
   result.hidden=false;const heading=root.querySelector("[data-trip-heading]");heading.focus({preventScroll:true});heading.scrollIntoView({block:"start"});
  });
  showDays();form.hidden=false;
