@@ -1,4 +1,4 @@
-import {compareTripUpgrades,buildTripShareText,tripEditorialExample,readTripEditorialExample} from "./trip-energy-planner.js?v=20261208-winter1";
+import {compareTripUpgrades,buildTripShareText,tripEditorialExample,readTripEditorialExample} from "./trip-energy-planner.js?v=20261208-winter1-scenarios2";
 import {copyText} from "./share.js?v=20260822-url1";
 import {buildTripSizingUrl} from "./calculator-handoff.js?v=20261208-trip1";
 const root=document.querySelector("[data-trip-planner]");
@@ -106,6 +106,7 @@ if(root){
   sk:{label:"Načítať modelový príklad",none:"Víkend bez dobíjania",solar:"Víkend: 200 Wp",winterNone:"Zima bez dobíjania",winterSolar:"Zima: 400 Wp, slabé slnko",winterDrive:"Zima: 600 Wh z jazdy 2. deň",notice:"Načítaný modelový príklad: 100 Ah pri 12,8 V, 550 Wh denne, dva dni. Upravte hodnoty a potvrďte výpočet. Nejde o predpoveď ani overenie inštalácie.",winterNotice:"Zimný model: 200 Ah pri 12,8 V, 1 050 Wh denne, dva dni. Zohľadnite dostupnú kapacitu a zadajte len energiu, ktorú batéria smie prijať podľa výrobcu. Nejde o predpoveď ani posúdenie bezpečnosti. Upravte hodnoty a potvrďte výpočet."},
   pl:{label:"Wczytaj przykład",none:"Weekend bez ładowania",solar:"Weekend: 200 Wp",winterNone:"Zima bez ładowania",winterSolar:"Zima: 400 Wp, słabe słońce",winterDrive:"Zima: 600 Wh z jazdy w 2. dniu",notice:"Wczytano przykład: 100 Ah przy 12,8 V, 550 Wh dziennie, dwa dni. Zmień wartości i potwierdź obliczenie. To nie prognoza ani potwierdzenie instalacji.",winterNotice:"Model zimowy: 200 Ah przy 12,8 V, 1 050 Wh dziennie, dwa dni. Uwzględnij dostępną pojemność i podaj tylko energię, którą akumulator może przyjąć zgodnie z instrukcją producenta. To nie prognoza ani ocena bezpieczeństwa. Zmień wartości i zatwierdź obliczenie."}
  }[locale];
+ const scenarioCopy={"cs":{"family":"Rodina: 3 dny, solár a jízda","remote":"Práce: 2 dny bez dobíjení","comfort":"Komfort: 3 dny bez dobíjení","notice":"Model z průvodce: upravte skutečnou spotřebu, kapacitu a využitelné dobíjení. Potvrďte výpočet. Nejde o předpověď ani ověření instalace."},"sk":{"family":"Rodina: 3 dni, solár a jazda","remote":"Práca: 2 dni bez dobíjania","comfort":"Komfort: 3 dni bez dobíjania","notice":"Model z návodu: upravte spotrebu, kapacitu a využiteľné dobíjanie. Potvrďte výpočet. Nejde o predpoveď ani overenie inštalácie."},"pl":{"family":"Rodzina: 3 doby, panele i jazda","remote":"Praca: 2 doby bez ładowania","comfort":"Komfort: 3 doby bez ładowania","notice":"Model z poradnika: zmień zużycie, pojemność i użyteczną energię ładowania. Zatwierdź obliczenie. To nie prognoza ani potwierdzenie instalacji."}}[locale];
  const examples=document.createElement("fieldset");examples.dataset.tripExamples="";
  add(examples,"legend",exampleCopy.label);
  const controls=add(examples,"div","","trip-fields");
@@ -115,9 +116,9 @@ if(root){
   for(const key of ["capacityWh","startPct","reservePct","panelWp","efficiency"])form.elements.namedItem(key).value=String(example[key]);
   count.value=String(example.days.length);
   for(const [i,day] of example.days.entries())for(const [key,value] of Object.entries(day))form.elements.namedItem(key+"-"+i).value=String(value);
-  showDays();exampleNotice.textContent=id.startsWith("winter-")?exampleCopy.winterNotice:exampleCopy.notice;
+  showDays();exampleNotice.textContent=id.startsWith("winter-")?exampleCopy.winterNotice:id.startsWith("weekend-")?exampleCopy.notice:scenarioCopy.notice;
  }
- for(const [id,label] of [["weekend-no-charge",exampleCopy.none],["weekend-solar",exampleCopy.solar],["winter-no-charge",exampleCopy.winterNone],["winter-low-sun",exampleCopy.winterSolar],["winter-drive",exampleCopy.winterDrive]]){
+ for(const [id,label] of [["weekend-no-charge",exampleCopy.none],["weekend-solar",exampleCopy.solar],["winter-no-charge",exampleCopy.winterNone],["winter-low-sun",exampleCopy.winterSolar],["winter-drive",exampleCopy.winterDrive],["family-three-days",scenarioCopy.family],["remote-cloudy",scenarioCopy.remote],["comfort-no-charge",scenarioCopy.comfort]]){
   const button=add(controls,"button",label);button.type="button";button.dataset.tripExample=id;
   button.addEventListener("click",()=>loadExample(id));
  }

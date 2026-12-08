@@ -62,3 +62,10 @@ test("winter editorial scenarios match the existing guide and expose only known 
  }
  const drive=tripEditorialExample("winter-drive");assert.equal(drive.days[0].driveWh,0);assert.equal(drive.days[1].driveWh,600);
 });
+
+test("family, remote work and comfort examples reproduce guide assumptions and stay editable",()=>{
+ for(const [id,capacity,days,load,end,below] of [["family-three-days",2560,3,875,1435,false],["remote-cloudy",2560,2,1050,460,true],["comfort-no-charge",5120,3,1395,935,true]]){
+  const raw=tripEditorialExample(id),plan=planTripEnergy(raw);
+  assert.equal(raw.capacityWh,capacity);assert.equal(raw.days.length,days);assert.ok(raw.days.every(d=>d.loadWh===load));assert.equal(plan.endWh,end);assert.equal(plan.belowReserve,below);assert.equal(readTripEditorialExample("?trip_example="+id),id);assert.equal(readTripEditorialExample("?trip_example="+id+"&trip_example="+id),null);
+ }
+});
