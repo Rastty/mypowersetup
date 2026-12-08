@@ -50,3 +50,17 @@ export function compareTripUpgrades(raw={}){
  }
  return Object.freeze({baseline,options:Object.freeze(options)});
 }
+
+const SHARE_COPY=Object.freeze({
+ cs:{path:"/pruvodce/schema-elektroinstalace-karavanu/",title:"MyPowerSetup – energetický plán cesty",days:"Počet dní",capacity:"Jmenovitá kapacita",start:"Počáteční nabití",reserve:"Požadovaná rezerva",solar:"Solární pole",efficiency:"Účinnost",day:"Den",load:"Spotřeba",sun:"Slunce (ekv. h)",drive:"Jízda",shore:"Kemp",end:"Konec dne",min:"Minimum včetně startu",missing:"Nepokrytá energie",good:"Denní cíl splněn",bad:"Denní cíl nesplněn",warning:"Orientační denní model, nikoli průběh uvnitř dne, předpověď výroby nebo potvrzení bezpečnosti instalace. Vlastní výpočet:"},
+ sk:{path:"/sk/sprievodca/schema-elektroinstalacie-karavanu/",title:"MyPowerSetup – energetický plán cesty",days:"Počet dní",capacity:"Menovitá kapacita",start:"Počiatočné nabitie",reserve:"Požadovaná rezerva",solar:"Solárne pole",efficiency:"Účinnosť",day:"Deň",load:"Spotreba",sun:"Slnko (ekv. h)",drive:"Jazda",shore:"Kemp",end:"Koniec dňa",min:"Minimum vrátane štartu",missing:"Nepokrytá energia",good:"Denný cieľ splnený",bad:"Denný cieľ nesplnený",warning:"Orientačný denný model, nie priebeh počas dňa, predpoveď výroby alebo potvrdenie bezpečnosti inštalácie. Vlastný výpočet:"},
+ pl:{path:"/pl/poradnik/schemat-instalacji-elektrycznej-kampera/",title:"MyPowerSetup – plan energii w podróży",days:"Liczba dni",capacity:"Pojemność znamionowa",start:"Początkowy stan naładowania",reserve:"Wymagany zapas",solar:"Moc paneli PV",efficiency:"Sprawność",day:"Dzień",load:"Zużycie",sun:"Słońce (równ. h)",drive:"Jazda",shore:"Kemping",end:"Koniec dnia",min:"Minimum wraz ze startem",missing:"Brakująca energia",good:"Cel dobowy spełniony",bad:"Cel dobowy niespełniony",warning:"Orientacyjny model dobowy, nie przebieg w ciągu dnia, prognoza produkcji ani potwierdzenie bezpieczeństwa instalacji. Własne obliczenie:"}
+});
+export function buildTripShareText(raw,locale){
+ const c=Object.hasOwn(SHARE_COPY,locale)?SHARE_COPY[locale]:null,p=planTripEnergy(raw);
+ if(!c||!p)return null;
+ const n=new Intl.NumberFormat(locale,{maximumFractionDigits:2}),v=(x,u)=>n.format(Number(x))+" "+u;
+ return [c.title,c.days+": "+p.rows.length,c.capacity+": "+v(p.capacityWh,"Wh"),c.start+": "+v(raw.startPct,"%"),c.reserve+": "+v(raw.reservePct,"%"),c.solar+": "+v(raw.panelWp,"Wp"),c.efficiency+": "+v(raw.efficiency,"%"),"",
+ ...p.rows.map((row,i)=>[c.day+" "+(i+1),c.load+": "+v(row.loadWh,"Wh"),c.sun+": "+n.format(Number(raw.days[i].sunHours)),c.drive+": "+v(row.driveWh,"Wh"),c.shore+": "+v(row.shoreWh,"Wh"),c.end+": "+v(row.endPct,"%")].join(" | ")),
+ "",c.min+": "+v(p.minimumPct,"%"),c.missing+": "+v(p.totalUnservedWh,"Wh"),p.belowReserve||p.totalUnservedWh>0?c.bad:c.good,"",c.warning,"https://mypowersetup.com"+c.path+"#trip-planner"].join("\n");
+}

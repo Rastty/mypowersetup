@@ -1,4 +1,5 @@
-import {compareTripUpgrades} from "./trip-energy-planner.js?v=20261208-upgrade1";
+import {compareTripUpgrades,buildTripShareText} from "./trip-energy-planner.js?v=20261208-share1";
+import {copyText} from "./share.js?v=20260822-url1";
 import {buildTripSizingUrl} from "./calculator-handoff.js?v=20261208-trip1";
 const root=document.querySelector("[data-trip-planner]");
 if(root){
@@ -48,7 +49,33 @@ if(root){
   }
   if(!comparison.options.some(option=>option.meetsGoal))add(area,"p",t.none);
  }
- function clear(){result.hidden=true;error.hidden=true;}
+ const shareCopy={
+ cs:{copy:"Zkopírovat výsledek a odkaz",done:"Výsledek zkopírován. Můžete jej vložit do zprávy nebo diskuse.",fallback:"Automatické kopírování se nezdařilo. Zkopírujte označený text ručně.",hint:"Sdílíte jen modelové energetické údaje a odkaz, nikoli osobní údaje."},
+ sk:{copy:"Skopírovať výsledok a odkaz",done:"Výsledok skopírovaný. Môžete ho vložiť do správy alebo diskusie.",fallback:"Automatické kopírovanie zlyhalo. Skopírujte označený text ručne.",hint:"Zdieľate iba modelové energetické údaje a odkaz, nie osobné údaje."},
+ pl:{copy:"Kopiuj wynik i link",done:"Wynik skopiowany. Możesz wkleić go do wiadomości lub dyskusji.",fallback:"Kopiowanie automatyczne nie powiodło się. Skopiuj zaznaczony tekst ręcznie.",hint:"Udostępniasz wyłącznie modelowe dane energetyczne i link, nie dane osobowe."}
+ }[locale];
+ const shareArea=add(result,"section","","trip-share");
+ const shareButton=add(shareArea,"button",shareCopy.copy);shareButton.type="button";shareButton.dataset.tripShare="";
+ add(shareArea,"small",shareCopy.hint);
+ const shareStatus=add(shareArea,"p","");shareStatus.setAttribute("role","status");shareStatus.dataset.tripShareStatus="";
+ const shareFallback=add(shareArea,"textarea","");shareFallback.readOnly=true;shareFallback.hidden=true;shareFallback.setAttribute("aria-label",shareCopy.copy);
+ let shareText=null;
+ function trackTrip(event,params={}){window.MyPowerSetupAnalytics?.track(event,params);}
+ shareButton.addEventListener("click",async()=>{
+  const text=shareText;if(!text||result.hidden)return;
+  trackTrip("trip_share_requested");
+  let copied=false;try{copied=await copyText(text);}catch{}
+  if(shareText!==text||result.hidden)return;
+  shareStatus.textContent=copied?shareCopy.done:shareCopy.fallback;
+  shareFallback.hidden=copied;
+  if(copied){shareFallback.value="";trackTrip("trip_share_copied");}else{shareFallback.value=text;shareFallback.focus();shareFallback.select();}
+ });
+ result.addEventListener("click",event=>{
+  const link=event.target.closest?.(".trip-upgrade-link");if(!link||result.hidden)return;
+  const source=new URL(link.href,location.origin).searchParams.get("mps_from");
+  if(["trip-battery","trip-solar"].includes(source))trackTrip("trip_upgrade_continue",{upgrade_kind:source.slice(5)});
+ });
+ function clear(){result.hidden=true;error.hidden=true;shareText=null;shareStatus.textContent="";shareFallback.hidden=true;shareFallback.value="";}
  function showDays(){for(let i=0;i<fields.length;i++){fields[i].hidden=i>=Number(count.value);fields[i].disabled=i>=Number(count.value);}clear();}
  function write(key,value){root.querySelector('[data-trip-value="'+key+'"]').textContent=value;}
  function add(parent,tag,value,cls){const node=document.createElement(tag);node.textContent=value;if(cls)node.className=cls;parent.append(node);return node;}
@@ -69,6 +96,9 @@ if(root){
    for(const [k,v] of [[labels.start,row.startWh],[labels.solar,row.solarWh],[labels.drive,row.driveWh],[labels.shore,row.shoreWh],[labels.load,row.loadWh],[labels.net,row.netWh],[labels.end,row.endWh],[labels.unserved,row.unservedWh],[labels.spill,row.spillWh]]){add(dl,"dt",k);add(dl,"dd",fmt(v,"Wh"));}
   }
   renderUpgrades(comparison,data);
+  shareText=buildTripShareText({...data,days},locale);
+  shareButton.disabled=!shareText;
+  trackTrip("trip_calculation_completed",{goal_met:!plan.belowReserve&&plan.totalUnservedWh===0});
   result.hidden=false;const heading=root.querySelector("[data-trip-heading]");heading.focus({preventScroll:true});heading.scrollIntoView({block:"start"});
  });
  showDays();form.hidden=false;
