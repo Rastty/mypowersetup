@@ -3,6 +3,7 @@
 // has deployed the source commit, or a proven newer descendant on main.
 // The built-in Pages workflow does not consistently emit workflow_run triggers.
 import { pathToFileURL } from "node:url";
+import { appendFileSync } from "node:fs";
 
 const REPO = "Rastty/mypowersetup";
 const WORKFLOW_NAME = "pages build and deployment";
@@ -64,9 +65,6 @@ export async function waitForPagesDeployment({
   for (let poll = 0; poll < maxPolls; poll++) {
     const body = await getJson(url);
     latest = assessPagesDeployment(body?.workflow_runs, sha);
-    if (latest.status === "verified") return Object.freeze({
-      status: "PAGES_EXACT_SHA_DEPLOYED", sha, runId: latest.runId, polls: poll + 1,
-    });
     if (latest.status === "failed" && latest.reason !== "PAGES_DEPLOY_CANCELLED")
       throw new Error(latest.reason + ":" + latest.runId);
     for (const run of successfulDescendantCandidates(body?.workflow_runs, sha, latest.runId)) {
@@ -81,6 +79,9 @@ export async function waitForPagesDeployment({
       }
       rejectedCandidates.add(run.head_sha);
     }
+    if (latest.status === "verified") return Object.freeze({
+      status: "PAGES_EXACT_SHA_DEPLOYED", sha, runId: latest.runId, polls: poll + 1,
+    });
     if (poll + 1 < maxPolls) await sleep(intervalMs);
   }
   throw new Error("PAGES_AUDIT_WAIT_TIMEOUT:" + latest.reason);
@@ -89,6 +90,11 @@ export async function waitForPagesDeployment({
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
     const result = await waitForPagesDeployment();
+    if (process.env.GITHUB_OUTPUT) {
+      const deployedSha = result.deployedSha || result.sha;
+      if (!/^[a-f0-9]{40}$/.test(deployedSha)) throw new Error("PAGES_INVALID_DEPLOYED_SHA");
+      appendFileSync(process.env.GITHUB_OUTPUT, `deployed_sha=${deployedSha}\n`, "utf8");
+    }
     console.log("PAGES_RELEASE_BARRIER " + JSON.stringify(result));
   } catch (error) {
     console.error("PAGES_RELEASE_BARRIER " + JSON.stringify({
