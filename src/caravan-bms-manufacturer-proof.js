@@ -261,6 +261,7 @@ export function addReviewedBatteryContinuousSpecs(product,specs) {
       && specs.bmsContinuousCurrentA!==item.continuousDischargeA)) return specs;
   return {
     ...specs,
+    ...(item===POWERQUEEN_HEATED_100AH ? {capacityWh:1280} : {}),
     bmsContinuousCurrentA:item.continuousDischargeA,
     bmsEvidenceKind:item.dischargeKind || "manufacturer_recommended_sustained",
     bmsManufacturerModel:item.model,
