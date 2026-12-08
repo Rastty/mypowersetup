@@ -177,10 +177,15 @@ async function smokeTripUpgrades(client) {
     await evaluate(client,'(()=>{const f=document.querySelector("[data-trip-planner] form");const e=f.elements.namedItem("dayCount");e.value="2";e.dispatchEvent(new Event("change",{bubbles:true}));for(let i=0;i<2;i++){for(const [k,v] of [["loadWh",700],["sunHours",0],["driveWh",0],["shoreWh",0]])f.elements.namedItem(k+"-"+i).value=String(v);}f.requestSubmit();})()');
     const compared=await evaluate(client,'(()=>{const r=document.querySelector("[data-trip-result]");const cards=[...r.querySelectorAll(".trip-upgrade-grid article")];return {visible:!r.hidden,count:cards.length,pass:cards.filter(c=>c.querySelector(".trip-ok")).length,links:cards.flatMap(c=>[...c.querySelectorAll("a")].map(a=>a.getAttribute("href"))),overflow:document.documentElement.scrollWidth>innerWidth+2};})()');
     assert(compared.visible&&compared.count===7&&compared.pass===1&&!compared.overflow,route+": missing or invalid upgrade cards / overflow "+JSON.stringify(compared));
-    assert(compared.links.filter(x=>x===batteryRoute).length===2,route+": localized battery links missing");
+    const expected=batteryRoute+"?mps_from=trip-battery&dailyWh=700";
+    assert(compared.links.length===1&&compared.links[0]===expected,route+": only passing scenario may link to prefilled calculator");
     await evaluate(client,'(()=>{const e=document.querySelector("[data-trip-planner] form").elements.namedItem("capacityWh");e.value="2000";e.dispatchEvent(new Event("input",{bubbles:true}));})()');
     assert(await evaluate(client,'document.querySelector("[data-trip-result]").hidden'),route+": edited trip retains stale result");
-    reports.push({route,variants:7,passingVariants:1,adequateNoUpsell:true,staleCleared:true,overflow:false});
+    await client.send("Page.navigate",{url:origin+expected});
+    await waitFor(async()=>await evaluate(client,`location.pathname===${JSON.stringify(batteryRoute)} && document.readyState==="complete" && document.querySelector("[data-calculator-form] [name=dailyWh]")?.value==="700"`));
+    const arrival=await evaluate(client,'(()=>{const f=document.querySelector("[data-calculator-form]");return {wh:f.elements.namedItem("dailyWh").value,notice:f.querySelector("[role=status]")?.textContent||"",hidden:document.querySelector("[data-calculator-result]").hidden};})()');
+    assert(arrival.wh==="700"&&arrival.notice.length>50&&arrival.hidden,route+": receiving calculator must explicitly recalculate");
+    reports.push({route,variants:7,passingVariants:1,adequateNoUpsell:true,staleCleared:true,overflow:false,transferredDailyWh:700});
   }
   return reports;
 }
