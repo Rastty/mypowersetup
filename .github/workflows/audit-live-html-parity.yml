@@ -93,10 +93,19 @@ jobs:
         with:
           node-version: '22'
       - name: Wait for exact Pages commit or proven deployed descendant
+        id: deployed_release
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/wait-for-pages-deployment.mjs
+      # A successful descendant may contain newer catalog bytes. Audit the
+      # proven deployed source, not the superseded triggering checkout.
+      - name: Pin audit checkout to the verified deployed SHA
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ steps.deployed_release.outputs.deployed_sha }}
+          persist-credentials: false
       - name: Fetch published HTML routes, winter homepage blocks and RSS
         run: node scripts/audit-live-html-parity.mjs
       - name: Test exact-route public readback contract
