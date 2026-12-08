@@ -497,6 +497,14 @@ Dvě nové konkrétní partnerské příležitosti: Battery.cz článek o cestov
 
 **Připraveno:** [PR #813](https://github.com/Rastty/mypowersetup/pull/813), head `8854cc124266bb241b2a33b9235a84ef2daacac5`: reuse existujícího trip planneru, tři nové fixed editable presets family-three-days (2560 Wh, 3×875 Wh, 400 Wp ×1h×75% denně, 600 Wh jízda 2. den, konec 1435 Wh), remote-cloudy (2560 Wh, 2×1050 Wh, bez dobíjení, konec 460 Wh), comfort-no-charge (5120 Wh, 3×1395 Wh, bez dobíjení, konec 935 Wh). Start 100%, 20% rezerva, explicitní denní model. Devět přímých lokálních odkazů z CZ/SK/PL existujících průvodců a tři nové volby v každém planneru, verze JS aktualizována, zachován ruční submit a staré příklady. Bez nového kalkulátoru, merchant/trackingu/externí publikace. [PR Test](https://github.com/Rastty/mypowersetup/actions/runs/48093370934) queued při zápisu, merge a produkce nepotvrzeny. Owner-action queue existujících partnerů 0, neznamená nulovou poptávku. Další priorita dokončit #813 a schválenou distribuci, získat GA4/provizní data.
 
+## TURBO cyklus #100 — Dokončení scénářových vstupů a česká homepage (2026-12-08)
+
+**Sloučeno #813:** [PR Test PASS](https://github.com/Rastty/mypowersetup/actions/runs/48093370934), merge `a76554dbed64322b7ed13d31349688da3e302abc`; main Test, IndexNow, mature guide SEO PASS. [Main production parity](https://github.com/Rastty/mypowersetup/actions/runs/48093862251): completed/success při zápisu. Devět lokálních vstupů do tří editovatelných scénářů.
+
+**Připraveno #814:** [PR](https://github.com/Rastty/mypowersetup/pull/814), head `027de454f0ff86b47c3c823e52bd182ab3784959`: CZ homepage již existující modelový blok rozšířen o přímé odkazy na víkendový, rodinný a pracovní průvodce; zachován komfort, zima a přehled. Sjednocení se SK/PL, bez nových stránek/trackingu/engine. [PR Test](https://github.com/Rastty/mypowersetup/actions/runs/48094161678) zatím nepotvrzeno, merge a produkce nepotvrzeny.
+
+**Měření:** znovupoužitelný bounded read-only mechanismus Core #2818 ověřen v repozitáři, jeho skutečná autorizace je Dalko-only; neproveden žádný GA4 dotaz ani změna credentials/permissions. Konkrétní žádost o MyPowerSetup identity gate (hostname + G-TDNRBM2V2J, unique stream, aggregate counts) předána do [#426](https://github.com/Rastty/mypowersetup/issues/426#issuecomment-7521827752). Bez externího pilotního schválení #1375 žádné externí umístění. Skutečné návštěvy, approved/paid provize neověřeny. Další priorita dokončit #814, poté schválená distribuce a skutečná měření; neopakovat rozsáhlou tvorbu obsahu bez důkazu.
+
 ## BLOKACE / nezaměňovat za tržby
 
 - **GA4 návštěvnost, consented impressions/prokliky, skutečné objednávky, schválené a vyplacené provize a zisk: NEOVĚŘENO, nikoli nula.** Organická viditelnost GSC je samostatně doložena výše. Není zde validovaný výpis GA4 a affiliate financí pro MyPowerSetup.
