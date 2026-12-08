@@ -69,7 +69,7 @@ test("lookalike 100A BMS and mutated/unpriced/unavailable SKU or AWIN destinatio
     const cat=await catalog(locale), raw=merchantProduct(cat);
     const sibling=cat.products.find(p=>p.id==="powerqueen_eu:7752832352476");
     assert.ok(sibling);
-    assert.equal(documentedBatteryContinuousBmsAmps(refreshCatalogProduct(sibling)),null);
+    assert.equal(documentedBatteryContinuousBmsAmps(refreshCatalogProduct(sibling)),100);
     const bad=[
       {...raw,id:"powerqueen_eu:wrong"},
       {...raw,merchant:"padabo_pl"},
