@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-07T20:09:32.451Z",
+  "generatedAt": "2026-12-08T09:07:56.612Z",
   "market": "pl-PL",
   "currency": "mixed",
   "sources": {
     "padabo_pl": {
       "status": "ok",
-      "parsedProducts": 16383,
-      "relevantProducts": 199
+      "parsedProducts": 16381,
+      "relevantProducts": 198
     },
     "powerqueen_eu": {
       "status": "ok",
@@ -26,7 +26,7 @@
       "relevantProducts": 17,
       "liveSupplements": 0,
       "liveOfferChecks": 11,
-      "liveOfferVerified": 10,
+      "liveOfferVerified": 9,
       "liveOfferRedirects": 1,
       "powerStations": 11,
       "technicallyVerifiedPowerStations": 6,
@@ -3930,40 +3930,6 @@
       }
     },
     {
-      "id": "padabo_pl:104293_30479",
-      "merchant": "padabo_pl",
-      "name": "Przetwornica napięcia Dometic SinePower DPSI-TS 12 V lub 24 V wydajność stała/szczytowa 2000/4000 W napięcie 12 V",
-      "description": "Falownik sinusoidalny dla wrażliwych urządzeńPrzetwornica napięcia Dometic SinePower DPSI-TS zapewnia najwyższą wydajność mobilnego zasilania i wyznacza standardy mobilnego zasilania. Zaprojektowany do konwersji zasilania akumulatorowego 12 lub 24 V na prąd zmienny 230 V/50 Hz, zapewnia niezawodne działanie urządzeń elektrycznych o mocy do 3000 W - z zasilaniem bezpośrednio z akumulatora pojazdu. Niezależnie od tego, czy jest to kemping, czy mobilne miejsce pracy - dzięki serii falowników sinuso",
-      "categoryPath": "Elektryka do przyczepek, kamperów i vanów | Przetwornice napięcia",
-      "category": "inverter",
-      "brand": "Dometic",
-      "priceCzk": 4666.61,
-      "priceCurrency": "PLN",
-      "available": true,
-      "productUrl": "https://www.padabo.pl/przetwornica-napiecia-dometic-sinepower-dpsi-ts-12-v-lub-24-v_z104293/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=95d61abf&desturl=https%3A%2F%2Fwww.padabo.pl%2Fprzetwornica-napiecia-dometic-sinepower-dpsi-ts-12-v-lub-24-v_z104293%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/6/180086_102.jpg?1740996813_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": null,
-        "capacityWh": null,
-        "powerW": 2000,
-        "currentA": null,
-        "chargingVoltagesV": [
-          12,
-          24
-        ],
-        "chargingInputVoltagesV": [
-          12
-        ],
-        "chargingBatteryTypes": [],
-        "batteryType": null,
-        "pureSine": true,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
       "id": "padabo_pl:104293_30480",
       "merchant": "padabo_pl",
       "name": "Przetwornica napięcia Dometic SinePower DPSI-TS 12 V lub 24 V wydajność stała/szczytowa 2000/4000 W napięcie 24 V",
@@ -6503,7 +6469,7 @@
       "categoryPath": "Batteries",
       "category": "battery",
       "brand": "PQ-DE",
-      "priceCzk": 359.99,
+      "priceCzk": 319.99,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://www.ipowerqueen.de/en/products/power-queen-12v-140ah-190h-smart-wohnmobil-lithium-batterie-mit-bluetooth",
@@ -6714,7 +6680,7 @@
       "categoryPath": "Batteries",
       "category": "battery",
       "brand": "PQ-DE",
-      "priceCzk": 999.99,
+      "priceCzk": 1097.99,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://www.ipowerqueen.de/en/products/power-queen-12v-400ah-lifepo4-battery-built-in-250a-bms",
@@ -6749,7 +6715,7 @@
       "categoryPath": "Batteries",
       "category": "battery",
       "brand": "PQ-DE",
-      "priceCzk": 308.99,
+      "priceCzk": 269.99,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://www.ipowerqueen.de/en/products/power-queen-12v-100ah-self-heating-lifepo4-battery",
@@ -6784,7 +6750,7 @@
       "categoryPath": "Batteries",
       "category": "battery",
       "brand": "PQ-DE",
-      "priceCzk": 1059.99,
+      "priceCzk": 1099.99,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://www.ipowerqueen.de/en/products/power-queen-24v-200ah-lifepo4-solar-battery-with-200a-bms",
@@ -7229,7 +7195,7 @@
       "categoryPath": "",
       "category": "power_station",
       "brand": "OXE",
-      "priceCzk": 9410.41,
+      "priceCzk": null,
       "priceCurrency": "PLN",
       "available": false,
       "productUrl": "https://www.oxepower.pl/oxe-powerstation-s1000-i-panel-sloneczny-wielofunkcyjna-ladowalna-elektrownia/",
