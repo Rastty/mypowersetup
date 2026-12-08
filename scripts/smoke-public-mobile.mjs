@@ -183,8 +183,8 @@ async function smokeTripUpgrades(client) {
     assert(await evaluate(client,'document.querySelector("[data-trip-result]").hidden'),route+": edited trip retains stale result");
     await client.send("Page.navigate",{url:origin+expected});
     await waitFor(async()=>await evaluate(client,`location.pathname===${JSON.stringify(batteryRoute)} && document.readyState==="complete" && document.querySelector("[data-calculator-form] [name=dailyWh]")?.value==="700"`));
-    const arrival=await evaluate(client,'(()=>{const f=document.querySelector("[data-calculator-form]");return {wh:f.elements.namedItem("dailyWh").value,notice:f.querySelector("[role=status]")?.textContent||"",hidden:document.querySelector("[data-calculator-result]").hidden};})()');
-    assert(arrival.wh==="700"&&arrival.notice.length>50&&arrival.hidden,route+": receiving calculator must explicitly recalculate");
+    const arrival=await evaluate(client,'(()=>{const f=document.querySelector("[data-calculator-form]");return {wh:f.elements.namedItem("dailyWh").value,notice:f.querySelector("[role=status]")?.textContent||"",buyerHidden:document.querySelector("[data-battery-buyers]").hidden,merchantLinks:document.querySelector("[data-battery-buyers]").querySelectorAll("a[data-affiliate-click]").length};})()');
+    assert(arrival.wh==="700"&&arrival.notice.length>50&&arrival.buyerHidden&&arrival.merchantLinks===0,route+": receiving calculator must not activate merchant offers until explicit submit "+JSON.stringify(arrival));
     reports.push({route,variants:7,passingVariants:1,adequateNoUpsell:true,staleCleared:true,overflow:false,transferredDailyWh:700});
   }
   return reports;
