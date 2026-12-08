@@ -64,3 +64,17 @@ export function buildTripShareText(raw,locale){
  ...p.rows.map((row,i)=>[c.day+" "+(i+1),c.load+": "+v(row.loadWh,"Wh"),c.sun+": "+n.format(Number(raw.days[i].sunHours)),c.drive+": "+v(row.driveWh,"Wh"),c.shore+": "+v(row.shoreWh,"Wh"),c.end+": "+v(row.endPct,"%")].join(" | ")),
  "",c.min+": "+v(p.minimumPct,"%"),c.missing+": "+v(p.totalUnservedWh,"Wh"),p.belowReserve||p.totalUnservedWh>0?c.bad:c.good,"",c.warning,"https://mypowersetup.com"+c.path+"#trip-planner"].join("\n");
 }
+
+/** Fixed editorial examples, not user state, product recommendations or forecasts. */
+export function tripEditorialExample(id){
+ if(!["weekend-no-charge","weekend-solar"].includes(id))return null;
+ const solar=id==="weekend-solar";
+ return {capacityWh:1280,startPct:100,reservePct:20,panelWp:solar?200:0,efficiency:75,
+ days:Array.from({length:2},()=>({loadWh:550,sunHours:solar?2:0,driveWh:0,shoreWh:0}))};
+}
+export function readTripEditorialExample(search){
+ const p=new URLSearchParams(search);
+ if(p.getAll("trip_example").length!==1)return null;
+ const id=p.get("trip_example");
+ return tripEditorialExample(id)?id:null;
+}
