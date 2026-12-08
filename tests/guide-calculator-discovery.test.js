@@ -58,3 +58,16 @@ test("guide hubs and indexed Czech guides expose the actual trip planner with lo
   assert.match(html,/data-trip-discovery/);
  }
 });
+
+test("weekend purchase guides offer the exact editable local examples and honest reserve comparison",async()=>{
+ const entries=[["pruvodce/lifepo4-100ah-nebo-200ah-karavan/index.html","/pruvodce/schema-elektroinstalace-karavanu/"],["pruvodce/modelove-sestavy/vikend-v-karavanu/index.html","/pruvodce/schema-elektroinstalace-karavanu/"],["sk/sprievodca/elektrina-v-karavane-na-vikend/index.html","/sk/sprievodca/schema-elektroinstalacie-karavanu/"],["pl/poradnik/zasilanie-kampera-na-weekend/index.html","/pl/poradnik/schemat-instalacji-elektrycznej-kampera/"]];
+ const sitemap=await read("sitemap.xml");
+ for(const [path,target] of entries){
+  const html=await read(path), block=html.match(/<section class="example" data-weekend-decision[\s\S]*?<\/section>/)?.[0];
+  assert.ok(block,path);
+  for(const id of ["weekend-no-charge","weekend-solar"])assert.ok(block.includes('href="'+target+'?trip_example='+id+'#trip-planner"'),path);
+  for(const value of ["180 Wh","780 Wh","1 460 Wh","2 560 Wh"])assert.ok(block.includes(value),path+" "+value);
+  assert.match(html,/"dateModified":"2026-12-08"/);
+  assert.ok(sitemap.includes("<loc>https://mypowersetup.com/"+path.replace("index.html","")+"</loc><lastmod>2026-12-08</lastmod>"),path);
+ }
+});
