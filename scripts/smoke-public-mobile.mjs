@@ -127,6 +127,7 @@ try {
   for (const [source, target, label] of [["/sk/kalkulacky/vydrz-baterie/","/sk/kalkulacky/kapacita-baterie/","2 dni"],["/pl/kalkulatory/czas-pracy-akumulatora/","/pl/kalkulatory/pojemnosc-akumulatora/","2 dni"]]) await smokeBatteryUpgrade(cdp, source, target, label);
   const fridgeGuide = await smokeFridgeGuideHandoff(cdp);
   const fridgeEstimator = await smokeFridgeEstimator(cdp);
+  const tripUpgrades = await smokeTripUpgrades(cdp);
   const mpptBuyerMatches = await smokeMpptBuyerMatches(cdp);
   const batteryBuyerMatches = await smokeBatteryBuyerMatches(cdp);
   const marketBatteryBuyerMatches = await smokeMarketBatteryBuyers(cdp);
@@ -142,6 +143,7 @@ try {
     caravanScenarios,
     fridgeGuide,
     fridgeEstimator,
+    tripUpgrades,
     mpptBuyerMatches,
     batteryBuyerMatches,
     marketBatteryBuyerMatches,
@@ -155,6 +157,32 @@ try {
   if (chrome && chrome.exitCode === null && chrome.signalCode === null) chrome.kill("SIGTERM");
   await Promise.allSettled([waitForExit(server), chrome ? waitForExit(chrome) : Promise.resolve()]);
   if (profileDir) await cleanupProfile(profileDir);
+}
+
+
+async function smokeTripUpgrades(client) {
+  const routes=[
+    ["/pruvodce/schema-elektroinstalace-karavanu/","/kalkulacky/kapacita-baterie/"],
+    ["/sk/sprievodca/schema-elektroinstalacie-karavanu/","/sk/kalkulacky/kapacita-baterie/"],
+    ["/pl/poradnik/schemat-instalacji-elektrycznej-kampera/","/pl/kalkulatory/pojemnosc-akumulatora/"],
+  ];
+  const reports=[];
+  await client.send("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:3,mobile:true,screenWidth:390,screenHeight:844});
+  for(const [route,batteryRoute] of routes){
+    await client.send("Page.navigate",{url:origin+route});
+    await waitFor(async()=>await evaluate(client,`location.pathname===${JSON.stringify(route)} && document.readyState==="complete" && Boolean(document.querySelector("[data-trip-planner] form:not([hidden])"))`));
+    await evaluate(client,'document.querySelector("[data-trip-planner] form").requestSubmit()');
+    const adequate=await evaluate(client,'(()=>{const r=document.querySelector("[data-trip-result]");return !r.hidden&&r.querySelector("[data-trip-upgrades] h4")!==null&&r.querySelectorAll(".trip-upgrade-grid article").length===0;})()');
+    assert(adequate,route+": adequate trip should not offer unnecessary upgrades");
+    await evaluate(client,'(()=>{const f=document.querySelector("[data-trip-planner] form");const e=f.elements.namedItem("dayCount");e.value="2";e.dispatchEvent(new Event("change",{bubbles:true}));for(let i=0;i<2;i++){for(const [k,v] of [["loadWh",700],["sunHours",0],["driveWh",0],["shoreWh",0]])f.elements.namedItem(k+"-"+i).value=String(v);}f.requestSubmit();})()');
+    const compared=await evaluate(client,'(()=>{const r=document.querySelector("[data-trip-result]");const cards=[...r.querySelectorAll(".trip-upgrade-grid article")];return {visible:!r.hidden,count:cards.length,pass:cards.filter(c=>c.querySelector(".trip-ok")).length,links:cards.flatMap(c=>[...c.querySelectorAll("a")].map(a=>a.getAttribute("href"))),overflow:document.documentElement.scrollWidth>innerWidth+2};})()');
+    assert(compared.visible&&compared.count===7&&compared.pass===1&&!compared.overflow,route+": missing or invalid upgrade cards / overflow "+JSON.stringify(compared));
+    assert(compared.links.filter(x=>x===batteryRoute).length===2,route+": localized battery links missing");
+    await evaluate(client,'(()=>{const e=document.querySelector("[data-trip-planner] form").elements.namedItem("capacityWh");e.value="2000";e.dispatchEvent(new Event("input",{bubbles:true}));})()');
+    assert(await evaluate(client,'document.querySelector("[data-trip-result]").hidden'),route+": edited trip retains stale result");
+    reports.push({route,variants:7,passingVariants:1,adequateNoUpsell:true,staleCleared:true,overflow:false});
+  }
+  return reports;
 }
 
 async function smokeExpansionEditorial(client) {

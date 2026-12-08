@@ -1,6 +1,26 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {planTripEnergy} from "../src/trip-energy-planner.js";
+import {planTripEnergy,compareTripUpgrades} from "../src/trip-energy-planner.js";
 const defaults={capacityWh:1280,startPct:80,reservePct:20,panelWp:200,efficiency:75,days:[{loadWh:550,sunHours:2,driveWh:0,shoreWh:0},{loadWh:550,sunHours:1,driveWh:300,shoreWh:0},{loadWh:550,sunHours:4,driveWh:0,shoreWh:600}]};
 test("trip ledger caps surplus, preserves daily order and tracks minimum",()=>{const p=planTripEnergy(defaults);assert.deepEqual(p.rows.map(r=>r.endWh),[774,674,1280]);assert.equal(p.totalSpillWh,44);assert.equal(p.minimumWh,674);assert.equal(p.totalUnservedWh,0);assert.equal(p.belowReserve,false);});
 test("unserved demand is retained even after later recharge and starting reserve is checked",()=>{const p=planTripEnergy({...defaults,startPct:10,days:[{loadWh:550,sunHours:0,driveWh:0,shoreWh:0},{loadWh:0,sunHours:0,driveWh:0,shoreWh:1280}]});assert.equal(p.totalUnservedWh,422);assert.equal(p.endWh,1280);assert.equal(p.belowReserve,true);assert.equal(p.minimumWh,0);for(const invalid of [{capacityWh:""},{days:[]},{days:Array(8).fill(defaults.days[0])},{efficiency:95}])assert.equal(planTripEnergy({...defaults,...invalid}),null);});
+
+test("an adequate trip does not push an unnecessary hardware upgrade",()=>{
+ const c=compareTripUpgrades(defaults);assert.equal(c.options.length,0);assert.equal(c.baseline.belowReserve,false);
+});
+test("isolated upgrades respect the daily model and do not imply solar helps without sunlight",()=>{
+ const raw={...defaults,days:[{loadWh:700,sunHours:0,driveWh:0,shoreWh:0},{loadWh:700,sunHours:0,driveWh:0,shoreWh:0}]};
+ const c=compareTripUpgrades(raw);
+ assert.equal(c.baseline.totalUnservedWh,376);
+ const solar=c.options.find(x=>x.kind==="solar");assert.equal(solar.plan.totalUnservedWh,376);assert.equal(solar.meetsGoal,false);
+ const battery=c.options.find(x=>x.kind==="battery"&&x.amount===1280);assert.equal(battery.plan.minimumWh,648);assert.equal(battery.meetsGoal,true);
+ const start=c.options.find(x=>x.kind==="start");assert.equal(start.plan.totalUnservedWh,120);assert.equal(start.meetsGoal,false);
+ assert.equal(raw.capacityWh,1280);assert.equal(raw.days[0].loadWh,700);
+});
+test("start below reserve cannot be cured by solar alone; invalid and bounded inputs remain safe",()=>{
+ const c=compareTripUpgrades({...defaults,startPct:10,panelWp:4900,capacityWh:49800});
+ assert.ok(c.options.every(x=>!["solar","battery"].includes(x.kind)));
+ assert.equal(compareTripUpgrades({...defaults,capacityWh:""}),null);
+ const low=compareTripUpgrades({...defaults,startPct:10});
+ assert.ok(low.options.filter(x=>x.kind==="solar").every(x=>!x.meetsGoal));
+});

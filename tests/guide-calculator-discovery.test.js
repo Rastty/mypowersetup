@@ -35,7 +35,7 @@ test("changed Czech guide URLs have matching semantic and sitemap modification d
   const sitemap = await read("sitemap.xml");
   for (const [path, modified] of [
     ["pruvodce/", "2026-11-30"],
-    ["pruvodce/schema-elektroinstalace-karavanu/", "2026-11-30"],
+    ["pruvodce/schema-elektroinstalace-karavanu/", "2026-12-08"],
     ["pruvodce/power-station-nebo-pevna-instalace-karavan/", "2026-11-29"],
   ]) {
     const html = await read(`${path}index.html`);
