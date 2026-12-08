@@ -32,8 +32,12 @@ function winterHomeBlock(html) {
   const blocks = [...html.matchAll(/<div\b[^>]*\bdata-winter-home-entry\b[^>]*>[\s\S]*?<\/div>/gi)];
   return blocks.map(block => block[0].replace(/\r\n/g, "\n"));
 }
-function hasRssDiscovery(html) {
-  return /<link\b[^>]*rel=["']alternate["'][^>]*type=["']application\/rss\+xml["'][^>]*href=["']\/feed\.xml["'][^>]*>/i.test(html);
+const rssRoutes = new Map([["/","/feed.xml"],["/pruvodce/","/feed.xml"],["/sk/","/sk/feed.xml"],["/sk/sprievodca/","/sk/feed.xml"],["/pl/","/pl/feed.xml"],["/pl/poradnik/","/pl/feed.xml"]]);
+function hasRssDiscovery(html, feed) {
+  return [...html.matchAll(/<link\b[^>]*rel=["']alternate["'][^>]*type=["']application\/rss\+xml["'][^>]*href=["']([^"']+)["'][^>]*>/gi)].some(m=>m[1]===feed);
+}
+function hasRssLink(html, feed) {
+  return [...html.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>/gi)].some(m=>m[1]===feed);
 }
 const h1 = html => (html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 const canonical = html => html.match(/<link\b[^>]*\brel=["']canonical["'][^>]*\bhref=["']([^"']+)/i)?.[1]
@@ -80,9 +84,10 @@ async function worker() {
         const observed = winterHomeBlock(live.html);
         if (expected.length > 1 || JSON.stringify(expected) !== JSON.stringify(observed)) issues.push("LIVE_WINTER_HOME_BLOCK_DRIFT");
       }
-      if (verifyPublished && (entry.path === "/" || entry.path === "/pruvodce/")) {
-        if (!hasRssDiscovery(entry.html) || !hasRssDiscovery(live.html) ||
-            !/<a\b[^>]*href=["']\/feed\.xml["'][^>]*>/i.test(entry.html) || !/<a\b[^>]*href=["']\/feed\.xml["'][^>]*>/i.test(live.html))
+      const expectedFeed = rssRoutes.get(entry.path);
+      if (verifyPublished && expectedFeed) {
+        if (!hasRssDiscovery(entry.html, expectedFeed) || !hasRssDiscovery(live.html, expectedFeed) ||
+            !hasRssLink(entry.html, expectedFeed) || !hasRssLink(live.html, expectedFeed))
           issues.push("LIVE_RSS_DISCOVERY_MISSING");
       }
       const hub = ["/pruvodce/", "/pruvodce/modelove-sestavy/", "/sk/sprievodca/", "/pl/poradnik/", "/hu/utmutatok/", "/pt/guias/", "/ro/ghiduri/", "/si/vodici/"].includes(entry.path);
@@ -109,11 +114,12 @@ async function worker() {
 await Promise.all(Array.from({length:CONCURRENCY}, () => worker()));
 // RSS is not HTML: require the actual published XML bytes and a suitable MIME type.
 if (verifyPublished) {
+for (const feedPath of new Set(rssRoutes.values())) {
 const feedIssues = [];
 let feedStatus = null, liveFeedBytes = 0;
-const localFeed = await readFile(join(ROOT, "feed.xml"));
+const localFeed = await readFile(join(ROOT, feedPath.slice(1)));
 try {
-  const response = await fetch(ORIGIN + "/feed.xml?mps_audit=1", {
+  const response = await fetch(ORIGIN + feedPath + "?mps_audit=1", {
     headers: { accept: "application/rss+xml, application/xml, text/xml", "user-agent": "MyPowerSetup-content-audit/1.0" },
     signal: AbortSignal.timeout(16000), redirect: "error", cache: "no-store",
   });
@@ -127,7 +133,8 @@ try {
 } catch (error) {
   feedIssues.push("LIVE_RSS_FETCH_ERROR:" + String(error.message));
 }
-rows.push({path:"/feed.xml",status:feedStatus,localBytes:localFeed.length,liveBytes:liveFeedBytes,issues:feedIssues,warnings:[]});
+rows.push({path:feedPath,status:feedStatus,localBytes:localFeed.length,liveBytes:liveFeedBytes,issues:feedIssues,warnings:[]});
+}
 }
 rows.sort((a,b)=>a.path.localeCompare(b.path));
 const issues = rows.filter(x=>x.issues.length), warnings=rows.filter(x=>x.warnings.length);

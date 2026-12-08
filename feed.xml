@@ -78,5 +78,23 @@
       <guid isPermaLink="true">https://mypowersetup.com/pruvodce/modelove-sestavy/zimni-karavan-spotreba/</guid>
       <description>Dvě zimní noci bez přípojky s palivovým topením a běžnými spotřebiči. Model počítá elektrický odběr ventilátoru a řízení, nikoli vytápění elektřinou. 1050 Wh/den, 130 Ah (24 V), 1100 Wp.</description>
     </item>
+    <item>
+      <title>Elektřina pro rodinnou dovolenou v karavanu</title>
+      <link>https://mypowersetup.com/pruvodce/modelove-sestavy/rodinna-dovolena/</link>
+      <guid isPermaLink="true">https://mypowersetup.com/pruvodce/modelove-sestavy/rodinna-dovolena/</guid>
+      <description>Model 875 Wh denně, výběr baterie, solární dobíjení a třídenní bilance.</description>
+    </item>
+    <item>
+      <title>Práce z karavanu: spotřeba notebooku, baterie a solár</title>
+      <link>https://mypowersetup.com/pruvodce/modelove-sestavy/prace-z-karavanu/</link>
+      <guid isPermaLink="true">https://mypowersetup.com/pruvodce/modelove-sestavy/prace-z-karavanu/</guid>
+      <description>USB-C nebo měnič, spotřeba notebooku, internet a dvoudenní energetický plán.</description>
+    </item>
+    <item>
+      <title>Kávovar a notebook v karavanu: baterie, solár a měnič</title>
+      <link>https://mypowersetup.com/pruvodce/modelove-sestavy/vyssi-komfort-karavan/</link>
+      <guid isPermaLink="true">https://mypowersetup.com/pruvodce/modelove-sestavy/vyssi-komfort-karavan/</guid>
+      <description>Model 1395 Wh denně, výběr měniče, 12/24 V a tři dny mimo přípojku.</description>
+    </item>
   </channel>
 </rss>

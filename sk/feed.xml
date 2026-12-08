@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>MyPowerSetup – elektrina v karavane</title>
+    <link>https://mypowersetup.com/sk/sprievodca/</link>
+    <atom:link href="https://mypowersetup.com/sk/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Praktické výpočty a návody pre batérie, solárne panely a dobíjanie v karavane. Výber existujúcich článkov.</description>
+    <language>sk-SK</language>
+    <item>
+      <title>Kapacita batérie do karavanu</title>
+      <link>https://mypowersetup.com/sk/sprievodca/kapacita-baterie-do-karavanu/</link>
+      <guid isPermaLink="true">https://mypowersetup.com/sk/sprievodca/kapacita-baterie-do-karavanu/</guid>
+      <description>Výpočet kapacity batérie podľa dennej spotreby.</description>
+    </item>
+    <item>
+      <title>Koľko W solárnych panelov do karavanu?</title>
+      <link>https://mypowersetup.com/sk/sprievodca/kolko-w-solarnych-panelov/</link>
+      <guid isPermaLink="true">https://mypowersetup.com/sk/sprievodca/kolko-w-solarnych-panelov/</guid>
+      <description>Výkon panelov podľa spotreby a podmienok dobíjania.</description>
+    </item>
+    <item>
+      <title>Elektrina v karavane na víkend</title>
+      <link>https://mypowersetup.com/sk/sprievodca/elektrina-v-karavane-na-vikend/</link>
+      <guid isPermaLink="true">https://mypowersetup.com/sk/sprievodca/elektrina-v-karavane-na-vikend/</guid>
+      <description>Model spotreby, batéria a solár na víkend.</description>
+    </item>
+    <item>
+      <title>Elektrina na rodinnú dovolenku v karavane</title>
+      <link>https://mypowersetup.com/sk/sprievodca/elektrina-rodinna-dovolenka-karavan/</link>
+      <guid isPermaLink="true">https://mypowersetup.com/sk/sprievodca/elektrina-rodinna-dovolenka-karavan/</guid>
+      <description>Model 875 Wh denne, kapacita batérie a možnosti dobíjania.</description>
+    </item>
+    <item>
+      <title>Práca z karavanu: elektrina pre notebook</title>
+      <link>https://mypowersetup.com/sk/sprievodca/praca-z-karavanu-elektrina/</link>
+      <guid isPermaLink="true">https://mypowersetup.com/sk/sprievodca/praca-z-karavanu-elektrina/</guid>
+      <description>Model spotreby notebooku, USB-C, menič a solár.</description>
+    </item>
+    <item>
+      <title>Kávovar a notebook v karavane</title>
+      <link>https://mypowersetup.com/sk/sprievodca/vyssi-komfort-karavan/</link>
+      <guid isPermaLink="true">https://mypowersetup.com/sk/sprievodca/vyssi-komfort-karavan/</guid>
+      <description>Výkon meniča, kapacita batérie a vyšší komfort.</description>
+    </item>
+    <item>
+      <title>Zimný karavan: spotreba kúrenia a batérie</title>
+      <link>https://mypowersetup.com/sk/sprievodca/zimny-karavan-spotreba/</link>
+      <guid isPermaLink="true">https://mypowersetup.com/sk/sprievodca/zimny-karavan-spotreba/</guid>
+      <description>Dva dni bez prípojky s palivovým kúrením, batéria a solár.</description>
+    </item>
+  </channel>
+</rss>
