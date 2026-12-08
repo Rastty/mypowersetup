@@ -93,6 +93,16 @@ test("cancelled exact Pages deployment may be replaced ONLY by a confirmed deplo
   assert.equal(h.calls.at(-1).opts.headers.authorization,"Bearer INJECTED_TEST_TOKEN");
 });
 
+test("a proven newer deployed descendant takes precedence over an earlier successful exact SHA", async () => {
+  const successor = goodRun({id:112,head_sha:DESCENDANT_SHA});
+  const h=mockedRuns([{runs:[goodRun(),successor]}],{
+    status:"ahead",behind_by:0,ahead_by:1,merge_base_commit:{sha:SHA},
+  });
+  const result=await waitForPagesDeployment({...options,fetchImpl:h.fetchImpl,maxPolls:1});
+  assert.equal(result.status,"PAGES_DESCENDANT_SHA_DEPLOYED");
+  assert.equal(result.deployedSha,DESCENDANT_SHA);
+});
+
 test("unrelated main Pages success, unverifiable ancestry and actual failure never pass", async () => {
   const cancelled=goodRun({conclusion:"cancelled"});
   const successor=goodRun({id:112,head_sha:DESCENDANT_SHA});
@@ -130,6 +140,8 @@ test("public parity workflow waits on exact SHA after main pushes, but PR dry-ru
   assert.match(yaml,/if: github\.event_name == 'push' && github\.ref == 'refs\/heads\/main'/);
   assert.match(yaml,/node scripts\/wait-for-pages-deployment\.mjs/);
   assert.match(yaml,/actions: read/);
+  assert.match(yaml,/id: deployed_release/);
+  assert.match(yaml,/ref: \$\{\{ steps\.deployed_release\.outputs\.deployed_sha \}\}/);
   assert.match(yaml,/node scripts\/verify-buyer-paths-live\.mjs/);
   assert.match(yaml,/if: github\.event_name != 'pull_request'/);
 });
