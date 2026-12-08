@@ -56,6 +56,8 @@ on:
       - pl/index.html
       - hu/index.html
       - feed.xml
+      - sk/feed.xml
+      - pl/feed.xml
       - sk/sprievodca/**
       - sk/kalkulacky/**
       - pl/kalkulatory/**
