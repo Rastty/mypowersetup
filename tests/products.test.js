@@ -1271,3 +1271,20 @@ test("same-currency purchase quantities determine actual cheaper eligible panel 
   assert.equal(compareRecommendationCandidates(one,two)<0,true);
   assert.equal(compareRecommendationCandidates(two,one)>0,true);
 });
+
+test("catalog current parsing never treats ingress codes, model suffixes or conjunctions as ampere ratings", () => {
+  for (const input of ["LiFePO4 200 Ah IP67 a ochrana", "LiFePO4 200 Ah IP 67 A BMS", "12 a 24 V", "1000 až 2000 W", "P600 a solární panel", "Model ABC123 A varianta"]) {
+    assert.equal(extractSpecs(input).currentA, null, input);
+  }
+  assert.equal(extractSpecs("LiFePO4 200 Ah IP67 a ochrana", "Maximální trvalý proud 200 A.").currentA, 200);
+  assert.equal(extractSpecs("MPPT 30a").currentA, 30);
+  assert.equal(extractSpecs("MPPT 30 a").currentA, 30);
+  assert.equal(extractSpecs("Proud 1 200 A").currentA, 1200);
+  assert.equal(extractSpecs("Proud 12,5 A").currentA, 12.5);
+  const old = { id:"svetkaravanu:example", merchant:"svetkaravanu", name:"Baterie LiFePO4 12,8 V 200 Ah IP67 a ochrana", category:"battery", categoryPath:"Baterie", specs:{currentA:67,capacityAh:200,voltageV:12} };
+  assert.equal(refreshCatalogProduct(old).specs.currentA,null);
+  assert.equal(refreshCatalogProduct({...old,verifiedAt:"2026-12-01",specs:{...old.specs,currentA:200}}).specs.currentA,200);
+  assert.equal(refreshCatalogProduct({...old,name:"Baterie LiFePO4 12,8 V 200 Ah",specs:{...old.specs,currentA:200}}).specs.currentA,200,"retain stored value when shortened text cannot reproduce a rejected match");
+  const controller=normalizeProduct({id:"test-ip",name:"MPPT Victron SmartSolar 100/30 IP67 a Bluetooth",description:"Maximální proud 30 A.",category:"Solární regulátory",url:"https://www.svetkaravanu.cz/test-ip_z1/"},"svetkaravanu");
+  assert.equal(controller.specs.currentA,30);
+});
