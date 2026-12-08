@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>MyPowerSetup – prąd w kamperze</title>
+    <link>https://mypowersetup.com/pl/poradnik/</link>
+    <atom:link href="https://mypowersetup.com/pl/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Praktyczne obliczenia i poradniki o akumulatorach, panelach i ładowaniu w kamperze. Wybór istniejących artykułów.</description>
+    <language>pl-PL</language>
+    <item>
+      <title>Pojemność akumulatora do kampera</title>
+      <link>https://mypowersetup.com/pl/poradnik/pojemnosc-akumulatora-do-kampera/</link>
+      <guid isPermaLink="true">https://mypowersetup.com/pl/poradnik/pojemnosc-akumulatora-do-kampera/</guid>
+      <description>Obliczenie pojemności akumulatora według zużycia energii.</description>
+    </item>
+    <item>
+      <title>Ile watów paneli solarnych do kampera?</title>
+      <link>https://mypowersetup.com/pl/poradnik/ile-wat-paneli-solarnych-do-kampera/</link>
+      <guid isPermaLink="true">https://mypowersetup.com/pl/poradnik/ile-wat-paneli-solarnych-do-kampera/</guid>
+      <description>Dobór mocy paneli według zużycia i warunków ładowania.</description>
+    </item>
+    <item>
+      <title>Zasilanie kampera na weekend</title>
+      <link>https://mypowersetup.com/pl/poradnik/zasilanie-kampera-na-weekend/</link>
+      <guid isPermaLink="true">https://mypowersetup.com/pl/poradnik/zasilanie-kampera-na-weekend/</guid>
+      <description>Model zużycia, akumulator i panele na weekend.</description>
+    </item>
+    <item>
+      <title>Zasilanie kampera na rodzinny urlop</title>
+      <link>https://mypowersetup.com/pl/poradnik/zasilanie-kampera-rodzinny-urlop/</link>
+      <guid isPermaLink="true">https://mypowersetup.com/pl/poradnik/zasilanie-kampera-rodzinny-urlop/</guid>
+      <description>Model 875 Wh na dobę, pojemność akumulatora i ładowanie.</description>
+    </item>
+    <item>
+      <title>Praca z kampera: zasilanie laptopa</title>
+      <link>https://mypowersetup.com/pl/poradnik/praca-z-kampera-zasilanie-laptopa/</link>
+      <guid isPermaLink="true">https://mypowersetup.com/pl/poradnik/praca-z-kampera-zasilanie-laptopa/</guid>
+      <description>Zużycie laptopa, USB-C, przetwornica i panele.</description>
+    </item>
+    <item>
+      <title>Ekspres i laptop w kamperze</title>
+      <link>https://mypowersetup.com/pl/poradnik/zasilanie-kampera-wiekszy-komfort/</link>
+      <guid isPermaLink="true">https://mypowersetup.com/pl/poradnik/zasilanie-kampera-wiekszy-komfort/</guid>
+      <description>Dobór przetwornicy, akumulatora i paneli dla większego komfortu.</description>
+    </item>
+    <item>
+      <title>Zasilanie kampera zimą</title>
+      <link>https://mypowersetup.com/pl/poradnik/zasilanie-kampera-zima/</link>
+      <guid isPermaLink="true">https://mypowersetup.com/pl/poradnik/zasilanie-kampera-zima/</guid>
+      <description>Dwie doby bez przyłącza, ogrzewanie paliwowe, akumulator i panele.</description>
+    </item>
+  </channel>
+</rss>
