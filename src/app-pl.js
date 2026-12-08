@@ -4,7 +4,7 @@ import { scrollToCaravanStep } from "./caravan-result-scroll.js?v=20261122-resul
 import { APPLIANCES } from "./catalog-pl.js?v=20260823-custom1";
 import { renderDcLoadVoltageNotice } from "./dc-voltage-help.js";
 import { calculateSetup } from "./engine.js?v=20261119-voltage-dc-load1";
-import { recommendProducts } from "./products.js?v=20261122-legacy70a-dpsi1-pq200a1-24vhigh1-pq100a1-carbest1-dcdcvalue1";
+import { recommendProducts } from "./products.js?v=20261122-legacy70a-dpsi1-pq200a1-24vhigh1-pq100a1-pqstdheat1-carbest1-dcdcvalue1";
 import { buildResultShareText, copyText } from "./share.js?v=20260822-url1";
 import { buildSetupUrl, decodeSetupQuery } from "./setup-url.js?v=20261023-safe-loads1";
 import { calculateBatteryCablePlan, calculateDcCablePlan } from "./wiring.js?v=20260824-dcdccable1";
@@ -16,7 +16,7 @@ import { buildInstallationPlan } from "./installation.js?v=20261117-installation
 import { buildProductPackages } from "./packages.js?v=20261121-partial-buyer1-stockvalue1-shorepair1";
 import { featuredCaravanBasketBudgetMarkup } from "./caravan-featured-basket-budget.js?v=20261122-merchant-preview1";
 import { buildCaravanBuyerChecklist } from "./caravan-buyer-checklist.js?v=20261122-mppt-cz1-stockvalue1-shorepair1-chargesum3";
-import { purchaseReadyCaravanPackages } from "./caravan-package-readiness.js?v=20261122-pq200a1-24vhigh1-pq100a1-shorepair1-chargesum3";
+import { purchaseReadyCaravanPackages } from "./caravan-package-readiness.js?v=20261122-pq200a1-24vhigh1-pq100a1-pqstdheat1-shorepair1-chargesum3";
 import { renderLocalizedCaravanBuyerPlan } from "./caravan-buyer-plan-localized.js?v=20261122-dpsi-variant1-carbest1-shorepair1-dcdcvalue1-chargesum3";
 import { productCardPriceDetails, visibleRecommendationsForPackages } from "./recommendation-display.js?v=20261121-stock-aligned1";
 import { selectFeaturedOffers } from "./featured-core-offers.js?v=20261121-stock-aligned1";

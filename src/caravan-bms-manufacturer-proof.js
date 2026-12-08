@@ -144,7 +144,27 @@ const POWERQUEEN_24V_100A = Object.freeze({
   model:"Power Queen 24V 100Ah Deep Cycle",
   evidenceUrl:"https://www.ipowerqueen.de/products/power-queen-lifepo4-24v-100ah-deep-cycle-solarbatterie",
 });
+// Reviewed on 2026-12-08 against the exact regular (non-tax-exempt) EU product pages.
+// Both models specify 100A max continuous discharge, not 200A for the 200Ah model.
+const POWERQUEEN_STANDARD_200AH = Object.freeze({
+  id:"powerqueen_eu:7752832352476", merchant:"powerqueen_eu",
+  name:"Power Queen 12V 200Ah LiFePO4 Battery, Built-in 100A BMS",
+  url:"https://www.ipowerqueen.de/en/products/power-queen-12v-200ah-lifepo4-solar-battery",
+  currency:"EUR",voltageV:12,capacityAh:200,continuousDischargeA:100,
+  dischargeKind:"manufacturer_max_continuous",model:"EF-528A14N-11",
+  evidenceUrl:"https://www.ipowerqueen.de/en/products/power-queen-12v-200ah-lifepo4-solar-battery",
+});
+const POWERQUEEN_HEATED_100AH = Object.freeze({
+  id:"powerqueen_eu:7896665686236", merchant:"powerqueen_eu",
+  name:"Power Queen 12V 100Ah Self-Heating LiFePO4 Battery, Built-in 100A BMS",
+  url:"https://www.ipowerqueen.de/en/products/power-queen-12v-100ah-self-heating-lifepo4-battery",
+  currency:"EUR",voltageV:12,capacityAh:100,continuousDischargeA:100,
+  dischargeKind:"manufacturer_max_continuous",model:"EA-114A14C-0D",
+  evidenceUrl:"https://www.ipowerqueen.de/en/products/power-queen-12v-100ah-self-heating-lifepo4-battery",
+});
 const POWERQUEEN_REVIEWED = Object.freeze({
+  [POWERQUEEN_STANDARD_200AH.id]:POWERQUEEN_STANDARD_200AH,
+  [POWERQUEEN_HEATED_100AH.id]:POWERQUEEN_HEATED_100AH,
   [POWERQUEEN_200A.id]:POWERQUEEN_200A,
   [POWERQUEEN_24V_200A.id]:POWERQUEEN_24V_200A,
   [POWERQUEEN_24V_100A.id]:POWERQUEEN_24V_100A,
@@ -167,7 +187,15 @@ function exactReviewedPowerQueenSku(product) {
   // The exact 100Ah Deep Cycle feed lacks an output-W field; its independent
   // manufacturer specification supplies the continuous limit. A missing
   // parsed W is allowed ONLY for this reviewed SKU, never a conflicting W.
-  if(record===POWERQUEEN_24V_100A){
+  if(record===POWERQUEEN_STANDARD_200AH){
+    if(product.specs?.powerW!==1280 || product.specs?.capacityWh!==2560
+      || !/12V 200Ah LiFePO4 battery \(2560Wh\)/i.test(description))return null;
+  } else if(record===POWERQUEEN_HEATED_100AH){
+    if(product.specs?.powerW!=null && product.specs.powerW!==1280)return null;
+    if(product.specs?.capacityWh!=null && product.specs.capacityWh!==1280)return null;
+    if(!/self-heating function activates when the battery temperature drops below 0°C/i.test(description)
+      || !/4P4S configurations, max\. 20480Wh energy expansion/i.test(description))return null;
+  } else if(record===POWERQUEEN_24V_100A){
     if(product.specs?.powerW!=null && product.specs.powerW!==2560)return null;
     // Do not accept a replacement row if merchant identity text disappears
     // or is contradicted by a different product configuration.
@@ -233,6 +261,7 @@ export function addReviewedBatteryContinuousSpecs(product,specs) {
       && specs.bmsContinuousCurrentA!==item.continuousDischargeA)) return specs;
   return {
     ...specs,
+    ...(item===POWERQUEEN_HEATED_100AH ? {capacityWh:1280} : {}),
     bmsContinuousCurrentA:item.continuousDischargeA,
     bmsEvidenceKind:item.dischargeKind || "manufacturer_recommended_sustained",
     bmsManufacturerModel:item.model,

@@ -1,13 +1,13 @@
 import { calculatePowerStationProfile } from "./power-station.js";
 import { batteryBmsLoadWithinAdvertisedLimit, minimumBatteryDischargeAmps } from "./battery-discharge-safety.js?v=20261117-bms-load1";
-import { batteryContinuousLimitNotBelowRequirement, batteryDischargeBuyerCheck, batteryDischargeEvidenceTier } from "./caravan-bms-buyer-evidence.js?v=20261122-pq200a1-24vhigh1-pq100a1";
+import { batteryContinuousLimitNotBelowRequirement, batteryDischargeBuyerCheck, batteryDischargeEvidenceTier } from "./caravan-bms-buyer-evidence.js?v=20261122-pq200a1-24vhigh1-pq100a1-pqstdheat1";
 import { isPowerQueenRegionRestrictedOffer } from "./powerqueen-expansion.js?v=20261117-pq-region1";
 import { addVerifiedVictronChargingProfiles } from "./victron-orion-charging-profiles.js?v=20261122-orion-cz1";
 import { addVerifiedDometicMcaShoreProfile } from "./dometic-mca-shore-profiles.js?v=20261122-shore-mca-cz1";
 import { addVerifiedSmartSolarChargingProfiles } from "./victron-smartsolar-charging-profiles.js?v=20261122-mppt-cz1";
 import { addVerifiedEcoFlowRigid175PvSpecs } from "./ecoflow-rigid-pv-profiles.js?v=20261121-bluesolar-pv1";
 import { addVerifiedVictronBlueSolar190PvSpecs } from "./victron-bluesolar-pv-profiles.js?v=20261121-bluesolar-pv1";
-import { addReviewedBatteryContinuousSpecs } from "./caravan-bms-manufacturer-proof.js?v=20261122-pq200a1-24vhigh1-pq100a1";
+import { addReviewedBatteryContinuousSpecs } from "./caravan-bms-manufacturer-proof.js?v=20261122-pq200a1-24vhigh1-pq100a1-pqstdheat1";
 import { addReviewedDcdcValueProfile, dcdcValueNote } from "./reviewed-dcdc-value-profiles.js?v=20261127-dcdcvalue1";
 import { addVerifiedCarbestShoreProfile } from "./carbest-shore-profiles.js?v=20261127-carbest1";
 import { addCzechReviewedPowerSpecs } from "./cz-reviewed-power-profiles.js?v=20261127-cz-value1";
@@ -326,6 +326,8 @@ export function buildAffiliateUrl(merchantKey, productUrl) {
 export function extractSpecs(primaryText = "", fallbackText = "") {
   const primary = cleanText(primaryText);
   const fallback = cleanText(fallbackText);
+  // An explicit total expansion capacity is not the energy of one unit.
+  const unitEnergyFallback = fallback.replace(/\b(?:max\.?\s*)?\d+(?:[ \u00a0]\d{3})*(?:[.,]\d+)?\s*wh\s+energy expansion\b/gi, " ");
   // In names such as "REP300-12 300W", the hyphenated 12 is the DC input
   // voltage, not the thousands prefix of "12 300W". Generic descriptions
   // often enumerate 12/24/48 V variants; they cannot override the exact SKU.
@@ -336,7 +338,7 @@ export function extractSpecs(primaryText = "", fallbackText = "") {
     capacityAh: matchNumber(primary, /(\d+(?:[.,]\d+)?)\s*ah\b/i)
       ?? matchNumber(fallback, /(\d+(?:[.,]\d+)?)\s*ah\b/i),
     capacityWh: matchNumber(primary, /(\d+(?:[ \u00a0]\d{3})*(?:[.,]\d+)?)\s*wh\b/i)
-      ?? matchNumber(fallback, /(\d+(?:[ \u00a0]\d{3})*(?:[.,]\d+)?)\s*wh\b/i),
+      ?? matchNumber(unitEnergyFallback, /(\d+(?:[ \u00a0]\d{3})*(?:[.,]\d+)?)\s*wh\b/i),
     powerW: inverterModel ? inverterModel.powerW
       : extractContinuousPower(primary) ?? extractContinuousPower(fallback),
     currentA: extractAmpereRating(primary) ?? extractAmpereRating(fallback),
