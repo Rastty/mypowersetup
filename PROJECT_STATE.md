@@ -471,6 +471,12 @@ Dvě nové konkrétní partnerské příležitosti: Battery.cz článek o cestov
 
 **Připraveno:** [PR #810](https://github.com/Rastty/mypowersetup/pull/810), head `00c33ce373f9676b8b3983b6cae9fedd3f3497db`: CZ rodinný scénář 458 → cca 1979 slov (whitespace article count), čtyři responzivní tabulky (665/875/1475 Wh denně, LiFePO₄/AGM 1–3 dny, 200–400 Wp, tři denní bilance 2560 Wh start), měření lednice, nákupní postup, FAQ, TOC a horní CTA. Zachován 875 Wh/den a původní 2denní summer builder; článek, obě sitemapy a přesná date regression sjednoceny. Žádné nové URL, partner, tracking, ceny nebo engine. PR CI při zápisu nepotvrzeno, merge a produkce nepotvrzeny. Další priorita: dokončit #810, poté schválená distribuce a skutečná obchodní evidence.
 
+## TURBO cyklus #95 — Distribuce existujícího obsahu CZ/SK/PL (2026-12-08)
+
+**Potvrzeno #810:** [PR Test PASS](https://github.com/Rastty/mypowersetup/actions/runs/48088734175), merge `d1a7e3fa549f5759786f00a50b0fd3e1e3bcafed`, main Test, IndexNow, mature guide SEO a [production parity PASS](https://github.com/Rastty/mypowersetup/actions/runs/48089025375). Rodinný CZ průvodce nasazen.
+
+**Neduplicovat:** SK/PL rodinný 2269/2236 slov, práce 2033/2042, komfort 2038/2051, zima 2156/2137; již dostatečně rozsáhlé, žádný nový překlad. **Připraveno:** [PR #811](https://github.com/Rastty/mypowersetup/pull/811), head `758793b5e670c0c5832195355da7785cc07a7564`: existující Core-derived RSS renderer rozšířen CZ 12→15, SK a PL po 7 kurátorovaných kanonických průvodcích, nové /sk/feed.xml a /pl/feed.xml, autodiscovery a viditelné odkazy ze 4 lokalizovaných stránek, deterministické XML, stabilní GUID, bez vymyšlených dat a UTM. Produkční audit rozšířen na tři feedy (byte-exact, MIME, odkazy), testy kanonických URL a sitemap. PR CI při zápisu nepotvrzeno, merge a produkce nepotvrzeny. Žádné skutečné externí syndikace, nové HTML články ani doložená návštěvnost/provize. Další priorita: dokončit #811, aktivovat konkrétní schválené distribuční umístění a získat GA4/provizní data.
+
 ## BLOKACE / nezaměňovat za tržby
 
 - **GA4 návštěvnost, consented impressions/prokliky, skutečné objednávky, schválené a vyplacené provize a zisk: NEOVĚŘENO, nikoli nula.** Organická viditelnost GSC je samostatně doložena výše. Není zde validovaný výpis GA4 a affiliate financí pro MyPowerSetup.
