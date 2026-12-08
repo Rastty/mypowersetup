@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import { calculateLanding } from "../src/calculator-landing.js";
 import { calculateControllerSizing } from "../src/engine.js";
 import {
-  calculatorHandoffTarget, buildCalculatorHandoffUrl, applyCalculatorHandoffPrefill,
+  calculatorHandoffTarget, buildCalculatorHandoffUrl, applyCalculatorHandoffPrefill, buildTripSizingUrl,
 } from "../src/calculator-handoff.js";
 import { classifyCalculatorContinuation, getCalculatorCopy } from "../src/calculator-copy.js";
 
@@ -211,11 +211,11 @@ test("all twelve receiving and sending pages reference the current handoff modul
   for (const path of paths) {
     const html = await readFile(new URL("../" + path.slice(1) + "index.html", import.meta.url), "utf8");
     const expectedVersion = ["/kalkulacky/kapacita-baterie/", "/sk/kalkulacky/kapacita-baterie/", "/pl/kalkulatory/pojemnosc-akumulatora/"].includes(path)
-      ? "20261130-runtime-goal1"
+      ? "20261208-trip1"
       : ["/kalkulacky/mppt-regulator/", "/sk/kalkulacky/mppt-regulator/", "/pl/kalkulatory/regulator-mppt/"].includes(path)
       ? "20261129-mppt-card1"
       : ["/pl/kalkulatory/panele-solarne/", "/kalkulacky/solarni-panely/", "/sk/kalkulacky/solarne-panely/"].includes(path)
-      ? "20261129-fridge-solar1"
+      ? "20261208-trip1"
       : path === "/hu/kalkulatorok/napelem-teljesitmeny/" ? "20261129-solar-card1"
       : ["/hu/kalkulatorok/mppt-szabalyozo/"].includes(path)
       ? "20261115-placement-events1"
@@ -231,3 +231,22 @@ test("all twelve receiving and sending pages reference the current handoff modul
 });
 
  test("explicit runtime goal passes chosen days atomically to the local capacity calculator",()=>{for(const [locale,path] of cases.slice(0,3)){const inputs={batteryCapacityAh:100,systemVoltage:12,batteryType:"lifepo4",dailyWh:600};const result=calculateLanding("battery-autonomy",inputs,locale).result;const href=buildCalculatorHandoffUrl({intent:"battery-autonomy",locale,result,inputs,desiredAutonomyDays:3});const f=form();f.values.autonomyDays={value:"2"};const query=new URL(href,"https://mypowersetup.com").search;const args={form:f,intent:"battery-capacity",locale,pathname:path,search:query};assert.equal(applyCalculatorHandoffPrefill(args)?.values.autonomyDays,"3");assert.equal(f.values.dailyWh.value,"600");assert.equal(f.values.autonomyDays.value,"3");assert.equal(calculateLanding("battery-capacity",{dailyWh:600,systemVoltage:12,batteryType:"lifepo4",autonomyDays:3},locale).result.batteryAh,220);for(const days of [0,8,2.5,"02"]){assert.equal(buildCalculatorHandoffUrl({intent:"battery-autonomy",locale,result,inputs,desiredAutonomyDays:days}),null)}assert.equal(applyCalculatorHandoffPrefill({...args,search:query+"&autonomyDays=2"}),null)}});
+
+test("trip handoff preserves only conservatively rounded highest daily load in each mature market",()=>{
+ for(const [locale,battery,solar] of cases.slice(0,3)){
+  for(const [kind,path,intent] of [["battery",battery,"battery-capacity"],["solar",solar,"solar-sizing"]]){
+   const href=buildTripSizingUrl({locale,kind,rows:[{loadWh:451},{loadWh:707}]});
+   assert.equal(href,path+"?mps_from=trip-"+kind+"&dailyWh=710");
+   const f=form(),search=new URL(href,"https://mypowersetup.com").search;
+   assert.equal(applyCalculatorHandoffPrefill({form:f,intent,locale,pathname:path,search})?.from,"trip-"+kind);
+   assert.equal(f.values.dailyWh.value,"710");
+   assert.equal(f.values.systemVoltage.value,"initial");
+   assert.equal(f.values.batteryType.value,"initial");
+   for(const query of [search+"&dailyWh=800",search+"&systemVoltage=12",search+"&batteryType=lead",search+"&autonomyDays=2",search.replace("710","707")]){
+    const bad=form();assert.equal(applyCalculatorHandoffPrefill({form:bad,intent,locale,pathname:path,search:query}),null);assert.equal(bad.values.dailyWh.value,"initial");
+   }
+  }
+ }
+ for(const rows of [[],[{loadWh:0}],[{loadWh:20001}],[{loadWh:"700"}],Array(8).fill({loadWh:700})])assert.equal(buildTripSizingUrl({locale:"cs",kind:"battery",rows}),null);
+ assert.equal(buildTripSizingUrl({locale:"hu",kind:"battery",rows:[{loadWh:700}]}),null);
+});

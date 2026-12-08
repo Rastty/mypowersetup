@@ -22,6 +22,31 @@ const FRIDGE_BATTERY_PATH = ROUTES.cs["battery-autonomy"];
 const FRIDGE_ESTIMATE_SOURCE = "fridge-estimate";
 const FRIDGE_CAPACITY_SOURCE = "fridge-capacity";
 const FRIDGE_SOLAR_SOURCE = "fridge-solar";
+const TRIP_SOURCES = Object.freeze({"trip-battery":"battery-capacity","trip-solar":"solar-sizing"});
+
+// Transfer the highest actual planned daily load, rounded UP to the receiving
+// form's step. This is a conservative starting input, not a component size,
+// trip-wide autonomy assumption or compatibility decision.
+export function buildTripSizingUrl({locale,kind,rows} = {}) {
+  const source = kind === "battery" ? "trip-battery" : kind === "solar" ? "trip-solar" : null;
+  const route = source && ["cs","sk","pl"].includes(locale) && ROUTES[locale][TRIP_SOURCES[source]];
+  if (!route || !Array.isArray(rows) || rows.length < 1 || rows.length > 7 ||
+      rows.some(row=>!Number.isSafeInteger(row?.loadWh)||row.loadWh<0||row.loadWh>20000)) return null;
+  const wh = validSizingNumber(Math.ceil(Math.max(...rows.map(row=>row.loadWh))/10)*10,50,20000);
+  return wh === null ? null : route+"?"+new URLSearchParams({mps_from:source,dailyWh:String(wh)});
+}
+
+function applyTripSizingPrefill({form,intent,locale,pathname,params}) {
+  const source=params.get("mps_from");
+  if (!["cs","sk","pl"].includes(locale)||TRIP_SOURCES[source]!==intent||ROUTES[locale][intent]!==pathname) return null;
+  if (params.getAll("mps_from").length!==1||params.getAll("dailyWh").length!==1||
+      [...params.keys()].some(key=>!["mps_from","dailyWh"].includes(key))) return null;
+  const wh=validSizingNumber(params.get("dailyWh"),50,20000);
+  const field=form?.elements?.namedItem?.("dailyWh");
+  if(wh===null||!field||typeof field.value!=="string")return null;
+  field.value=String(wh);
+  return Object.freeze({from:source,values:Object.freeze({dailyWh:String(wh)})});
+}
 
 export function buildFridgeEstimateSolarUrl(dailyWh, locale) {
   const route = ["cs", "sk", "pl"].includes(locale) && ROUTES[locale]["solar-sizing"];
@@ -135,6 +160,7 @@ export function applyCalculatorHandoffPrefill({ form, intent, locale, pathname, 
   if (!sourceIntent || params.getAll("mps_from").length !== 1) return null;
   if (sourceIntent === FRIDGE_GUIDE_SOURCE || sourceIntent === FRIDGE_ESTIMATE_SOURCE || sourceIntent === FRIDGE_CAPACITY_SOURCE || sourceIntent === FRIDGE_SOLAR_SOURCE)
     return applyFridgeGuidePrefill({ form, intent, locale, pathname, params });
+  if (Object.hasOwn(TRIP_SOURCES,sourceIntent)) return applyTripSizingPrefill({form,intent,locale,pathname,params});
   const expected = calculatorHandoffTarget(sourceIntent, locale);
   if (!expected || expected.intent !== intent || expected.path !== pathname) return null;
   const key = INPUT_KEYS[intent];
