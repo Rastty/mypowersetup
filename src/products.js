@@ -339,8 +339,7 @@ export function extractSpecs(primaryText = "", fallbackText = "") {
       ?? matchNumber(fallback, /(\d+(?:[ \u00a0]\d{3})*(?:[.,]\d+)?)\s*wh\b/i),
     powerW: inverterModel ? inverterModel.powerW
       : extractContinuousPower(primary) ?? extractContinuousPower(fallback),
-    currentA: matchNumber(primary, /(\d+(?:[.,]\d+)?)\s*a\b/i)
-      ?? matchNumber(fallback, /(\d+(?:[.,]\d+)?)\s*a\b/i),
+    currentA: extractAmpereRating(primary) ?? extractAmpereRating(fallback),
     chargingVoltagesV: extractChargingVoltages(primary),
     chargingInputVoltagesV: extractChargingInputVoltages(primary),
     chargingBatteryTypes: extractChargingBatteryTypes(primary, fallback),
@@ -468,6 +467,11 @@ export function recommendProducts(products, setup, limitPerCategory = 3, sources
 export function refreshCatalogProduct(product) {
   const fallbackText = [product.categoryPath, product.description].filter(Boolean).join(" ");
   const extractedSpecs = extractSpecs(product.name, fallbackText);
+  // A legacy stored number can be retained when a feed description was
+  // truncated, but not when the retained text positively reproduces a
+  // rejected false unit match. Reviewed metadata still takes precedence.
+  const legacyCurrent = matchNumber(cleanText(product.name), /(\d+(?:[.,]\d+)?)\s*a\b/i)
+    ?? matchNumber(cleanText(fallbackText), /(\d+(?:[.,]\d+)?)\s*a\b/i);
   const verifiedEvidenceExtras = product.verifiedAt
     ? Object.fromEntries(
       Object.entries(product.specs || {}).filter(([key]) => !(key in extractedSpecs))
@@ -487,7 +491,9 @@ export function refreshCatalogProduct(product) {
         const extractedValue = Array.isArray(value) && value.length === 0 && Array.isArray(stored) && stored.length > 0
           ? stored
           : value;
-        return [key, verifiedStoredValue ? stored : extractedValue ?? stored ?? null];
+        const rejectedLegacyCurrent = key === "currentA" && !verifiedStoredValue
+          && value === null && legacyCurrent !== null && stored === legacyCurrent;
+        return [key, verifiedStoredValue ? stored : rejectedLegacyCurrent ? null : extractedValue ?? stored ?? null];
       })
     ),
   };
@@ -877,9 +883,23 @@ function extractChargingBatteryTypes(primaryText, fallbackText) {
   return types;
 }
 
+// An ingress protection code is not an electrical rating. In Czech and
+// Slovak, "a" is also the conjunction "and", and "až" can be a range.
+// Keep actual uppercase A, compact lowercase 30a and terminal lowercase
+// units; prefer missing evidence to treating free prose as amperes.
+function withoutIngressRatings(text) {
+  return String(text || "").replace(/\bIP\s*[-–]?\s*[\dX]{2}[A-Z]?\b/gi, " ");
+}
+function extractAmpereRating(text, anchored = false) {
+  const match = withoutIngressRatings(text).match(/(?<![\p{L}\p{N}.,])(\d+(?:[ \u00a0]\d{3})*(?:[.,]\d+)?)(?:\s*A\b|a\b| +a(?=\s*(?:$|[.,;:)])))/u);
+  if (!match || (anchored && match.index !== 0)) return null;
+  const amps = parseLocalizedNumber(match[1]);
+  return Number.isFinite(amps) && amps > 0 ? amps : null;
+}
+
 function extractControllerCurrent(name, description) {
   // An explicit charge-current rating in A is preferable to model parsing.
-  const explicitInName = matchNumber(name, /(\d+(?:[.,]\d+)?)\s*a\b/i);
+  const explicitInName = extractAmpereRating(name);
   if (explicitInName) return explicitInName;
 
   // Victron MPPT nomenclature uses PV open-circuit voltage / charge current:
@@ -899,10 +919,12 @@ function extractControllerCurrent(name, description) {
     }
   }
 
-  return matchNumber(
-    description,
-    /(?:nabíjecí|výstupní|max(?:imální)?\.?|töltőáram|kimeneti|maximális)[^\d]{0,24}(\d+(?:[.,]\d+)?)\s*a\b/i
-  );
+  const safeDescription = withoutIngressRatings(description);
+  for (const label of safeDescription.matchAll(/(?:nabíjecí|výstupní|max(?:imální)?\.?|töltőáram|kimeneti|maximális)[^\d]{0,24}(?=\d)/gi)) {
+    const current = extractAmpereRating(safeDescription.slice(label.index + label[0].length), true);
+    if (current !== null) return current;
+  }
+  return null;
 }
 function isControllerCategory(categoryPath) {
   return /solární regulátory|solárne regulátory|regulatory (?:solarne|ładowania)|kontrolery solarne|napelemes töltésszabályozók|töltésszabályozók|töltésvezérlők|battery charge controllers/i.test(categoryPath);
