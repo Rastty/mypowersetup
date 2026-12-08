@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T20:08:25.197Z",
+  "generatedAt": "2026-12-08T14:41:28.675Z",
   "market": "ro-RO",
   "currency": "EUR",
   "private": false,
@@ -186,7 +186,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-07"
+      "verifiedAt": "2026-12-08"
     },
     {
       "id": "allpowers_eu:8205919715635",
@@ -217,7 +217,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-07"
+      "verifiedAt": "2026-12-08"
     },
     {
       "id": "allpowers_eu:10143263129907",
@@ -248,7 +248,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-07"
+      "verifiedAt": "2026-12-08"
     },
     {
       "id": "allpowers_eu:10143246418227",
@@ -279,7 +279,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-07"
+      "verifiedAt": "2026-12-08"
     },
     {
       "id": "allpowers_eu:9948837937459",
@@ -310,7 +310,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-07"
+      "verifiedAt": "2026-12-08"
     },
     {
       "id": "allpowers_eu:9875554074931",
@@ -341,7 +341,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-07"
+      "verifiedAt": "2026-12-08"
     },
     {
       "id": "allpowers_eu:9801383051571",
@@ -372,7 +372,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-07"
+      "verifiedAt": "2026-12-08"
     },
     {
       "id": "allpowers_eu:9763001073971",
@@ -459,7 +459,7 @@
         "capacityAh": null,
         "capacityWh": null,
         "powerW": 200,
-        "currentA": 200,
+        "currentA": 6.87,
         "chargingVoltagesV": [],
         "chargingInputVoltagesV": [],
         "chargingBatteryTypes": [],
@@ -469,7 +469,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-07"
+      "verifiedAt": "2026-12-08"
     },
     {
       "id": "allpowers_eu:8431037645107",
@@ -500,7 +500,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-07"
+      "verifiedAt": "2026-12-08"
     },
     {
       "id": "allpowers_eu:8300246663475",
@@ -531,7 +531,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-07"
+      "verifiedAt": "2026-12-08"
     },
     {
       "id": "allpowers_eu:8205920469299",
@@ -562,7 +562,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-07"
+      "verifiedAt": "2026-12-08"
     },
     {
       "id": "allpowers_eu:8205916733747",
@@ -593,7 +593,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-07"
+      "verifiedAt": "2026-12-08"
     },
     {
       "id": "allpowers_eu:8205905887539",
@@ -624,7 +624,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-07"
+      "verifiedAt": "2026-12-08"
     },
     {
       "id": "allpowers_eu:8205901234483",
@@ -655,7 +655,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-07"
+      "verifiedAt": "2026-12-08"
     },
     {
       "id": "allpowers_eu:8205897105715",
@@ -686,7 +686,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-07"
+      "verifiedAt": "2026-12-08"
     },
     {
       "id": "allpowers_eu:8205889012019",
@@ -717,7 +717,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-07"
+      "verifiedAt": "2026-12-08"
     },
     {
       "id": "allpowers_eu:8205880623411",
@@ -938,7 +938,7 @@
       "categoryPath": "Batteries",
       "category": "battery",
       "brand": "PQ-DE",
-      "priceCzk": 359.99,
+      "priceCzk": 319.99,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://www.ipowerqueen.de/en/products/power-queen-12v-140ah-190h-smart-wohnmobil-lithium-batterie-mit-bluetooth",
@@ -1155,7 +1155,7 @@
       "categoryPath": "Batteries",
       "category": "battery",
       "brand": "PQ-DE",
-      "priceCzk": 999.99,
+      "priceCzk": 1097.99,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://www.ipowerqueen.de/en/products/power-queen-12v-400ah-lifepo4-battery-built-in-250a-bms",
@@ -1191,7 +1191,7 @@
       "categoryPath": "Batteries",
       "category": "battery",
       "brand": "PQ-DE",
-      "priceCzk": 308.99,
+      "priceCzk": 269.99,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://www.ipowerqueen.de/en/products/power-queen-12v-100ah-self-heating-lifepo4-battery",
@@ -1227,7 +1227,7 @@
       "categoryPath": "Batteries",
       "category": "battery",
       "brand": "PQ-DE",
-      "priceCzk": 1059.99,
+      "priceCzk": 1099.99,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://www.ipowerqueen.de/en/products/power-queen-24v-200ah-lifepo4-solar-battery-with-200a-bms",
