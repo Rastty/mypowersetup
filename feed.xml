@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>MyPowerSetup – průvodci energií v karavanu</title>
+    <link>https://mypowersetup.com/pruvodce/</link>
+    <atom:link href="https://mypowersetup.com/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Praktické výpočty a průvodce pro baterie, solární panely a dobíjení v karavanu. Kurátorovaný přehled stávajících článků.</description>
+    <language>cs-CZ</language>
+    <item>
+      <title>Baterie do karavanu: kolik Ah a jakou LiFePO4 vybrat?</title>
+      <link>https://mypowersetup.com/pruvodce/kapacita-baterie-do-karavanu/</link>
+      <guid isPermaLink="true">https://mypowersetup.com/pruvodce/kapacita-baterie-do-karavanu/</guid>
+      <description>Spočítejte potřebnou kapacitu baterie do karavanu a zjistěte, zda dává smysl 100, 150 nebo 200 Ah LiFePO4. BMS, zima, nabíjení a kompatibilita.</description>
+    </item>
+    <item>
+      <title>LiFePO₄ 100 vs. 200 Ah do karavanu | MyPowerSetup</title>
+      <link>https://mypowersetup.com/pruvodce/lifepo4-100ah-nebo-200ah-karavan/</link>
+      <guid isPermaLink="true">https://mypowersetup.com/pruvodce/lifepo4-100ah-nebo-200ah-karavan/</guid>
+      <description>LiFePO4 100 vs. 200 Ah do karavanu: reálná využitelná energie, orientační výdrž lednice, omezení BMS, rozměry, hmotnost a kdy se vyplatí větší baterie.</description>
+    </item>
+    <item>
+      <title>LiFePO4 v zimě v karavanu: nabíjení, BMS a vyhřívání</title>
+      <link>https://mypowersetup.com/pruvodce/lifepo4-baterie-zima-karavan/</link>
+      <guid isPermaLink="true">https://mypowersetup.com/pruvodce/lifepo4-baterie-zima-karavan/</guid>
+      <description>LiFePO4 baterie v karavanu v zimě: kdy se nesmí nabíjet, jak hlídat BMS, MPPT a DC-DC, kdy pomůže vyhřívání a kolik energie může spotřebovat.</description>
+    </item>
+    <item>
+      <title>Solární panel na karavan: kolik W a jakou sadu?</title>
+      <link>https://mypowersetup.com/pruvodce/kolik-w-solarnich-panelu/</link>
+      <guid isPermaLink="true">https://mypowersetup.com/pruvodce/kolik-w-solarnich-panelu/</guid>
+      <description>Spočítejte, kolik W solárních panelů potřebujete na karavan, a vyberte správnou sadu: panel, MPPT, kabeláž a baterii podle reálné spotřeby.</description>
+    </item>
+    <item>
+      <title>MPPT regulátor pro karavan: 20, 30 nebo 40 A?</title>
+      <link>https://mypowersetup.com/pruvodce/jak-vybrat-mppt-regulator/</link>
+      <guid isPermaLink="true">https://mypowersetup.com/pruvodce/jak-vybrat-mppt-regulator/</guid>
+      <description>Jak vybrat MPPT regulátor pro karavan: 20, 30 nebo 40 A podle výkonu panelů a 12/24 V. Ověřte Voc, Isc, rezervu a profil baterie.</description>
+    </item>
+    <item>
+      <title>DC–DC nabíječka do karavanu: 20, 30 nebo 50 A?</title>
+      <link>https://mypowersetup.com/pruvodce/jak-vybrat-dc-dc-nabijecku/</link>
+      <guid isPermaLink="true">https://mypowersetup.com/pruvodce/jak-vybrat-dc-dc-nabijecku/</guid>
+      <description>Jak vybrat DC–DC nabíječku 20, 30 nebo 50 A do karavanu. LiFePO4, chytrý alternátor, 12/24 V, vstupní proud, kabeláž a pojistky.</description>
+    </item>
+    <item>
+      <title>Nabíječka 230 V do karavanu: 10, 20 nebo 30 A?</title>
+      <link>https://mypowersetup.com/pruvodce/jak-vybrat-nabijecku-230-v/</link>
+      <guid isPermaLink="true">https://mypowersetup.com/pruvodce/jak-vybrat-nabijecku-230-v/</guid>
+      <description>Jak vybrat 10, 20 nebo 30A nabíječku 230 V do karavanu podle baterie, LiFePO4/AGM, BMS, času na přípojce, kabeláže a výkonu kempu.</description>
+    </item>
+    <item>
+      <title>Měnič do karavanu: 300, 1000 nebo 2000 W?</title>
+      <link>https://mypowersetup.com/pruvodce/jak-velky-menic-do-karavanu/</link>
+      <guid isPermaLink="true">https://mypowersetup.com/pruvodce/jak-velky-menic-do-karavanu/</guid>
+      <description>Jak vybrat měnič do karavanu: 300, 1000 nebo 2000 W podle souběhu spotřebičů, rozběhové špičky, baterie, BMS a 12/24 V systému.</description>
+    </item>
+    <item>
+      <title>Spotřeba kompresorové lednice v karavanu za den</title>
+      <link>https://mypowersetup.com/pruvodce/spotreba-kompresorove-lednice/</link>
+      <guid isPermaLink="true">https://mypowersetup.com/pruvodce/spotreba-kompresorove-lednice/</guid>
+      <description>Spotřeba kompresorové lednice 12 V v karavanu: výdrž 100/200 Ah LiFePO₄ a AGM, solární panel 200–400 Wp, měření a kalkulačka.</description>
+    </item>
+    <item>
+      <title>Schéma elektroinstalace karavanu: solár, alternátor a 230 V</title>
+      <link>https://mypowersetup.com/pruvodce/schema-elektroinstalace-karavanu/</link>
+      <guid isPermaLink="true">https://mypowersetup.com/pruvodce/schema-elektroinstalace-karavanu/</guid>
+      <description>Schéma elektroinstalace karavanu 12/24 V: tři nabíjecí větve, výpočet baterie, soláru a měniče, BMS, bezpečnost a modelové sestavy.</description>
+    </item>
+    <item>
+      <title>Elektřina do karavanu na víkend: baterie a solár | MyPowerSetup</title>
+      <link>https://mypowersetup.com/pruvodce/modelove-sestavy/vikend-v-karavanu/</link>
+      <guid isPermaLink="true">https://mypowersetup.com/pruvodce/modelove-sestavy/vikend-v-karavanu/</guid>
+      <description>Modelová spotřeba elektřiny pro víkend v karavanu: lednice, světla, telefony a voda. Spočítejte baterii a solár z předvyplněného scénáře.</description>
+    </item>
+    <item>
+      <title>Zimní karavan bez přípojky: spotřeba topení a baterie | MyPowerSetup</title>
+      <link>https://mypowersetup.com/pruvodce/modelove-sestavy/zimni-karavan-spotreba/</link>
+      <guid isPermaLink="true">https://mypowersetup.com/pruvodce/modelove-sestavy/zimni-karavan-spotreba/</guid>
+      <description>Dvě zimní noci bez přípojky s palivovým topením a běžnými spotřebiči. Model počítá elektrický odběr ventilátoru a řízení, nikoli vytápění elektřinou. 1050 Wh/den, 130 Ah (24 V), 1100 Wp.</description>
+    </item>
+  </channel>
+</rss>
