@@ -1,4 +1,5 @@
 import {compareTripUpgrades} from "./trip-energy-planner.js?v=20261208-upgrade1";
+import {buildTripSizingUrl} from "./calculator-handoff.js?v=20261208-trip1";
 const root=document.querySelector("[data-trip-planner]");
 if(root){
  const form=root.querySelector("form"),result=root.querySelector("[data-trip-result]"),error=root.querySelector("[data-trip-error]"),fields=[...form.querySelectorAll("[data-trip-day]")],count=form.elements.namedItem("dayCount");
@@ -14,12 +15,12 @@ if(root){
   sk:{title:"Čo zmeniť, aby energia stačila?",good:"V tomto dennom modeli nie je nutný nákup ďalšej kapacity. Overte ešte priebeh počas dňa a elektrické limity.",intro:"Porovnávame vždy jedinú zmenu, ostatné vstupy ponechávame. Pri väčšej batérii predpokladáme rovnaké počiatočné percento nabitia. Nejde o ceny, odporúčanie konkrétneho výrobku ani potvrdenie kompatibility.",start:"Štart s plnou batériou",saving:"Znížiť dennú spotrebu o",solar:"Pridať panely",battery:"Zväčšiť menovitú kapacitu",yes:"Denný cieľ splnený",no:"Denný cieľ nesplnený",min:"Minimum vrátane štartu",missing:"Nepokrytá energia",solarLink:"Overiť dimenzovanie soláru →",batteryLink:"Overiť veľkosť batérie →",none:"Žiadna z týchto jednotlivých zmien nestačí. Skúste upraviť viac vstupov alebo naplánovať ďalšie nabíjanie."},
   pl:{title:"Co zmienić, aby wystarczyło energii?",good:"W tym modelu dobowym nie trzeba kupować dodatkowej pojemności. Sprawdź jeszcze przebieg w ciągu dnia i limity elektryczne.",intro:"Porównujemy zawsze jedną zmianę, pozostałe dane bez zmian. Przy większym akumulatorze zakładamy ten sam początkowy procent naładowania. To nie są ceny, rekomendacje konkretnych produktów ani potwierdzenie zgodności.",start:"Start z pełnym akumulatorem",saving:"Zmniejszyć dzienne zużycie o",solar:"Dodać panele",battery:"Zwiększyć pojemność znamionową",yes:"Cel dobowy spełniony",no:"Cel dobowy niespełniony",min:"Minimum wraz ze startem",missing:"Brakująca energia",solarLink:"Sprawdź dobór paneli →",batteryLink:"Sprawdź pojemność akumulatora →",none:"Żadna z tych pojedynczych zmian nie wystarcza. Zmień kilka danych lub zaplanuj dodatkowe ładowanie."}
  }[locale];
- const upgradeRoutes={
-  cs:{solar:"/kalkulacky/solarni-panely/",battery:"/kalkulacky/kapacita-baterie/"},
-  sk:{solar:"/sk/kalkulacky/solarne-panely/",battery:"/sk/kalkulacky/kapacita-baterie/"},
-  pl:{solar:"/pl/kalkulatory/panele-solarne/",battery:"/pl/kalkulatory/pojemnosc-akumulatora/"}
+ const sizingLabels={
+  cs:{total:"Nový celkový rozměr",transfer:"Do kalkulačky převezmeme nejvyšší denní spotřebu",next:"Nový výpočet, nikoli potvrzení kompatibility."},
+  sk:{total:"Nová celková veľkosť",transfer:"Do kalkulačky prevezmeme najvyššiu dennú spotrebu",next:"Nový výpočet, nie potvrdenie kompatibility."},
+  pl:{total:"Nowa wartość całkowita",transfer:"Do kalkulatora przeniesiemy najwyższe dobowe zużycie",next:"Nowe obliczenie, nie potwierdzenie zgodności."}
  }[locale];
- function renderUpgrades(comparison){
+ function renderUpgrades(comparison, data){
   const area=root.querySelector("[data-trip-upgrades]"), t=upgradeLabels;
   area.replaceChildren();
   add(area,"h4",t.title);
@@ -34,8 +35,15 @@ if(root){
    add(card,"p",meetsGoal?t.yes:t.no,meetsGoal?"trip-ok":"trip-low");
    const dl=add(card,"dl","");
    for(const [key,value] of [[t.min,fmt(plan.minimumPct,"%")],[t.missing,fmt(plan.totalUnservedWh,"Wh")]]){add(dl,"dt",key);add(dl,"dd",value);}
-   if(upgradeRoutes[kind]){
-    const link=add(card,"a",t[kind+"Link"],"trip-upgrade-link");link.href=upgradeRoutes[kind];
+   if(kind==="battery"||kind==="solar"){
+    const total=kind==="battery"?plan.capacityWh:Number(data.panelWp)+amount;
+    add(dl,"dt",sizingLabels.total);add(dl,"dd",fmt(total,kind==="battery"?"Wh":"Wp"));
+    const href=meetsGoal?buildTripSizingUrl({locale,kind,rows:plan.rows}):null;
+    if(href){
+     const peak=Math.ceil(Math.max(...plan.rows.map(row=>row.loadWh))/10)*10;
+     add(card,"small",sizingLabels.transfer+": "+fmt(peak,"Wh")+". "+sizingLabels.next);
+     const link=add(card,"a",t[kind+"Link"],"trip-upgrade-link");link.href=href;
+    }
    }
   }
   if(!comparison.options.some(option=>option.meetsGoal))add(area,"p",t.none);
@@ -60,7 +68,7 @@ if(root){
    const dl=document.createElement("dl");card.append(dl);
    for(const [k,v] of [[labels.start,row.startWh],[labels.solar,row.solarWh],[labels.drive,row.driveWh],[labels.shore,row.shoreWh],[labels.load,row.loadWh],[labels.net,row.netWh],[labels.end,row.endWh],[labels.unserved,row.unservedWh],[labels.spill,row.spillWh]]){add(dl,"dt",k);add(dl,"dd",fmt(v,"Wh"));}
   }
-  renderUpgrades(comparison);
+  renderUpgrades(comparison,data);
   result.hidden=false;const heading=root.querySelector("[data-trip-heading]");heading.focus({preventScroll:true});heading.scrollIntoView({block:"start"});
  });
  showDays();form.hidden=false;
