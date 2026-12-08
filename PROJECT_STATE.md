@@ -505,6 +505,12 @@ Dvě nové konkrétní partnerské příležitosti: Battery.cz článek o cestov
 
 **Měření:** znovupoužitelný bounded read-only mechanismus Core #2818 ověřen v repozitáři, jeho skutečná autorizace je Dalko-only; neproveden žádný GA4 dotaz ani změna credentials/permissions. Konkrétní žádost o MyPowerSetup identity gate (hostname + G-TDNRBM2V2J, unique stream, aggregate counts) předána do [#426](https://github.com/Rastty/mypowersetup/issues/426#issuecomment-7521827752). Bez externího pilotního schválení #1375 žádné externí umístění. Skutečné návštěvy, approved/paid provize neověřeny. Další priorita dokončit #814, poté schválená distribuce a skutečná měření; neopakovat rozsáhlou tvorbu obsahu bez důkazu.
 
+## TURBO cyklus #101 — Nasazená CZ navigace a prohloubení hlavního solárního průvodce (2026-12-08)
+
+**Potvrzeno #814:** [PR Test PASS](https://github.com/Rastty/mypowersetup/actions/runs/48094161678), merge `0b040f5ade88302e1f075803a119c34057fe73a6`, main Test, IndexNow, homepage regenerace a [production parity PASS](https://github.com/Rastty/mypowersetup/actions/runs/48095060014). CZ homepage má všech pět cestovatelských scénářů.
+
+**Připraveno #815:** [PR](https://github.com/Rastty/mypowersetup/pull/815), head `5de59bb77ed7beeded9049f3776f3effe371b970`: existující CZ solar pillar 918→2006 slov (orientační whitespace article count), dvě nové responzivní tabulky výnosu a parametrů MPPT, PVGIS postup z oficiální dokumentace JRC (bez vymyšlených lokálních výsledků), limity střechy/montáže, nákupní seznam, FAQ, přímé lokální odkazy do scénářů/planneru; datum již 8.12., canonical a title beze změny. Konkurenční rešerše Tripradar.cz (13.9.2026) ukázala větší hloubku tématu, nikoli doložené hledanosti. Neprokazatelný claim o kompletní kompatibilitě nabídek zmírněn. Žádné nové URL, partner, ceny, tracking nebo engine. PR CI při zápisu nepotvrzeno. Aktuální veřejná rešerše CZ/SK/PL nenalezla potvrzený nový nezodpovězený komunitní dotaz vhodný k publikaci; žádný outreach. Core #1375 stále PREPARED, GA4/affiliate evidence stále neověřeny. Další priorita dokončit #815, aktivovat konkrétní schválenou distribuci a získat skutečná obchodní data.
+
 ## BLOKACE / nezaměňovat za tržby
 
 - **GA4 návštěvnost, consented impressions/prokliky, skutečné objednávky, schválené a vyplacené provize a zisk: NEOVĚŘENO, nikoli nula.** Organická viditelnost GSC je samostatně doložena výše. Není zde validovaný výpis GA4 a affiliate financí pro MyPowerSetup.
