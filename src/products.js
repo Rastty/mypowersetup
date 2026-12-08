@@ -326,6 +326,8 @@ export function buildAffiliateUrl(merchantKey, productUrl) {
 export function extractSpecs(primaryText = "", fallbackText = "") {
   const primary = cleanText(primaryText);
   const fallback = cleanText(fallbackText);
+  // An explicit total expansion capacity is not the energy of one unit.
+  const unitEnergyFallback = fallback.replace(/\b(?:max\.?\s*)?\d+(?:[ \u00a0]\d{3})*(?:[.,]\d+)?\s*wh\s+energy expansion\b/gi, " ");
   // In names such as "REP300-12 300W", the hyphenated 12 is the DC input
   // voltage, not the thousands prefix of "12 300W". Generic descriptions
   // often enumerate 12/24/48 V variants; they cannot override the exact SKU.
@@ -336,7 +338,7 @@ export function extractSpecs(primaryText = "", fallbackText = "") {
     capacityAh: matchNumber(primary, /(\d+(?:[.,]\d+)?)\s*ah\b/i)
       ?? matchNumber(fallback, /(\d+(?:[.,]\d+)?)\s*ah\b/i),
     capacityWh: matchNumber(primary, /(\d+(?:[ \u00a0]\d{3})*(?:[.,]\d+)?)\s*wh\b/i)
-      ?? matchNumber(fallback, /(\d+(?:[ \u00a0]\d{3})*(?:[.,]\d+)?)\s*wh\b/i),
+      ?? matchNumber(unitEnergyFallback, /(\d+(?:[ \u00a0]\d{3})*(?:[.,]\d+)?)\s*wh\b/i),
     powerW: inverterModel ? inverterModel.powerW
       : extractContinuousPower(primary) ?? extractContinuousPower(fallback),
     currentA: extractAmpereRating(primary) ?? extractAmpereRating(fallback),
