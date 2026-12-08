@@ -71,3 +71,15 @@ test("weekend purchase guides offer the exact editable local examples and honest
   assert.ok(sitemap.includes("<loc>https://mypowersetup.com/"+path.replace("index.html","")+"</loc><lastmod>2026-12-08</lastmod>"),path);
  }
 });
+
+test("mature homepages expose the existing trip planner in the main equipment decision navigation",async()=>{
+ const entries=[["index.html","/","/pruvodce/schema-elektroinstalace-karavanu/"],["sk/index.html","/sk/","/sk/sprievodca/schema-elektroinstalacie-karavanu/"],["pl/index.html","/pl/","/pl/poradnik/schemat-instalacji-elektrycznej-kampera/"]];
+ const sitemap=await read("sitemap.xml");
+ for(const [path,route,target] of entries){
+  const html=await read(path),nav=html.match(/<nav class="home-existing"[\s\S]*?<\/nav>/)?.[0];
+  assert.ok(nav,path);
+  assert.ok(nav.includes('data-home-trip href="'+target+'#trip-planner"'),path);
+  assert.match(await read(target.slice(1)+"index.html"),/id="trip-planner"/);
+  assert.ok(sitemap.includes("<loc>https://mypowersetup.com"+route+"</loc><lastmod>2026-12-08</lastmod>"),path);
+ }
+});
