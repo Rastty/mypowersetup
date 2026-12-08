@@ -34,7 +34,7 @@ test("buyer-intent guides lead to suitable calculators without claiming complete
 test("changed Czech guide URLs have matching semantic and sitemap modification dates", async () => {
   const sitemap = await read("sitemap.xml");
   for (const [path, modified] of [
-    ["pruvodce/", "2026-11-30"],
+    ["pruvodce/", "2026-12-08"],
     ["pruvodce/schema-elektroinstalace-karavanu/", "2026-12-08"],
     ["pruvodce/power-station-nebo-pevna-instalace-karavan/", "2026-11-29"],
   ]) {
@@ -42,4 +42,19 @@ test("changed Czech guide URLs have matching semantic and sitemap modification d
     assert.ok(html.includes(`"dateModified":"${modified}"`), path);
     assert.ok(sitemap.includes(`<loc>https://mypowersetup.com/${path}</loc><lastmod>${modified}</lastmod>`), path);
   }
+});
+
+test("guide hubs and indexed Czech guides expose the actual trip planner with local contextual calculator routes",async()=>{
+ const entries=[
+ ["pruvodce/index.html","pruvodce/schema-elektroinstalace-karavanu/"],
+ ["sk/sprievodca/index.html","sk/sprievodca/schema-elektroinstalacie-karavanu/"],
+ ["pl/poradnik/index.html","pl/poradnik/schemat-instalacji-elektrycznej-kampera/"],
+ ...["kapacita-baterie-do-karavanu","kolik-w-solarnich-panelu","jak-vybrat-dc-dc-nabijecku"].map(x=>["pruvodce/"+x+"/index.html","pruvodce/schema-elektroinstalace-karavanu/"])
+ ];
+ for(const [path,target] of entries){
+  const html=await read(path),planner=await read(target+"index.html");
+  assert.ok(html.includes('href="/'+target+'#trip-planner"'),path);
+  assert.match(planner,/id="trip-planner"/);
+  assert.match(html,/data-trip-discovery/);
+ }
 });
