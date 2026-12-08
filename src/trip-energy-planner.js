@@ -67,6 +67,11 @@ export function buildTripShareText(raw,locale){
 
 /** Fixed editorial examples, not user state, product recommendations or forecasts. */
 export function tripEditorialExample(id){
+ if(["winter-no-charge","winter-low-sun","winter-drive"].includes(id)){
+  const solar=id==="winter-low-sun";
+  return {capacityWh:2560,startPct:100,reservePct:20,panelWp:solar?400:0,efficiency:75,
+   days:Array.from({length:2},(_,i)=>({loadWh:1050,sunHours:solar?.5:0,driveWh:id==="winter-drive"&&i===1?600:0,shoreWh:0}))};
+ }
  if(!["weekend-no-charge","weekend-solar"].includes(id))return null;
  const solar=id==="weekend-solar";
  return {capacityWh:1280,startPct:100,reservePct:20,panelWp:solar?200:0,efficiency:75,
