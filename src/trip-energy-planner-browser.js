@@ -1,4 +1,4 @@
-import {compareTripUpgrades,buildTripShareText} from "./trip-energy-planner.js?v=20261208-share1";
+import {compareTripUpgrades,buildTripShareText,tripEditorialExample,readTripEditorialExample} from "./trip-energy-planner.js?v=20261208-examples1";
 import {copyText} from "./share.js?v=20260822-url1";
 import {buildTripSizingUrl} from "./calculator-handoff.js?v=20261208-trip1";
 const root=document.querySelector("[data-trip-planner]");
@@ -101,5 +101,28 @@ if(root){
   trackTrip("trip_calculation_completed",{goal_met:!plan.belowReserve&&plan.totalUnservedWh===0});
   result.hidden=false;const heading=root.querySelector("[data-trip-heading]");heading.focus({preventScroll:true});heading.scrollIntoView({block:"start"});
  });
- showDays();form.hidden=false;
+ const exampleCopy={
+  cs:{label:"Načíst modelový víkend",none:"Bez dobíjení",solar:"200 Wp solár",notice:"Načten modelový příklad: 100 Ah při 12,8 V, 550 Wh denně, dva dny. Upravte hodnoty a potvrďte výpočet. Nejde o předpověď ani ověření instalace."},
+  sk:{label:"Načítať modelový víkend",none:"Bez dobíjania",solar:"200 Wp solár",notice:"Načítaný modelový príklad: 100 Ah pri 12,8 V, 550 Wh denne, dva dni. Upravte hodnoty a potvrďte výpočet. Nejde o predpoveď ani overenie inštalácie."},
+  pl:{label:"Wczytaj modelowy weekend",none:"Bez ładowania",solar:"200 Wp PV",notice:"Wczytano przykład: 100 Ah przy 12,8 V, 550 Wh dziennie, dwa dni. Zmień wartości i potwierdź obliczenie. To nie prognoza ani potwierdzenie instalacji."}
+ }[locale];
+ const examples=document.createElement("fieldset");examples.dataset.tripExamples="";
+ add(examples,"legend",exampleCopy.label);
+ const controls=add(examples,"div","","trip-fields");
+ const exampleNotice=add(examples,"p","");exampleNotice.setAttribute("role","status");
+ function loadExample(id){
+  const example=tripEditorialExample(id);if(!example)return;
+  for(const key of ["capacityWh","startPct","reservePct","panelWp","efficiency"])form.elements.namedItem(key).value=String(example[key]);
+  count.value=String(example.days.length);
+  for(const [i,day] of example.days.entries())for(const [key,value] of Object.entries(day))form.elements.namedItem(key+"-"+i).value=String(value);
+  showDays();exampleNotice.textContent=exampleCopy.notice;
+ }
+ for(const [id,label] of [["weekend-no-charge",exampleCopy.none],["weekend-solar",exampleCopy.solar]]){
+  const button=add(controls,"button",label);button.type="button";button.dataset.tripExample=id;
+  button.addEventListener("click",()=>loadExample(id));
+ }
+ form.prepend(examples);
+ const initialExample=readTripEditorialExample(location.search);
+ if(initialExample)loadExample(initialExample);else showDays();
+ form.hidden=false;
 }
