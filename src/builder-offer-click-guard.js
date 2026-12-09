@@ -75,6 +75,17 @@ export function isCurrentBuilderOffer(link, evidence, now = Date.now()) {
   return builderAffiliateHrefMatches(offer.affiliateUrl, link?.href);
 }
 
+// A failed independent catalog request or JSON decode must not erase a valid sibling.
+export async function settledBuilderCatalogPayloads(requests) {
+  const results = await Promise.allSettled(requests.map(async request => {
+    const response = await request;
+    if (!response?.ok) return null;
+    const payload = await response.json();
+    return Array.isArray(payload?.products) ? payload : null;
+  }));
+  return results.flatMap(result => result.status === "fulfilled" && result.value ? [result.value] : []);
+}
+
 // Apply the same stock/source/identity/time rule before ranking any purchase
 // candidate. A fresh sibling feed cannot renew an expired product observation.
 export function currentBuilderPurchaseProducts(products, evidence, now = Date.now()) {

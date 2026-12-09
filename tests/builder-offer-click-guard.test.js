@@ -5,6 +5,7 @@ import {
   BUILDER_OFFER_MAX_AGE_MS,
   parseBuilderOfferTime,
   buildBuilderOfferEvidence,
+  settledBuilderCatalogPayloads,
   currentBuilderPurchaseProducts,
   builderAffiliateHrefMatches,
   isCurrentBuilderOffer,
@@ -205,4 +206,23 @@ test("HU browser gates purchase candidates before building packages and coverage
  assert.match(source,/const purchaseCatalog = \{ \.\.\.catalog, products: currentBuilderPurchaseProducts\(catalog\.products, productOfferEvidence\) \}/);
  assert.match(source,/buildHungarianApplicationResult\([^\n]+, purchaseCatalog, window\.location\.origin\)/);
  assert.match(source,/builder-offer-click-guard\.js\?v=20261118-hero-guard1-render1/);
+});
+
+
+test("independent CZ catalog errors preserve only successful payloads and original evidence", async()=>{
+ const good=payload([product()]);
+ const ok=()=>Promise.resolve({ok:true,json:async()=>good});
+ const badJson=()=>Promise.resolve({ok:true,json:async()=>{throw new SyntaxError("invalid JSON");}});
+ const badHttp=()=>Promise.resolve({ok:false,json:async()=>good});
+ for(const failure of [()=>Promise.reject(new Error("network")),badJson,badHttp,()=>Promise.resolve({ok:true,json:async()=>null})]){
+  for(const requests of [[ok(),failure()],[failure(),ok()]]){
+   const loaded=await settledBuilderCatalogPayloads(requests);
+   assert.deepEqual(loaded,[good]);
+   assert.deepEqual(currentBuilderPurchaseProducts(good.products,buildBuilderOfferEvidence(loaded),goodMs),good.products);
+  }
+ }
+ assert.deepEqual(await settledBuilderCatalogPayloads([badJson(),badHttp()]),[]);
+ assert.equal(buildBuilderOfferEvidence(await settledBuilderCatalogPayloads([ok(),ok()])).get(product().id),null);
+ const app=await readFile("src/app.js","utf8");
+ assert.match(app,/settledBuilderCatalogPayloads\(\[/);
 });

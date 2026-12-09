@@ -31,7 +31,7 @@ import { mountExistingSetupCheck } from "./existing-setup.js?v=20260827-2";
 import { decorateAwinAffiliateUrl } from "./awin-attribution.js?v=20261122-builder-source1";
 import { bindAffiliateImpressionTracking, trackAffiliateClick, trackAffiliateImpressions } from "./affiliate-analytics.js?v=20261108-viewport1";
 import { bindBuilderResultInvalidation } from "./builder-result-freshness.js";
-import { currentBuilderPurchaseProducts, buildBuilderOfferEvidence, bindBuilderOfferClickGuard, showExpiredBuilderOfferNotice } from "./builder-offer-click-guard.js?v=20261118-hero-guard1-render1";
+import { settledBuilderCatalogPayloads, currentBuilderPurchaseProducts, buildBuilderOfferEvidence, bindBuilderOfferClickGuard, showExpiredBuilderOfferNotice } from "./builder-offer-click-guard.js?v=20261118-hero-guard1-render1-partial1";
 
 const form = document.querySelector("#setup-form");
 const applianceGrid = document.querySelector("#appliance-grid");
@@ -100,11 +100,10 @@ document.querySelector("#year").textContent = new Date().getFullYear();
 
 async function loadProductCatalog() {
   try {
-    const responses = await Promise.all([
+    const payloads = await settledBuilderCatalogPayloads([
       fetch("/data/products.json", { cache: "no-store" }),
       fetch("/data/products-ampul-cz.json", { cache: "no-store" })
     ]);
-    const payloads = await Promise.all(responses.filter((response) => response.ok).map((response) => response.json()));
     productCatalog = payloads.flatMap((payload) => Array.isArray(payload.products) ? payload.products : []);
     productOfferEvidence = buildBuilderOfferEvidence(payloads);
     productCatalogUpdatedAt = payloads.map((payload) => payload.updatedAt || payload.generatedAt).filter(Boolean).sort().at(-1) || null;
@@ -114,6 +113,8 @@ async function loadProductCatalog() {
   } catch {
     productCatalog = [];
     productOfferEvidence = new Map();
+    productCatalogUpdatedAt = null;
+    productCatalogSources = {};
   }
 }
 
