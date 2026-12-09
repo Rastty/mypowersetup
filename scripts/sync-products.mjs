@@ -64,6 +64,7 @@ for (const [merchant, url] of feeds) {
     }
     let parsed = [];
     let primaryFailed = false;
+    let primaryFailure = null;
     try {
       const response = await fetch(url, {
         redirect: merchant === "vselektro" ? "manual" : "follow",
@@ -92,6 +93,7 @@ for (const [merchant, url] of feeds) {
       // A genuinely unavailable primary export can also be recovered from the
       // credential-free merchant source; never log the keyed primary URL.
       primaryFailed = true;
+      primaryFailure = /^HTTP [1-5][0-9]{2}$/.test(error?.message ?? "") ? error.message : "transport or invalid feed";
     }
     let feedSource = "primary";
     if (merchant === "solarimport" && (primaryFailed || solarImportNeedsFallback(parsed))) {
@@ -99,6 +101,7 @@ for (const [merchant, url] of feeds) {
       // inverter/panel categories. Only a sufficiently complete independent
       // export from the same approved merchant can refresh those buyer paths.
       // A failed fallback is treated as a failed merchant sync, not success.
+      console.warn("solarimport: hlavní export " + (primaryFailure ?? "neúplné ověřené kategorie") + "; kontrola schváleného veřejného exportu.");
       const fallback = await loadSolarImportGoogleFallback();
       parsed = fallback.products;
       feedSource = "public_google";

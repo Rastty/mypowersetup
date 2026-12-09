@@ -30,8 +30,9 @@ export async function loadSolarImportGoogleFallback({
   fetchImpl = fetch,
   parseImpl = parseProductFeed,
   now = Date.now(),
+  sleep = ms => new Promise(resolve => setTimeout(resolve, ms)),
 } = {}) {
-  const response = await fetchImpl(SOLARIMPORT_GOOGLE_FEED_URL, {
+  const request = () => fetchImpl(SOLARIMPORT_GOOGLE_FEED_URL, {
     redirect: "error",
     credentials: "omit",
     signal: AbortSignal.timeout(20_000),
@@ -40,8 +41,33 @@ export async function loadSolarImportGoogleFallback({
       "user-agent": "MyPowerSetup merchant product catalog/1.0",
     },
   });
-  if (!response.ok || (response.url && response.url !== SOLARIMPORT_GOOGLE_FEED_URL)) {
-    throw new Error("SOLARIMPORT_GOOGLE_FEED_UNAVAILABLE");
+  const fetchOnce = async () => {
+    try { return await request(); }
+    catch { throw new Error("SOLARIMPORT_GOOGLE_FEED_UNAVAILABLE:TRANSPORT"); }
+  };
+  let response = await fetchOnce();
+  // One bounded retry for transient server errors only. Never retry
+  // an access denial, rate limit, redirect, non-XML or partial catalog.
+  if (!response.ok && [502, 503, 504].includes(response.status)
+      && (!response.url || response.url === SOLARIMPORT_GOOGLE_FEED_URL)) {
+    const retryAfter = response.headers?.get?.("retry-after");
+    let delay = 1500;
+    if (retryAfter != null) {
+      delay = /^\d+$/.test(retryAfter.trim())
+        ? Number(retryAfter.trim()) * 1000 : Date.parse(retryAfter) - now;
+    }
+    if (Number.isFinite(delay) && delay >= 0 && delay <= 5000) {
+      await sleep(delay);
+      response = await fetchOnce();
+    }
+  }
+  if (response.url && response.url !== SOLARIMPORT_GOOGLE_FEED_URL) {
+    throw new Error("SOLARIMPORT_GOOGLE_FEED_UNAVAILABLE:DESTINATION");
+  }
+  if (!response.ok) {
+    const status = Number.isInteger(response.status) && response.status >= 100 && response.status <= 599
+      ? "HTTP_" + response.status : "HTTP_UNKNOWN";
+    throw new Error("SOLARIMPORT_GOOGLE_FEED_UNAVAILABLE:" + status);
   }
   if (!/\b(xml|rss)\b/i.test(response.headers.get("content-type") || "")) {
     throw new Error("SOLARIMPORT_GOOGLE_FEED_NOT_XML");
