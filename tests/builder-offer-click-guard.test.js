@@ -5,6 +5,7 @@ import {
   BUILDER_OFFER_MAX_AGE_MS,
   parseBuilderOfferTime,
   buildBuilderOfferEvidence,
+  currentBuilderPurchaseProducts,
   builderAffiliateHrefMatches,
   isCurrentBuilderOffer,
   bindBuilderOfferClickGuard,
@@ -179,4 +180,21 @@ test("all four core Builders load market-specific evidence, install capture gate
     assert.match(source,/reload: \(\) => window\.location\.reload\(\)/,application);
     assert.ok(page.includes(["sk/index.html", "pl/index.html"].includes(html) ? "20261122-shore-mca1" : html === "index.html" ? "20261122-shore-mca1" : "20261119-voltage-guide1"),html);
   }
+});
+
+test("a newer sibling feed does not renew expired purchase evidence before ranking",()=>{
+ const old=product(), fresh=product("allpowers_eu:ps",awin,"allpowers_eu");
+ const time=goodMs+BUILDER_OFFER_MAX_AGE_MS+1;
+ const evidence=buildBuilderOfferEvidence([payload([old]),payload([fresh],new Date(time).toISOString())]);
+ assert.deepEqual(currentBuilderPurchaseProducts([old,fresh],evidence,time),[fresh]);
+ assert.deepEqual(currentBuilderPurchaseProducts([old,fresh],evidence,time+BUILDER_OFFER_MAX_AGE_MS+1),[]);
+ assert.deepEqual(currentBuilderPurchaseProducts([old,{...fresh,affiliateUrl:eHub}],evidence,time),[]);
+ assert.deepEqual(currentBuilderPurchaseProducts([fresh],buildBuilderOfferEvidence([payload([fresh]),payload([fresh])]),goodMs),[]);
+});
+test("CZ SK PL builders gate all ranked purchase candidates using per-SKU evidence",async()=>{
+ for(const path of ["src/app.js","src/app-sk.js","src/app-pl.js"]){
+  const source=await readFile(path,"utf8");
+  assert.match(source,/recommendProducts\(currentBuilderPurchaseProducts\(productCatalog, productOfferEvidence\), result, 24, productCatalogSources\)/,path);
+  assert.match(source,/builder-offer-click-guard\.js\?v=20261118-hero-guard1-render1/,path);
+ }
 });
