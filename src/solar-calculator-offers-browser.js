@@ -1,6 +1,6 @@
 import { buildAttributedAffiliateParameters } from "./affiliate-analytics.js?v=20261115-placement-events1";
 import { decorateAwinAffiliateUrl } from "./awin-attribution.js?v=20261115-placement-subids1";
-import { loadSolarCalculatorOffers, loadSkSolarCalculatorOffers, loadPlSolarCalculatorOffers, loadHuSolarCalculatorOffers } from "./verified-offer-catalog-fetch.js";
+import { loadSolarCalculatorOffers, loadSkSolarCalculatorOffers, loadPlSolarCalculatorOffers, loadHuSolarCalculatorOffers } from "./verified-offer-catalog-fetch.js?v=20261209-pl-slim1";
 import { createVerifiedGuideImpressionTracker } from "./guide-offer-impressions.js?v=20261115-placement-events1";
 import {
   isSolarOfferStillEligible, selectSolarCalculatorOffers, solarOfferExpiresAt,
@@ -10,7 +10,7 @@ import {
 } from "./sk-solar-calculator-offers.js";
 import {
   isMarketSolarOfferStillEligible, selectMarketSolarCalculatorOffers, marketSolarExpiresAt,
-} from "./pl-hu-solar-calculator-offers.js?v=20261115-plhu-solar1";
+} from "./pl-hu-solar-calculator-offers.js?v=20261115-plhu-solar1-pl-slim1";
 
 // One result/analytics/expiry implementation; only feed, approved SKUs and
 // customer-facing currency/copy differ between the four markets.
@@ -45,8 +45,8 @@ const MARKETS = Object.freeze({
     select: (payload, result, now) => selectMarketSolarCalculatorOffers("pl", payload, result, now),
     eligible: (payload, result, offer, now) => isMarketSolarOfferStillEligible("pl", payload, result, offer, now),
     expiresAt: marketSolarExpiresAt,
-    loading: "Sprawdzamy aktualną cenę i dostępność konkretnego panelu…",
-    empty: "Dla tej mocy lub napięcia nie mamy obecnie aktualnej, zweryfikowanej oferty. Sprawdź wymiary dachu i parametry regulatora MPPT w poradniku.",
+    loading: "Sprawdzamy aktualne ceny i dostępność konkretnych paneli…",
+    empty: "Dla tej mocy lub napięcia nie mamy obecnie aktualnych, zweryfikowanych ofert. Sprawdź wymiary dachu i parametry regulatora MPPT w poradniku.",
     expired: "Dane o cenie i dostępności straciły ważność. Uruchom obliczenie ponownie.",
     invalid: "Oferta straciła ważność. Uruchom obliczenie ponownie.",
     price: "za podaną liczbę · cena z ostatniego feedu",
@@ -77,6 +77,7 @@ const PANEL_CARD = Object.freeze({
   "solarimport:E8934": {photo:"https://cdn.myshoptet.com/usr/www.solar-import.cz/user/shop/orig/3865-2_victron-mono-190w.jpg?6a38ee32",mm:[1485,668,30]},
   "padabo_sk:104344": {photo:"https://data.svetkaravanu.cz/data/tmp/102/2/180312_102.jpg?1741342404_1",mm:[1727,416,60]},
   "padabo_sk:109069": {photo:"https://data.svetkaravanu.cz/data/tmp/102/1/196671_102.jpg?1785940567_1",mm:[1485,668,30]},
+  "padabo_pl:104344": {photo:"https://data.svetkaravanu.cz/data/tmp/102/2/180312_102.jpg?1741342404_1",mm:[1727,416,60]},
   "padabo_pl:109069": {photo:"https://data.svetkaravanu.cz/data/tmp/102/1/196671_102.jpg?1785940567_1",mm:[1485,668,30]},
   "padabo_hu:109069": {photo:"https://data.svetkaravanu.cz/data/tmp/102/1/196671_102.jpg?1785940567_1",mm:[1485,668,30]},
 });
