@@ -75,6 +75,13 @@ export function isCurrentBuilderOffer(link, evidence, now = Date.now()) {
   return builderAffiliateHrefMatches(offer.affiliateUrl, link?.href);
 }
 
+// Apply the same stock/source/identity/time rule before ranking any purchase
+// candidate. A fresh sibling feed cannot renew an expired product observation.
+export function currentBuilderPurchaseProducts(products, evidence, now = Date.now()) {
+  return (Array.isArray(products) ? products : []).filter(product =>
+    isCurrentBuilderOffer({dataset:{productId:product?.id,merchant:product?.merchant},href:product?.affiliateUrl},evidence,now));
+}
+
 // Capture phase is intentional: an expired outbound click must not reach the
 // document's consent-aware affiliate_click analytics listener in bubble phase.
 // Right-click is also guarded, otherwise "open in new tab" evades the gate.
