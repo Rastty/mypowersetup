@@ -22,6 +22,16 @@ test("reviewed exact 320Ah Dense Smart is 200A max continuous, never 1000A surge
   assert.equal(recommendProducts([raw],setup,3,{powerqueen_eu:{status:"stale"}}).battery.length,0);
   assert.equal(recommendProducts([raw],{...setup,inverterWatts:2500},3,c.sources).battery.length,0);
   const other=c.products.find(p=>p.id==="powerqueen_eu:7912987918556");
-  if(other)assert.equal(verifiedBatteryContinuousDischargeAmps(refreshCatalogProduct(other)),null);
+  assert.ok(other,path);
+  const corrected=refreshCatalogProduct(other);
+  assert.equal(corrected.specs.capacityWh,3840);
+  assert.equal(corrected.specs.bmsManufacturerModel,"EF-13CA28N-12");
+  assert.equal(verifiedBatteryContinuousDischargeAmps(corrected),200);
+  assert.equal(verifiedBatteryContinuousDischargeAmps(refreshCatalogProduct(corrected)),200,"idempotent");
+  assert.equal(batteryDischargeEvidenceTier(corrected,{systemVoltage:12,inverterWatts:2000}),2);
+  assert.equal(recommendProducts([other],{...setup,inverterWatts:2500},3,c.sources).battery.length,0);
+  for(const patch of [{available:false},{staleSource:true},{marketEligible:false},{priceCurrency:"USD"},{affiliateUrl:other.productUrl},{description:"unrelated battery"},{name:other.name+" Plus"},{specs:{...other.specs,capacityWh:4000}},{specs:{...other.specs,powerW:5120}},{specs:{...other.specs,currentA:1000}},{specs:{...other.specs,bmsContinuousCurrentA:1000}}]){
+   assert.equal(verifiedBatteryContinuousDischargeAmps(refreshCatalogProduct({...other,...patch})),null,JSON.stringify(patch));
+  }
  }
 });
