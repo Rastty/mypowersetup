@@ -82,11 +82,22 @@ const PANEL_CARD = Object.freeze({
   "padabo_hu:109069": {photo:"https://data.svetkaravanu.cz/data/tmp/102/1/196671_102.jpg?1785940567_1",mm:[1485,668,30]},
 });
 const CARD_COPY = Object.freeze({
-  cs:{merchant:"Solar-import.cz",lowest:"Nejnižší cena ze zobrazených",unit:"Cena za panel",perWp:"Cena za Wp",dimensions:"Rozměry jednoho panelu",area:"Plocha samotných panelů",extra:"Nad cílový výkon",note:"Bez montážních mezer, držáků a stínů; ověřte rozložení, Voc/Isc a dostupnost všech kusů u prodejce. Affiliate odkaz."},
-  sk:{merchant:"Padabo.sk",lowest:"Najnižšia cena zo zobrazených",unit:"Cena za panel",perWp:"Cena za Wp",dimensions:"Rozmery jedného panela",area:"Plocha samotných panelov",extra:"Nad cieľový výkon",note:"Bez montážnych medzier, držiakov a tieňov; overte rozloženie, Voc/Isc a dostupnosť všetkých kusov u predajcu. Affiliate odkaz."},
-  pl:{merchant:"Padabo.pl",lowest:"Najniższa cena spośród pokazanych",unit:"Cena za panel",perWp:"Cena za Wp",dimensions:"Wymiary jednego panelu",area:"Powierzchnia samych paneli",extra:"Ponad moc docelową",note:"Bez odstępów montażowych, uchwytów i zacienienia; sprawdź układ, Voc/Isc i dostępność wszystkich sztuk u sprzedawcy. Link afiliacyjny."},
-  hu:{merchant:"Padabo.hu",lowest:"A megjelenítettek közül a legalacsonyabb ár",unit:"Panelenkénti ár",perWp:"Ár Wp-onként",dimensions:"Egy panel méretei",area:"A panelek saját területe",extra:"A célérték feletti teljesítmény",note:"Szerelési hézagok, tartók és árnyékok nélkül; ellenőrizd az elrendezést, a Voc/Isc értékeket és az összes darab elérhetőségét. Partnerlink."},
+  cs:{row:"Vedle sebe · bez mezer",grid:"Rozložení 2 × 2 · bez mezer",merchant:"Solar-import.cz",lowest:"Nejnižší cena ze zobrazených",unit:"Cena za panel",perWp:"Cena za Wp",dimensions:"Rozměry jednoho panelu",area:"Plocha samotných panelů",extra:"Nad cílový výkon",note:"Bez montážních mezer, držáků a stínů; ověřte rozložení, Voc/Isc a dostupnost všech kusů u prodejce. Affiliate odkaz."},
+  sk:{row:"Vedľa seba · bez medzier",grid:"Rozloženie 2 × 2 · bez medzier",merchant:"Padabo.sk",lowest:"Najnižšia cena zo zobrazených",unit:"Cena za panel",perWp:"Cena za Wp",dimensions:"Rozmery jedného panela",area:"Plocha samotných panelov",extra:"Nad cieľový výkon",note:"Bez montážnych medzier, držiakov a tieňov; overte rozloženie, Voc/Isc a dostupnosť všetkých kusov u predajcu. Affiliate odkaz."},
+  pl:{row:"Obok siebie · bez odstępów",grid:"Układ 2 × 2 · bez odstępów",merchant:"Padabo.pl",lowest:"Najniższa cena spośród pokazanych",unit:"Cena za panel",perWp:"Cena za Wp",dimensions:"Wymiary jednego panelu",area:"Powierzchnia samych paneli",extra:"Ponad moc docelową",note:"Bez odstępów montażowych, uchwytów i zacienienia; sprawdź układ, Voc/Isc i dostępność wszystkich sztuk u sprzedawcy. Link afiliacyjny."},
+  hu:{row:"Egymás mellett · hézag nélkül",grid:"2 × 2 elrendezés · hézag nélkül",merchant:"Padabo.hu",lowest:"A megjelenítettek közül a legalacsonyabb ár",unit:"Panelenkénti ár",perWp:"Ár Wp-onként",dimensions:"Egy panel méretei",area:"A panelek saját területe",extra:"A célérték feletti teljesítmény",note:"Szerelési hézagok, tartók és árnyékok nélkül; ellenőrizd az elrendezést, a Voc/Isc értékeket és az összes darab elérhetőségét. Partnerlink."},
 });
+
+// Regular, same-orientation rectangles only; no mounting gaps, obstacles,
+// allowable load, mixed rotation, wiring, electrical or installation claim.
+export function solarArrayFootprints(mm, quantity) {
+  if (!Array.isArray(mm) || mm.length < 2 || !mm.slice(0,2).every(v=>Number.isSafeInteger(v)&&v>0&&v<=10000)
+    || !Number.isSafeInteger(quantity) || quantity<2 || quantity>4) return [];
+  const [length,width]=mm;
+  const layouts=[{kind:"row",lengthMm:length,widthMm:width*quantity}];
+  if(quantity===4)layouts.push({kind:"grid",lengthMm:2*length,widthMm:2*width});
+  return layouts;
+}
 
 const add = (parent, tag, content, className) => {
   const element = parent.ownerDocument.createElement(tag);
@@ -183,6 +194,8 @@ export function mountSolarCalculatorBuyers(root, {
       if(metadata){
         metric(copy.dimensions,metadata.mm.join(" × ")+" mm");
         metric(copy.area,number.format(metadata.mm[0]*metadata.mm[1]*offer.recommendedQuantity/1e6)+" m²");
+        for(const layout of solarArrayFootprints(metadata.mm,offer.recommendedQuantity))
+          metric(copy[layout.kind],layout.lengthMm+" × "+layout.widthMm+" mm");
       }
       item.append(facts);
       add(item,"small",copy.note,"solar-product-note");

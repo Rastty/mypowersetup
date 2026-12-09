@@ -110,8 +110,8 @@ test("twenty CZ, SK, PL and HU buyer pages, exact JS and catalogs are public-evi
     assert.ok(result.browserVersions[kind].includes("20261208-trip1"), kind);
   for (const kind of ["solar_calculator", "sk_solar_calculator", "pl_solar_calculator"])
     assert.ok(result.browserVersions[kind].includes("20261208-trip1"), kind);
-  assert.ok(result.browserVersions.pl_solar_calculator.includes("20261208-trip1-pl-slim1"));
-  assert.ok(result.browserVersions.hu_solar_calculator.includes("20261129-solar-card1"));
+  assert.ok(result.browserVersions.pl_solar_calculator.includes("20261208-trip1-roof1"));
+  assert.ok(result.browserVersions.hu_solar_calculator.includes("20261129-solar-card1-roof1"));
   assert.ok(result.assets.some(row => row.asset === "src/battery-calculator-offers-browser.js" &&
     row.servedPath.includes("?v=20261128-battery-card1")));
   assert.ok(result.assets.some(row => row.asset === "src/mppt-calculator-offers-browser.js" &&
@@ -119,7 +119,7 @@ test("twenty CZ, SK, PL and HU buyer pages, exact JS and catalogs are public-evi
   assert.ok(result.assets.some(row => row.asset === "src/inverter-calculator-offers-browser.js" &&
     row.servedPath.includes("?v=20261129-inverter-card1")));
   assert.ok(result.assets.some(row => row.asset === "src/solar-calculator-offers-browser.js" &&
-    row.servedPath.includes("?v=20261129-solar-card1")));
+    row.servedPath.includes("?v=20261129-solar-card1-pl-slim1-roof1")));
   assert.ok(result.assets.some(row => row.asset === "src/dcdc-calculator-offers-browser.js" &&
     row.servedPath.includes("?v=20261129-dcdc-card1")));
   assert.ok(result.assets.some(row => row.asset === "src/awin-attribution.js" &&
