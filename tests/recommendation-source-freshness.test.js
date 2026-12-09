@@ -101,7 +101,7 @@ test("source gating preserves legacy curated items when merchant source metadata
 test("all four production builders pass source health to the shared recommendation engine", async () => {
   for (const path of ["src/app.js", "src/app-sk.js", "src/app-pl.js"]) {
     const script = await readFile(new URL("../" + path, import.meta.url), "utf8");
-    assert.ok(script.includes("recommendProducts(productCatalog, result, 24, productCatalogSources)"), path);
+    assert.ok(script.includes("recommendProducts(currentBuilderPurchaseProducts(productCatalog, productOfferEvidence), result, 24, productCatalogSources)"), path);
   }
   const hu = await readFile(new URL("../src/app-hu.js", import.meta.url), "utf8");
   assert.ok(hu.includes("recommendProducts(catalog.products || [], result, 24, catalog.sources)"));

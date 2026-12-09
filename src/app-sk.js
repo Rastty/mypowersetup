@@ -29,7 +29,7 @@ import { mountExistingSetupCheck } from "./existing-setup.js?v=20260827-2";
 import { decorateAwinAffiliateUrl } from "./awin-attribution.js?v=20261122-builder-source1";
 import { bindAffiliateImpressionTracking, trackAffiliateClick, trackAffiliateImpressions } from "./affiliate-analytics.js?v=20261108-viewport1";
 import { bindBuilderResultInvalidation } from "./builder-result-freshness.js";
-import { buildBuilderOfferEvidence, bindBuilderOfferClickGuard, showExpiredBuilderOfferNotice } from "./builder-offer-click-guard.js?v=20261118-hero-guard1";
+import { currentBuilderPurchaseProducts, buildBuilderOfferEvidence, bindBuilderOfferClickGuard, showExpiredBuilderOfferNotice } from "./builder-offer-click-guard.js?v=20261118-hero-guard1-render1";
 
 const form = document.querySelector("#setup-form");
 const applianceGrid = document.querySelector("#appliance-grid");
@@ -514,7 +514,7 @@ function renderProductRecommendations(result) {
   const heading = document.querySelector("#product-heading");
   const intro = document.querySelector("#product-intro");
   const groups = document.querySelector("#recommendation-groups");
-  const rankedRecommendations = recommendProducts(productCatalog, result, 24, productCatalogSources);
+  const rankedRecommendations = recommendProducts(currentBuilderPurchaseProducts(productCatalog, productOfferEvidence), result, 24, productCatalogSources);
   const packages = buildProductPackages(rankedRecommendations, result);
   const coverage = assessRecommendationCoverage(rankedRecommendations, result, "sk");
   const buyerPlan = buildCaravanBuyerChecklist({
