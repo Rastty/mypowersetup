@@ -5,7 +5,7 @@ import {
   PAGES, ASSETS, checkPublicHtml, checkServedAsset, checkPublicCompactCatalog,
   checkPublicDcdcGuideCatalog, verifyBuyerPathsLive,
   checkPublicInverterCatalog, checkPublicSolarCatalog,
-  checkPublicSkSolarCatalog, checkPublicMarketSolarCatalog, checkPublicPlS400Catalog,
+  checkPublicSkSolarCatalog, checkPublicMarketSolarCatalog, checkPublicPlS400Catalog, checkPublicCzStationCatalog,
 } from "./verify-buyer-paths-live.mjs";
 
 const origin = "https://mypowersetup.com";
@@ -41,20 +41,20 @@ function mockResponse(url, body, type = "text/html", status = 200) {
   };
 }
 
-test("twenty CZ, SK, PL and HU buyer pages, exact JS and catalogs are public-evidence verified", async () => {
+test("twenty-one CZ, SK, PL and HU buyer pages, exact JS and catalogs are public-evidence verified", async () => {
   const fetchImpl = mockFetch();
   const solarFixture = JSON.parse(await local("data/solar-calculator-offers-cz.json"));
   const result = await verifyBuyerPathsLive({ fetchImpl, now: () => Date.parse(solarFixture.generatedAt) });
   assert.equal(result.status, "PUBLIC_BUYER_HTML_JS_AND_CATALOG_VERIFIED");
   assert.equal(result.pages.length, PAGES.length);
-  assert.equal(result.pages.length, 20);
+  assert.equal(result.pages.length, 21);
   assert.equal(result.assets.length, ASSETS.length + 5, "six landing browser versions including Polish slim solar release");
   assert.equal(result.productionActions, 0);
   assert.equal(result.browserInteractionsVerified, false);
   assert.equal(result.seoUpliftMeasured, false);
   assert.equal(result.transientRetries, 0);
   const dcdcPublished = await dcdcReady();
-  assert.equal(fetchImpl.calls.length, PAGES.length + ASSETS.length + 14 + Number(dcdcPublished));
+  assert.equal(fetchImpl.calls.length, PAGES.length + ASSETS.length + 15 + Number(dcdcPublished));
   assert.equal(result.dcdcCatalog.status, dcdcPublished
     ? "PUBLIC_DCDC_CATALOG_VERIFIED" : "LEGACY_FULL_CATALOG_UNTIL_FIRST_SYNC");
   if (dcdcPublished) {
@@ -72,6 +72,11 @@ test("twenty CZ, SK, PL and HU buyer pages, exact JS and catalogs are public-evi
   assert.equal(result.compactCatalog.commissionVerified, false);
   assert.equal(fetchImpl.calls.filter(url => url.includes("/data/calculator-offers-cz.json")).length, 1);
   assert.equal(fetchImpl.calls.filter(url => url.includes("/data/pl-s400-offers.json")).length, 1);
+  assert.equal(result.czStationCatalog.source,"exact");
+  assert.ok(result.czStationCatalog.eligibleOffers<=2);
+  assert.equal(result.czStationCatalog.commissionVerified,false);
+  assert.equal(fetchImpl.calls.filter(url=>url.includes("/data/cz-station-offers.json")).length,1);
+  assert.ok(result.browserVersions.cz_station_guide.includes("20261209-1"));
   assert.equal(result.plS400Catalog.source, "exact");
   assert.equal(result.plS400Catalog.path, "/data/pl-s400-offers.json");
   assert.equal(result.plS400Catalog.outboundClickVerified, false);
@@ -204,7 +209,7 @@ test("bounded 503 retries recover once, while permanent 502 fails closed", async
   const success = await verifyBuyerPathsLive({ fetchImpl: transient, sleep: async ms => { delays.push(ms); } });
   assert.equal(success.transientRetries, 1);
   assert.deepEqual(delays, [250]);
-  assert.equal(transient.calls.length, PAGES.length + ASSETS.length + 15 + Number(await dcdcReady()));
+  assert.equal(transient.calls.length, PAGES.length + ASSETS.length + 16 + Number(await dcdcReady()));
   let calls = 0;
   await assert.rejects(verifyBuyerPathsLive({ sleep: async () => {}, fetchImpl: async input => {
     calls++;
@@ -428,4 +433,18 @@ test("PL S400 page script, served browser JS and catalog must all match the publ
     if (url.pathname !== "/data/pl-s400-offers.json") return null;
     return mockResponse(url.href, "{}", "application/json");
   } }) }), /PUBLIC_PL_S400_CATALOG_SOURCE_DRIFT/);
+});
+
+
+test("CZ station production readback distinguishes empty snapshot from validated offers and rejects drift",async()=>{
+ const raw=await local("data/cz-station-offers.json");
+ const result=checkPublicCzStationCatalog(raw,raw);
+ assert.equal(result.source,"exact");assert.ok(result.eligibleOffers<=2);
+ const empty=JSON.stringify({schemaVersion:1,market:"cs-CZ",generatedAt:null,sourceStatus:"unavailable",products:[]});
+ assert.equal(checkPublicCzStationCatalog(empty,empty).eligibleOffers,0);
+ const wrong=JSON.stringify({schemaVersion:1,market:"pl-PL",generatedAt:null,sourceStatus:"unavailable",products:[]});
+ assert.throws(()=>checkPublicCzStationCatalog(wrong,wrong),/PUBLIC_CZ_STATION_CATALOG_INVALID_SCHEMA/);
+ assert.throws(()=>checkPublicCzStationCatalog(wrong,empty),/PUBLIC_CZ_STATION_CATALOG_SOURCE_DRIFT/);
+ const page=PAGES.find(p=>p.kind==="cz_station_guide"),html=await local(page.path.slice(1)+"index.html");
+ assert.throws(()=>checkPublicHtml(html.replace("data-station-fallback","data-missing"),html,page),/PUBLIC_CZ_STATION_GUIDE_DRIFT/);
 });
