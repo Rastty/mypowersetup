@@ -10,7 +10,7 @@ import {
   eligibleSolarPanel, solarOfferExpiresAt, isSolarOfferStillEligible,
   selectSolarCalculatorOffers,
 } from "../src/solar-calculator-offers.js";
-import { mountSolarCalculatorBuyers } from "../src/solar-calculator-offers-browser.js";
+import { mountSolarCalculatorBuyers, solarArrayFootprints } from "../src/solar-calculator-offers-browser.js";
 
 const full = JSON.parse(await readFile(new URL("../data/products.json", import.meta.url), "utf8"));
 const compact = JSON.parse(await readFile(new URL("../data/solar-calculator-offers-cz.json", import.meta.url), "utf8"));
@@ -199,4 +199,19 @@ test("solar page and nightly feed projection are wired with buyer-first ordering
   assert.match(workflow, /data\/solar-calculator-offers-cz\.json/);
   assert.match(workflow, /check-solar-calculator-offers-cz\.mjs/);
   assert.match(checker, /SOLAR_CATALOG_SOURCE_DRIFT/);
+});
+
+test("nominal solar array footprint uses only exact same-orientation rectangles",()=>{
+  assert.deepEqual(solarArrayFootprints([1727,416,60],2),[{kind:"row",lengthMm:1727,widthMm:832}]);
+  assert.deepEqual(solarArrayFootprints([1485,668,30],4),[{kind:"row",lengthMm:1485,widthMm:2672},{kind:"grid",lengthMm:2970,widthMm:1336}]);
+  for(const quantity of [0,1,5,2.5,"2"])assert.deepEqual(solarArrayFootprints([1727,416],quantity),[]);
+  for(const dims of [null,[],[0,416],[1727,NaN],[1727,Infinity]])assert.deepEqual(solarArrayFootprints(dims,2),[]);
+});
+test("solar result shows row dimensions for actual selected quantity, without asserting roof fit",async()=>{
+ const h=harness();await h.buyer.update(calc(12,450));
+ const metrics=h.list.children.map(card=>card.children.find(x=>x.tag==="dl").children.flatMap(x=>x.children.map(y=>y.textContent)));
+ assert.ok(metrics[0].includes("Vedle sebe · bez mezer"));
+ assert.ok(metrics[0].includes("1485 × 2004 mm"));
+ assert.ok(metrics[1].includes("Rozložení 2 × 2 · bez mezer"));
+ assert.ok(metrics[1].includes("2400 × 1336 mm"));
 });
