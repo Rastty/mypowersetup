@@ -73,6 +73,22 @@ test("all three Builder package and buyer-plan import chains use the same releas
     assert.match(a,/packages\.js\?v=20261121-partial-buyer1-stockvalue1-shorepair1/);
     assert.match(a,/caravan-buyer-checklist\.js\?v=20261122-mppt-cz1-stockvalue1-shorepair1/);
     assert.match(b,/packages\.js\?v=20261121-partial-buyer1-stockvalue1-shorepair1/);
-    assert.match(h,/app(?:-sk|-pl)?\.js\?v=[^"]*stockvalue1-carbest1-shorepair1-dcdcvalue1-chargesum3-renderfresh1(?:-partial1)?"/);
+    assert.match(h,/app(?:-sk|-pl)?\.js\?v=[^"]*stockvalue1-carbest1-shorepair1-dcdcvalue1-chargesum3-renderfresh1(?:-partial1)?-plancta1"/);
   }
+});
+
+
+test("a requirements-only checklist remains accessible without any merchant offer",async()=>{
+ for(const locale of ["cs","sk","pl"]){
+  const required=["battery","solar_panel","controller"];
+  const plan=buildCaravanBuyerChecklist({coverage:{required},recommendations:{},packages:[],setup:setup(locale),locale});
+  assert.equal(plan.requiredCount,required.length);
+  assert.equal(plan.readyCount,0);
+  assert.equal(plan.complete,false);
+  assert.deepEqual(purchaseReadyCaravanPackages([],plan),[]);
+  const app=await readFile(locale==="cs"?"src/app.js":"src/app-"+locale+".js","utf8");
+  assert.match(app,/resultProductsLink\.hidden = !buyerPlan\?\.requiredCount/);
+  assert.match(app,/resultProductsLink\.href = "#caravan-buyer-checklist"/);
+  assert.match(app,/groups\.innerHTML = buyerPlan\?\.requiredCount \? '<a class="button button-secondary" href="#caravan-buyer-checklist"/);
+ }
 });
