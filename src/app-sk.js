@@ -561,7 +561,8 @@ function renderProductRecommendations(result) {
       ? `Na nákup máme overených ${readyToBuy} z ${buyerPlan.requiredCount} potrebných kategórií. Chýbajúce položky nájdete v nákupnom pláne.`
       : "Pre tento výpočet zatiaľ nemáme skladovo potvrdenú nákupnú ponuku. Nákupný plán ukazuje požadované parametre chýbajúcich súčastí.";
   const resultProductsLink = document.querySelector("#result-products-link");
-  resultProductsLink.hidden = total === 0;
+  // The checklist is useful even without a single eligible merchant offer.
+  resultProductsLink.hidden = !buyerPlan?.requiredCount;
   resultProductsLink.href = "#caravan-buyer-checklist";
   resultProductsLink.textContent = hasRecommendedPackage ? "Zobraziť odporúčanú zostavu ↓"
     : readyToBuy ? `Otvoriť nákupný plán (${readyToBuy}/${buyerPlan.requiredCount}) ↓`
@@ -577,9 +578,9 @@ function renderProductRecommendations(result) {
 
   if (total === 0) {
     document.querySelector("#package-variants").innerHTML = "";
-    heading.textContent = "Pripravujeme presné produktové odporúčania";
+    heading.textContent = "Momentálne bez overenej nákupnej ponuky";
     intro.textContent = "Produkty zverejníme až po overení ich parametrov voči výsledku vašej zostavy. Nebudeme vás posielať na všeobecnú domovskú stránku ani označovať neoverený produkt za kompatibilný.";
-    groups.innerHTML = '<button class="button button-disabled" type="button" disabled>Produktové párovanie sa pripravuje</button>';
+    groups.innerHTML = buyerPlan?.requiredCount ? '<a class="button button-secondary" href="#caravan-buyer-checklist">Zobraziť požadované parametre ↓</a>' : "";
     trackAffiliateImpressions([], trackEvent);
     return;
   }
