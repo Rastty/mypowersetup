@@ -12,7 +12,7 @@ import { mountExistingSetupCheck } from "./existing-setup.js";
 import { decorateAwinAffiliateUrl } from "./awin-attribution.js";
 import { bindAffiliateImpressionTracking, trackAffiliateClick } from "./affiliate-analytics.js?v=20261108-viewport1";
 import { bindBuilderResultInvalidation } from "./builder-result-freshness.js";
-import { buildBuilderOfferEvidence, bindBuilderOfferClickGuard, showExpiredBuilderOfferNotice } from "./builder-offer-click-guard.js?v=20261118-hero-guard1";
+import { currentBuilderPurchaseProducts, buildBuilderOfferEvidence, bindBuilderOfferClickGuard, showExpiredBuilderOfferNotice } from "./builder-offer-click-guard.js?v=20261118-hero-guard1-render1";
 
 const form = document.querySelector("#setup-form");
 const trackVisibleProductChoices = bindAffiliateImpressionTracking(document.querySelector(".form-step.result-step"), track);
@@ -126,7 +126,9 @@ function calculate(event) {
   error.hidden = true;
   try {
     const data = new FormData(form);
-    latest = buildHungarianApplicationResult({ appliances, ...Object.fromEntries(["autonomyDays","season","batteryType","systemVoltage","inverterCableLength","driveHoursPerDay","starterVoltage","dcDcInputCableLength","shoreChargeHours","roofLength","roofWidth"].map((key) => [key, data.get(key)])) }, catalog, window.location.origin);
+    // The click guard and purchase ranking must use the same evidence snapshot.
+    const purchaseCatalog = { ...catalog, products: currentBuilderPurchaseProducts(catalog.products, productOfferEvidence) };
+    latest = buildHungarianApplicationResult({ appliances, ...Object.fromEntries(["autonomyDays","season","batteryType","systemVoltage","inverterCableLength","driveHoursPerDay","starterVoltage","dcDcInputCableLength","shoreChargeHours","roofLength","roofWidth"].map((key) => [key, data.get(key)])) }, purchaseCatalog, window.location.origin);
     history.replaceState({}, "", latest.shareUrl.replace(window.location.origin, ""));
     renderResult(latest); existingSetup.setResult(latest.result); showStep(3); track("calculation_completed", { dailyWh: latest.result.dailyWh, batteryAh: latest.result.batteryAh, solarWatts: latest.result.solarWatts, systemVoltage: latest.result.systemVoltage });
   } catch (failure) {

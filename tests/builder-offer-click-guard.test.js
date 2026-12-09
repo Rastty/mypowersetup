@@ -198,3 +198,11 @@ test("CZ SK PL builders gate all ranked purchase candidates using per-SKU eviden
   assert.match(source,/builder-offer-click-guard\.js\?v=20261118-hero-guard1-render1/,path);
  }
 });
+
+
+test("HU browser gates purchase candidates before building packages and coverage",async()=>{
+ const source=await readFile("src/app-hu-browser.js","utf8");
+ assert.match(source,/const purchaseCatalog = \{ \.\.\.catalog, products: currentBuilderPurchaseProducts\(catalog\.products, productOfferEvidence\) \}/);
+ assert.match(source,/buildHungarianApplicationResult\([^\n]+, purchaseCatalog, window\.location\.origin\)/);
+ assert.match(source,/builder-offer-click-guard\.js\?v=20261118-hero-guard1-render1/);
+});
