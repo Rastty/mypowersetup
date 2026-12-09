@@ -2,6 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
+import { APPLIANCES } from "../src/catalog.js";
+import { decodeSetupQuery } from "../src/setup-url.js";
+import { calculateSetup } from "../src/engine.js";
+import { calculatePowerStationProfile } from "../src/power-station.js";
+
 const read = path => readFile(new URL("../" + path, import.meta.url), "utf8");
 const routes = [
   ["vydrz-baterie", "/kalkulacky/vydrz-baterie/"],
@@ -36,7 +41,7 @@ test("changed Czech guide URLs have matching semantic and sitemap modification d
   for (const [path, modified] of [
     ["pruvodce/", "2026-12-08"],
     ["pruvodce/schema-elektroinstalace-karavanu/", "2026-12-08"],
-    ["pruvodce/power-station-nebo-pevna-instalace-karavan/", "2026-11-29"],
+    ["pruvodce/power-station-nebo-pevna-instalace-karavan/", "2026-12-09"],
   ]) {
     const html = await read(`${path}index.html`);
     assert.ok(html.includes(`"dateModified":"${modified}"`), path);
@@ -81,5 +86,20 @@ test("mature homepages expose the existing trip planner in the main equipment de
   assert.ok(nav.includes('data-home-trip href="'+target+'#trip-planner"'),path);
   assert.match(await read(target.slice(1)+"index.html"),/id="trip-planner"/);
   assert.ok(sitemap.includes("<loc>https://mypowersetup.com"+route+"</loc><lastmod>2026-12-08</lastmod>"),path);
+ }
+});
+
+
+test("power station guide opens three real editable two-day scenarios", async()=>{
+ const html=await read("pruvodce/power-station-nebo-pevna-instalace-karavan/index.html");
+ const links=[...html.matchAll(/href="(\/\?loads=[^"]+)"/g)].map(m=>m[1]);
+ assert.equal(links.length,3);
+ for(const [i,href] of links.entries()){
+  const url=new URL(href.replaceAll("&amp;","&"),"https://mypowersetup.com");
+  const cfg=decodeSetupQuery(url.search,APPLIANCES.map(a=>a.id));
+  assert.ok(cfg);assert.equal(cfg.autonomyDays,"2");assert.equal(cfg.driveHoursPerDay,0);assert.equal(cfg.shoreChargeHours,0);
+  const result=calculateSetup({...cfg,appliances:cfg.appliances.map(a=>({...APPLIANCES.find(x=>x.id===a.id),...a,selected:true}))});
+  assert.equal(result.dailyWh,[400,900,1400][i]);
+  assert.equal(calculatePowerStationProfile(result).capacityWh,[1200,2600,4100][i]);
  }
 });
