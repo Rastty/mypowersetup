@@ -165,3 +165,26 @@ for (const config of configs) {
     assert.match(html, /data-solar-offer-fallback/);
   });
 }
+
+test("PL slim exact SKU provides a second nominal option, not an unrestricted match", async () => {
+  const full=JSON.parse(await readFile("data/products-pl.json","utf8"));
+  const projected=projectMarketSolarCalculatorOffers("pl",full,Date.parse(full.generatedAt));
+  assert.equal(acceptMarketSolarCalculatorSnapshot("pl",projected),true);
+  const slim=projected.products.find(p=>p.id==="padabo_pl:104344");
+  // Availability may legitimately change on a future daily feed.
+  const source=full.products.find(p=>p.id==="padabo_pl:104344");
+  assert.ok(source);
+  const config=configs[0], payload=sample(config);
+  const item={id:"padabo_pl:104344",merchant:"padabo_pl",category:"solar_panel",name:"Panel słoneczny Dometic Büttner Solenergy PSM Slim",available:true,staleSource:false,priceCzk:1118,priceCurrency:"PLN",productUrl:"https://www.padabo.pl/panel-sloneczny-dometic-buttner-solenergy-psm-slim_z104344/",specs:{powerW:100,voltageV:12}};
+  item.affiliateUrl="https://ehub.cz/system/scripts/click.php?"+new URLSearchParams({a_aid:"f34c86c8",a_bid:"95d61abf",desturl:item.productUrl});
+  payload.products.push(item);
+  assert.equal(acceptMarketSolarCalculatorSnapshot("pl",payload),true);
+  assert.deepEqual(selectMarketSolarCalculatorOffers("pl",payload,{solarWatts:400,systemVoltage:12},now).map(p=>[p.id,p.recommendedQuantity]),[["padabo_pl:109069",3],["padabo_pl:104344",4]]);
+  assert.deepEqual(selectMarketSolarCalculatorOffers("pl",payload,{solarWatts:450,systemVoltage:12},now).map(p=>p.id),["padabo_pl:109069"]);
+  assert.deepEqual(selectMarketSolarCalculatorOffers("pl",payload,{solarWatts:400,systemVoltage:24},now),[]);
+  assert.equal(eligibleMarketSolarPanel("hu",item),false);
+  assert.equal(acceptMarketSolarCalculatorSnapshot("hu",{...payload,market:"hu-HU"}),false);
+  for(const changed of [{marketEligible:false},{available:false},{staleSource:true},{priceCurrency:"EUR"},{name:item.name+" set"},{productUrl:item.productUrl+"?variant=other"},{affiliateUrl:item.affiliateUrl+"&a_bid=wrong"},{specs:{...item.specs,powerW:190}}])assert.equal(eligibleMarketSolarPanel("pl",{...item,...changed}),false);
+  assert.equal(selectMarketSolarCalculatorOffers("pl",{...payload,products:[...payload.products,item]},{solarWatts:400,systemVoltage:12},now).some(p=>p.id===item.id),false);
+  if(slim) assert.equal(slim.specs.powerW,100);
+});
