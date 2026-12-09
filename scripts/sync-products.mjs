@@ -4,6 +4,7 @@ import { parseVselektroVerifiedFeed } from "../src/vselektro-feed.js";
 import { projectCalculatorOffers, projectDcdcGuideOffers, projectInverterCalculatorOffers, projectSolarCalculatorOffers } from "../src/calculator-offer-catalog.js";
 import { stageCzShoreOffers } from "./stage-cz-shore-offers.mjs";
 import { observeCzStationCandidates } from "./lib/observe-cz-station-candidates.mjs";
+import { projectCzStationOffers, selectCzStationOffers } from "../src/cz-station-offers.js";
 import { assertCzBuyerFeedContinuity } from "../src/cz-buyer-feed-continuity.js";
 import { syncPowerQueenEu } from "./lib/sync-powerqueen-eu.mjs";
 import { loadSolarImportGoogleFallback, solarImportNeedsFallback } from "./lib/sync-solarimport-google.mjs";
@@ -194,6 +195,11 @@ if (solarCatalog.products.length > 3 || solarBytes > 2700) {
 }
 await writeFile("data/solar-calculator-offers-cz.json", JSON.stringify(solarCatalog) + "\n");
 console.log(`Solární panely: ${solarCatalog.products.length} přesných 12V SKU, ${solarBytes} B.`);
+
+const stationOffers = projectCzStationOffers(products, sources.svetkaravanu?.status, fullCatalog.generatedAt);
+if (stationOffers.products.length !== selectCzStationOffers(stationOffers, Date.parse(fullCatalog.generatedAt)).length || Buffer.byteLength(JSON.stringify(stationOffers)) > 4000) throw new Error("CZ_STATION_PROJECTION_INVALID");
+await writeFile("data/cz-station-offers.json", JSON.stringify(stationOffers) + "\n");
+console.log("CZ_STATION_OFFERS_PROJECTED " + stationOffers.products.length);
 
 console.log(`Uloženo ${catalogProducts.length} relevantních produktů z ${products.length} načtených položek.`);
 
