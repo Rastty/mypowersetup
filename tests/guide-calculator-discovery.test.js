@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 import { APPLIANCES } from "../src/catalog.js";
+import { APPLIANCES as SK_APPLIANCES } from "../src/catalog-sk.js";
+import { APPLIANCES as PL_APPLIANCES } from "../src/catalog-pl.js";
 import { decodeSetupQuery } from "../src/setup-url.js";
 import { calculateSetup } from "../src/engine.js";
 import { calculatePowerStationProfile } from "../src/power-station.js";
@@ -90,16 +92,23 @@ test("mature homepages expose the existing trip planner in the main equipment de
 });
 
 
-test("power station guide opens three real editable two-day scenarios", async()=>{
- const html=await read("pruvodce/power-station-nebo-pevna-instalace-karavan/index.html");
- const links=[...html.matchAll(/href="(\/\?loads=[^"]+)"/g)].map(m=>m[1]);
- assert.equal(links.length,3);
- for(const [i,href] of links.entries()){
-  const url=new URL(href.replaceAll("&amp;","&"),"https://mypowersetup.com");
-  const cfg=decodeSetupQuery(url.search,APPLIANCES.map(a=>a.id));
-  assert.ok(cfg);assert.equal(cfg.autonomyDays,"2");assert.equal(cfg.driveHoursPerDay,0);assert.equal(cfg.shoreChargeHours,0);
-  const result=calculateSetup({...cfg,appliances:cfg.appliances.map(a=>({...APPLIANCES.find(x=>x.id===a.id),...a,selected:true}))});
-  assert.equal(result.dailyWh,[400,900,1400][i]);
-  assert.equal(calculatePowerStationProfile(result).capacityWh,[1200,2600,4100][i]);
+test("power station guides open three real editable local two-day scenarios", async()=>{
+ const entries=[["cs","pruvodce/power-station-nebo-pevna-instalace-karavan/index.html",APPLIANCES,"/"],["sk","sk/sprievodca/power-station-alebo-pevna-instalacia-karavan/index.html",SK_APPLIANCES,"/sk/"],["pl","pl/poradnik/power-station-czy-stala-instalacja-kamper/index.html",PL_APPLIANCES,"/pl/"]];
+ const sitemap=await read("sitemap.xml");
+ for(const [locale,path,catalog,route] of entries){
+  const html=await read(path);
+  assert.ok(html.includes('"dateModified":"2026-12-09"'),path);
+  assert.ok(sitemap.includes("<loc>https://mypowersetup.com/"+path.replace("index.html","")+"</loc><lastmod>2026-12-09</lastmod>"),path);
+  const links=[...html.matchAll(/href="([^"]*\?loads=[^"]+)"/g)].map(m=>m[1]);
+  assert.equal(links.length,3,path);
+  for(const [i,href] of links.entries()){
+   const url=new URL(href.replaceAll("&amp;","&"),"https://mypowersetup.com");
+   assert.equal(url.pathname,route);assert.equal(url.hash,"#kalkulator");
+   const cfg=decodeSetupQuery(url.search,catalog.map(a=>a.id));
+   assert.ok(cfg);assert.equal(cfg.autonomyDays,"2");assert.equal(cfg.driveHoursPerDay,0);assert.equal(cfg.shoreChargeHours,0);
+   const result=calculateSetup({...cfg,locale,appliances:cfg.appliances.map(a=>({...catalog.find(x=>x.id===a.id),...a,selected:true}))});
+   assert.equal(result.dailyWh,[400,900,1400][i]);
+   assert.equal(calculatePowerStationProfile(result).capacityWh,[1200,2600,4100][i]);
+  }
  }
 });
