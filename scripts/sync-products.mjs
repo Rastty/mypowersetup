@@ -3,6 +3,7 @@ import { parseProductFeed } from "../src/feed.js";
 import { parseVselektroVerifiedFeed } from "../src/vselektro-feed.js";
 import { projectCalculatorOffers, projectDcdcGuideOffers, projectInverterCalculatorOffers, projectSolarCalculatorOffers } from "../src/calculator-offer-catalog.js";
 import { stageCzShoreOffers } from "./stage-cz-shore-offers.mjs";
+import { observeCzStationCandidates } from "./lib/observe-cz-station-candidates.mjs";
 import { assertCzBuyerFeedContinuity } from "../src/cz-buyer-feed-continuity.js";
 import { syncPowerQueenEu } from "./lib/sync-powerqueen-eu.mjs";
 import { loadSolarImportGoogleFallback, solarImportNeedsFallback } from "./lib/sync-solarimport-google.mjs";
@@ -133,6 +134,9 @@ for (const [merchant, url] of feeds) {
   }
 }
 
+// Observe the exact two candidate rows before category filtering, using the
+// existing merchant request only. No raw feed, links, IDs or prices in logs.
+console.log("CZ_STATION_SOURCE_OBSERVATION " + JSON.stringify(observeCzStationCandidates(products, sources.svetkaravanu?.status)));
 const relevant = products.filter((product) => product.category !== "other");
 const catalogProducts = relevant.map((product) => ({
   ...product,
