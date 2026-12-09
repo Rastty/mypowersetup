@@ -42,6 +42,7 @@ on:
       - src/inverter-calculator-offers*.js
       - src/solar-calculator-offers*.js
       - src/sk-solar-calculator-offers.js
+      - src/pl-hu-solar-calculator-offers.js
       - src/calculator-landing-browser.js
       - src/expansion-calculator-browser.js
       - src/expansion-component-recommendations.js
@@ -70,6 +71,7 @@ on:
       - data/inverter-calculator-offers-cz.json
       - data/solar-calculator-offers-cz.json
       - data/solar-calculator-offers-sk.json
+      - data/solar-calculator-offers-pl.json
       - sk/kalkulacky/solarne-panely/index.html
       - data/products.json
       - data/products-pl.json
