@@ -20,7 +20,7 @@ test("caravan purchase continuation is visible before the long calculation grid 
   }
 });
 
-test("CZ SK PL purchase action jumps directly to current confirmed-stock shopping plan", async () => {
+test("CZ SK PL purchase action reaches the checklist for confirmed offers or requirements only", async () => {
   for (const [page, app, label] of routes) {
     const script = await readFile(new URL("../" + app, import.meta.url), "utf8");
     assert.ok(script.includes(label), app);
@@ -28,7 +28,7 @@ test("CZ SK PL purchase action jumps directly to current confirmed-stock shoppin
     assert.ok(script.includes('resultProductsLink.href = "#caravan-buyer-checklist";'), app);
     assert.ok(script.includes('"partial_buyable_plan"'), app);
     assert.ok(script.includes('"requirements_only"'), app);
-    assert.ok(script.includes('resultProductsLink.hidden = total === 0;'), app);
-    assert.ok(script.includes('resultProductsLink.hidden = total === 0;'), app);
+    assert.ok(script.includes('resultProductsLink.hidden = !buyerPlan?.requiredCount;'), app);
+    assert.ok(script.includes('groups.innerHTML = buyerPlan?.requiredCount ?'), app);
   }
 });
