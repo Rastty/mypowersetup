@@ -13,6 +13,8 @@ import { selectMarketSolarCalculatorOffers } from "../src/pl-hu-solar-calculator
 
 import { acceptMarketBatterySnapshot,reviewedMarketBatteryOffers } from "../src/market-battery-calculator-offers.js";
 
+import { selectCzStationOffers } from "../src/cz-station-offers.js";
+
 const PRODUCTION_ORIGIN = "https://mypowersetup.com";
 export const PAGES = Object.freeze([
   Object.freeze({ path: "/pruvodce/spotreba-kompresorove-lednice/", kind: "fridge_guide" }),
@@ -28,6 +30,7 @@ export const PAGES = Object.freeze([
   Object.freeze({ path: "/sk/kalkulacky/solarne-panely/", kind: "sk_solar_calculator" }),
   Object.freeze({ path: "/pl/kalkulatory/panele-solarne/", kind: "pl_solar_calculator" }),
   Object.freeze({ path: "/pl/poradnik/oxe-s400-czy-zestaw-sp100w-kamper/", kind: "pl_s400_guide" }),
+  Object.freeze({ path: "/pruvodce/power-station-nebo-pevna-instalace-karavan/", kind: "cz_station_guide" }),
   Object.freeze({ path: "/hu/kalkulatorok/napelem-teljesitmeny/", kind: "hu_solar_calculator" }),
   Object.freeze({ path: "/kalkulacky/dc-dc-nabijecka/", kind: "dcdc_calculator" }),
   Object.freeze({ path: "/pruvodce/kapacita-baterie-do-karavanu/", kind: "battery_offers_guide" }),
@@ -61,6 +64,8 @@ export const ASSETS = Object.freeze([
   "src/pl-hu-solar-calculator-offers.js",
   "src/guide-offer-impressions.js",
   "src/pl-s400-guide-offers.js",
+  "src/cz-station-guide-offers.js",
+  "src/cz-station-offers.js",
   "src/guide-verified-offers.js",
   "src/calculator-offer-catalog.js",
   "src/verified-offer-catalog-fetch.js",
@@ -101,6 +106,15 @@ export function checkPublicHtml(html, local, { path, kind }) {
     const actualCategories = [...html.matchAll(/data-guide-category=["']([^"']+)["']/g)].map(match => match[1]);
     if (actualCategories.length !== 1 || actualCategories[0] !== category)
       fail("PUBLIC_EDITORIAL_CATEGORY_DRIFT:" + path);
+  }
+  if (kind === "cz_station_guide") {
+    const scripts = source => [...source.matchAll(/<script[^>]* src=["']([^"']+)["'][^>]*>/gi)].map(m=>m[1]).filter(value=>value.startsWith("/src/cz-station-guide-offers.js?v="));
+    const expected=scripts(local),observed=scripts(html);
+    if(expected.length!==1 || observed.length!==1 || observed[0]!==expected[0]
+      || !html.includes("data-cz-station-offers") || !html.includes("data-station-fallback")
+      || !html.includes("DELTA 3 1500") || !html.includes("DELTA 3 Max")
+      || !html.includes("Odkazy jsou affiliate")) fail("PUBLIC_CZ_STATION_GUIDE_DRIFT:"+path);
+    return observed[0];
   }
   if (kind === "pl_s400_guide") {
     const paths = source => [...source.matchAll(/<script[^>]* src=["']([^"']+)["'][^>]*>/gi)].map(match => match[1]).filter(value => value.startsWith("/src/pl-s400-guide-offers.js?v="));
@@ -360,6 +374,23 @@ async function fetchPage(fetchImpl, url, contentType, sleep, onRetry) {
   return response.text();
 }
 
+export function checkPublicCzStationCatalog(served,local,now=Date.now()){
+ const bytes=Buffer.byteLength(served,"utf8");
+ if(bytes>4000)fail("PUBLIC_CZ_STATION_CATALOG_TOO_LARGE");
+ if(normalText(served)!==normalText(local))fail("PUBLIC_CZ_STATION_CATALOG_SOURCE_DRIFT");
+ let payload;
+ try{payload=JSON.parse(served)}catch{fail("PUBLIC_CZ_STATION_CATALOG_INVALID_JSON")}
+ const when=Date.parse(payload?.generatedAt);
+ const validTimestamp=typeof payload?.generatedAt==="string" && Number.isFinite(when) && new Date(when).toISOString()===payload.generatedAt;
+ if(payload?.schemaVersion!==1 || payload.market!=="cs-CZ" || !["ok","unavailable"].includes(payload.sourceStatus)
+  || !Array.isArray(payload.products) || payload.products.length>2
+  || (!validTimestamp && !(payload.generatedAt===null && payload.sourceStatus==="unavailable" && payload.products.length===0))
+  || (payload.products.length>0 && (!validTimestamp || selectCzStationOffers(payload,when).length!==payload.products.length)))
+  fail("PUBLIC_CZ_STATION_CATALOG_INVALID_SCHEMA");
+ return Object.freeze({path:"/data/cz-station-offers.json",bytes,generatedAt:payload.generatedAt,sourceStatus:payload.sourceStatus,
+  eligibleOffers:selectCzStationOffers(payload,now).length,source:"exact",outboundClickVerified:false,commissionVerified:false});
+}
+
 export async function verifyBuyerPathsLive({
   fetchImpl = fetch,
   readLocal = path => readFile(path, "utf8"),
@@ -384,7 +415,7 @@ export async function verifyBuyerPathsLive({
       !browserVersions.has("sk_battery_capacity") || !browserVersions.has("pl_battery_capacity") || !browserVersions.has("mppt_calculator") || !browserVersions.has("inverter_calculator") ||
       !browserVersions.has("solar_calculator") || !browserVersions.has("sk_solar_calculator") ||
       !browserVersions.has("pl_solar_calculator") || !browserVersions.has("hu_solar_calculator") ||
-      !browserVersions.has("dcdc_calculator") || !browserVersions.has("pl_s400_guide"))
+      !browserVersions.has("dcdc_calculator") || !browserVersions.has("pl_s400_guide") || !browserVersions.has("cz_station_guide"))
     fail("PUBLIC_CALCULATOR_COVERAGE_INCOMPLETE");
 
   const checkedAssets = [];
@@ -437,9 +468,10 @@ export async function verifyBuyerPathsLive({
     if (dependency && !imported) fail("PUBLIC_VERSIONED_IMPORT_MISSING:" + asset);
     const paths = asset === "src/calculator-landing-browser.js"
       ? [...new Set([...browserVersions.entries()]
-        .filter(([kind]) => kind !== "dcdc_calculator" && kind !== "pl_s400_guide").map(([, path]) => path))]
+        .filter(([kind]) => !["dcdc_calculator","pl_s400_guide","cz_station_guide"].includes(kind)).map(([, path]) => path))]
       : asset === "src/phase2-calculator-browser.js" ? [browserVersions.get("dcdc_calculator")]
       : asset === "src/pl-s400-guide-offers.js" ? [browserVersions.get("pl_s400_guide")]
+      : asset === "src/cz-station-guide-offers.js" ? [browserVersions.get("cz_station_guide")]
       : [dependency ? "/src/" + imported : "/" + asset];
     for (const path of paths) {
       const served = await fetchPage(fetchImpl, new URL(path, base), "js", sleep, () => retries++);
@@ -506,8 +538,11 @@ export async function verifyBuyerPathsLive({
     await fetchPage(fetchImpl, new URL(plS400Path, base), "json", sleep, () => retries++),
     await readLocal(plS400Path.slice(1)), now()
   );
+  const stationPath="/data/cz-station-offers.json";
+  const czStationCatalog=checkPublicCzStationCatalog(await fetchPage(fetchImpl,new URL(stationPath,base),"json",sleep,()=>retries++),await readLocal(stationPath.slice(1)),now());
   return Object.freeze({
     status: "PUBLIC_BUYER_HTML_JS_AND_CATALOG_VERIFIED",
+    czStationCatalog,
     origin: base.origin, pages: checkedPages, assets: checkedAssets,
     browserVersions: Object.fromEntries(browserVersions),
     compactCatalog,
