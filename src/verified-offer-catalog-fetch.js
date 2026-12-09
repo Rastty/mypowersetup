@@ -92,9 +92,9 @@ export function acceptMarketSolarCalculatorSnapshot(market, payload) {
     && payload.projection === "solar_panel" && payload.market === `${market}-${market.toUpperCase()}`
     && typeof payload.generatedAt === "string"
     && typeof payload.sources?.[merchant]?.status === "string"
-    && Array.isArray(payload.products) && payload.products.length <= 1
+    && Array.isArray(payload.products) && payload.products.length <= (market === "pl" ? 2 : 1)
     && payload.products.every(p => p?.category === "solar_panel"
-      && p.merchant === merchant && p.id === `${merchant}:109069`
+      && p.merchant === merchant && [`${merchant}:109069`, ...(market === "pl" ? ["padabo_pl:104344"] : [])].includes(p.id)
       && typeof p.name === "string" && typeof p.productUrl === "string"
       && typeof p.affiliateUrl === "string");
 }
