@@ -1,5 +1,6 @@
-// Standalone merchant product pages manually checked for the exact 190 Wp,
-// 12 V panel. Variant-parent URLs are deliberately not eligible.
+// Exact standalone 12 V panel pages reviewed individually; variant-parent URLs are excluded.
+// PL slim PSM100WP-S: Padabo z104344 and Dometic 9620008171 reviewed 2026-12-09.
+const PL_SLIM = Object.freeze({id:"padabo_pl:104344",name:"Panel słoneczny Dometic Büttner Solenergy PSM Slim",watts:100,destination:"https://www.padabo.pl/panel-sloneczny-dometic-buttner-solenergy-psm-slim_z104344/"});
 const MARKETS = Object.freeze({
   pl: Object.freeze({
     merchant: "padabo_pl", market: "pl-PL", currency: "PLN", campaign: "95d61abf",
@@ -35,23 +36,24 @@ export function marketSolarFresh(market, payload, now = Date.now()) {
 
 export function eligibleMarketSolarPanel(market, panel) {
   const config = MARKETS[market];
-  if (!config || panel?.id !== config.id || panel.name !== config.name ||
+  const reviewed = market === "pl" && panel?.id === PL_SLIM.id ? PL_SLIM : config;
+  if (!config || !reviewed || panel?.id !== reviewed.id || panel.name !== reviewed.name ||
       panel.merchant !== config.merchant || panel.category !== "solar_panel" ||
-      panel.available !== true || panel.staleSource === true ||
-      panel.specs?.powerW !== 190 || panel.specs?.voltageV !== 12 ||
+      panel.available !== true || panel.staleSource === true || panel.marketEligible === false ||
+      panel.specs?.powerW !== (reviewed.watts ?? 190) || panel.specs?.voltageV !== 12 ||
       panel.priceCurrency !== config.currency ||
       !Number.isFinite(panel.priceCzk) || panel.priceCzk <= 0) return false;
   try {
     const destination = new URL(panel.productUrl);
     const tracking = new URL(panel.affiliateUrl);
-    return destination.href === config.destination && !destination.username && !destination.password &&
+    return destination.href === reviewed.destination && !destination.username && !destination.password &&
       tracking.origin === "https://ehub.cz" && tracking.pathname === "/system/scripts/click.php" &&
       !tracking.username && !tracking.password && !tracking.hash &&
       [...tracking.searchParams.keys()].every(k => ["a_aid", "a_bid", "desturl"].includes(k)) &&
       ["a_aid", "a_bid", "desturl"].every(k => tracking.searchParams.getAll(k).length === 1) &&
       tracking.searchParams.get("a_aid") === "f34c86c8" &&
       tracking.searchParams.get("a_bid") === config.campaign &&
-      tracking.searchParams.get("desturl") === config.destination;
+      tracking.searchParams.get("desturl") === reviewed.destination;
   } catch { return false; }
 }
 
@@ -69,7 +71,9 @@ export function selectMarketSolarCalculatorOffers(market, payload, result, now =
     return [];
   return reviewedMarketSolarPanels(market, payload, now)
     .map(p => ({ ...p, recommendedQuantity: Math.ceil(watts / p.specs.powerW) }))
-    .filter(p => p.recommendedQuantity >= 1 && p.recommendedQuantity <= 4);
+    .filter(p => p.recommendedQuantity >= 1 && p.recommendedQuantity <= 4)
+    .sort((a,b) => a.priceCzk*a.recommendedQuantity-b.priceCzk*b.recommendedQuantity || a.recommendedQuantity-b.recommendedQuantity || a.id.localeCompare(b.id))
+    .slice(0,2);
 }
 
 export function marketSolarExpiresAt(payload) {

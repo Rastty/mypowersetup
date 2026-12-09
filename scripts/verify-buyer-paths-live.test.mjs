@@ -48,13 +48,13 @@ test("twenty CZ, SK, PL and HU buyer pages, exact JS and catalogs are public-evi
   assert.equal(result.status, "PUBLIC_BUYER_HTML_JS_AND_CATALOG_VERIFIED");
   assert.equal(result.pages.length, PAGES.length);
   assert.equal(result.pages.length, 20);
-  assert.equal(result.assets.length, ASSETS.length + 4, "five landing browser versions including shared battery runtime/capacity");
+  assert.equal(result.assets.length, ASSETS.length + 5, "six landing browser versions including Polish slim solar release");
   assert.equal(result.productionActions, 0);
   assert.equal(result.browserInteractionsVerified, false);
   assert.equal(result.seoUpliftMeasured, false);
   assert.equal(result.transientRetries, 0);
   const dcdcPublished = await dcdcReady();
-  assert.equal(fetchImpl.calls.length, PAGES.length + ASSETS.length + 13 + Number(dcdcPublished));
+  assert.equal(fetchImpl.calls.length, PAGES.length + ASSETS.length + 14 + Number(dcdcPublished));
   assert.equal(result.dcdcCatalog.status, dcdcPublished
     ? "PUBLIC_DCDC_CATALOG_VERIFIED" : "LEGACY_FULL_CATALOG_UNTIL_FIRST_SYNC");
   if (dcdcPublished) {
@@ -81,7 +81,7 @@ test("twenty CZ, SK, PL and HU buyer pages, exact JS and catalogs are public-evi
   assert.equal(fetchImpl.calls.filter(url => url.includes("/data/solar-calculator-offers-sk.json")).length, 1);
   for (const market of ["pl", "hu"]) {
     assert.equal(fetchImpl.calls.filter(url => url.includes(`/data/solar-calculator-offers-${market}.json`)).length, 1);
-    assert.ok(result.marketSolarCatalogs[market].reviewedProducts <= 1);
+    assert.ok(result.marketSolarCatalogs[market].reviewedProducts <= (market === "pl" ? 2 : 1));
     assert.ok(result.marketSolarCatalogs[market].eligible12v450wp <= 1);
     assert.equal(result.marketSolarCatalogs[market].eligible24v450wp, 0);
     assert.equal(result.marketSolarCatalogs[market].commissionVerified, false);
@@ -110,6 +110,7 @@ test("twenty CZ, SK, PL and HU buyer pages, exact JS and catalogs are public-evi
     assert.ok(result.browserVersions[kind].includes("20261208-trip1"), kind);
   for (const kind of ["solar_calculator", "sk_solar_calculator", "pl_solar_calculator"])
     assert.ok(result.browserVersions[kind].includes("20261208-trip1"), kind);
+  assert.ok(result.browserVersions.pl_solar_calculator.includes("20261208-trip1-pl-slim1"));
   assert.ok(result.browserVersions.hu_solar_calculator.includes("20261129-solar-card1"));
   assert.ok(result.assets.some(row => row.asset === "src/battery-calculator-offers-browser.js" &&
     row.servedPath.includes("?v=20261128-battery-card1")));
@@ -203,7 +204,7 @@ test("bounded 503 retries recover once, while permanent 502 fails closed", async
   const success = await verifyBuyerPathsLive({ fetchImpl: transient, sleep: async ms => { delays.push(ms); } });
   assert.equal(success.transientRetries, 1);
   assert.deepEqual(delays, [250]);
-  assert.equal(transient.calls.length, PAGES.length + ASSETS.length + 14 + Number(await dcdcReady()));
+  assert.equal(transient.calls.length, PAGES.length + ASSETS.length + 15 + Number(await dcdcReady()));
   let calls = 0;
   await assert.rejects(verifyBuyerPathsLive({ sleep: async () => {}, fetchImpl: async input => {
     calls++;
@@ -346,7 +347,7 @@ test("PL and HU solar public HTML, tiny Padabo feeds and buyer JS must match rel
     const expected = await local(file);
     const report = checkPublicMarketSolarCatalog(market, expected, expected,
       Date.parse(JSON.parse(expected).generatedAt) + 60_000);
-    assert.ok(report.reviewedProducts <= 1);
+    assert.ok(report.reviewedProducts <= (market === "pl" ? 2 : 1));
     assert.equal(report.eligible24v450wp, 0);
     assert.equal(report.commissionVerified, false);
     assert.throws(() => checkPublicMarketSolarCatalog(market,
