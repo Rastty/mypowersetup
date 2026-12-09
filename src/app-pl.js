@@ -562,7 +562,8 @@ function renderProductRecommendations(result) {
       ? `Do zakupu zweryfikowano ${readyToBuy} z ${buyerPlan.requiredCount} wymaganych kategorii. Brakujące elementy znajdziesz na liście zakupów.`
       : "Dla tego obliczenia nie mamy na razie potwierdzonej oferty dostępnej w magazynie. Lista zakupów pokazuje wymagane parametry brakujących elementów.";
   const resultProductsLink = document.querySelector("#result-products-link");
-  resultProductsLink.hidden = total === 0;
+  // The checklist is useful even without a single eligible merchant offer.
+  resultProductsLink.hidden = !buyerPlan?.requiredCount;
   resultProductsLink.href = "#caravan-buyer-checklist";
   resultProductsLink.textContent = hasRecommendedPackage ? "Pokaż polecany zestaw ↓"
     : readyToBuy ? `Otwórz listę zakupów (${readyToBuy}/${buyerPlan.requiredCount}) ↓`
@@ -578,9 +579,9 @@ function renderProductRecommendations(result) {
 
   if (total === 0) {
     document.querySelector("#package-variants").innerHTML = "";
-    heading.textContent = "Przygotowujemy dokładne rekomendacje produktów";
+    heading.textContent = "Obecnie brak zweryfikowanej oferty zakupu";
     intro.textContent = "Produkty opublikujemy dopiero po sprawdzeniu ich parametrów względem wyniku. Nie przekierujemy Cię na ogólną stronę sklepu ani nie oznaczymy niesprawdzonego produktu jako zgodnego.";
-    groups.innerHTML = '<button class="button button-disabled" type="button" disabled>Dopasowanie produktów jest przygotowywane</button>';
+    groups.innerHTML = buyerPlan?.requiredCount ? '<a class="button button-secondary" href="#caravan-buyer-checklist">Pokaż wymagane parametry ↓</a>' : "";
     trackAffiliateImpressions([], trackEvent);
     return;
   }
