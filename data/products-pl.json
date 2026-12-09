@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-09T10:54:37.498Z",
+  "generatedAt": "2026-12-09T16:55:28.214Z",
   "market": "pl-PL",
   "currency": "mixed",
   "sources": {
     "padabo_pl": {
       "status": "ok",
-      "parsedProducts": 16391,
+      "parsedProducts": 16395,
       "relevantProducts": 198
     },
     "powerqueen_eu": {
