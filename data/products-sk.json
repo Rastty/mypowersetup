@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-09T09:59:13.260Z",
+  "generatedAt": "2026-12-09T10:30:34.533Z",
   "market": "sk-SK",
   "currency": "EUR",
   "sources": {
     "padabo_sk": {
       "status": "ok",
-      "parsedProducts": 16366,
+      "parsedProducts": 16373,
       "relevantProducts": 241
     },
     "allpowers_eu": {
