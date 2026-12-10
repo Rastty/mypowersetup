@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-09T16:55:28.214Z",
+  "generatedAt": "2026-12-10T07:31:10.206Z",
   "market": "pl-PL",
   "currency": "mixed",
   "sources": {
     "padabo_pl": {
       "status": "ok",
-      "parsedProducts": 16395,
-      "relevantProducts": 198
+      "parsedProducts": 16369,
+      "relevantProducts": 199
     },
     "powerqueen_eu": {
       "status": "ok",
@@ -1660,37 +1660,6 @@
         "capacityWh": null,
         "powerW": null,
         "currentA": 13,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [
-          "lead"
-        ],
-        "batteryType": "lead",
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_pl:25062_26761",
-      "merchant": "padabo_pl",
-      "name": "Bateria PowerBoozt AGM Dual Purpose pojemność 70 Ah",
-      "description": "Spokój ducha i niezawodność dzięki baterii PowerBootzAkumulator PowerBoozt AGM Dual Purpose może być bezpiecznie stosowany w przemyśle spożywczym i farmaceutycznym. Nie wytwarza żadnych żrących oparów. Akumulator typu AGM zawiera chłonną włókninę szklaną, która sprawia, że jest odporny na wycieki elektrolitu i sprawia, że praca w pochyleniu nie stanowi problemu. Najważniejsze cechy akumulatora PoweBoozt AGM Dual Purpose: Akumulator nadaje się do użytku w przemyśle spożywczym i farmaceutycznym. A",
-      "categoryPath": "Elektryka do przyczepek, kamperów i vanów | Akumulatory | Akumulatory AGM",
-      "category": "battery",
-      "brand": "PowerBoozt",
-      "priceCzk": 827.83,
-      "priceCurrency": "PLN",
-      "available": true,
-      "productUrl": "https://www.padabo.pl/bateria-powerboozt-agm-dual-purpose_z25062/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=95d61abf&desturl=https%3A%2F%2Fwww.padabo.pl%2Fbateria-powerboozt-agm-dual-purpose_z25062%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/5/158825_102.jpg?1704380237_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": 70,
-        "capacityWh": null,
-        "powerW": null,
-        "currentA": null,
         "chargingVoltagesV": [],
         "chargingInputVoltagesV": [],
         "chargingBatteryTypes": [
@@ -3930,6 +3899,40 @@
       }
     },
     {
+      "id": "padabo_pl:104293_30479",
+      "merchant": "padabo_pl",
+      "name": "Przetwornica napięcia Dometic SinePower DPSI-TS 12 V lub 24 V wydajność stała/szczytowa 2000/4000 W napięcie 12 V",
+      "description": "Falownik sinusoidalny dla wrażliwych urządzeńPrzetwornica napięcia Dometic SinePower DPSI-TS zapewnia najwyższą wydajność mobilnego zasilania i wyznacza standardy mobilnego zasilania. Zaprojektowany do konwersji zasilania akumulatorowego 12 lub 24 V na prąd zmienny 230 V/50 Hz, zapewnia niezawodne działanie urządzeń elektrycznych o mocy do 3000 W - z zasilaniem bezpośrednio z akumulatora pojazdu. Niezależnie od tego, czy jest to kemping, czy mobilne miejsce pracy - dzięki serii falowników sinuso",
+      "categoryPath": "Elektryka do przyczepek, kamperów i vanów | Przetwornice napięcia",
+      "category": "inverter",
+      "brand": "Dometic",
+      "priceCzk": 4666.61,
+      "priceCurrency": "PLN",
+      "available": true,
+      "productUrl": "https://www.padabo.pl/przetwornica-napiecia-dometic-sinepower-dpsi-ts-12-v-lub-24-v_z104293/",
+      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=95d61abf&desturl=https%3A%2F%2Fwww.padabo.pl%2Fprzetwornica-napiecia-dometic-sinepower-dpsi-ts-12-v-lub-24-v_z104293%2F",
+      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/6/180086_102.jpg?1740996813_1",
+      "specs": {
+        "voltageV": 12,
+        "capacityAh": null,
+        "capacityWh": null,
+        "powerW": 2000,
+        "currentA": null,
+        "chargingVoltagesV": [
+          12,
+          24
+        ],
+        "chargingInputVoltagesV": [
+          12
+        ],
+        "chargingBatteryTypes": [],
+        "batteryType": null,
+        "pureSine": true,
+        "solarInputW": null,
+        "dcOutputA": null
+      }
+    },
+    {
       "id": "padabo_pl:104293_30480",
       "merchant": "padabo_pl",
       "name": "Przetwornica napięcia Dometic SinePower DPSI-TS 12 V lub 24 V wydajność stała/szczytowa 2000/4000 W napięcie 24 V",
@@ -3948,6 +3951,40 @@
         "capacityAh": null,
         "capacityWh": null,
         "powerW": 2000,
+        "currentA": null,
+        "chargingVoltagesV": [
+          12,
+          24
+        ],
+        "chargingInputVoltagesV": [
+          12
+        ],
+        "chargingBatteryTypes": [],
+        "batteryType": null,
+        "pureSine": true,
+        "solarInputW": null,
+        "dcOutputA": null
+      }
+    },
+    {
+      "id": "padabo_pl:104293_30481",
+      "merchant": "padabo_pl",
+      "name": "Przetwornica napięcia Dometic SinePower DPSI-TS 12 V lub 24 V wydajność stała/szczytowa 3000/6000 W napięcie 12 V",
+      "description": "Falownik sinusoidalny dla wrażliwych urządzeńPrzetwornica napięcia Dometic SinePower DPSI-TS zapewnia najwyższą wydajność mobilnego zasilania i wyznacza standardy mobilnego zasilania. Zaprojektowany do konwersji zasilania akumulatorowego 12 lub 24 V na prąd zmienny 230 V/50 Hz, zapewnia niezawodne działanie urządzeń elektrycznych o mocy do 3000 W - z zasilaniem bezpośrednio z akumulatora pojazdu. Niezależnie od tego, czy jest to kemping, czy mobilne miejsce pracy - dzięki serii falowników sinuso",
+      "categoryPath": "Elektryka do przyczepek, kamperów i vanów | Przetwornice napięcia",
+      "category": "inverter",
+      "brand": "Dometic",
+      "priceCzk": 7002.77,
+      "priceCurrency": "PLN",
+      "available": true,
+      "productUrl": "https://www.padabo.pl/przetwornica-napiecia-dometic-sinepower-dpsi-ts-12-v-lub-24-v_z104293/",
+      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=95d61abf&desturl=https%3A%2F%2Fwww.padabo.pl%2Fprzetwornica-napiecia-dometic-sinepower-dpsi-ts-12-v-lub-24-v_z104293%2F",
+      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/6/180086_102.jpg?1740996813_1",
+      "specs": {
+        "voltageV": 12,
+        "capacityAh": null,
+        "capacityWh": null,
+        "powerW": 3000,
         "currentA": null,
         "chargingVoltagesV": [
           12,
