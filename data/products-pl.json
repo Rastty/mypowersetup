@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-10T07:43:15.766Z",
+  "generatedAt": "2026-12-10T08:23:48.765Z",
   "market": "pl-PL",
   "currency": "mixed",
   "sources": {
     "padabo_pl": {
       "status": "ok",
       "parsedProducts": 16369,
-      "relevantProducts": 195
+      "relevantProducts": 191
     },
     "powerqueen_eu": {
       "status": "ok",
@@ -4648,68 +4648,6 @@
       }
     },
     {
-      "id": "padabo_pl:105296_31361",
-      "merchant": "padabo_pl",
-      "name": "Dodatkowy akumulator do stacji ładującej EcoFlow River 3 Plus pojemność 286 Wh",
-      "description": "Akumulator rozszerzający do EcoFlow River 3 Plus Dodatkowe akumulatory Smart Extra Battery EB300 i EB600 zostały zaprojektowane w celu zwiększenia pojemności stacji akumulatorowej EcoFlow River 3 Plus. Dzięki dodatkowemu akumulatorowi stacja może dłużej zasilać podłączone urządzenia. Akumulator typu LiFePO4 może dostarczać energię poprzez wyjście DC bez konieczności podłączania go do stacji akumulatorowej. dodatkowa bateria dla River 3 Plus Bateria do River 3 Plus - USBWięcej opcji elastycznego ",
-      "categoryPath": "Elektryka do przyczepek, kamperów i vanów | Akumulatory | Stacje zasilania",
-      "category": "battery",
-      "brand": "EcoFlow",
-      "priceCzk": 1162.53,
-      "priceCurrency": "PLN",
-      "available": true,
-      "productUrl": "https://www.padabo.pl/dodatkowy-akumulator-do-stacji-ladujacej-ecoflow-river-3-plus_z105296/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=95d61abf&desturl=https%3A%2F%2Fwww.padabo.pl%2Fdodatkowy-akumulator-do-stacji-ladujacej-ecoflow-river-3-plus_z105296%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/0/184720_102.jpg?1748879839_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": 12.8,
-        "capacityWh": 286,
-        "powerW": 140,
-        "currentA": 3,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [
-          "lifepo4"
-        ],
-        "batteryType": "lifepo4",
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_pl:105296_31362",
-      "merchant": "padabo_pl",
-      "name": "Dodatkowy akumulator do stacji ładującej EcoFlow River 3 Plus pojemność 572 Wh",
-      "description": "Akumulator rozszerzający do EcoFlow River 3 Plus Dodatkowe akumulatory Smart Extra Battery EB300 i EB600 zostały zaprojektowane w celu zwiększenia pojemności stacji akumulatorowej EcoFlow River 3 Plus. Dzięki dodatkowemu akumulatorowi stacja może dłużej zasilać podłączone urządzenia. Akumulator typu LiFePO4 może dostarczać energię poprzez wyjście DC bez konieczności podłączania go do stacji akumulatorowej. dodatkowa bateria dla River 3 Plus Bateria do River 3 Plus - USBWięcej opcji elastycznego ",
-      "categoryPath": "Elektryka do przyczepek, kamperów i vanów | Akumulatory | Stacje zasilania",
-      "category": "battery",
-      "brand": "EcoFlow",
-      "priceCzk": 1624.6,
-      "priceCurrency": "PLN",
-      "available": true,
-      "productUrl": "https://www.padabo.pl/dodatkowy-akumulator-do-stacji-ladujacej-ecoflow-river-3-plus_z105296/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=95d61abf&desturl=https%3A%2F%2Fwww.padabo.pl%2Fdodatkowy-akumulator-do-stacji-ladujacej-ecoflow-river-3-plus_z105296%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/6/184726_102.jpg?1748880091_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": 12.8,
-        "capacityWh": 572,
-        "powerW": 140,
-        "currentA": 3,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [
-          "lifepo4"
-        ],
-        "batteryType": "lifepo4",
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
       "id": "padabo_pl:105298",
       "merchant": "padabo_pl",
       "name": "Panel słoneczny EcoFlow 175 W",
@@ -4787,35 +4725,6 @@
         "capacityWh": null,
         "powerW": 45,
         "currentA": 2.06,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [],
-        "batteryType": null,
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_pl:105305",
-      "merchant": "padabo_pl",
-      "name": "Dodatkowy akumulator do klimatyzatora EcoFlow Wave 3",
-      "description": "Dodatkowy akumulator do klimatyzatora Wave 3 Dodatkowy akumulator jest przeznaczony do klimatyzatora EcoFlow Wave 3. Podczas podróży, na kempingu lub w domu, ta bateria zmieni Wave 3 w najbardziej elastyczny klimatyzator off-grid. Dzięki pojemności akumulatora (1024 Wh) może on dostarczać energię nawet przez 8 godzin po podłączeniu do klimatyzatora. Ładowanie słoneczne (400 W) ładowanie słoneczne (400 W) pełne naładowanie klimatyzatora w 3 godziny Ładowanie za pomocą ładowarki alternatora (400/8",
-      "categoryPath": "Chłodzenie i ogrzewanie | Klimatyzacje | Akcesoria do klimatyzatorów",
-      "category": "battery",
-      "brand": "EcoFlow",
-      "priceCzk": 3232.56,
-      "priceCurrency": "PLN",
-      "available": true,
-      "productUrl": "https://www.padabo.pl/dodatkowy-akumulator-do-klimatyzatora-ecoflow-wave-3_z105305/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=95d61abf&desturl=https%3A%2F%2Fwww.padabo.pl%2Fdodatkowy-akumulator-do-klimatyzatora-ecoflow-wave-3_z105305%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/5/185015_102.jpg?1749055453_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": 20,
-        "capacityWh": 1024,
-        "powerW": 3,
-        "currentA": 13,
         "chargingVoltagesV": [],
         "chargingInputVoltagesV": [],
         "chargingBatteryTypes": [],
@@ -6008,35 +5917,6 @@
         "pureSine": null,
         "solarInputW": null,
         "dcOutputA": null
-      }
-    },
-    {
-      "id": "padabo_pl:108321",
-      "merchant": "padabo_pl",
-      "name": "Dodatkowy akumulator do lodówek kompresorowych Mestic MCCM/MCC",
-      "description": "Akumulatory zewnętrzne do lodówek turystycznych Mestic Mestic Coolbox Power Pack to najlepsze rozwiązanie dla tych, którzy chcą całkowicie uciec od cywilizacji ze swoją lodówką kompresorową Mestic MCCM lub MCC. Ten potężny przenośny zasilacz o pojemności 259 Wh (72 000 mAh) może zapewnić działanie chłodziarki przez 6 do 8 godzin bez konieczności podłączania do gniazdka samochodowego lub sieci elektrycznej. Jest to niezbędne akcesorium na imprezy na plaży, pikniki na świeżym powietrzu lub w sytua",
-      "categoryPath": "Chłodzenie i ogrzewanie | Lodówki turystyczne i torby termiczne | Akcesoria do lodówek samochodowych",
-      "category": "battery",
-      "brand": "Mestic",
-      "priceCzk": 1077.33,
-      "priceCurrency": "PLN",
-      "available": true,
-      "productUrl": "https://www.padabo.pl/dodatkowy-akumulator-do-lodowek-kompresorowych-mestic-mccm-mcc_z108321/",
-      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=95d61abf&desturl=https%3A%2F%2Fwww.padabo.pl%2Fdodatkowy-akumulator-do-lodowek-kompresorowych-mestic-mccm-mcc_z108321%2F",
-      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/0/194300_102.jpg?1780743352_1",
-      "specs": {
-        "voltageV": 12,
-        "capacityAh": 18,
-        "capacityWh": 259,
-        "powerW": 65,
-        "currentA": 10,
-        "chargingVoltagesV": [],
-        "chargingInputVoltagesV": [],
-        "chargingBatteryTypes": [],
-        "batteryType": null,
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": 10
       }
     },
     {
