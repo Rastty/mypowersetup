@@ -162,7 +162,33 @@ const POWERQUEEN_HEATED_100AH = Object.freeze({
   dischargeKind:"manufacturer_max_continuous",model:"EA-114A14C-0D",
   evidenceUrl:"https://www.ipowerqueen.de/en/products/power-queen-12v-100ah-self-heating-lifepo4-battery",
 });
+// 2026-12-09: exact regular EU Dense Smart under-seat model EA-140A28B-1C.
+// Manufacturer specifies 12.8 V, 320 Ah / 4096 Wh, 200 A max continuous
+// discharge (not its separate 1000 A/1s surge), 2560 W max continuous DC.
+// Charge 0..50 C, discharge -20..60 C; these ranges do not establish full
+// output at every temperature or installation compatibility.
+const POWERQUEEN_DENSE_320AH = Object.freeze({
+  id:"powerqueen_eu:9382555746524",merchant:"powerqueen_eu",
+  name:"Power Queen 12V 320Ah Dense Smart LiFePO4 Battery for Motorhome Under-Seat",
+  url:"https://www.ipowerqueen.de/en/products/power-queen-12v-320ah-dense-smart-lifepo4-batterie-fur-wohnmobil-untersitz",
+  currency:"EUR",voltageV:12,capacityAh:320,continuousDischargeA:200,
+  dischargeKind:"manufacturer_max_continuous",model:"EA-140A28B-1C",
+  evidenceUrl:"https://www.ipowerqueen.de/en/products/power-queen-12v-320ah-dense-smart-lifepo4-batterie-fur-wohnmobil-untersitz",
+});
+// Exact EU 300Ah model: the feed description compares AGM (3600Wh) to
+// this LiFePO4 (3840Wh). Only this identity with this corroboration can
+// correct the known first-number parser error. No generic Wh override.
+const POWERQUEEN_STANDARD_300AH = Object.freeze({
+  id:"powerqueen_eu:7912987918556",merchant:"powerqueen_eu",
+  name:"Power Queen 12V 300Ah LiFePO4 Battery, Integrated 200A BMS",
+  url:"https://www.ipowerqueen.de/en/products/power-queen-12v-300ah-lifepo4-battery-integrated-200a-bms",
+  currency:"EUR",voltageV:12,capacityAh:300,continuousDischargeA:200,
+  dischargeKind:"manufacturer_max_continuous",model:"EF-13CA28N-12",
+  evidenceUrl:"https://www.ipowerqueen.de/en/products/power-queen-12v-300ah-lifepo4-battery-integrated-200a-bms",
+});
 const POWERQUEEN_REVIEWED = Object.freeze({
+  [POWERQUEEN_STANDARD_300AH.id]:POWERQUEEN_STANDARD_300AH,
+  [POWERQUEEN_DENSE_320AH.id]:POWERQUEEN_DENSE_320AH,
   [POWERQUEEN_STANDARD_200AH.id]:POWERQUEEN_STANDARD_200AH,
   [POWERQUEEN_HEATED_100AH.id]:POWERQUEEN_HEATED_100AH,
   [POWERQUEEN_200A.id]:POWERQUEEN_200A,
@@ -187,7 +213,13 @@ function exactReviewedPowerQueenSku(product) {
   // The exact 100Ah Deep Cycle feed lacks an output-W field; its independent
   // manufacturer specification supplies the continuous limit. A missing
   // parsed W is allowed ONLY for this reviewed SKU, never a conflicting W.
-  if(record===POWERQUEEN_STANDARD_200AH){
+  if(record===POWERQUEEN_DENSE_320AH){
+    if(product.specs?.powerW!==2560 || product.specs?.capacityWh!==4096
+      || !/4096 Wh of energy, this 12V 320Ah LiFePO4 battery/i.test(description))return null;
+  } else if(record===POWERQUEEN_STANDARD_300AH){
+    if(product.specs?.powerW!==2560 || ![3600,3840].includes(product.specs?.capacityWh)
+      || !/AGM batteries \(3600Wh, 1C\) with a single 12V 300Ah Power Queen LiFePO4 battery \(3840Wh\)/i.test(description))return null;
+  } else if(record===POWERQUEEN_STANDARD_200AH){
     if(product.specs?.powerW!==1280 || product.specs?.capacityWh!==2560
       || !/12V 200Ah LiFePO4 battery \(2560Wh\)/i.test(description))return null;
   } else if(record===POWERQUEEN_HEATED_100AH){
@@ -257,11 +289,14 @@ export function addReviewedBatteryContinuousSpecs(product,specs) {
       && product.specs.bmsContinuousCurrentA!==item.continuousDischargeA)
     || specs?.voltageV!==item.voltageV
     || specs.capacityAh!==item.capacityAh || specs.batteryType!=="lifepo4"
+    || (item===POWERQUEEN_DENSE_320AH && (specs.capacityWh!==4096 || specs.powerW!==2560 || specs.currentA!==200))
+    || (item===POWERQUEEN_STANDARD_300AH && (![3600,3840].includes(specs.capacityWh) || specs.powerW!==2560 || specs.currentA!==200))
     || (specs.bmsContinuousCurrentA!=null
       && specs.bmsContinuousCurrentA!==item.continuousDischargeA)) return specs;
   return {
     ...specs,
     ...(item===POWERQUEEN_HEATED_100AH ? {capacityWh:1280} : {}),
+    ...(item===POWERQUEEN_STANDARD_300AH ? {capacityWh:3840} : {}),
     bmsContinuousCurrentA:item.continuousDischargeA,
     bmsEvidenceKind:item.dischargeKind || "manufacturer_recommended_sustained",
     bmsManufacturerModel:item.model,
@@ -274,6 +309,7 @@ export function verifiedBatteryContinuousDischargeAmps(product) {
   if (!item || product.specs?.voltageV!==item.voltageV
     || product.specs?.capacityAh!==item.capacityAh
     || product.specs?.batteryType!=="lifepo4"
+    || (item===POWERQUEEN_STANDARD_300AH && product.specs?.capacityWh!==3840)
     || product.specs?.bmsContinuousCurrentA!==item.continuousDischargeA
     || product.specs?.bmsEvidenceKind!==(item.dischargeKind || "manufacturer_recommended_sustained")
     || product.specs?.bmsManufacturerModel!==item.model

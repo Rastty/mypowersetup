@@ -1,8 +1,8 @@
 import { reviewConcurrentCharging, reviewedBatteryChargingLimit } from "./caravan-concurrent-charge-review.js?v=20261127-chargesum3";
 import { reviewShoreBatteryCapacity, replaceReviewedShoreMismatch } from "./caravan-shore-capacity-review.js?v=20261127-shorepair1";
-import { batteryDischargeEvidenceTier } from "./caravan-bms-buyer-evidence.js?v=20261122-pq200a1-24vhigh1-pq100a1";
+import { batteryDischargeEvidenceTier } from "./caravan-bms-buyer-evidence.js?v=20261122-pq200a1-24vhigh1-pq100a1-pq320proof1";
 import { isRecommendationEligible } from "./recommendation-coverage.js";
-import { selectRecommendedCategoryCandidate } from "./packages.js?v=20261121-partial-buyer1-stockvalue1-shorepair1";
+import { selectRecommendedCategoryCandidate } from "./packages.js?v=20261121-partial-buyer1-stockvalue1-shorepair1-pq320proof1";
 import { caravanComponentRequirement } from "./caravan-component-requirements.js?v=20261121-bms-evidence1";
 import { caravanPvNominalReview, controllerNominalPvWatts } from "./caravan-pv-array-review.js?v=20261121-actual-pv1";
 import { reviewCaravanPvString } from "./caravan-pv-string-review.js?v=20261122-mppt-cz1";

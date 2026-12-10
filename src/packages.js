@@ -1,6 +1,6 @@
 import { replaceReviewedShoreMismatch } from "./caravan-shore-capacity-review.js?v=20261127-shorepair1";
 import { isRecommendationEligible, requiredRecommendationCategories } from "./recommendation-coverage.js";
-import { batteryDischargeEvidenceTier } from "./caravan-bms-buyer-evidence.js?v=20261122-pq200a1-24vhigh1-pq100a1";
+import { batteryDischargeEvidenceTier } from "./caravan-bms-buyer-evidence.js?v=20261122-pq200a1-24vhigh1-pq100a1-pq320proof1";
 
 // Keep the shopping list in a practical build/order sequence: storage and generation
 // first, then regulation/conversion, then optional charging sources.
