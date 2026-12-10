@@ -1,6 +1,6 @@
 {
   "schemaVersion": 6,
-  "generatedAt": "2026-12-10T08:23:59.368Z",
+  "generatedAt": "2026-12-10T18:25:49.042Z",
   "focusMarkets": [
     "cs-CZ",
     "sk-SK",
@@ -869,7 +869,7 @@
   "markets": [
     {
       "market": "cs-CZ",
-      "generatedAt": "2026-12-10T08:23:29.292Z",
+      "generatedAt": "2026-12-10T18:25:16.807Z",
       "purchaseReadyRatio": 1,
       "componentReadyRatio": 1,
       "portableFitRatio": 0,
@@ -881,7 +881,7 @@
     },
     {
       "market": "sk-SK",
-      "generatedAt": "2026-12-10T08:23:39.150Z",
+      "generatedAt": "2026-12-10T18:25:27.162Z",
       "purchaseReadyRatio": 1,
       "componentReadyRatio": 1,
       "portableFitRatio": 0.7368421052631579,
@@ -931,7 +931,7 @@
     },
     {
       "market": "pl-PL",
-      "generatedAt": "2026-12-10T08:23:48.765Z",
+      "generatedAt": "2026-12-10T18:25:38.471Z",
       "purchaseReadyRatio": 1,
       "componentReadyRatio": 1,
       "portableFitRatio": 0.21052631578947367,
@@ -981,7 +981,7 @@
     },
     {
       "market": "hu-HU",
-      "generatedAt": "2026-12-10T08:23:58.001Z",
+      "generatedAt": "2026-12-10T18:25:47.923Z",
       "purchaseReadyRatio": 1,
       "componentReadyRatio": 0.8947368421052632,
       "portableFitRatio": 0.7368421052631579,
@@ -1137,7 +1137,7 @@
     },
     {
       "market": "pt-PT",
-      "generatedAt": "2026-12-10T08:23:59.368Z",
+      "generatedAt": "2026-12-10T18:25:49.042Z",
       "purchaseReadyRatio": 0.7368421052631579,
       "componentReadyRatio": 0.21052631578947367,
       "portableFitRatio": 0.7368421052631579,
