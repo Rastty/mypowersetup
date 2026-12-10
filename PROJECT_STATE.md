@@ -1,6 +1,6 @@
 # MyPowerSetup — PROJECT_STATE
 
-**Poslední ověření 2026-12-10 (UTC), cyklus #134.** Zdroj pravdy: [aktuální main](https://github.com/Rastty/mypowersetup/tree/main), zdrojově ověřené katalogy, přesné SHA v GitHub Actions/Pages a produkční readback. Cíl: důvěryhodný, vysoce konverzní **12/24V průvodce návrhem a nákupem karavanových systémů CZ/SK/PL**, který propojí scénář → technicky bezpečný výběr → konkrétní schválené prodejce → měřený affiliate proklik → schválenou a vyplacenou provizi. Nejprve prohlubovat karavany a již aktivní trhy, **ne nové vertikály, Solaris ani neschválené inzerenty**.
+**Poslední ověření 2026-12-10 (UTC), cyklus #135.** Zdroj pravdy: [aktuální main](https://github.com/Rastty/mypowersetup/tree/main), zdrojově ověřené katalogy, přesné SHA v GitHub Actions/Pages a produkční readback. Cíl: důvěryhodný, vysoce konverzní **12/24V průvodce návrhem a nákupem karavanových systémů CZ/SK/PL**, který propojí scénář → technicky bezpečný výběr → konkrétní schválené prodejce → měřený affiliate proklik → schválenou a vyplacenou provizi. Nejprve prohlubovat karavany a již aktivní trhy, **ne nové vertikály, Solaris ani neschválené inzerenty**.
 
 ## HOTOVO — produkt
 
@@ -694,6 +694,12 @@ Dvě nové konkrétní partnerské příležitosti: Battery.cz článek o cestov
 ## TURBO cyklus #134 — #838 sloučen, produkční brána běží (2026-12-10)
 
 **Potvrzeno:** [PR #838](https://github.com/Rastty/mypowersetup/pull/838) [finální Test PASS](https://github.com/Rastty/mypowersetup/actions/runs/48499587545), squash merge `9afd5044be3b3840fd549ff30404f7ecfc7a59af` s expected head SHA. Automaticky spuštěn [main Test](https://github.com/Rastty/mypowersetup/actions/runs/48504061140), [production parity](https://github.com/Rastty/mypowersetup/actions/runs/48504061090), [sync](https://github.com/Rastty/mypowersetup/actions/runs/48504061043), IndexNow a homepage regeneration. Při kontrole parity čeká na exact Pages SHA nebo doloženého potomka; sync testuje committed application/catalog contracts. Merge potvrzen, produkční deploy a čerstvá data zatím NEPOTVRZENA. Bez duplicitního triggeru, nového partnera, externího umístění či výdaje. Core #1375 zůstává PREPARED, GA4/affiliate finance UNKNOWN. Další krok: přečíst dokončenou release bránu a sync, ověřit 9 přesných řádků v CZ/SK/PL snapshotu; po schválení dvou připravených tematických odkazů realizovat měřitelnou distribuci. Neopakovat již provedené sondy bez změny vstupů.
+
+## TURBO cyklus #135 — #838 produkčně uzavřen a předání Core (2026-12-10)
+
+**Potvrzeno:** main Test, IndexNow, homepage regeneration, [production parity](https://github.com/Rastty/mypowersetup/actions/runs/48504061090) a [sync](https://github.com/Rastty/mypowersetup/actions/runs/48504061043) všechny PASS. Exact merge SHA `9afd5044be3b3840fd549ff30404f7ecfc7a59af` [Pages](https://github.com/Rastty/mypowersetup/actions/runs/48504059141) 08:23:43 UTC; nový exact data SHA `6e4c2e26f79d89496a0112080a541638993b6289` [Pages](https://github.com/Rastty/mypowersetup/actions/runs/48504246798) 08:25:04 UTC, `PUBLIC_BUYER_HTML_JS_AND_CATALOG_VERIFIED` 08:25:09 UTC (21 stránek/34 assets). Přesných 9 původních SKU v CZ/SK/PL snapshotu nyní absent, všechny relevantní zdroje ok, generatedAt 08:23:26/39/48 UTC; kumulativně s #837 36 odstraněných chybných klasifikací, nikoli počet zabráněných objednávek. EcoFlow station 2 eligible offers. Reálný browser průchod, affiliate kliky, objednávky a provize neověřeny.
+
+**Core reuse:** jediné souhrnné předání do existujícího [#1886](https://github.com/Rastty/prometheus-growth-os/issues/1886#issuecomment-7580003353): role produktu (úložiště, měřidlo, příslušenství konkrétního zařízení) oddělit od merchant taxonomy a extrahovaných čísel; prior verifiedAt nepřebíjí doložený konflikt role. #837/#838 production evidence, nikoli Core implementace či nový P0. Žádné nové funkce, partnerství, externí umístění, tracking nebo výdaje v tomto cyklu. Další nejvyšší přínos: schválení konkrétního pilotu Core #1375 (Solar Expert/KLIX, 0 Kč) a ověření měřicích dat. Neopakovat již dokončené kontroly či návrhy bez změny vstupů.
 
 ## BLOKACE / nezaměňovat za tržby
 
