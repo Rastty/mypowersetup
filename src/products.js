@@ -360,7 +360,16 @@ export function extractSpecs(primaryText = "", fallbackText = "") {
   };
 }
 
+// BMV and SmartShunt measure external batteries: Ah in their descriptions
+// is a supported battery capacity/setting, never stored energy.
+// https://www.victronenergy.com/battery-monitors
+function isVictronBatteryMonitor(name = "", categoryPath = "") {
+  const identity = /\bvictron\s+energy\b/i.test(name) && /\b(?:BMV[-\s]?(?:700H?|702|712|710H)|SmartShunt)\b/i.test(name);
+  return identity && /sledovač stavu|monitor stanu|battery monitor|indikátory stavu batérie|ukazatele stavu nabíjení baterie|wskaźniki stanu naładowania akumulatora|ovládání a monitoring/i.test(name+" "+categoryPath);
+}
+
 export function classifyProduct({ name = "", categoryPath = "", specs = {} } = {}) {
+  if (isVictronBatteryMonitor(name, categoryPath)) return "other";
   const accessory = /\b(pouzdro|puzdro|obal|box|držák|držiak|rámeček|rámček|kabel|kábel|konektor|svorka|displej|ukazatel|modul|adaptér|průchodka|priechodka|spojler|ventil|etui|obudowa|uchwyt|rama|przewód|złącze|zacisk|wyświetlacz|wskaźnik|przelotka|wentyl|tok(?:ja)?|keret|csatlakozó|kapocs|kijelző|jelző|átvezető|ventilátor|cabo|conector|adaptador|suporte)\b/i;
   const multiComponentBundle = /\b(set|sestava|zostava|kit)\b/i.test(name);
   const chargerPath = /nabíječky|nabíjačky|ładowarki|töltők/i.test(categoryPath);
@@ -514,7 +523,8 @@ export function refreshCatalogProduct(product) {
     ...product,
     available: isConfirmedDiscontinuedProduct(product) ? false : product.available,
     specs: addReviewedDcdcValueProfile(product, addVerifiedCarbestShoreProfile(product, addCzechReviewedPowerSpecs(product, addReviewedDometicDpsiInverterSpecs(product, addReviewedBatteryContinuousSpecs(product, addVerifiedVictronBlueSolar190PvSpecs(product, addVerifiedEcoFlowRigid175PvSpecs(product, addVerifiedSmartSolarChargingProfiles(product, addVerifiedVictronChargingProfiles(product, addVerifiedDometicMcaShoreProfile(product, specs)))))))))),
-    category: product.verifiedAt && product.category && product.category !== "other"
+    category: isVictronBatteryMonitor(product.name, product.categoryPath) ? "other"
+      : product.verifiedAt && product.category && product.category !== "other"
       ? product.category
       : classifyProduct({ name: product.name, categoryPath: product.categoryPath, specs })
   };
