@@ -368,8 +368,18 @@ function isVictronBatteryMonitor(name = "", categoryPath = "") {
   return identity && /sledovač stavu|monitor stanu|battery monitor|indikátory stavu batérie|ukazatele stavu nabíjení baterie|wskaźniki stanu naładowania akumulatora|ovládání a monitoring/i.test(name+" "+categoryPath);
 }
 
+// Device-specific expansion packs are not caravan house batteries.
+ // https://manuals.ecoflow.com/eu/product/river-3-plus-smart-extra-battery
+ // https://eu.ecoflow.com/products/wave-3-portable-air-conditioner
+ // https://www.mestic.uk/cool-boxes/power-pack-for-compressor-cool-boxes
+function isDeviceExpansionBattery(name = "") {
+  const title = name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const extra = /^(?:pridavna bateri[ea]|dodatkowy akumulator) (?:pro|pre|do)\s/.test(title);
+  return extra && /\becoflow\s+(?:river\s*3\s*plus|wave\s*3)\b|\bmestic\s+mccm?\s*\/\s*mccm?\b/.test(title);
+}
+
 export function classifyProduct({ name = "", categoryPath = "", specs = {} } = {}) {
-  if (isVictronBatteryMonitor(name, categoryPath)) return "other";
+  if (isVictronBatteryMonitor(name, categoryPath) || isDeviceExpansionBattery(name)) return "other";
   const accessory = /\b(pouzdro|puzdro|obal|box|držák|držiak|rámeček|rámček|kabel|kábel|konektor|svorka|displej|ukazatel|modul|adaptér|průchodka|priechodka|spojler|ventil|etui|obudowa|uchwyt|rama|przewód|złącze|zacisk|wyświetlacz|wskaźnik|przelotka|wentyl|tok(?:ja)?|keret|csatlakozó|kapocs|kijelző|jelző|átvezető|ventilátor|cabo|conector|adaptador|suporte)\b/i;
   const multiComponentBundle = /\b(set|sestava|zostava|kit)\b/i.test(name);
   const chargerPath = /nabíječky|nabíjačky|ładowarki|töltők/i.test(categoryPath);
@@ -523,7 +533,7 @@ export function refreshCatalogProduct(product) {
     ...product,
     available: isConfirmedDiscontinuedProduct(product) ? false : product.available,
     specs: addReviewedDcdcValueProfile(product, addVerifiedCarbestShoreProfile(product, addCzechReviewedPowerSpecs(product, addReviewedDometicDpsiInverterSpecs(product, addReviewedBatteryContinuousSpecs(product, addVerifiedVictronBlueSolar190PvSpecs(product, addVerifiedEcoFlowRigid175PvSpecs(product, addVerifiedSmartSolarChargingProfiles(product, addVerifiedVictronChargingProfiles(product, addVerifiedDometicMcaShoreProfile(product, specs)))))))))),
-    category: isVictronBatteryMonitor(product.name, product.categoryPath) ? "other"
+    category: (isVictronBatteryMonitor(product.name, product.categoryPath) || isDeviceExpansionBattery(product.name)) ? "other"
       : product.verifiedAt && product.category && product.category !== "other"
       ? product.category
       : classifyProduct({ name: product.name, categoryPath: product.categoryPath, specs })
