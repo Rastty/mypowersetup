@@ -1,6 +1,6 @@
 # MyPowerSetup — PROJECT_STATE
 
-**Ověřeno 2026-11-28 (UTC).** Zdroj pravdy: [aktuální main](https://github.com/Rastty/mypowersetup/tree/main), zdrojově ověřené katalogy, přesné SHA v GitHub Actions/Pages a produkční readback. Cíl: důvěryhodný, vysoce konverzní **12/24V průvodce návrhem a nákupem karavanových systémů CZ/SK/PL**, který propojí scénář → technicky bezpečný výběr → konkrétní schválené prodejce → měřený affiliate proklik → schválenou a vyplacenou provizi. Nejprve prohlubovat karavany a již aktivní trhy, **ne nové vertikály, Solaris ani neschválené inzerenty**.
+**Poslední ověření 2026-12-10 (UTC), cyklus #132.** Zdroj pravdy: [aktuální main](https://github.com/Rastty/mypowersetup/tree/main), zdrojově ověřené katalogy, přesné SHA v GitHub Actions/Pages a produkční readback. Cíl: důvěryhodný, vysoce konverzní **12/24V průvodce návrhem a nákupem karavanových systémů CZ/SK/PL**, který propojí scénář → technicky bezpečný výběr → konkrétní schválené prodejce → měřený affiliate proklik → schválenou a vyplacenou provizi. Nejprve prohlubovat karavany a již aktivní trhy, **ne nové vertikály, Solaris ani neschválené inzerenty**.
 
 ## HOTOVO — produkt
 
@@ -681,6 +681,12 @@ Dvě nové konkrétní partnerské příležitosti: Battery.cz článek o cestov
 
 **Akvizice:** Core má existující `prometheus-mypowersetup-gsc-readonly-v1.yml` schedule 07:23 UTC, exact property readonly. Přístup k nejnovějšímu workflow run listing odmítnut, vybrané aktuální commity nemají odpovídající schedule run; nový report nebyl získán, žádný nový workflow ani opakování sond. Poslední doložená GSC perioda 7.11.–4.12.2026 (Core 47916441145) zůstává jediný použitelný baseline, GA4/provize UNKNOWN. Core #1375 znovu přečten, dva připravené portfolio kontextové odkazy stále bez konkrétního schválení; nepřidávat externí odkazy ani outreach automaticky. Následující nejvyšší přínos: dokončit sync readback a explicitní owner approval těchto dvou odkazů, 0 Kč reklama; nepřidávat další neodůvodněné funkce. Žádné další PR mimo #837, nové náklady nebo tracking.
 
+## TURBO cyklus #132 — Dokončený exact data readback a obchodní rozhodnutí (2026-12-10)
+
+**Potvrzeno #837 data:** [Sync PASS](https://github.com/Rastty/mypowersetup/actions/runs/48497923563), datový commit [`0bbeb455d7fc3a98585cb50da47ea00511ff2cd5`](https://github.com/Rastty/mypowersetup/commit/0bbeb455d7fc3a98585cb50da47ea00511ff2cd5); [Pages exact SHA](https://github.com/Rastty/mypowersetup/actions/runs/48498108911) 07:44:17 UTC, job log [148984720045](https://github.com/Rastty/mypowersetup/actions/runs/48497923563/job/148984720045) `PUBLIC_BUYER_HTML_JS_AND_CATALOG_VERIFIED` 07:44:18 UTC, 21 veřejných stránek, 34 assets, CZ station source ok 2 eligible offers, SK/PL reviewed battery views 7/4. Tím je uzavřen čekající release barrier cyklu #131; 27 chybných battery řádků odstraněno v commitnutých snapshotech podle #131. Žádné skutečné browser interactions, affiliate redirect, objednávky ani provize potvrzeny. Otevřená PR: 0 při kontrole.
+
+**Rozhodnutí o růstu:** poslední potvrzená GSC perioda 7.11.–4.12.2026 má 2 impressions / 0 clicks pro měřené money guides, 0 měřených kalkulaček (nejde o GA4 návštěvy celého webu). Připravený pilot [Core #1375](https://github.com/Rastty/prometheus-growth-os/issues/1375#issuecomment-7512655245) je nejbližší konkrétní akvizice: jeden tematický odkaz ze Solar Expert článku o 200W karavanovém panelu na `weekend-solar`, jeden z KLIX článku o elektrocentrálách pro karavan na `weekend-no-charge`; schválené texty a UTM jsou předloženy v komentáři, nikoli nasazeny. Ověření zdrojů z 9.12. v [navazujícím komentáři](https://github.com/Rastty/prometheus-growth-os/issues/1375#issuecomment-7545049699). Vyžaduje konkrétní souhlas majitele podle Core; výdaj 0 Kč, bez outreach, bez dalších odkazů. Po schválení realizovat pouze přes vlastní schválené release cesty obou zdrojových webů, 7/30denní review od skutečného umístění. GA4 stream G-TDNRBM2V2J a approved/paid finance zůstávají bez ověřeného přístupu. Neopakovat již provedené sondy bez změny vstupů; nepřidávat nové funkce jen kvůli počtu PR. V tomto cyklu pouze ověření výsledků a aktualizace stavu; žádná nová produkční funkce, externí umístění, tracking nebo výdaj.
+
 ## BLOKACE / nezaměňovat za tržby
 
 - **GA4 návštěvnost, consented impressions/prokliky, skutečné objednávky, schválené a vyplacené provize a zisk: NEOVĚŘENO, nikoli nula.** Organická viditelnost GSC je samostatně doložena výše. Není zde validovaný výpis GA4 a affiliate financí pro MyPowerSetup.
@@ -695,4 +701,4 @@ Dvě nové konkrétní partnerské příležitosti: Battery.cz článek o cestov
 
 Předání opakovatelných znalostí: [Core #1726 – evidence #719–720](https://github.com/Rastty/prometheus-growth-os/issues/1726#issuecomment-7225162950), nominace bez změny Core kódu.
 
-**Zásah majitele:** pro bezpečný vývoj nyní žádný. Pro finanční validaci zpřístupnit správnou GA4 službu MyPowerSetup a výpisy schválených/vyplacených provizí, pokud dosud nejsou dostupné.
+**Zásah majitele:** konkrétně schválit dva připravené portfolio odkazy v Core #1375 (Solar Expert a KLIX, 0 Kč, bez outreach); pro finanční validaci zpřístupnit správnou GA4 službu MyPowerSetup a výpisy schválených/vyplacených provizí, pokud dosud nejsou dostupné.
