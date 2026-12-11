@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T18:35:28.436Z",
+  "generatedAt": "2026-12-11T19:52:51.862Z",
   "market": "sl-SI",
   "currency": "EUR",
   "private": false,
@@ -157,7 +157,7 @@
       "categoryPath": "Solar Panel",
       "category": "solar_panel",
       "brand": "ALLPOWERS",
-      "priceCzk": 242,
+      "priceCzk": 241,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://iallpowers.eu/products/allpowers-sp035-foldable-solar-panel-200w",
@@ -178,7 +178,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-10"
+      "verifiedAt": "2026-12-11"
     },
     {
       "id": "allpowers_eu:8205919715635",
@@ -209,7 +209,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-10"
+      "verifiedAt": "2026-12-11"
     },
     {
       "id": "allpowers_eu:10143263129907",
@@ -219,7 +219,7 @@
       "categoryPath": "Solar Panel",
       "category": "solar_panel",
       "brand": "ALLPOWERS",
-      "priceCzk": 385,
+      "priceCzk": 384,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://iallpowers.eu/products/allpowers-4pcs-sf100-flexible-solar-panel-100w",
@@ -240,7 +240,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-10"
+      "verifiedAt": "2026-12-11"
     },
     {
       "id": "allpowers_eu:10143246418227",
@@ -250,7 +250,7 @@
       "categoryPath": "Solar Panel",
       "category": "solar_panel",
       "brand": "ALLPOWERS",
-      "priceCzk": 418,
+      "priceCzk": 417,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://iallpowers.eu/products/allpowers-2pcs-sf200-flexible-solar-panel-200w",
@@ -271,7 +271,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-10"
+      "verifiedAt": "2026-12-11"
     },
     {
       "id": "allpowers_eu:9948837937459",
@@ -281,7 +281,7 @@
       "categoryPath": "Solar Panel",
       "category": "solar_panel",
       "brand": "ALLPOWERS",
-      "priceCzk": 209,
+      "priceCzk": 208,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://iallpowers.eu/products/solax-se200",
@@ -302,7 +302,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-10"
+      "verifiedAt": "2026-12-11"
     },
     {
       "id": "allpowers_eu:9875554074931",
@@ -333,7 +333,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-10"
+      "verifiedAt": "2026-12-11"
     },
     {
       "id": "allpowers_eu:9801383051571",
@@ -343,7 +343,7 @@
       "categoryPath": "Solar Panel",
       "category": "solar_panel",
       "brand": "ALLPOWERS",
-      "priceCzk": 264,
+      "priceCzk": 263,
       "priceCurrency": "EUR",
       "available": false,
       "productUrl": "https://iallpowers.eu/products/allpowers-2pcs-sp027-portable-foldable-solar-panel-100w",
@@ -364,7 +364,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-10"
+      "verifiedAt": "2026-12-11"
     },
     {
       "id": "allpowers_eu:9763001073971",
@@ -374,7 +374,7 @@
       "categoryPath": "Portable Power Station",
       "category": "power_station",
       "brand": "ALLPOWERS",
-      "priceCzk": 517,
+      "priceCzk": 516,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://iallpowers.eu/products/allpowers-r1500-lite-portable-power-station",
@@ -407,7 +407,7 @@
       "categoryPath": "Portable Power Station",
       "category": "power_station",
       "brand": "ALLPOWERS",
-      "priceCzk": 627,
+      "priceCzk": 626,
       "priceCurrency": "EUR",
       "available": false,
       "productUrl": "https://iallpowers.eu/products/allpowers-r1500-portable-home-backup-power-station-1800w-1152wh-lifep04-battery",
@@ -440,7 +440,7 @@
       "categoryPath": "Solar Panel",
       "category": "solar_panel",
       "brand": "ALLPOWERS",
-      "priceCzk": 253,
+      "priceCzk": 252,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://iallpowers.eu/products/allpowers-sf200-flexible-solar-panel-200w",
@@ -461,7 +461,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-10"
+      "verifiedAt": "2026-12-11"
     },
     {
       "id": "allpowers_eu:8431037645107",
@@ -492,7 +492,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-10"
+      "verifiedAt": "2026-12-11"
     },
     {
       "id": "allpowers_eu:8300246663475",
@@ -502,7 +502,7 @@
       "categoryPath": "Solar Panel",
       "category": "solar_panel",
       "brand": "ALLPOWERS",
-      "priceCzk": 715,
+      "priceCzk": 714,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://iallpowers.eu/products/allpowers-sp039-600w-monocrystalline-portable-solar-panel",
@@ -523,7 +523,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-10"
+      "verifiedAt": "2026-12-11"
     },
     {
       "id": "allpowers_eu:8205920469299",
@@ -554,7 +554,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-10"
+      "verifiedAt": "2026-12-11"
     },
     {
       "id": "allpowers_eu:8205916733747",
@@ -585,7 +585,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-10"
+      "verifiedAt": "2026-12-11"
     },
     {
       "id": "allpowers_eu:8205905887539",
@@ -595,7 +595,7 @@
       "categoryPath": "Solar Panel",
       "category": "solar_panel",
       "brand": "ALLPOWERS",
-      "priceCzk": 187,
+      "priceCzk": 186,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://iallpowers.eu/products/allpowers-sp012-solar-panel-100w",
@@ -616,7 +616,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-10"
+      "verifiedAt": "2026-12-11"
     },
     {
       "id": "allpowers_eu:8205901234483",
@@ -626,7 +626,7 @@
       "categoryPath": "Solar Panel",
       "category": "solar_panel",
       "brand": "ALLPOWERS",
-      "priceCzk": 209,
+      "priceCzk": 208,
       "priceCurrency": "EUR",
       "available": false,
       "productUrl": "https://iallpowers.eu/products/allpowers-sp033-portable-solar-panel-200w-polycrystalline-cells",
@@ -647,7 +647,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-10"
+      "verifiedAt": "2026-12-11"
     },
     {
       "id": "allpowers_eu:8205897105715",
@@ -657,7 +657,7 @@
       "categoryPath": "Solar Panel",
       "category": "solar_panel",
       "brand": "ALLPOWERS",
-      "priceCzk": 495,
+      "priceCzk": 494,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://iallpowers.eu/products/allpowers-sp037-portable-solar-panel-400w",
@@ -678,7 +678,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-10"
+      "verifiedAt": "2026-12-11"
     },
     {
       "id": "allpowers_eu:8205889012019",
@@ -709,7 +709,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-10"
+      "verifiedAt": "2026-12-11"
     },
     {
       "id": "allpowers_eu:8205880623411",
@@ -719,7 +719,7 @@
       "categoryPath": "Portable Power Station",
       "category": "power_station",
       "brand": "ALLPOWERS",
-      "priceCzk": 1870,
+      "priceCzk": 1869,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://iallpowers.eu/products/allpowers-r4000-portable-power-station-4000w-3600wh",
@@ -752,7 +752,7 @@
       "categoryPath": "Portable Power Station",
       "category": "power_station",
       "brand": "ALLPOWERS",
-      "priceCzk": 220,
+      "priceCzk": 219,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://iallpowers.eu/products/allpowers-r600-portable-power-station-600w-299wh-with-lifep04-battery-1",
@@ -781,7 +781,7 @@
       "id": "powerqueen_eu:15452515238108",
       "merchant": "powerqueen_eu",
       "name": "Power Queen 12V 100Ah Dual Purpose Group 24 LiFePO4 Outboard Motor Battery",
-      "description": "All-round power for your fishing boat: Replaces your heavy lead-acid starter battery 1:1 (Group 24) – for full ignition power at the outboard motor at all times and effortless echo sounder operation all day and beyond. Powerful engine start (1000A MCA / 900A CCA): Reliable ignition on cold mornings: Extremely high impulse currents of 1000A MCA (0°C) and 900A CCA (-10°C) start gasoline outboard motors from Yamaha, Mercury, Suzuki, and Honda with absolute ease. With its standardized Group 24 fit , this battery replaces your heavy lead-acid starter battery directly in the existing battery compartment. True dual-purpose use: Starter power &amp; power supply in one: No second battery needed: This versatile battery provides the necessary peak power to start the main engine and also reliably supplies your on-board electronics such as echo sounders, navigation devices or lighting with constant deep-cycle energy. Intelligent protection &amp; app emergency start: Never be stranded on the water again! Safety for your boat trip: If the battery level drops below approximately 25% SOC, the battery automatically stops discharging to consumers to reserve enough energy to start the engine. Should it nevertheless run out completely, you can easily activate the discharge process via the \"Emergency Start\" button in the Bluetooth app to return safely to shore. Automatic self-heating: Problem-free charging at sub-zero temperatures: Perfect for spring &amp; late autumn fishing: The integrated heating function activates automatically in sub-zero temperatures as soon as a charging source is connected. This effectively protects the cells from cold damage when charging via the outboard motor's alternator or shore power. Smart Bluetooth 5.0 BMS: Full control directly on your smartphone: Real-time data at a glance: Easily monitor charge level (SOC), voltage, temperature, and system status via Bluetooth app. This eliminates the need for an expensive external battery monitor, ensuring you always maintain full control on the water. Certified marine quality according to ABYC standard &amp; Mercury compliance: Certified safety at sea: Meets the strict guidelines of the American Boat and Yacht Council (ABYC) for lithium batteries on watercraft as well as the requirements of modern Mercury outboard motors for lithium starter batteries. Extremely lightweight, durable &amp; maintenance-free (5-year warranty): Up to 70% less weight than old lead-acid batteries for improved boat trim and performance. Designed for over 5.000 engine starts (or over 4.000 cycles in pure energy storage mode) including a 5-year manufacturer's warranty. IP67 Waterproof &amp; Vibration Resistant for Harsh Conditions: The robust, IP67-rated housing easily withstands splashing water and vibrations in rough seas. (Tip: For maximum lifespan, we recommend mounting it in a dry, slightly elevated location on the boat).",
+      "description": "All-round power for your fishing boat: Replaces your heavy lead-acid starter battery 1:1 (Group 24) – for full ignition power at the outboard motor at all times and effortless echo sounder operation all day and beyond. Powerful engine start (1000A MCA / 900A CCA): Reliable ignition on cold mornings: Extremely high impulse currents of 1000A MCA (0°C) and 900A CCA (-10°C) start gasoline outboard motors from Yamaha, Mercury, Suzuki, and Honda with absolute ease. With its standardized Group 24 fit , this battery replaces your heavy lead-acid starter battery directly in the existing battery compartment. True dual-purpose use: Starter power &amp; power supply in one: No second battery needed: This versatile battery provides the necessary peak power to start the main engine and also reliably supplies your on-board electronics such as echo sounders, navigation devices or lighting with constant deep-cycle energy. Intelligent protection &amp; app emergency start: Never get stranded on the water again! Safety for your boat trip: If the battery level drops below approximately 25% SOC, the battery automatically stops discharging to consumers to reserve enough energy to start the engine. Should it nevertheless run out completely, you can easily activate the discharge process via the \"Emergency Start\" button in the Bluetooth app to return safely to shore. Automatic self-heating: Problem-free charging at sub-zero temperatures: Perfect for spring &amp; late autumn fishing: The integrated heating function activates automatically in sub-zero temperatures as soon as a charging source is connected. This effectively protects the cells from cold damage when charging via the outboard motor's alternator or shore power. Smart Bluetooth 5.0 BMS: Full control directly on your smartphone: Real-time data at a glance: Easily monitor charge level (SOC), voltage, temperature, and system status via Bluetooth app. This eliminates the need for an expensive external battery monitor, ensuring you always maintain full control on the water. Certified marine quality according to ABYC standard &amp; Mercury compliance: Certified safety at sea: Meets the strict guidelines of the American Boat and Yacht Council (ABYC) for lithium batteries on watercraft as well as the requirements of modern Mercury outboard motors for lithium starter batteries. Extremely lightweight, durable &amp; maintenance-free (5-year warranty): Up to 70% less weight than old lead-acid batteries for improved boat trim and performance. Designed for over 5.000 engine starts (or over 4.000 cycles in pure energy storage mode) including a 5-year manufacturer's warranty. IP67 Waterproof &amp; Vibration Resistant for Harsh Conditions: The robust, IP67-rated housing easily withstands splashing water and vibrations in rough seas. (Tip: For maximum lifespan, we recommend mounting it in a dry, slightly elevated location on the boat).",
       "categoryPath": "Batteries",
       "category": "battery",
       "brand": "PQ-DE",
@@ -1252,7 +1252,7 @@
       "id": "powerqueen_eu:7752840380636",
       "merchant": "powerqueen_eu",
       "name": "Power Queen 24V 100Ah LiFePO4 Battery, Built-in 100A BMS",
-      "description": "4000–15000 cycles for a lifespan of 10 years. 8 times more cycles and 1/4 the cost of lead-acid batteries. High-quality Class A battery cells with a 5-year warranty. Supports up to 4P2S configurations, max. 20480Wh energy expansion. Intelligent BMS with multiple protection functions for safe operation. Savings in installation space and cabling costs (1/6 lighter and 1/2 smaller than 4 lead-acid batteries 12V 100Ah (2P2S)).",
+      "description": "4,000–15,000 cycles for a lifespan of 10 years. 8 times more cycles and 1/4 the cost of lead-acid batteries. High-quality Class A battery cells with a 5-year warranty. Supports up to 4P2S configurations, max. 20480Wh energy expansion. Intelligent BMS with multiple protection functions for safe operation. Savings in installation space and cabling costs (1/6 lighter and 1/2 smaller than 4 lead-acid batteries 12V 100Ah (2P2S)).",
       "categoryPath": "Batteries",
       "category": "battery",
       "brand": "PQ-DE",
