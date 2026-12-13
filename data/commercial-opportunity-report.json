@@ -1,6 +1,6 @@
 {
   "schemaVersion": 6,
-  "generatedAt": "2026-12-10T08:23:59.368Z",
+  "generatedAt": "2026-12-12T18:35:36.963Z",
   "focusMarkets": [
     "cs-CZ",
     "sk-SK",
@@ -869,7 +869,7 @@
   "markets": [
     {
       "market": "cs-CZ",
-      "generatedAt": "2026-12-10T08:23:29.292Z",
+      "generatedAt": "2026-12-12T18:25:09.801Z",
       "purchaseReadyRatio": 1,
       "componentReadyRatio": 1,
       "portableFitRatio": 0,
@@ -881,7 +881,7 @@
     },
     {
       "market": "sk-SK",
-      "generatedAt": "2026-12-10T08:23:39.150Z",
+      "generatedAt": "2026-12-12T18:25:27.495Z",
       "purchaseReadyRatio": 1,
       "componentReadyRatio": 1,
       "portableFitRatio": 0.7368421052631579,
@@ -931,7 +931,7 @@
     },
     {
       "market": "pl-PL",
-      "generatedAt": "2026-12-10T08:23:48.765Z",
+      "generatedAt": "2026-12-12T18:25:40.447Z",
       "purchaseReadyRatio": 1,
       "componentReadyRatio": 1,
       "portableFitRatio": 0.21052631578947367,
@@ -981,7 +981,7 @@
     },
     {
       "market": "hu-HU",
-      "generatedAt": "2026-12-10T08:23:58.001Z",
+      "generatedAt": "2026-12-12T18:25:51.515Z",
       "purchaseReadyRatio": 1,
       "componentReadyRatio": 0.8947368421052632,
       "portableFitRatio": 0.7368421052631579,
@@ -1137,7 +1137,7 @@
     },
     {
       "market": "pt-PT",
-      "generatedAt": "2026-12-10T08:23:59.368Z",
+      "generatedAt": "2026-12-12T18:25:52.465Z",
       "purchaseReadyRatio": 0.7368421052631579,
       "componentReadyRatio": 0.21052631578947367,
       "portableFitRatio": 0.7368421052631579,
@@ -1632,7 +1632,7 @@
     },
     {
       "market": "ro-RO",
-      "generatedAt": "2026-12-09T17:01:59.675Z",
+      "generatedAt": "2026-12-12T18:35:34.211Z",
       "purchaseReadyRatio": 0.7368421052631579,
       "componentReadyRatio": 0.21052631578947367,
       "portableFitRatio": 0.7368421052631579,
@@ -2127,7 +2127,7 @@
     },
     {
       "market": "sl-SI",
-      "generatedAt": "2026-12-09T17:02:02.248Z",
+      "generatedAt": "2026-12-12T18:35:36.963Z",
       "purchaseReadyRatio": 0.7368421052631579,
       "componentReadyRatio": 0.21052631578947367,
       "portableFitRatio": 0.7368421052631579,
