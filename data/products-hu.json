@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-12T18:25:51.515Z",
+  "generatedAt": "2026-12-13T07:42:27.145Z",
   "market": "hu-HU",
   "currency": "EUR",
   "sources": {
     "padabo_hu": {
       "status": "ok",
-      "parsedProducts": 7161,
+      "parsedProducts": 7162,
       "relevantProducts": 113
     },
     "ampul_hu": {
