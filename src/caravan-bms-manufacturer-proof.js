@@ -8,6 +8,35 @@
 const MANUFACTURER_EVIDENCE = "https://www.victronenergy.com/media/pg/Lithium_SuperPack_NG/en/technical-data.html";
 const LEGACY_MANUFACTURER_EVIDENCE = "https://www.victronenergy.com/upload/documents/Datasheet-12%2C8V-%26-25%2C6-Lithium-SuperPack-EN.pdf";
 const REVIEWED = Object.freeze({
+  // 2026-12-10: both Padabo localized family tables identify exact CEB105BF
+  // and CEB280BF variants. The shared feed description parses 1344Wh and
+  // a generic 300A short-duration value for BOTH. Neither is the 280Ah rating.
+  // Manufacturer exact pages: 105Ah/1344Wh/150A and 280Ah/3584Wh/250A.
+  // No positive evidence for the CZ snapshot lacking voltage and energy.
+  "padabo_sk:107546_32892": {
+    merchant:"padabo_sk",currency:"EUR",bid:"7aed5c13",requirePrice:true,
+    name:"Lítiová batéria Caratec CEB kapacita 105 Ah",url:"https://www.padabo.sk/litiova-bateria-caratec-ceb_z107546/",
+    model:"CEB105BF",voltageV:12,capacityAh:105,continuousDischargeA:150,
+    caratecUnitWh:1344,dischargeKind:"manufacturer_max_continuous",evidenceUrl:"https://www.caratec.de/caratec-ceb105bf-lithiumbatterie-105ah-mit-bt-und-heizung.html",
+  },
+  "padabo_sk:107546_32889": {
+    merchant:"padabo_sk",currency:"EUR",bid:"7aed5c13",requirePrice:true,
+    name:"Lítiová batéria Caratec CEB kapacita 280 Ah",url:"https://www.padabo.sk/litiova-bateria-caratec-ceb_z107546/",
+    model:"CEB280BF",voltageV:12,capacityAh:280,continuousDischargeA:250,
+    caratecUnitWh:3584,dischargeKind:"manufacturer_max_continuous",evidenceUrl:"https://www.caratec.de/caratec-ceb280bf-lithiumbatterie-280ah-mit-bt-und-heizung.html",
+  },
+  "padabo_pl:107546_32892": {
+    merchant:"padabo_pl",currency:"PLN",bid:"95d61abf",requirePrice:true,
+    name:"Bateria litowa Caratec CEB pojemność 105 Ah",url:"https://www.padabo.pl/bateria-litowa-caratec-ceb_z107546/",
+    model:"CEB105BF",voltageV:12,capacityAh:105,continuousDischargeA:150,
+    caratecUnitWh:1344,dischargeKind:"manufacturer_max_continuous",evidenceUrl:"https://www.caratec.de/caratec-ceb105bf-lithiumbatterie-105ah-mit-bt-und-heizung.html",
+  },
+  "padabo_pl:107546_32889": {
+    merchant:"padabo_pl",currency:"PLN",bid:"95d61abf",requirePrice:true,
+    name:"Bateria litowa Caratec CEB pojemność 280 Ah",url:"https://www.padabo.pl/bateria-litowa-caratec-ceb_z107546/",
+    model:"CEB280BF",voltageV:12,capacityAh:280,continuousDischargeA:250,
+    caratecUnitWh:3584,dischargeKind:"manufacturer_max_continuous",evidenceUrl:"https://www.caratec.de/caratec-ceb280bf-lithiumbatterie-280ah-mit-bt-und-heizung.html",
+  },
   // OLDER (non-NG) 12.8V/200Ah SuperPack, BAT512120705, from Victron's
   // legacy manufacturer datasheet. 70A is the MAX CONTINUOUS discharge,
   // NOT 200A based on Ah and NOT the 100A (10-second) peak.
@@ -250,6 +279,12 @@ function exactReviewedPowerQueenSku(product) {
   return record;
 }
 
+function caratecRawMatches(item, specs) {
+  return !item.caratecUnitWh || ([1344,item.caratecUnitWh].includes(specs?.capacityWh)
+    && specs?.voltageV===12 && specs.capacityAh===item.capacityAh
+    && specs.batteryType==="lifepo4" && specs.currentA===300);
+}
+
 function exactBatteryEvidence(product) {
   return exactReviewedSku(product) || exactReviewedPowerQueenSku(product);
 }
@@ -258,6 +293,9 @@ function exactReviewedSku(product) {
   if (product?.category !== "battery" || product.available !== true
     || !Object.hasOwn(REVIEWED,product?.id)) return null;
   const item=REVIEWED[product.id];
+  if (item.caratecUnitWh && (product.staleSource===true || product.marketEligible===false
+    || !caratecRawMatches(item,product.specs)
+    || !/Caratec CEB/.test(product.description||""))) return null;
   if (product.merchant!==item.merchant || product.name!==item.name
     || product.productUrl!==item.url || product.priceCurrency!==item.currency
     || (item.requirePrice && !(Number.isFinite(product.priceCzk) && product.priceCzk>0))) return null;
@@ -289,6 +327,7 @@ export function addReviewedBatteryContinuousSpecs(product,specs) {
       && product.specs.bmsContinuousCurrentA!==item.continuousDischargeA)
     || specs?.voltageV!==item.voltageV
     || specs.capacityAh!==item.capacityAh || specs.batteryType!=="lifepo4"
+    || !caratecRawMatches(item,specs)
     || (item===POWERQUEEN_DENSE_320AH && (specs.capacityWh!==4096 || specs.powerW!==2560 || specs.currentA!==200))
     || (item===POWERQUEEN_STANDARD_300AH && (![3600,3840].includes(specs.capacityWh) || specs.powerW!==2560 || specs.currentA!==200))
     || (specs.bmsContinuousCurrentA!=null
@@ -297,6 +336,7 @@ export function addReviewedBatteryContinuousSpecs(product,specs) {
     ...specs,
     ...(item===POWERQUEEN_HEATED_100AH ? {capacityWh:1280} : {}),
     ...(item===POWERQUEEN_STANDARD_300AH ? {capacityWh:3840} : {}),
+    ...(item.caratecUnitWh ? {capacityWh:item.caratecUnitWh} : {}),
     bmsContinuousCurrentA:item.continuousDischargeA,
     bmsEvidenceKind:item.dischargeKind || "manufacturer_recommended_sustained",
     bmsManufacturerModel:item.model,
@@ -309,6 +349,7 @@ export function verifiedBatteryContinuousDischargeAmps(product) {
   if (!item || product.specs?.voltageV!==item.voltageV
     || product.specs?.capacityAh!==item.capacityAh
     || product.specs?.batteryType!=="lifepo4"
+    || (item.caratecUnitWh && product.specs?.capacityWh!==item.caratecUnitWh)
     || (item===POWERQUEEN_STANDARD_300AH && product.specs?.capacityWh!==3840)
     || product.specs?.bmsContinuousCurrentA!==item.continuousDischargeA
     || product.specs?.bmsEvidenceKind!==(item.dischargeKind || "manufacturer_recommended_sustained")
