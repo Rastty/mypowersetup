@@ -1,6 +1,6 @@
 {
   "schemaVersion": 6,
-  "generatedAt": "2026-12-15T23:19:13.456Z",
+  "generatedAt": "2026-12-15T23:28:44.470Z",
   "focusMarkets": [
     "cs-CZ",
     "sk-SK",
@@ -1632,7 +1632,7 @@
     },
     {
       "market": "ro-RO",
-      "generatedAt": "2026-12-14T19:42:56.332Z",
+      "generatedAt": "2026-12-15T23:28:41.833Z",
       "purchaseReadyRatio": 0.7368421052631579,
       "componentReadyRatio": 0.21052631578947367,
       "portableFitRatio": 0.7368421052631579,
@@ -2127,7 +2127,7 @@
     },
     {
       "market": "sl-SI",
-      "generatedAt": "2026-12-14T19:42:59.343Z",
+      "generatedAt": "2026-12-15T23:28:44.470Z",
       "purchaseReadyRatio": 0.7368421052631579,
       "componentReadyRatio": 0.21052631578947367,
       "portableFitRatio": 0.7368421052631579,
