@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-14T19:31:26.085Z",
+  "generatedAt": "2026-12-15T23:19:04.507Z",
   "market": "pl-PL",
   "currency": "mixed",
   "sources": {
     "padabo_pl": {
       "status": "ok",
-      "parsedProducts": 16355,
+      "parsedProducts": 16356,
       "relevantProducts": 191
     },
     "powerqueen_eu": {
@@ -7732,9 +7732,9 @@
       "categoryPath": "Portable Power Station",
       "category": "power_station",
       "brand": "ALLPOWERS",
-      "priceCzk": 4299,
+      "priceCzk": 2399,
       "priceCurrency": "PLN",
-      "available": true,
+      "available": false,
       "productUrl": "https://allpowers.com.pl/products/allpowers-r1500-portable-home-backup-power-station-1800w-1152wh-lifep04-battery",
       "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=121776&awinaffid=3044971&ued=https%3A%2F%2Fallpowers.com.pl%2Fproducts%2Fallpowers-r1500-portable-home-backup-power-station-1800w-1152wh-lifep04-battery",
       "imageUrl": "https://cdn.shopify.com/s/files/1/0687/7875/4203/files/ALLPOWERSR1500_5_1fbbe50f-a464-401d-9254-c76d2218894a.webp?v=1767855256",
