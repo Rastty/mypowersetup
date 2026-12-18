@@ -1,0 +1,77 @@
+{
+  "sourceSha": "f392099c5db478634e1b9c7a3357bd0d5164ac27",
+  "products": [
+    {
+      "id": "batterycz:E8066",
+      "merchant": "batterycz",
+      "name": "Nabíječka NOCO GENIUSPRO25, 6/12/24V 25A",
+      "description": "Noco GeniusPRO25 (6V-25A / 12V-25A / 24V-12.5A) je profesionální automatická nabíječka vhodná pro olověné baterie všeho durhu a lithiové baterie s BMS. Nabije startovací baterie pro osobní a nákladní vozy, manipulační techniku a pracovní stroje, trakční baterie s hlubokým cyklem a také různé LiFePO4 s vlastním bateriovým managementem. Nabíječka je určená pro servisy a uživatele, kteří si potrpí na prvotřídní kvalitu a pohodlí při nabíjení. Kromě nabíjení dokáže oživit hluboce vybité a zanedbané ",
+      "categoryPath": "NABÍJEČKY | pro AUTOBATERIE | NOCO",
+      "category": "shore_charger",
+      "brand": "NOCO",
+      "priceCzk": 15750,
+      "priceCurrency": "CZK",
+      "available": true,
+      "productUrl": "https://www.battery.cz/nabijecka-noco-geniuspro25--6-12-24v-25a/",
+      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=7095cb16&desturl=https%3A%2F%2Fwww.battery.cz%2Fnabijecka-noco-geniuspro25--6-12-24v-25a%2F",
+      "imageUrl": "https://cdn.myshoptet.com/usr/www.battery.cz/user/shop/orig/14667_noco-geniuspro25.jpg?6a03386b",
+      "specs": {
+        "voltageV": 24,
+        "capacityAh": null,
+        "capacityWh": null,
+        "powerW": null,
+        "currentA": 25,
+        "chargingVoltagesV": [
+          24
+        ],
+        "chargingInputVoltagesV": [
+          12
+        ],
+        "chargingBatteryTypes": [
+          "lifepo4",
+          "lead"
+        ],
+        "batteryType": "lifepo4",
+        "pureSine": null,
+        "solarInputW": null,
+        "dcOutputA": null
+      }
+    },
+    {
+      "id": "batterycz:E8067",
+      "merchant": "batterycz",
+      "name": "Nabíječka NOCO GENIUSPRO50, 6/12/24V 50A",
+      "description": "Noco GeniusPRO50 (6V-50A / 12V-50A / 24V-25A) je profesionální automatická nabíječka vhodná pro olověné baterie všeho durhu a lithiové baterie s BMS. Nabije startovací baterie pro osobní a nákladní vozy, manipulační techniku a pracovní stroje, trakční baterie s hlubokým cyklem a také různé LiFePO4 s vlastním bateriovým managementem. Nabíječka je určená pro servisy a uživatele, kteří si potrpí na prvotřídní kvalitu a pohodlí při nabíjení. Kromě nabíjení dokáže oživit hluboce vybité a zanedbané ak",
+      "categoryPath": "NABÍJEČKY | pro AUTOBATERIE | NOCO",
+      "category": "shore_charger",
+      "brand": "NOCO",
+      "priceCzk": 14990,
+      "priceCurrency": "CZK",
+      "available": true,
+      "productUrl": "https://www.battery.cz/nabijecka-noco-geniuspro50--6-12-24v-50a/",
+      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=7095cb16&desturl=https%3A%2F%2Fwww.battery.cz%2Fnabijecka-noco-geniuspro50--6-12-24v-50a%2F",
+      "imageUrl": "https://cdn.myshoptet.com/usr/www.battery.cz/user/shop/orig/14670_noco-geniuspro50.jpg?6a03386b",
+      "specs": {
+        "voltageV": 24,
+        "capacityAh": null,
+        "capacityWh": null,
+        "powerW": null,
+        "currentA": 50,
+        "chargingVoltagesV": [
+          24
+        ],
+        "chargingInputVoltagesV": [
+          12
+        ],
+        "chargingBatteryTypes": [
+          "lifepo4",
+          "lead"
+        ],
+        "batteryType": "lifepo4",
+        "pureSine": null,
+        "solarInputW": null,
+        "dcOutputA": null
+      }
+    }
+  ]
+}

@@ -15,23 +15,35 @@ const setup=(watts=1500,volts=24,amps=40,ah=100)=>({
 });
 test("NOCO voltage-dependent current is selected at matching voltage and never misquoted at 24V",async()=>{
   const c=await catalog();
+  // Preserve the electrical and rejection contracts even when a successful
+  // merchant feed legitimately drops a historically reviewed variant.
+  const history=JSON.parse(await readFile(new URL("./fixtures/cz-noco-voltage-history.json",import.meta.url),"utf8"));
   for(const [id,a12,a24] of [["E8066",25,12.5],["E8067",50,25]]){
-    const p=c.products.find(p=>p.id==="batterycz:"+id);
-    assert.ok(p,id);
-    if(c.sources.batterycz.status!=="ok"||p.available!==true)continue;
-    const profile=refreshCatalogProduct(p);
-    assert.deepEqual(profile.specs.chargingCurrentABySystemVoltage,{12:a12,24:a24});
-    for(const [v,a] of [[12,a12],[24,a24]]){
-      const rec=recommendProducts([p],setup(600,v,a),3,c.sources).shore_charger;
-      assert.equal(rec[0]?.product.specs.currentA,a,id+" "+v);
-      assert.ok(rec[0].checks.some(x=>x.includes(a+" A")));
-      assert.equal(recommendProducts([p],setup(600,v,a+0.1),3,c.sources).shore_charger.length,0);
+    const historical=history.products.find(p=>p.id==="batterycz:"+id);
+    assert.ok(historical,id);
+    const live=c.products.find(p=>p.id==="batterycz:"+id);
+    const inputs=[{p:historical,sources:{batterycz:{status:"ok"}}}];
+    if(live?.available===true&&c.sources.batterycz.status==="ok"){
+      inputs.push({p:live,sources:c.sources});
+    }else{
+      const noStock=live??{...historical,available:false};
+      assert.equal(recommendProducts([noStock],setup(600,24,10),3,c.sources).shore_charger.length,0,id);
     }
-    for(const bad of [{...p,description:"NOCO 50A 24V"},
-      {...p,affiliateUrl:p.affiliateUrl.replace("7095cb16","00000000")},
-      {...p,available:false},{...p,staleSource:true},{...p,priceCurrency:"EUR"},
-      {...p,specs:{...p.specs,currentA:999}}]){
-      assert.equal(recommendProducts([bad],setup(600,24,10),3,c.sources).shore_charger.length,0,id);
+    for(const {p,sources} of inputs){
+      const profile=refreshCatalogProduct(p);
+      assert.deepEqual(profile.specs.chargingCurrentABySystemVoltage,{12:a12,24:a24});
+      for(const [v,a] of [[12,a12],[24,a24]]){
+        const rec=recommendProducts([p],setup(600,v,a),3,sources).shore_charger;
+        assert.equal(rec[0]?.product.specs.currentA,a,id+" "+v);
+        assert.ok(rec[0].checks.some(x=>x.includes(a+" A")));
+        assert.equal(recommendProducts([p],setup(600,v,a+0.1),3,sources).shore_charger.length,0);
+      }
+      for(const bad of [{...p,description:"NOCO 50A 24V"},
+        {...p,affiliateUrl:p.affiliateUrl.replace("7095cb16","00000000")},
+        {...p,available:false},{...p,staleSource:true},{...p,priceCurrency:"EUR"},
+        {...p,specs:{...p.specs,currentA:999}}]){
+        assert.equal(recommendProducts([bad],setup(600,24,10),3,sources).shore_charger.length,0,id);
+      }
     }
   }
 });
