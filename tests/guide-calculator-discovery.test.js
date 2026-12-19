@@ -43,7 +43,7 @@ test("changed Czech guide URLs have matching semantic and sitemap modification d
   for (const [path, modified] of [
     ["pruvodce/", "2026-12-08"],
     ["pruvodce/schema-elektroinstalace-karavanu/", "2026-12-08"],
-    ["pruvodce/power-station-nebo-pevna-instalace-karavan/", "2026-12-09"],
+    ["pruvodce/power-station-nebo-pevna-instalace-karavan/", "2026-12-19"],
   ]) {
     const html = await read(`${path}index.html`);
     assert.ok(html.includes(`"dateModified":"${modified}"`), path);
@@ -97,8 +97,9 @@ test("power station guides open three real editable local two-day scenarios", as
  const sitemap=await read("sitemap.xml");
  for(const [locale,path,catalog,route] of entries){
   const html=await read(path);
-  assert.ok(html.includes('"dateModified":"2026-12-09"'),path);
-  assert.ok(sitemap.includes("<loc>https://mypowersetup.com/"+path.replace("index.html","")+"</loc><lastmod>2026-12-09</lastmod>"),path);
+  const modified=locale==="cs"?"2026-12-19":"2026-12-09";
+  assert.ok(html.includes(`"dateModified":"${modified}"`),path);
+  assert.ok(sitemap.includes("<loc>https://mypowersetup.com/"+path.replace("index.html","")+`</loc><lastmod>${modified}</lastmod>`),path);
   const links=[...html.matchAll(/href="([^"]*\?loads=[^"]+)"/g)].map(m=>m[1]);
   assert.equal(links.length,3,path);
   for(const [i,href] of links.entries()){
