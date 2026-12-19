@@ -19,12 +19,12 @@ test("solar wiring guide is an independent indexable evergreen buyer path with h
   const article = schemas.find(x => x["@type"] === "Article");
   const crumbs = schemas.find(x => x["@type"] === "BreadcrumbList");
   assert.equal(article.datePublished, "2026-11-20");
-  assert.equal(article.dateModified, "2026-11-20");
+  assert.equal(article.dateModified, "2026-12-19");
   assert.equal(article.author.name, "Petr Gálík");
   assert.equal(article.inLanguage, "cs-CZ");
   assert.equal(crumbs.itemListElement.at(-1).item, `https://mypowersetup.com${route}`);
   assert.equal((sitemap.match(/\/pruvodce\/solarni-panely-seriove-nebo-paralelne-karavan\//g) || []).length, 1);
-  assert.ok(sitemap.includes(`<loc>https://mypowersetup.com${route}</loc><lastmod>2026-11-20</lastmod>`));
+  assert.ok(sitemap.includes(`<loc>https://mypowersetup.com${route}</loc><lastmod>2026-12-19</lastmod>`));
   assert.ok(hub.includes(`href="${route}"`));
   assert.ok(neighbor.includes(`href="${route}"`), "existing solar sizing guide links back");
 });
@@ -61,4 +61,12 @@ test("Czech guide hub ItemList includes solar wiring route once in the same visi
   assert.deepEqual(list.itemListElement.map(x => x.item),visible.map(x => `https://mypowersetup.com${x}`));
   assert.ok(sitemap.includes("<loc>https://mypowersetup.com/pruvodce/kolik-w-solarnich-panelu/</loc><lastmod>2026-12-08</lastmod>"));
   assert.ok(neighbor.includes('"dateModified":"2026-12-08"'));
+});
+
+test("shade observation distinguishes normal curtailment from repeatable shade without rewiring", () => {
+  const section = html.match(/<h3 id="stin-nebo-plna-baterie">([\s\S]+?)<h2 id="mraz">/)?.[1] || "";
+  assert.match(section, /plná[\s\S]+nabíjecí proud/);
+  assert.match(section, /25 W[\s\S]+140 W na 85 W[\s\S]+55 W[\s\S]+ne denní ztráta/);
+  assert.match(section, /Nic nepřepojujte a baterii záměrně nevybíjejte/);
+  assert.match(section, /Wh nebo kWh[\s\S]+maximální výkon ve W/);
 });
