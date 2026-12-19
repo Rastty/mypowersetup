@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T14:30:48.771Z",
+  "generatedAt": "2026-12-19T09:20:32.684Z",
   "market": "cs-CZ",
   "status": "ready",
   "requirement": {
@@ -107,7 +107,7 @@
       "currentA": 70,
       "priceCzk": 10285,
       "priceCurrency": "CZK",
-      "productUrl": "https://www.solar-import.cz/nabijecky-baterii/victron-energy-nabijecka-dc-dc-orion-xs-12-12-70a--1000w-neizolovana/",
+      "productUrl": "https://www.solar-import.cz/nabijecky-dc-dc/victron-energy-nabijecka-dc-dc-orion-xs-12-12-70a--1000w-neizolovana/",
       "verifiedAt": null,
       "score": 50
     }

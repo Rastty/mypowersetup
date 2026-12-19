@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-16T14:30:48.771Z",
+  "generatedAt": "2026-12-19T09:20:32.684Z",
   "market": "cs-CZ",
   "currency": "CZK",
   "sources": {
     "ampul_cz": {
       "status": "ok",
-      "parsedProducts": 7757,
+      "parsedProducts": 7758,
       "relevantProducts": 16
     }
   },
