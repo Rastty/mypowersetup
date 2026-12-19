@@ -108,7 +108,7 @@ function applyFridgeGuidePrefill({ form, intent, locale, pathname, params }) {
 
 function validSizingNumber(value, min, max) {
   const n = Number(value);
-  // The published receiving forms use step=10; never round or clamp a
+  // Legacy handoffs use 10-unit steps; never round or clamp a
   // transferred electrical requirement because that could undersize it.
   return Number.isSafeInteger(n) && n >= min && n <= max && n % 10 === 0 ? n : null;
 }
@@ -116,11 +116,17 @@ function validSizingNumber(value, min, max) {
 function validatedValues(destinationIntent, raw, { wholeCzVoltageWh = false } = {}) {
   const key = INPUT_KEYS[destinationIntent];
   if (!key) return null;
-  let watts = validSizingNumber(raw?.[key], 50, destinationIntent === "mppt-sizing" ? 5000 : 20000);
-  // Only the Czech voltage-to-battery route supports this finer transfer.
-  if (watts === null && wholeCzVoltageWh && destinationIntent === "battery-capacity" && /^[1-9][0-9]{1,4}$/.test(String(raw?.[key]))) {
-    const wholeWh = Number(raw[key]);
-    if (wholeWh >= 50 && wholeWh <= 20000) watts = wholeWh;
+  const value = raw?.[key];
+  let watts = null;
+  if (wholeCzVoltageWh && destinationIntent === "battery-capacity") {
+    // This exact route serializes canonical whole decimal Wh on both ends.
+    const decimal = typeof value === "number" || typeof value === "string" ? String(value) : "";
+    if (/^[1-9][0-9]{1,4}$/.test(decimal)) {
+      const wholeWh = Number(decimal);
+      if (wholeWh >= 50 && wholeWh <= 20000) watts = wholeWh;
+    }
+  } else {
+    watts = validSizingNumber(value, 50, destinationIntent === "mppt-sizing" ? 5000 : 20000);
   }
   const voltage = String(raw?.systemVoltage || "");
   const batteryType = String(raw?.batteryType || "");

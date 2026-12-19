@@ -267,7 +267,7 @@ test("only CZ voltage-to-battery handoff preserves exact whole daily Wh", () => 
   assert.deepEqual(prefill(url.search)[0]?.values, {dailyWh:"831",systemVoltage:"12",batteryType:"lead",autonomyDays:"3"});
   for (const search of [
     url.search + "&dailyWh=831", url.search + "&redirect=https://example.com/", url.search.replace("831","831.5"),
-    url.search.replace("831","831e0"), url.search.replace("831","0x33f"), url.search.replace("831","NaN"), url.search.replace("831","49"),
+    url.search.replace("831","831e0"), url.search.replace("831","0x33f"), url.search.replace("831","8.50e2"), url.search.replace("831","0x352"), url.search.replace("831","NaN"), url.search.replace("831","49"),
     url.search.replace("831","20001"), url.search.replace("voltage-system","battery-autonomy"), url.search.replace("lead","anything"),
     url.search.replace("autonomyDays=3","autonomyDays=8"),url.search.replace("systemVoltage=12","systemVoltage=48"),
   ]) {
@@ -281,4 +281,7 @@ test("only CZ voltage-to-battery handoff preserves exact whole daily Wh", () => 
     assert.equal(buildCalculatorHandoffUrl({intent:"voltage-system", locale, result, inputs}), null);
   }
   assert.equal(buildCalculatorHandoffUrl({intent:"battery-autonomy", locale:"cs", result, inputs}), null);
+  for (const dailyWh of [[831], {toString: () => "831"}, "0x352", "8.50e2"]) {
+    assert.equal(buildCalculatorHandoffUrl({intent:"voltage-system", locale:"cs", result:{...result,dailyWh}, inputs}), null);
+  }
 });
