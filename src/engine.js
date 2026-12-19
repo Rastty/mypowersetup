@@ -136,15 +136,16 @@ export function calculateBatteryAutonomy({
 
 // Energy at the battery and peak loads are independent inputs. Use the
 // Builder's design margins, not synthetic appliance runtime.
-export function calculateVoltageComparison({dailyWh,autonomyDays,batteryType,maxAcLoadWatts,dcPeakWatts,surgeMultiplier} = {}) {
+export function calculateVoltageComparison({dailyWh,autonomyDays,batteryType,maxAcLoadWatts,dcPeakWatts,surgeMultiplier} = {}, { wholeMeasuredUnits = false } = {}) {
   const number = (v, min, max, step = 1) => {
     if (v == null || String(v).trim() === "") throw new RangeError("Invalid voltage comparison input");
     const n = Number(v);
     if (!Number.isFinite(n) || n < min || n > max || Math.abs(n / step - Math.round(n / step)) > 1e-8) throw new RangeError("Invalid voltage comparison input");
     return n;
   };
-  const wh = number(dailyWh,50,20000,10), days = number(autonomyDays,1,7);
-  const ac = number(maxAcLoadWatts,0,5000,10), dc = number(dcPeakWatts,0,5000,10);
+  const measuredStep = wholeMeasuredUnits === true ? 1 : 10;
+  const wh = number(dailyWh,50,20000,measuredStep), days = number(autonomyDays,1,7);
+  const ac = number(maxAcLoadWatts,0,5000,measuredStep), dc = number(dcPeakWatts,0,5000,10);
   const surge = number(surgeMultiplier,1,5,0.5);
   if (!["lifepo4","lead"].includes(batteryType)) throw new RangeError("Invalid battery chemistry");
   const battery = BATTERIES[batteryType];
