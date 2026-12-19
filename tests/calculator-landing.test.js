@@ -247,3 +247,27 @@ test("CZ solar season comparison keeps overflow local and keyboard reachable", a
   assert.match(page, /class="calculator-table-scroll" tabindex="0" role="region" aria-label="[^"]+"><table class="calculator-reference-table" aria-labelledby="solar-season-title">/);
   assert.match(css, /@media \(max-width: 760px\)\s*\{\s*#solar-sizing-calculator > \.calculator-result\s*\{\s*min-inline-size:\s*0;/);
 });
+
+test("only the Czech voltage comparison accepts whole manual Wh and AC W", async () => {
+  const values = {voltageCompare: "1", dailyWh: 831, autonomyDays: 2, batteryType: "lifepo4", maxAcLoadWatts: 305, dcPeakWatts: 100, surgeMultiplier: 1};
+  const go = (locale, changed = {}) => calculateLanding("voltage-system", {...values, ...changed}, locale).result;
+  const actual = go("cs");
+  assert.equal(actual.dailyWh, 831);
+  assert.equal(actual.maxAcLoadWatts, 305);
+  assert.equal(actual.inverterWatts, go("cs", {maxAcLoadWatts: 300}).inverterWatts);
+  assert.deepEqual(go("cs", {dailyWh: 830, maxAcLoadWatts: 300}), go("sk", {dailyWh: 830, maxAcLoadWatts: 300}));
+  for (const locale of ["sk", "pl"]) {
+    assert.throws(() => go(locale, {maxAcLoadWatts: 300}), RangeError);
+    assert.throws(() => go(locale, {dailyWh: 830}), RangeError);
+  }
+  for (const changed of [{dailyWh: 49}, {dailyWh: 20001}, {dailyWh: 831.5}, {dailyWh: NaN}, {maxAcLoadWatts: -1}, {maxAcLoadWatts: 5001}, {maxAcLoadWatts: 305.5}, {dcPeakWatts: 101}]) {
+    assert.throws(() => go("cs", changed), RangeError);
+  }
+  for (const limits of [{dailyWh: 50, maxAcLoadWatts: 0}, {dailyWh: 20000, maxAcLoadWatts: 5000}]) {
+    assert.equal(go("cs", limits).dailyWh, limits.dailyWh);
+  }
+  const html = await readFile(new URL("../kalkulacky/12v-nebo-24v/index.html", import.meta.url), "utf8");
+  assert.match(html, /id="dailyWh"[^>]+step="1"/);
+  assert.match(html, /id="maxAcLoadWatts"[^>]+step="1"/);
+  assert.match(html, /id="dcPeakWatts"[^>]+step="10"/);
+});

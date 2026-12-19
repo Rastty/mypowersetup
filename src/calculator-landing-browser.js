@@ -1,9 +1,9 @@
 import "./analytics.js";
 import { buildCalculatorLandingAnalyticsParameters, rememberCalculatorAttribution } from "./calculator-attribution.js?v=20261127-fridge-estimate1";
-import { calculateLanding } from "./calculator-landing.js?v=20261128-voltage1";
+import { calculateLanding } from "./calculator-landing.js?v=20261219-cz-voltage-wh1";
 import { classifyCalculatorContinuation, classifyCalculatorSpecialistHandoff, getCalculatorCopy } from "./calculator-copy.js?v=20261127-fridge-estimate1";
 import { invalidateCalculatedResult } from "./calculator-result-visibility.js";
-import { applyCalculatorHandoffPrefill, buildCalculatorHandoffUrl, calculatorHandoffTarget } from "./calculator-handoff.js?v=20261208-trip1";
+import { applyCalculatorHandoffPrefill, buildCalculatorHandoffUrl, calculatorHandoffTarget } from "./calculator-handoff.js?v=20261219-cz-voltage-wh1";
 import { mountMpptCalculatorBuyers } from "./mppt-calculator-offers-browser.js?v=20261129-mppt-card1";
 import { mountBatteryCalculatorBuyers } from "./battery-calculator-offers-browser.js?v=20261128-battery-card1";
 import { mountInverterCalculatorBuyers } from "./inverter-calculator-offers-browser.js?v=20261129-inverter-card1";

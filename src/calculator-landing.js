@@ -1,4 +1,4 @@
-import { calculateBatteryAutonomy, calculateControllerSizing, calculateSetup, calculateVoltageComparison } from "./engine.js?v=20261128-voltage1";
+import { calculateBatteryAutonomy, calculateControllerSizing, calculateSetup, calculateVoltageComparison } from "./engine.js?v=20261219-cz-voltage-wh1";
 import { calculateDcCable } from "./dc-cable.js";
 
 const INTENTS = Object.freeze({
@@ -226,7 +226,7 @@ export function getCalculatorIntent(intent) {
 export function calculateLanding(intent, input = {}, locale = "cs") {
   // Explicit mode on three upgraded public routes; legacy HU remains unchanged.
   if (intent === "voltage-system" && ["cs","sk","pl"].includes(locale) && input.voltageCompare === "1") {
-    return { intent, input, result: calculateVoltageComparison(input), engineInput:null, engineResult:null };
+    return { intent, input, result: calculateVoltageComparison(input, { wholeMeasuredUnits: locale === "cs" }), engineInput:null, engineResult:null };
   }
   const config = getCalculatorIntent(intent);
   const normalizedInput = { ...config.defaultInput, ...input };

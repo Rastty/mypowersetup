@@ -113,10 +113,15 @@ function validSizingNumber(value, min, max) {
   return Number.isSafeInteger(n) && n >= min && n <= max && n % 10 === 0 ? n : null;
 }
 
-function validatedValues(destinationIntent, raw) {
+function validatedValues(destinationIntent, raw, { wholeCzVoltageWh = false } = {}) {
   const key = INPUT_KEYS[destinationIntent];
   if (!key) return null;
-  const watts = validSizingNumber(raw?.[key], 50, destinationIntent === "mppt-sizing" ? 5000 : 20000);
+  let watts = validSizingNumber(raw?.[key], 50, destinationIntent === "mppt-sizing" ? 5000 : 20000);
+  // Only the Czech voltage-to-battery route supports this finer transfer.
+  if (watts === null && wholeCzVoltageWh && destinationIntent === "battery-capacity" && /^[1-9][0-9]{1,4}$/.test(String(raw?.[key]))) {
+    const wholeWh = Number(raw[key]);
+    if (wholeWh >= 50 && wholeWh <= 20000) watts = wholeWh;
+  }
   const voltage = String(raw?.systemVoltage || "");
   const batteryType = String(raw?.batteryType || "");
   if (watts === null || !["12", "24"].includes(voltage) || !["lifepo4", "lead"].includes(batteryType)) return null;
@@ -140,7 +145,7 @@ export function buildCalculatorHandoffUrl({ intent, locale, result, inputs, desi
   const raw = destination.intent === "solar-sizing" || destination.intent === "battery-capacity"
     ? { dailyWh: result?.dailyWh, systemVoltage: result?.systemVoltage, batteryType: inputs?.batteryType }
     : { panelWatts: result?.solarWatts, systemVoltage: result?.systemVoltage, batteryType: inputs?.batteryType };
-  const values = validatedValues(destination.intent, raw);
+  const values = validatedValues(destination.intent, raw, { wholeCzVoltageWh: intent === "voltage-system" && locale === "cs" });
   if (!values) return null;
   // This advisor explicitly asks for autonomy; preserve it, never infer it.
   const days = Number(result?.autonomyDays);
@@ -168,7 +173,7 @@ export function applyCalculatorHandoffPrefill({ form, intent, locale, pathname, 
   const keys = [key, "systemVoltage", "batteryType", ...(transfersDays ? ["autonomyDays"] : [])];
   if (keys.some((name) => params.getAll(name).length !== 1)) return null;
   const raw = Object.fromEntries(keys.map((name) => [name, params.get(name)]));
-  const checked = validatedValues(intent, raw);
+  const checked = validatedValues(intent, raw, { wholeCzVoltageWh: sourceIntent === "voltage-system" && locale === "cs" });
   if (!checked) return null;
   if (transfersDays && (!/^[1-7]$/.test(raw.autonomyDays) || [...params.keys()].some(k=>!["mps_from",...keys].includes(k)))) return null;
   const values = Object.freeze({...checked,...(transfersDays?{autonomyDays:raw.autonomyDays}:{})});

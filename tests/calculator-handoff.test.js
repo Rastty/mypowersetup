@@ -206,11 +206,13 @@ test("localized solar pages expose battery chemistry instead of silently hardcod
   }
 });
 
-test("all twelve receiving and sending pages reference the current handoff module bundle", async () => {
-  const paths = [...cases.flatMap(([, battery, solar]) => [battery, solar]), "/kalkulacky/mppt-regulator/", "/sk/kalkulacky/mppt-regulator/", "/pl/kalkulatory/regulator-mppt/", "/hu/kalkulatorok/mppt-szabalyozo/"];
+test("tracked receiving and sending pages reference the current handoff module bundle", async () => {
+  const paths = ["/kalkulacky/12v-nebo-24v/", ...cases.flatMap(([, battery, solar]) => [battery, solar]), "/kalkulacky/mppt-regulator/", "/sk/kalkulacky/mppt-regulator/", "/pl/kalkulatory/regulator-mppt/", "/hu/kalkulatorok/mppt-szabalyozo/"];
   for (const path of paths) {
     const html = await readFile(new URL("../" + path.slice(1) + "index.html", import.meta.url), "utf8");
-    const expectedVersion = ["/kalkulacky/kapacita-baterie/", "/sk/kalkulacky/kapacita-baterie/", "/pl/kalkulatory/pojemnosc-akumulatora/"].includes(path)
+    const expectedVersion = ["/kalkulacky/12v-nebo-24v/", "/kalkulacky/kapacita-baterie/"].includes(path)
+      ? "20261219-cz-voltage-wh1"
+      : ["/sk/kalkulacky/kapacita-baterie/", "/pl/kalkulatory/pojemnosc-akumulatora/"].includes(path)
       ? "20261208-trip1"
       : ["/kalkulacky/mppt-regulator/", "/sk/kalkulacky/mppt-regulator/", "/pl/kalkulatory/regulator-mppt/"].includes(path)
       ? "20261129-mppt-card1"
@@ -249,4 +251,34 @@ test("trip handoff preserves only conservatively rounded highest daily load in e
  }
  for(const rows of [[],[{loadWh:0}],[{loadWh:20001}],[{loadWh:"700"}],Array(8).fill({loadWh:700})])assert.equal(buildTripSizingUrl({locale:"cs",kind:"battery",rows}),null);
  assert.equal(buildTripSizingUrl({locale:"hu",kind:"battery",rows:[{loadWh:700}]}),null);
+});
+
+test("only CZ voltage-to-battery handoff preserves exact whole daily Wh", () => {
+  const inputs = {voltageCompare: "1", dailyWh: 831, autonomyDays: 3, batteryType: "lead", maxAcLoadWatts: 305, dcPeakWatts: 100, surgeMultiplier: 1};
+  const result = calculateLanding("voltage-system", inputs, "cs").result;
+  const path = "/kalkulacky/kapacita-baterie/";
+  const url = new URL(buildCalculatorHandoffUrl({intent:"voltage-system", locale:"cs", result:{...result, systemVoltage:12},inputs}), "https://mypowersetup.com");
+  assert.equal(url.pathname, path);
+  assert.deepEqual(Object.fromEntries(url.searchParams), {mps_from:"voltage-system",dailyWh:"831",systemVoltage:"12",batteryType:"lead",autonomyDays:"3"});
+  const prefill = (search, locale = "cs", pathname = path) => {
+    const f = form(); f.values.autonomyDays = {value:"initial"};
+    return [applyCalculatorHandoffPrefill({form:f, intent:"battery-capacity", locale, pathname, search}), f];
+  };
+  assert.deepEqual(prefill(url.search)[0]?.values, {dailyWh:"831",systemVoltage:"12",batteryType:"lead",autonomyDays:"3"});
+  for (const search of [
+    url.search + "&dailyWh=831", url.search + "&redirect=https://example.com/", url.search.replace("831","831.5"),
+    url.search.replace("831","831e0"), url.search.replace("831","0x33f"), url.search.replace("831","NaN"), url.search.replace("831","49"),
+    url.search.replace("831","20001"), url.search.replace("voltage-system","battery-autonomy"), url.search.replace("lead","anything"),
+    url.search.replace("autonomyDays=3","autonomyDays=8"),url.search.replace("systemVoltage=12","systemVoltage=48"),
+  ]) {
+    const [applied, f] = prefill(search);
+    assert.equal(applied, null, search);
+    assert.ok(Object.values(f.values).every(field => field.value === "initial"), search);
+  }
+  assert.equal(prefill(url.search, "cs", "/kalkulacky/solarni-panely/")[0], null);
+  for (const [locale, batteryPath] of cases.slice(1,3)) {
+    assert.equal(prefill(url.search, locale, batteryPath)[0], null);
+    assert.equal(buildCalculatorHandoffUrl({intent:"voltage-system", locale, result, inputs}), null);
+  }
+  assert.equal(buildCalculatorHandoffUrl({intent:"battery-autonomy", locale:"cs", result, inputs}), null);
 });
