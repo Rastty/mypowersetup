@@ -39,3 +39,18 @@ test("runtime calculator SK/PL exact hreflang, local next steps and numerical pa
   assert.equal(classifyGuideCalculatorLink(d.route)?.destination_path,d.route);
  }
 });
+
+test("runtime calculator accepts exact whole-Ah ratings in every supported locale",async()=>{
+ const entries=[{l:"cs",route:"/kalkulacky/vydrz-baterie/"},...locales];
+ for(const {l,route} of entries){
+  const html=await readFile(file(route),"utf8");
+  const field=html.match(/<input[^>]*name="batteryCapacityAh"[^>]*>/)?.[0];
+  assert.ok(field,route);
+  for(const attr of ['min="10"','max="2000"','step="1"','required'])assert.ok(field.includes(attr),route+' '+attr);
+  const input={batteryCapacityAh:76,batteryType:"lead",dailyWh:600,systemVoltage:12};
+  const {result}=calculateLanding("battery-autonomy",input,l);
+  assert.equal(result.batteryCapacityAh,76);
+  assert.equal(result.nominalWh,912);
+  assert.equal(result.autonomyHours,16);
+ }
+});
