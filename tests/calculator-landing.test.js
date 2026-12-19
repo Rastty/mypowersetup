@@ -229,3 +229,13 @@ test("initial SEO calculator preview does not steal focus before user submission
   assert.match(browser, /trackLandingView\(\);\s*render\(\);\s*\}/);
   assert.match(browser, /track\("calculation_completed", \{ source: "seo_landing" \}\)/);
 });
+
+test("CZ solar sizing accepts manual whole Wh and preserves canonical modeling", async () => {
+  const html = await readFile(new URL("../kalkulacky/solarni-panely/index.html", import.meta.url), "utf8");
+  const field = html.match(/<input\b(?=[^>]*\bid="dailyWh")[^>]*>/)?.[0];
+  assert.ok(field);
+  for (const attr of ['type="number"', 'inputmode="numeric"', 'min="50"', 'max="20000"', 'step="1"', 'value="1200"']) assert.ok(field.includes(attr), attr);
+  for (const [dailyWh, modeledDailyWh] of [[50, 50], [831, 840], [1200, 1200], [20000, 20000]]) {
+    assert.equal(calculateLanding("solar-sizing", { dailyWh, season: "summer" }, "cs").result.dailyWh, modeledDailyWh);
+  }
+});
