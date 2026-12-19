@@ -25,7 +25,7 @@ const OFFERS=Object.freeze({
  "padabo_sk:106299":["renogy","Nabíjačka batérií Renogy DC-DC, 12V/60A","/nabijacka-baterii-renogy-dc-dc-12v-60a_z106299/"],
  "padabo_pl:106299":["renogy","Ładowarka akumulatorów DC-DC Renogy, 12V/60A","/ladowarka-akumulatorow-dc-dc-renogy-12v-60a_z106299/"],
  "svetkaravanu:101357":["xs","DC-DC neizolovaná nabíječka Victron Energy Orion XS 12/12-50 A","/dc-dc-neizolovana-nabijecka-victron-energy-orion-xs-12-12-50-a_z101357/"],
- "solarimport:E7477":["tr30","Victron Energy DC-DC nabíječka Orion-Tr Smart 24/12-30A (360W)","/nabijecky-baterii/victron-energy-nabijecka-dc-dc-orion-tr-smart-24-12-30a--360w-neizolovana/"],
+ "solarimport:E7477":["tr30","Victron Energy DC-DC nabíječka Orion-Tr Smart 24/12-30A (360W)","/nabijecky-dc-dc/victron-energy-nabijecka-dc-dc-orion-tr-smart-24-12-30a--360w-neizolovana/"],
  "batterycz:E7477":["tr30","Victron Energy DC-DC nabíječka Orion-Tr Smart 24/12-30A (360W)","/victron-nabijecka-dc-dc-orion-tr-smart-24-12-30a--360w-neizolovana/"],
  "solarimport:E8959":["tr20","Victron Energy DC-DC nabíječka Orion-Tr Smart 24/12-20A (240W) izolovaná","/nabijecky-dc-dc/victron-energy-nabijecka-dc-dc-orion-tr-smart-24-12-20a--240w-izolovana/"],
  "batterycz:E8959":["tr20","Victron Energy DC-DC nabíječka Orion-Tr Smart 24/12-20A (240W) izolovaná","/victron-energy-nabijecka-dc-dc-orion-tr-smart-24-12-20a--240w-izolovana/"],
