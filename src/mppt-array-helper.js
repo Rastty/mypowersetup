@@ -24,10 +24,13 @@ if (source && target && status && local) {
       status.textContent = local.error;
       return;
     }
-    const rounded = Math.ceil(total/10)*10;
-    target.value = String(rounded);
+    const exactCzechEntry = root.dataset.calculatorLocale === "cs" && target.step === "1";
+    const transferred = exactCzechEntry ? total : Math.ceil(total/10)*10;
+    target.value = String(transferred);
     target.dispatchEvent(new Event("input",{bubbles:true}));
-    status.textContent = local.ok.replace("{raw}",String(total)).replace("{rounded}",String(rounded));
+    status.textContent = exactCzechEntry
+      ? `Přeneseno přesně ${total} Wp. Zkontrolujte napětí a chemii a spusťte výpočet.`
+      : local.ok.replace("{raw}",String(total)).replace("{rounded}",String(transferred));
     target.focus();
   });
 }
