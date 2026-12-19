@@ -84,3 +84,11 @@ test("phase-2 calculator preview leaves keyboard focus alone until explicit subm
     assert.match(html, /phase2-calculator-browser\.js/);
   }
 });
+
+test("CZ DC-DC results keep comparison scrolling inside a named keyboard-focusable region", async () => {
+  const page = await read("kalkulacky/dc-dc-nabijecka/index.html");
+  assert.ok(page.includes("<div class=\"calculator-table-scroll\" data-dcdc-scroll tabindex=\"0\" role=\"region\" aria-label=\"Posuvná tabulka nabíjecích proudů\"><table class=\"calculator-reference-table\" aria-labelledby=\"dcdc-compare-title\">"));
+  assert.match(page, /\[data-phase2-calculator\]\[data-calculator-intent="dcdc-sizing"\] > \.calculator-result,\s*\[data-dcdc-current-compare\] \{ min-inline-size: 0; \}/);
+  assert.match(page, /\[data-dcdc-scroll\]:focus-visible \{ outline: 2px solid #1d4ed8; outline-offset: 3px; \}/);
+  assert.equal((page.match(/data-dcdc-compare-current="/g) || []).length, 5);
+});
