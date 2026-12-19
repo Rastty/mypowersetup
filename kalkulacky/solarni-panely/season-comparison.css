@@ -1,0 +1,3 @@
+@media (max-width: 760px) {
+  #solar-sizing-calculator > .calculator-result { min-inline-size: 0; }
+}
