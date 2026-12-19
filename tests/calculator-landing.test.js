@@ -239,3 +239,11 @@ test("CZ solar sizing accepts manual whole Wh and preserves canonical modeling",
     assert.equal(calculateLanding("solar-sizing", { dailyWh, season: "summer" }, "cs").result.dailyWh, modeledDailyWh);
   }
 });
+
+test("CZ solar season comparison keeps overflow local and keyboard reachable", async () => {
+  const page = await readFile(new URL("../kalkulacky/solarni-panely/index.html", import.meta.url), "utf8");
+  const css = await readFile(new URL("../kalkulacky/solarni-panely/season-comparison.css", import.meta.url), "utf8");
+  assert.match(page, /href="\/kalkulacky\/solarni-panely\/season-comparison\.css\?v=[^"]+"/);
+  assert.match(page, /class="calculator-table-scroll" tabindex="0" role="region" aria-label="[^"]+"><table class="calculator-reference-table" aria-labelledby="solar-season-title">/);
+  assert.match(css, /@media \(max-width: 760px\)\s*\{\s*#solar-sizing-calculator > \.calculator-result\s*\{\s*min-inline-size:\s*0;/);
+});
