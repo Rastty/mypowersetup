@@ -1038,7 +1038,14 @@ test("Czech and Slovak compressor fridge guides preserve example math and recipr
     assert.match(html, /557 Wh\/24 h/);
     assert.match(html, /12 V × 5 A × 24 h × 0,40 = 576 Wh/);
   }
-  assert.ok(slovak.includes("dometic-crx-50t"));
+  assert.ok(slovak.includes('href="https://media.dometic.com/externalassets/crx1140e_9600028420_82511.pdf#page=39"'));
+  assert.doesNotMatch(slovak, /dometic-crx-50t|CRX50T|0,26784|0,556992/i);
+  assert.match(slovak, /modelové vstupy: 268 a 557 Wh za deň/);
+  assert.match(slovak, /nie sú odvodené z teploty ani z miesta pobytu/);
+  assert.match(slovak, /menovitý prúd 5 A pri 12 V/);
+  assert.match(slovak, /návod nedokladá dve modelové denné spotreby/);
+  assert.ok(slovak.includes('href="/sk/#kalkulator"'));
+  assert.ok(slovak.includes('href="/sk/kalkulacky/vydrz-baterie/"'));
   assert.ok(czech.includes('href="https://media.dometic.com/externalassets/crx1140e_9600028420_82511.pdf#page=39"'));
   assert.doesNotMatch(czech, /dometic-crx-50t|CRX50T|0,26784|0,556992/i);
   assert.match(czech, /modelové vstupy: 268 a 557 Wh za den/);
