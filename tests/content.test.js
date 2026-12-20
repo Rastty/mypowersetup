@@ -1028,7 +1028,7 @@ test("Czech and Slovak inverter guides share sizing examples and reciprocal lang
   assert.ok(slovak.includes('hreflang="cs-CZ" href="https://mypowersetup.com/pruvodce/jak-velky-menic-do-karavanu/"'));
 });
 
-test("Czech and Slovak compressor fridge guides share measured examples and reciprocal language links", async () => {
+test("Czech and Slovak compressor fridge guides preserve example math and reciprocal language links", async () => {
   const [czech, slovak] = await Promise.all([
     readFile("pruvodce/spotreba-kompresorove-lednice/index.html", "utf8"),
     readFile("sk/sprievodca/spotreba-kompresorovej-chladnicky/index.html", "utf8"),
@@ -1037,8 +1037,16 @@ test("Czech and Slovak compressor fridge guides share measured examples and reci
     assert.match(html, /268 Wh\/24 h/);
     assert.match(html, /557 Wh\/24 h/);
     assert.match(html, /12 V × 5 A × 24 h × 0,40 = 576 Wh/);
-    assert.ok(html.includes("dometic-crx-50t"));
   }
+  assert.ok(slovak.includes("dometic-crx-50t"));
+  assert.ok(czech.includes('href="https://media.dometic.com/externalassets/crx1140e_9600028420_82511.pdf#page=39"'));
+  assert.doesNotMatch(czech, /dometic-crx-50t|CRX50T|0,26784|0,556992/i);
+  assert.match(czech, /modelové vstupy: 268 a 557 Wh za den/);
+  assert.match(czech, /nejsou odvozena z teploty ani z místa pobytu/);
+  assert.match(czech, /jmenovitý proud 5 A při 12 V/);
+  assert.match(czech, /návod nedokládá dvě modelové denní spotřeby/);
+  assert.ok(czech.includes("mps_from=fridge-guide&amp;dailyWh=270"));
+  assert.ok(czech.includes("mps_from=fridge-guide&amp;dailyWh=560"));
   assert.ok(czech.includes('hreflang="sk-SK" href="https://mypowersetup.com/sk/sprievodca/spotreba-kompresorovej-chladnicky/"'));
   assert.ok(slovak.includes('hreflang="cs-CZ" href="https://mypowersetup.com/pruvodce/spotreba-kompresorove-lednice/"'));
 });
