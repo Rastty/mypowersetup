@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-23T10:16:48.973Z",
+  "generatedAt": "2026-12-24T10:33:27.625Z",
   "market": "sk-SK",
   "currency": "EUR",
   "sources": {
     "padabo_sk": {
       "status": "ok",
-      "parsedProducts": 16315,
-      "relevantProducts": 226
+      "parsedProducts": 16261,
+      "relevantProducts": 228
     },
     "allpowers_eu": {
       "status": "ok",
@@ -465,7 +465,7 @@
     {
       "id": "padabo_sk:19287_21292",
       "merchant": "padabo_sk",
-      "name": "Sínusový menič Dometic SinePower DSP-T stály / špičkový výkon 2300 W / 4000 W napätie 24 V",
+      "name": "Sínusový menič Dometic SinePower DSP-T napätie 24 V stály / špičkový výkon 2300 W / 4000 W",
       "description": "Konverzia prúdu z 12 V na 230 V pomocou sínusového meniča DometicSínusový menič napätia DSP-T Dometic SinePower je určený na premenu prúdu z 12 V batérie na 230 V AC. To zabezpečuje spoľahlivú prevádzku elektrických spotrebičov s výkonom až 1200 W pri napájaní z akumulátora vozidla. Inteligentný sieťový prioritný obvod zabezpečuje plynulé prepínanie z napájania z batérie na napájanie zo siete hneď po pripojení vozidla k sieti. Keď je zaťaženie nižšie, dôjde k automatickému prepnutiu do energetic",
       "categoryPath": "Elektro pre karavany, obytné autá a dodávky | Meniče napätia",
       "category": "inverter",
@@ -4605,6 +4605,40 @@
       }
     },
     {
+      "id": "padabo_sk:104295_30488",
+      "merchant": "padabo_sk",
+      "name": "Menič napätia Dometic SinePower DPSI-RCD 12 V alebo 24 V stály / špičkový výkon 2000 W / 4000 W napätie 12 V",
+      "description": "12 a 24 V sínusový meničMenič napätia Dometic SinePower DPSI-RCD je vybavený integrovaným prúdovým chráničom, takže pri napájaní existujúcich zásuviek už nie je potrebná inštalácia prúdového chrániča. Možno ho optimálne kombinovať s prioritným sieťovým obvodom Dometic Büttner MT NU 3600 vďaka prídavnému výstupu cez konektor WAGO. Kombinujte menič s multifunkčným displejom TD283 pre pohodlnú obsluhu a dokonalý prehľad alebo s diaľkovým ovládaním DPSI-RC. Výhodou je prioritné prepínanie siete, pri",
+      "categoryPath": "Elektro pre karavany, obytné autá a dodávky | Meniče napätia",
+      "category": "inverter",
+      "brand": "Dometic",
+      "priceCzk": 1094.49,
+      "priceCurrency": "EUR",
+      "available": true,
+      "productUrl": "https://www.padabo.sk/menic-napatia-dometic-sinepower-dpsi-rcd-12-v-alebo-24-v_z104295/",
+      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=7aed5c13&desturl=https%3A%2F%2Fwww.padabo.sk%2Fmenic-napatia-dometic-sinepower-dpsi-rcd-12-v-alebo-24-v_z104295%2F",
+      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/9/180089_102.jpg?1741000726_1",
+      "specs": {
+        "voltageV": 12,
+        "capacityAh": null,
+        "capacityWh": null,
+        "powerW": 2000,
+        "currentA": null,
+        "chargingVoltagesV": [
+          12,
+          24
+        ],
+        "chargingInputVoltagesV": [
+          12
+        ],
+        "chargingBatteryTypes": [],
+        "batteryType": null,
+        "pureSine": true,
+        "solarInputW": null,
+        "dcOutputA": null
+      }
+    },
+    {
       "id": "padabo_sk:104295_30489",
       "merchant": "padabo_sk",
       "name": "Menič napätia Dometic SinePower DPSI-RCD 12 V alebo 24 V stály / špičkový výkon 1500 W / 3000 W napätie 24 V",
@@ -4689,6 +4723,37 @@
       "specs": {
         "voltageV": 12,
         "capacityAh": 210,
+        "capacityWh": null,
+        "powerW": null,
+        "currentA": null,
+        "chargingVoltagesV": [],
+        "chargingInputVoltagesV": [],
+        "chargingBatteryTypes": [
+          "lead"
+        ],
+        "batteryType": "lead",
+        "pureSine": null,
+        "solarInputW": null,
+        "dcOutputA": null
+      }
+    },
+    {
+      "id": "padabo_sk:104333_30515",
+      "merchant": "padabo_sk",
+      "name": "AGM batéria Dometic NDS Greenpower GP kapacita 90 Ah",
+      "description": "Batérie pre obytné automobilyBatéria Dometic NDS Greenpower GP AGM je prvá batéria s hlbokým cyklom navrhnutá a vyvinutá na použitie v obytných vozidlách. Tento akumulátor AGM obsahuje špeciálne dosky zo zliatiny olova a ocele a ponúka mimoriadne dlhú životnosť 4 až 7 rokov s až 1 200 cyklami. Špeciálne separátory zo sklených vlákien absorbujú elektrolyt, čím zabraňujú jeho úniku a umožňujú inštaláciu batérie v akejkoľvek polohe a/alebo uhle bez potreby údržby. Kľúčové vlastnosti batérie AGM Dom",
+      "categoryPath": "Elektro pre karavany, obytné autá a dodávky | Batérie | Batérie AGM",
+      "category": "battery",
+      "brand": "Dometic",
+      "priceCzk": 318.19,
+      "priceCurrency": "EUR",
+      "available": true,
+      "productUrl": "https://www.padabo.sk/agm-bateria-dometic-nds-greenpower-gp_z104333/",
+      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=7aed5c13&desturl=https%3A%2F%2Fwww.padabo.sk%2Fagm-bateria-dometic-nds-greenpower-gp_z104333%2F",
+      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/7/180277_102.jpg?1741254929_1",
+      "specs": {
+        "voltageV": 12,
+        "capacityAh": 90,
         "capacityWh": null,
         "powerW": null,
         "currentA": null,
@@ -7284,7 +7349,7 @@
       "categoryPath": "Solar Panel",
       "category": "solar_panel",
       "brand": "ALLPOWERS",
-      "priceCzk": 414,
+      "priceCzk": 413,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://iallpowers.eu/products/allpowers-2pcs-sf200-flexible-solar-panel-200w",
@@ -7400,7 +7465,7 @@
       "categoryPath": "Portable Power Station",
       "category": "power_station",
       "brand": "ALLPOWERS",
-      "priceCzk": 512,
+      "priceCzk": 511,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://iallpowers.eu/products/allpowers-r1500-lite-portable-power-station",
@@ -7432,7 +7497,7 @@
       "categoryPath": "Portable Power Station",
       "category": "power_station",
       "brand": "ALLPOWERS",
-      "priceCzk": 621,
+      "priceCzk": 620,
       "priceCurrency": "EUR",
       "available": false,
       "productUrl": "https://iallpowers.eu/products/allpowers-r1500-portable-home-backup-power-station-1800w-1152wh-lifep04-battery",

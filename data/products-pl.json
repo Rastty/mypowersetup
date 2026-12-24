@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-23T10:17:00.791Z",
+  "generatedAt": "2026-12-24T10:33:38.077Z",
   "market": "pl-PL",
   "currency": "mixed",
   "sources": {
     "padabo_pl": {
       "status": "ok",
-      "parsedProducts": 16317,
-      "relevantProducts": 190
+      "parsedProducts": 16263,
+      "relevantProducts": 192
     },
     "powerqueen_eu": {
       "status": "ok",
@@ -4012,6 +4012,40 @@
       }
     },
     {
+      "id": "padabo_pl:104295_30488",
+      "merchant": "padabo_pl",
+      "name": "Przetwornica napięcia Dometic SinePower DPSI-RCD 12 V lub 24 V wydajność stała/szczytowa 2000/4000 W napięcie 12 V",
+      "description": "Falownik sinusoidalny 12 i 24 VPrzetwornica napięcia Dometic SinePower DPSI-RCD jest wyposażona w zintegrowany wyłącznik różnicowoprądowy, dzięki czemu instalacja zabezpieczenia prądowego nie jest już konieczna podczas zasilania istniejących gniazdek. Można go optymalnie połączyć z priorytetowym obwodem sieciowym Dometic Büttner MT NU 3600 dzięki dodatkowemu wyjściu przez złącze WAGO. Inwerter można połączyć z wielofunkcyjnym wyświetlaczem TD283 zapewniającym wygodną obsługę i doskonały przegląd",
+      "categoryPath": "Elektryka do przyczepek, kamperów i vanów | Przetwornice napięcia",
+      "category": "inverter",
+      "brand": "Dometic",
+      "priceCzk": 4876,
+      "priceCurrency": "PLN",
+      "available": true,
+      "productUrl": "https://www.padabo.pl/przetwornica-napiecia-dometic-sinepower-dpsi-rcd-12-v-lub-24-v_z104295/",
+      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=95d61abf&desturl=https%3A%2F%2Fwww.padabo.pl%2Fprzetwornica-napiecia-dometic-sinepower-dpsi-rcd-12-v-lub-24-v_z104295%2F",
+      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/9/180089_102.jpg?1741000726_1",
+      "specs": {
+        "voltageV": 12,
+        "capacityAh": null,
+        "capacityWh": null,
+        "powerW": 2000,
+        "currentA": null,
+        "chargingVoltagesV": [
+          12,
+          24
+        ],
+        "chargingInputVoltagesV": [
+          12
+        ],
+        "chargingBatteryTypes": [],
+        "batteryType": null,
+        "pureSine": true,
+        "solarInputW": null,
+        "dcOutputA": null
+      }
+    },
+    {
       "id": "padabo_pl:104295_30489",
       "merchant": "padabo_pl",
       "name": "Przetwornica napięcia Dometic SinePower DPSI-RCD 12 V lub 24 V wydajność stała/szczytowa 1500/3000 W napięcie 24 V",
@@ -4096,6 +4130,37 @@
       "specs": {
         "voltageV": 12,
         "capacityAh": 210,
+        "capacityWh": null,
+        "powerW": null,
+        "currentA": null,
+        "chargingVoltagesV": [],
+        "chargingInputVoltagesV": [],
+        "chargingBatteryTypes": [
+          "lead"
+        ],
+        "batteryType": "lead",
+        "pureSine": null,
+        "solarInputW": null,
+        "dcOutputA": null
+      }
+    },
+    {
+      "id": "padabo_pl:104333_30515",
+      "merchant": "padabo_pl",
+      "name": "Akumulator AGM Dometic NDS Greenpower GP pojemność 90 Ah",
+      "description": "Akumulatory do samochodów kempingowychAkumulator Dometic NDS Greenpower GP AGM to pierwszy akumulator o głębokim cyklu zaprojektowany i opracowany do użytku w pojazdach kempingowych. Ten akumulator AGM zawiera specjalne płyty ze stopu ołowiu i stali i oferuje wyjątkowo długą żywotność wynoszącą od 4 do 7 lat przy 1200 cyklach. Specjalne separatory z włókna szklanego pochłaniają elektrolit, zapobiegając wyciekom i umożliwiając montaż akumulatora w dowolnej pozycji i/lub pod dowolnym kątem bez kon",
+      "categoryPath": "Elektryka do przyczepek, kamperów i vanów | Akumulatory | Akumulatory AGM",
+      "category": "battery",
+      "brand": "Dometic",
+      "priceCzk": 1417,
+      "priceCurrency": "PLN",
+      "available": true,
+      "productUrl": "https://www.padabo.pl/akumulator-agm-dometic-nds-greenpower-gp_z104333/",
+      "affiliateUrl": "https://ehub.cz/system/scripts/click.php?a_aid=f34c86c8&a_bid=95d61abf&desturl=https%3A%2F%2Fwww.padabo.pl%2Fakumulator-agm-dometic-nds-greenpower-gp_z104333%2F",
+      "imageUrl": "https://data.svetkaravanu.cz/data/tmp/102/7/180277_102.jpg?1741254929_1",
+      "specs": {
+        "voltageV": 12,
+        "capacityAh": 90,
         "capacityWh": null,
         "powerW": null,
         "currentA": null,
