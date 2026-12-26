@@ -184,6 +184,17 @@ test("PT, RO and SI render featured purchase links above the six result cards wi
   for (const market of ["pt", "ro", "si"]) {
     const page = await readFile(new URL(`../${market}/index.html`, import.meta.url), "utf8");
     assert.match(page, /styles\.css\?v=20261119-voltage-dc-load1/);
-    assert.match(page, /expansion-calculator-browser\.js\?v=20261120-oxe-ron1/);
+    assert.match(page, /expansion-calculator-browser\.js\?v=20261226-butler-price1/);
   }
+});
+
+test("both expansion offer renderers label Butler GBP prices as UK ex-VAT and give merchant name", async () => {
+  const source = await readFile(new URL("../src/expansion-calculator-browser.js", import.meta.url), "utf8");
+  assert.match(source, /butler_technik: "Butler Technik"/);
+  assert.match(source, /item\.merchant !== "butler_technik"/);
+  assert.match(source, /sem IVA; portes e custos de importação/);
+  assert.match(source, /fără TVA; costurile de livrare și import/);
+  assert.match(source, /brez DDV; dostavo in uvozne stroške/);
+  assert.match(source, /expansionDisplayPrice\(item, new Intl\.NumberFormat/);
+  assert.match(source, /expansionDisplayPrice\(item, money\(linePrice\.totalPrice\)\)/);
 });

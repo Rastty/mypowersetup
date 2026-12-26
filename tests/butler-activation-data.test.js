@@ -12,8 +12,22 @@ const NOW = Date.parse("2026-09-22T20:00:00.000Z");
 const CONTROLLER = "butler-victron-scc125060321";
 const DCDC = "butler-victron-orion-xs-12-12-50";
 
-async function activationFile() {
+async function liveActivationFile() {
   return JSON.parse(await readFile(new URL("../data/butler-affiliate-activation.json", import.meta.url), "utf8"));
+}
+
+// Historical deterministic fixture for negative gates; independent of the
+// mutable committed activation state and the actual stock observation date.
+async function activationFile() {
+  const activation = await liveActivationFile();
+  activation.approvalConfirmed = false;
+  activation.approvalSource = null;
+  activation.trackingVerifiedAt = null;
+  for (const product of Object.values(activation.products)) {
+    product.stockStatus = "in_stock";
+    product.stockVerifiedAt = "2026-09-22";
+  }
+  return activation;
 }
 
 function fullyApprove(activation) {
@@ -23,7 +37,7 @@ function fullyApprove(activation) {
   return activation;
 }
 
-test("committed Butler activation stays fail-closed despite fresh public stock evidence", async () => {
+test("synthetic unapproved Butler activation stays fail-closed despite fresh stock evidence", async () => {
   const activation = await activationFile();
   const state = butlerActivationState(activation, CONTROLLER, "pt-PT", { now: NOW });
   assert.equal(state.stockVerified, true);
@@ -138,4 +152,45 @@ test("real leap-day evidence remains valid for exact Butler products", async () 
   assert.equal(state.stockVerifiedAt, "2028-02-29");
   assert.equal(state.stockVerified, true);
   assert.equal(state.ready, true);
+});
+
+// The two owner-provided Link Builder links are an identity/target proof, not
+// a merchant click or commission test. Test the actual committed activation
+// at its evidence date and again after the 14-day stock window expires.
+test("owner-confirmed Butler activation preserves both exact approved deeplinks and expires safely", async () => {
+  const activation = await liveActivationFile();
+  if (!activation.approvalConfirmed) {
+    assert.equal(syncButlerEu("pt-PT", activation).products.length, 0);
+    return;
+  }
+  assert.match(activation.approvalSource, /31291.*3044971/);
+  const observed = Date.parse(activation.updatedAt + "T12:00:00Z");
+  assert.ok(Number.isFinite(observed));
+  const links = {
+    [CONTROLLER]: "https://www.awin1.com/cread.php?awinmid=31291&awinaffid=3044971&ued=https%3A%2F%2Fwww.butlertechnik.com%2Fitem%2FVictron%2FSmartSolar-MPPT-250-60-MC4%2FBT2",
+    [DCDC]: "https://www.awin1.com/cread.php?awinmid=31291&awinaffid=3044971&ued=https%3A%2F%2Fwww.butlertechnik.com%2Fitem%2FVictron%2FSmart-Buckboost-50A-700W-non-iso-DC-DC-charger%2FBPV",
+  };
+  for (const market of ["pt-PT", "ro-RO", "sl-SI"]) {
+    const result = syncButlerEu(market, activation, { now: observed });
+    assert.equal(result.source.status, "ok");
+    assert.equal(result.products.length, 2);
+    for (const product of result.products) {
+      assert.equal(product.affiliateUrl, links[product.id]);
+      assert.equal(product.priceCurrency, "GBP");
+      assert.equal(product.evidence.priceBasis, "ex_vat");
+    }
+    const lastStock = Math.max(...Object.values(activation.products).map(product => Date.parse(product.stockVerifiedAt + "T23:59:59Z")));
+    assert.equal(syncButlerEu(market, activation, { now: lastStock + 15 * 86400000 }).products.length, 0);
+  }
+  assert.throws(() => syncButlerEu("cs-CZ", activation, { now: observed }), /BUTLER_TARGET_MARKET_INVALID/);
+});
+
+test("a Butler price with an unreviewed tax basis cannot enter the catalogue", async () => {
+  const activation = fullyApprove(await activationFile());
+  activation.products[CONTROLLER].priceBasis = "inc_vat";
+  const result = syncButlerEu("pt-PT", activation, { now: NOW });
+  assert.equal(result.products.length, 1);
+  assert.equal(result.products[0].id, DCDC);
+  const unsafe = { ...result.products[0], evidence: { ...result.products[0].evidence, priceBasis: null } };
+  assert.throws(() => validateButlerExpansionProduct(unsafe, { market: "pt-PT", source: result.source }), /BUTLER_PRICE_INVALID/);
 });

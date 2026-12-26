@@ -138,6 +138,8 @@ export function butlerActivationState(activation, candidateId, market, { now = D
     && landingProduct === product
     && STOCK_STATES.has(config?.stockStatus)
     && Number(config?.priceGbp) > 0
+    // This reviewed UK purchase route exposes the ex-VAT merchandise price only.
+    && config?.priceBasis === "ex_vat"
     && validEvidenceUrl(config?.stockEvidenceUrl)
     && freshStockEvidence(config?.stockVerifiedAt, now)
   );
@@ -271,7 +273,8 @@ export function validateButlerExpansionProduct(product, { market, source = {} } 
   if (product.marketEligible !== true || product.available !== true) throw new Error("BUTLER_PRODUCT_EVIDENCE_INVALID");
   if (exactCandidateProduct(product.productUrl) !== definition) throw new Error("BUTLER_PRODUCT_URL_INVALID");
   if (!validateButlerAffiliateUrl(product.affiliateUrl, product.productUrl)) throw new Error("BUTLER_AFFILIATE_INVALID");
-  if (!(Number(product.priceCzk) > 0) || product.priceCurrency !== "GBP") throw new Error("BUTLER_PRICE_INVALID");
+  if (!(Number(product.priceCzk) > 0) || product.priceCurrency !== "GBP"
+    || product.evidence?.priceBasis !== "ex_vat") throw new Error("BUTLER_PRICE_INVALID");
   if (!validDate(product.verifiedAt)
     || !validDate(product.evidence?.trackingVerifiedAt)
     || !validDate(product.evidence?.stockVerifiedAt)

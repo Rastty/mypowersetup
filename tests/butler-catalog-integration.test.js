@@ -14,6 +14,10 @@ async function approvedActivation() {
   activation.approvalConfirmed = true;
   activation.approvalSource = "owner-confirmed Awin programme 31291 approval";
   activation.trackingVerifiedAt = "2026-09-16";
+  for (const product of Object.values(activation.products)) {
+    product.stockStatus = "in_stock";
+    product.stockVerifiedAt = "2026-09-22";
+  }
   return activation;
 }
 
@@ -35,6 +39,8 @@ test("activated Butler products pass PT RO SI catalog validators", async () => {
     assert.equal(butler.source.status, "ok", market);
     assert.equal(butler.products.length, 2, market);
     catalog.sources.butler_technik = butler.source;
+    // Replace the real rows rather than duplicating them in the historical test fixture.
+    catalog.products = catalog.products.filter(({ merchant }) => merchant !== "butler_technik");
     catalog.products.push(...butler.products);
 
     const validated = validate(catalog);
@@ -49,6 +55,7 @@ test("catalog validation rejects Butler product with a non-ok Butler source", as
   const catalog = structuredClone(await liveCatalog("../data/products-ro.json"));
   const butler = syncButlerEu("ro-RO", activation, { now: NOW });
   catalog.sources.butler_technik = { ...butler.source, status: "blocked" };
+  catalog.products = catalog.products.filter(({ merchant }) => merchant !== "butler_technik");
   catalog.products.push(butler.products[0]);
 
   assert.throws(() => validateRomaniaCatalog(catalog), /RO_BUTLER_SOURCE_INVALID/);

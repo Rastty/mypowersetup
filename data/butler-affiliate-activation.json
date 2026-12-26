@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-09-22",
-  "approvalConfirmed": false,
-  "approvalSource": null,
-  "trackingVerifiedAt": null,
+  "updatedAt": "2026-12-26",
+  "approvalConfirmed": true,
+  "approvalSource": "Owner-confirmed Awin advertiser 31291, publisher 3044971, approved-program table and both exact Awin Link Builder URLs, 2026-12-26. Destinations checked without affiliate click.",
+  "trackingVerifiedAt": "2026-12-26",
   "policy": "Awin programme approval, dated tracking verification and fresh exact-product stock evidence are required before Butler Technik products can be published.",
   "products": {
     "butler-victron-scc125060321": {
@@ -11,15 +11,15 @@
       "priceGbp": 275,
       "priceBasis": "ex_vat",
       "stockStatus": "in_stock",
-      "stockVerifiedAt": "2026-09-22",
-      "stockEvidenceUrl": "https://www.butlertechnik.com/item/Victron/SmartSolar-MPPT-250-60-MC4/BT2"
+      "stockVerifiedAt": "2026-12-26",
+      "stockEvidenceUrl": "https://www.butlertechnik.com/victron-energy/solar-charge-controllers"
     },
     "butler-victron-orion-xs-12-12-50": {
       "finalLandingUrl": "https://www.butlertechnik.com/item/Victron/Smart-Buckboost-50A-700W-non-iso-DC-DC-charger/BPV",
       "priceGbp": 232.46,
       "priceBasis": "ex_vat",
       "stockStatus": "in_stock",
-      "stockVerifiedAt": "2026-09-22",
+      "stockVerifiedAt": "2026-12-26",
       "stockEvidenceUrl": "https://www.butlertechnik.com/item/Victron/Smart-Buckboost-50A-700W-non-iso-DC-DC-charger/BPV"
     }
   }
