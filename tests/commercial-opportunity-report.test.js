@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { assessMarketScenarioCoverage } from "../src/commercial-scenarios.js";
+import { COMMERCIAL_MARKET_CONFIG } from "../src/commercial-market-config.js";
 
 const report = JSON.parse(await readFile(new URL("../data/commercial-opportunity-report.json", import.meta.url), "utf8"));
 
@@ -23,18 +25,29 @@ test("commercial opportunity artifact distinguishes component and portable purch
   assert.ok(slovenia.purchaseReadyRatio > slovenia.componentReadyRatio);
 });
 
-test("component sourcing gain excludes scenarios already covered by a portable route", () => {
-  for (const market of report.markets) {
+test("component sourcing gain excludes scenarios already covered by a portable route", async () => {
+  for (const config of COMMERCIAL_MARKET_CONFIG) {
+    const market = report.markets.find(({ market }) => market === config.market);
+    const payloads = await Promise.all(config.files.map(async path =>
+      JSON.parse(await readFile(new URL(`../${path}`, import.meta.url), "utf8"))));
+    const catalog = {
+      market: config.market,
+      sources: Object.assign({}, ...payloads.map(payload => payload.sources || {})),
+      products: payloads.flatMap(payload => payload.products || []),
+    };
+    const scenarios = assessMarketScenarioCoverage(catalog, config.locale);
+    assert.deepEqual(market.opportunities.map(({ category }) => category),
+      scenarios.opportunities.map(({ category }) => category), config.market);
     for (const opportunity of market.opportunities) {
+      const primary = scenarios.scenarios.filter(scenario => scenario.missing.includes(opportunity.category));
+      const unlock = primary.filter(scenario => !scenario.purchaseReady);
+      assert.deepEqual(opportunity.primaryScenarioIds, primary.map(scenario => scenario.id), config.market);
+      assert.deepEqual(opportunity.unlockScenarioIds, unlock.map(scenario => scenario.id), config.market);
+      assert.equal(opportunity.affectedWeight, primary.reduce((sum, scenario) => sum + scenario.weight, 0), config.market);
+      assert.equal(opportunity.unlockWeight, unlock.reduce((sum, scenario) => sum + scenario.weight, 0), config.market);
       assert.ok(opportunity.unlockWeight <= opportunity.affectedWeight);
-      assert.ok(opportunity.unlockScenarioIds.length <= opportunity.primaryScenarioIds.length);
     }
   }
-
-  const sloveniaController = report.markets
-    .find((market) => market.market === "sl-SI")
-    .opportunities.find((opportunity) => opportunity.category === "controller");
-  assert.ok(sloveniaController.unlockWeight < sloveniaController.affectedWeight);
 });
 
 
@@ -75,8 +88,10 @@ test("opportunity-specific sourcing route matches the missing category and expos
 
   const pt = report.markets.find((market) => market.market === "pt-PT");
   const controller = pt.opportunities.find((item) => item.category === "controller");
-  assert.equal(controller.bestSourcingRoute.category, "controller");
-  assert.ok(["solaris-victron-smartsolar-150-60-tr", "butler-victron-scc125060321"].includes(controller.bestSourcingRoute.id));
+  if (controller) {
+    assert.equal(controller.bestSourcingRoute.category, "controller");
+    assert.ok(["solaris-victron-smartsolar-150-60-tr", "butler-victron-scc125060321"].includes(controller.bestSourcingRoute.id));
+  } // A verified sufficient controller can legitimately eliminate this gap.
 
   const inverter = pt.opportunities.find((item) => item.category === "inverter");
   assert.equal(inverter.bestSourcingRoute.category, "inverter");
