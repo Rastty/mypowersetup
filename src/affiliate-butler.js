@@ -118,7 +118,10 @@ export function validateButlerAffiliateUrl(value, expectedDestination) {
   } catch {
     return false;
   }
-  if (url.protocol !== "https:" || !new Set(["www.awin1.com", "awin1.com"]).has(url.hostname)) return false;
+  if (!new Set(["https://www.awin1.com", "https://awin1.com"]).has(url.origin)
+    || url.pathname !== "/cread.php" || url.username || url.password || url.hash) return false;
+  const allowed = new Set(["awinmid", "awinaffid", "ued", "clickref", "clickref2", "clickref3", "clickref4"]);
+  if ([...url.searchParams.keys()].some((key) => !allowed.has(key) || url.searchParams.getAll(key).length !== 1)) return false;
   if (url.searchParams.get("awinmid") !== String(BUTLER_TECHNIK_AWIN.merchantId)) return false;
   if (url.searchParams.get("awinaffid") !== String(BUTLER_TECHNIK_AWIN.affiliateId)) return false;
   const destination = url.searchParams.get("ued");
