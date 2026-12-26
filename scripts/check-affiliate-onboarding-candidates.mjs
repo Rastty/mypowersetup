@@ -1,4 +1,6 @@
 import { readFile } from "node:fs/promises";
+import { isDeepStrictEqual } from "node:util";
+import { syncButlerEu } from "./lib/sync-butler-eu.mjs";
 import { BUTLER_TECHNIK_AWIN, BUTLER_VICTRON_MPPT_250_60_MC4, BUTLER_VICTRON_ORION_XS_12_12_50 } from "../src/affiliate-butler.js";
 import { XDATOU_DATOUBOSS_2000W_24V, XDATOU_GOAFFPRO } from "../src/affiliate-xdatou.js";
 import { listCommercialSourcingCandidates } from "../src/commercial-sourcing-candidates.js";
@@ -22,6 +24,28 @@ assert(XDATOU_GOAFFPRO.referralIdentifier === null && XDATOU_GOAFFPRO.referralCo
 
 const catalogs = new Map();
 for (const [market, url] of publicCatalogFiles) catalogs.set(market, JSON.parse(await readFile(url, "utf8")));
+
+// Historical onboarding candidates remain inactive; allow only the already
+// owner-approved exact Butler rows emitted by the existing activation adapter.
+// Do not turn a merchant approval into blanket admission of other SKUs/markets.
+const butlerActivation = JSON.parse(await readFile(new URL("../data/butler-affiliate-activation.json", import.meta.url), "utf8"));
+const approvedButlerMarkets = new Set(["pt-PT", "ro-RO", "sl-SI"]);
+for (const [market, catalog] of catalogs) {
+  const rows = (catalog.products || []).filter(product => product.merchant === "butler_technik");
+  if (!rows.length) continue;
+  assert(approvedButlerMarkets.has(market), `Butler: unexpected public market ${market}`);
+  const now = Date.parse(catalog.generatedAt || "");
+  assert(Number.isFinite(now), `Butler: invalid catalog snapshot date ${market}`);
+  const expected = syncButlerEu(market, butlerActivation, { now });
+  assert(expected.source.status === "ok", `Butler: exact activation unverified in ${market}`);
+  assert(isDeepStrictEqual(catalog.sources?.butler_technik, expected.source), `Butler: source evidence mismatch in ${market}`);
+  assert(rows.length === expected.products.length && new Set(rows.map(({ id }) => id)).size === rows.length,
+    `Butler: unexpected exact product count in ${market}`);
+  for (const product of rows) {
+    assert(isDeepStrictEqual(product, expected.products.find(({ id }) => id === product.id)),
+      `Butler: unapproved product or evidence mismatch in ${market}: ${product.id}`);
+  }
+}
 
 const merchantPolicies = new Map([
   ["butler_technik", new Set(["approval_pending", "blocked_stock"])],
@@ -48,7 +72,11 @@ for (const candidate of onboarding.candidates) {
   for (const market of Object.keys(candidate.marketEligibility || {})) {
     assert(candidate.marketEligibility?.[market] === "unverified", `${candidate.id}: ${market} must remain unverified before activation`);
     const publicProducts = catalogs.get(market)?.products || [];
-    assert(!publicProducts.some((product) => product.merchant === candidate.merchant), `${candidate.id}: inactive merchant leaked into ${market} public catalog`);
+    // Butler rows have already passed the stricter exact activation check above.
+    // All other inactive merchants retain their complete merchant-level guard.
+    if (candidate.merchant !== "butler_technik") {
+      assert(!publicProducts.some((product) => product.merchant === candidate.merchant), `${candidate.id}: inactive merchant leaked into ${market} public catalog`);
+    }
   }
 }
 

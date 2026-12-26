@@ -1,6 +1,8 @@
 import { spawn, spawnSync } from "node:child_process";
 import { readFile, rm } from "node:fs/promises";
 import { setTimeout as delay } from "node:timers/promises";
+import { BUTLER_TECHNIK_AWIN, BUTLER_EXACT_PRODUCTS } from "../src/affiliate-butler.js";
+import { hasApprovedAffiliateIdentity } from "../src/commercial-coverage.js";
 
 class CdpClient {
   static async connect(url) { const client = new CdpClient(url); await client.opened; return client; }
@@ -62,6 +64,8 @@ try {
   assert(result.awinaffid === AWIN_AFFILIATE_ID, `awinaffid=${result.awinaffid}`);
   assert(result.ued?.startsWith(merchantConfig.destinationPrefix), `destination=${result.ued}`);
   assert(result.rel?.includes("sponsored"), "rel sponsored missing");
+  const butlerLinks = await evaluate(cdp, `[...document.querySelectorAll(\'a[data-affiliate-product][data-merchant="butler_technik"]\')].map(link => ({href:link.href, rel:link.rel, id:link.dataset.productId, category:link.dataset.category}))`);
+  for (const link of butlerLinks) assertButlerLink(link);
   assert(result.scrollWidth <= result.width + 2, `result overflow=${result.scrollWidth}`);
   for (const route of ["/ro/ghiduri/","/ro/metodologie/","/ro/confidentialitate/","/ro/afiliere/"]) { const response = await fetch(`http://127.0.0.1:${port}${route}`); assert(response.ok, `${route}:${response.status}`); const html = await response.text(); assert(/noindex/.test(html), `${route}:noindex missing`); }
   console.log(JSON.stringify({ ok:true, market:"ro", viewport:"390x844", featuredOffers:featured.count, affiliateCards:result.cards, exactMerchant:result.merchant, horizontalOverflow:false }, null, 2));
@@ -75,4 +79,10 @@ async function waitForDevToolsPort(directory){ const path=`${directory}/DevTools
 async function waitForChromeTarget(port){ for(let i=0;i<80;i++){ try{const r=await fetch(`http://127.0.0.1:${port}/json/list`); if(r.ok){const t=(await r.json()).find((x)=>x.type==="page"&&x.webSocketDebuggerUrl);if(t)return t;}}catch{} await delay(100);} throw new Error("RO_MOBILE_SMOKE_TARGET_TIMEOUT"); }
 async function waitFor(predicate){ for(let i=0;i<100;i++){ if(await predicate())return; await delay(100);} throw new Error("RO_MOBILE_SMOKE_CONDITION_TIMEOUT"); }
 async function evaluate(cdp,expression){ const r=await cdp.send("Runtime.evaluate",{expression,awaitPromise:true,returnByValue:true,userGesture:true}); if(r.exceptionDetails)throw new Error("RO_MOBILE_SMOKE_EVALUATION_FAILED"); return r.result?.value; }
+function assertButlerLink(link) {
+  const definition = BUTLER_EXACT_PRODUCTS.find(({ id, category }) => id === link.id && category === link.category);
+  assert(Boolean(definition) && link.rel?.includes("sponsored"), `unexpected Butler product ${link.id}`);
+  const productUrl = `https://${BUTLER_TECHNIK_AWIN.hostname}${definition.exactPath}`;
+  assert(hasApprovedAffiliateIdentity({ id: definition.id, category: definition.category, merchant: "butler_technik", productUrl, affiliateUrl: link.href }), `invalid Butler affiliate link ${link.id}`);
+}
 function assert(condition,message){ if(!condition)throw new Error(`RO_MOBILE_SMOKE_ASSERTION:${message}`); }
