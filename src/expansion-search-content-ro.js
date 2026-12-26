@@ -176,7 +176,7 @@ const RO_GROWTH_CONTENT = Object.freeze({
 <section data-ro-search-growth="regulator-mppt-autorulota">
   <h2>Un regulator de „30 A” nu este definit doar de cei 30 A</h2>
   <p>La un MPPT trebuie verificate separat partea fotovoltaică și partea bateriei: tensiunea maximă PV, curentul sau puterea admisă de la panouri și curentul maxim de încărcare spre baterie.</p>
-  <p>MyPowerSetup estimează curentul de ieșire prin <strong>putere solară ÷ tensiunea bateriei × 1,25</strong> și rotunjește în sus. De exemplu, 400 W pe un sistem de 12 V înseamnă aproximativ 41,7 A după marjă, deci un regulator de 30 A ar fi prea mic pentru această ipoteză.</p>
+  <p>MyPowerSetup estimează curentul de ieșire prin <strong>putere solară ÷ tensiunea de încărcare de referință × 1,25</strong> și rotunjește în sus. Pentru 400 W, LiFePO₄ de 12 V și o referință de 14,6 V rezultă 34,2 A, adică 40 A după rotunjire; 30 A nu este suficient pentru această ipoteză.</p>
 
   <h2>Voc este limita care nu trebuie depășită</h2>
   <p>Tensiunea în gol a panourilor crește când temperatura celulelor scade. Dacă panourile sunt legate în serie, Voc se adună. Configurația trebuie să rămână sub tensiunea maximă PV admisă de regulator chiar și în condiții reci.</p>
@@ -200,6 +200,12 @@ const RO_GROWTH_CONTENT = Object.freeze({
   <p>Două configurații cu aceeași putere totală pot avea curenți de scurtcircuit foarte diferiți. În paralel, Isc-urile șirurilor se adună. Verifică limita de intrare a regulatorului și cerințele de protecție ale producătorului; nu deduce siguranțele doar din puterea nominală a panourilor.</p>
   <p>La cablurile dintre panouri și MPPT contează curentul, lungimea, temperatura și căderea de tensiune. Pe partea bateriei, dimensionează cablul pentru curentul maxim de încărcare al regulatorului.</p>
 
+  <h2>30 A sau 60 A? Trei exemple de alegere înainte de cumpărare</h2>
+  <p>MyPowerSetup folosește în calcul tensiunea de încărcare de referință de 14,6 V pentru LiFePO₄ (29,2 V la 24 V), marjă de 25% și rotunjire în sus la zeci de amperi. Aceasta este o ipoteză de dimensionare, nu o setare recomandată a bateriei; respectă fișa bateriei reale.</p>
+  <ul><li><strong>300 Wp, 12 V:</strong> aproximativ 25,7 A cu marjă → 30 A; Power Queen 30 A poate fi suficient.</li><li><strong>550 Wp, 12 V:</strong> aproximativ 47,1 A → 50 A; Power Queen 30 A nu acoperă această cerință, iar Victron SmartSolar 250/60-MC4 de 60 A merită verificat.</li><li><strong>550 Wp, 24 V:</strong> aproximativ 23,5 A → 30 A; regulatorul de 60 A nu este automat necesar.</li></ul>
+  <p>Fișele modelelor indică 450/900 W la 12/24 V pentru <a href="https://www.ipowerqueen.de/en/products/power-queen-12-24v-30amp-mppt-solar-charge-controller-and-bluetooth-adapter" rel="external noopener">Power Queen 30 A</a> și 860/1720 W pentru <a href="https://www.victronenergy.com/media/pg/Manual_SmartSolar_MPPT_150-60_up_to_250-70/en/technical-specifications.html" rel="external noopener">Victron SmartSolar 250/60</a>. Verifică separat Voc la rece, Isc, BMS, cabluri și protecție. Compară costul livrat cu TVA, transport și eventualele taxe de import; prețul britanic fără TVA nu este costul final.</p>
+  <p><a href="/ro/#calculator-preview">Calculează necesarul și compară ofertele compatibile disponibile</a>. Lista urmărește rezultatul tău și disponibilitatea verificată, nu prețul cel mai mare.</p>
+
   <h2>Checklist înainte de cumpărarea MPPT-ului</h2>
   <ul>
     <li>tensiunea nominală a bateriei: 12 V sau 24 V;</li>
@@ -214,7 +220,7 @@ const RO_GROWTH_CONTENT = Object.freeze({
   <p>Leagă alegerea de ghidul pentru <a href="/ro/ghiduri/cate-panouri-solare-autorulota/">dimensionarea panourilor solare</a> și de <a href="/ro/#calculator-preview">calculatorul sistemului</a>, nu de o singură cifră de pe eticheta regulatorului.</p>
 </section>`,
     faq: Object.freeze([
-      ["Ce MPPT îmi trebuie pentru 400 W de panouri la 12 V?", "Ca estimare de curent, 400 W ÷ 12 V × 1,25 înseamnă aproximativ 42 A. Alegerea finală trebuie să verifice și Voc, Isc și limitele exacte ale producătorului."],
+      ["Ce MPPT îmi trebuie pentru 400 W de panouri la 12 V?", "În modelul LiFePO₄, 400 W ÷ 14,6 V × 1,25 ≈ 34,2 A, rotunjit la 40 A. Alegerea finală trebuie să verifice și Voc, Isc și limitele exacte ale producătorului."],
       ["Pot depăși tensiunea PV maximă a MPPT-ului pentru scurt timp?", "Nu este o practică sigură. Configurația panourilor trebuie proiectată astfel încât Voc să rămână sub limita regulatorului inclusiv în condiții reci."],
       ["MPPT-ul pentru AGM funcționează automat și cu LiFePO4?", "Nu presupune asta. Verifică dacă regulatorul oferă profilul și tensiunile cerute de bateria LiFePO4 reală."],
     ]),

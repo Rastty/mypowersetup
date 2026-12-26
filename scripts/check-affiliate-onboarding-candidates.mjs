@@ -38,7 +38,15 @@ for (const [market, catalog] of catalogs) {
   assert(Number.isFinite(now), `Butler: invalid catalog snapshot date ${market}`);
   const expected = syncButlerEu(market, butlerActivation, { now });
   assert(expected.source.status === "ok", `Butler: exact activation unverified in ${market}`);
-  assert(isDeepStrictEqual(catalog.sources?.butler_technik, expected.source), `Butler: source evidence mismatch in ${market}`);
+  // PT's existing native sync adds exactly these two shipping evidence fields.
+  // Compare the entire expected source (including these values), never ignore
+  // arbitrary extra keys or relax the per-product approval evidence.
+  const expectedSource = market === "pt-PT" ? {
+    ...expected.source,
+    shippingEvidenceUrl: "https://www.butlertechnik.com/affiliate-program",
+    shippingVerifiedAt: "2026-09-16",
+  } : expected.source;
+  assert(isDeepStrictEqual(catalog.sources?.butler_technik, expectedSource), `Butler: source evidence mismatch in ${market}`);
   assert(rows.length === expected.products.length && new Set(rows.map(({ id }) => id)).size === rows.length,
     `Butler: unexpected exact product count in ${market}`);
   for (const product of rows) {
