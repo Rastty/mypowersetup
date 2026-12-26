@@ -167,7 +167,7 @@ const SI_GROWTH_CONTENT = Object.freeze({
 <section data-si-search-growth="mppt-regulator-avtodom">
   <h2>Oznaka 30 A ni dovolj za pravilno izbiro</h2>
   <p>MPPT mora ustrezati tako PV strani kot bateriji. Preveriti je treba največjo PV napetost, dovoljeno moč oziroma tok panelov in največji polnilni tok proti bateriji.</p>
-  <p>MyPowerSetup izhodni tok ocenjuje kot <strong>solarna moč ÷ napetost baterije × 1,25</strong>. Pri 400 W in 12 V je to približno 41,7 A, zato bi bil 30 A regulator za to načrtovalno predpostavko premajhen.</p>
+  <p>MyPowerSetup izhodni tok ocenjuje kot <strong>solarna moč ÷ referenčna polnilna napetost × 1,25</strong>. Pri 400 W in 12 V LiFePO₄ je referenca 14,6 V: približno 34,2 A, zaokroženo na 40 A. Regulator s 30 A je za to predpostavko premajhen.</p>
   <h2>Voc mora ostati pod dovoljeno mejo</h2>
   <p>Napetost odprtega kroga panelov pri nižjih temperaturah naraste. Pri serijski vezavi se Voc sešteva, zato mora konfiguracija ostati pod največjo PV napetostjo regulatorja tudi v hladnih pogojih.</p>
   <p>Končno konfiguracijo preveri v podatkovnih listih panelov in regulatorja. <a href="https://www.victronenergy.si/solar-charge-controllers" rel="external noopener">Dokumentacija proizvajalca MPPT regulatorjev</a> navaja meje napetosti, toka in moči za posamezne modele.</p>
@@ -183,6 +183,12 @@ const SI_GROWTH_CONTENT = Object.freeze({
   <h2>Isc in zaščite ne izhajajo samo iz Wp</h2>
   <p>Dve solarni konfiguraciji z enako skupno močjo imata lahko zelo različne tokove kratkega stika. Pri vzporedni vezavi se Isc vej sešteva. Preveri vhodne omejitve MPPT-ja ter zahteve proizvajalca za zaščito in odklop.</p>
   <p>Na PV strani dimenzioniraj kabel po toku, dolžini, temperaturi in dovoljenem padcu napetosti. Na strani baterije mora kabel varno prenašati največji polnilni tok regulatorja. Če se sistemska napetost spremeni, preveri oba dela ponovno.</p>
+
+  <h2>30 A ali 60 A? Trije primeri pred nakupom</h2>
+  <p>MyPowerSetup pri izračunu za LiFePO₄ uporabi referenčno polnilno napetost 14,6 V (29,2 V pri 24 V), 25 % rezerve in zaokroževanje navzgor na deset amperov. To je računska predpostavka, ne priporočena nastavitev baterije: upoštevaj navodila proizvajalca svoje baterije.</p>
+  <ul><li><strong>300 Wp, 12 V:</strong> približno 25,7 A z rezervo → 30 A; Power Queen 30 A je lahko dovolj.</li><li><strong>550 Wp, 12 V:</strong> približno 47,1 A → 50 A; Power Queen 30 A ne pokrije te zahteve, Victron SmartSolar 250/60-MC4 s 60 A pa je možnost za preverjanje.</li><li><strong>550 Wp, 24 V:</strong> približno 23,5 A → 30 A; model s 60 A ni samodejno potreben.</li></ul>
+  <p>Podatkovni list navaja 450/900 W pri 12/24 V za <a href="https://www.ipowerqueen.de/en/products/power-queen-12-24v-30amp-mppt-solar-charge-controller-and-bluetooth-adapter" rel="external noopener">Power Queen 30 A</a> in 860/1720 W za <a href="https://www.victronenergy.com/media/pg/Manual_SmartSolar_MPPT_150-60_up_to_250-70/en/technical-specifications.html" rel="external noopener">Victron SmartSolar 250/60</a>. Posebej preveri Voc v mrazu, Isc, BMS, kable in zaščito. Primerjaj končno ceno z DDV, dostavo in morebitnimi stroški uvoza; britanska cena brez DDV ni končna.</p>
+  <p><a href="/si/#calculator-preview">Izračunaj potrebno velikost in primerjaj razpoložljive združljive ponudbe</a>. Seznam sledi tvojemu izračunu in preverjeni razpoložljivosti, ne najdražjemu modelu.</p>
 
   <h2>Kontrolni seznam pred nakupom MPPT-ja</h2>
   <ul>
@@ -207,7 +213,7 @@ const SI_GROWTH_CONTENT = Object.freeze({
 
 </section>`,
     faq: Object.freeze([
-      ["Kakšen MPPT potrebujem za 400 W panelov pri 12 V?", "Kot groba ocena toka 400 W ÷ 12 V × 1,25 pomeni približno 42 A. Končna izbira mora preveriti tudi Voc, Isc in omejitve proizvajalca."],
+      ["Kakšen MPPT potrebujem za 400 W panelov pri 12 V?", "V modelu LiFePO₄ je 400 W ÷ 14,6 V × 1,25 ≈ 34,2 A, zaokroženo na 40 A. Končna izbira mora preveriti tudi Voc, Isc in omejitve proizvajalca."],
       ["Ali lahko za kratek čas presežem največjo PV napetost MPPT?", "Ne načrtuj sistema tako. Voc mora ostati pod dovoljeno mejo regulatorja tudi v najhladnejših pričakovanih pogojih."],
       ["Ali isti MPPT deluje za AGM in LiFePO4?", "Samo če regulator omogoča ustrezen polnilni profil in napetosti za konkretno baterijo."],
     ]),

@@ -127,7 +127,7 @@ const PT_GROWTH_CONTENT = Object.freeze({
   <p>O nome de muitos MPPT combina dois limites diferentes: tensão máxima do lado fotovoltaico e corrente máxima de carga da bateria. Num modelo 100/30, por exemplo, 100 V refere-se ao limite de tensão PV e 30 A à corrente máxima de carga. Ambos têm de ser compatíveis com a instalação.</p>
 
   <h2>Começa pela corrente necessária do lado da bateria</h2>
-  <p>Como aproximação de dimensionamento, o MyPowerSetup calcula a corrente a partir de potência solar ÷ tensão da bateria e adiciona margem. Por isso a mesma potência fotovoltaica exige aproximadamente metade da corrente num banco de 24 V comparado com 12 V.</p>
+  <p>Como aproximação de dimensionamento, uma estimativa simples divide a potência solar pela tensão nominal; o MyPowerSetup usa a tensão de carga de referência e adiciona margem. Por isso a mesma potência fotovoltaica exige aproximadamente metade da corrente num banco de 24 V comparado com 12 V.</p>
   <p>Exemplo: 400 Wp num sistema de 12 V representam cerca de 33 A antes da margem. Num sistema de 24 V representam cerca de 17 A. Isto explica por que um controlador adequado a 24 V pode ser insuficiente para a mesma potência de painéis num sistema de 12 V.</p>
 
   <h2>Depois valida Voc e Isc do conjunto</h2>
@@ -136,6 +136,12 @@ const PT_GROWTH_CONTENT = Object.freeze({
 
   <h2>Confirma a potência PV permitida para a tensão da bateria</h2>
   <p>O mesmo controlador pode aceitar potências fotovoltaicas nominais diferentes em 12 e 24 V. Por exemplo, a documentação oficial de um MPPT 100/30 especifica 440 W de potência PV nominal a 12 V e 880 W a 24 V. Usa sempre a ficha do modelo concreto, não uma regra genérica baseada apenas no nome.</p>
+
+  <h2>30 A ou 60 A? Três exemplos de compra sem sobredimensionar</h2>
+  <p>No cálculo real, o MyPowerSetup usa uma tensão de carga de referência de 14,6 V para LiFePO₄ (29,2 V num sistema de 24 V), margem de 25% e arredondamento para a dezena de amperes superior. Não é uma indicação para programar a tensão da bateria: segue sempre os valores do fabricante da bateria.</p>
+  <ul><li><strong>300 Wp, 12 V:</strong> cerca de 25,7 A com margem → 30 A; um Power Queen 30 A pode ser suficiente.</li><li><strong>550 Wp, 12 V:</strong> cerca de 47,1 A → 50 A; o Power Queen de 30 A não cobre esta necessidade. Um Victron SmartSolar 250/60-MC4 de 60 A é uma opção a verificar.</li><li><strong>550 Wp, 24 V:</strong> cerca de 23,5 A → 30 A; não precisas automaticamente do modelo de 60 A.</li></ul>
+  <p>As fichas dos modelos indicam 450/900 W (12/24 V) no <a href="https://www.ipowerqueen.de/en/products/power-queen-12-24v-30amp-mppt-solar-charge-controller-and-bluetooth-adapter" rel="external noopener">Power Queen 30 A</a> e 860/1720 W no <a href="https://www.victronenergy.com/media/pg/Manual_SmartSolar_MPPT_150-60_up_to_250-70/en/technical-specifications.html" rel="external noopener">Victron SmartSolar 250/60</a>. Estes números não confirmam por si só a configuração dos painéis, Voc no frio, Isc, BMS, cabos ou proteção. Compara o preço final entregue, incluindo IVA, transporte e eventuais custos de importação; um preço britânico sem IVA não é o custo final.</p>
+  <p><a href="/pt/#calculator-preview">Calcular a necessidade e comparar as ofertas compatíveis disponíveis</a>. A lista é ajustada ao teu cálculo e à disponibilidade verificada, sem necessidade de comprar o modelo mais caro.</p>
 
   <h2>Checklist de compatibilidade MPPT</h2>
   <ul>

@@ -1,5 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { calculateControllerSizing } from "../src/engine.js";
+import { renderRomaniaPrivateContentPage } from "../src/private-content-ro.js";
+import { renderSloveniaPrivateContentPage } from "../src/private-content-si.js";
 import { renderPortugalPrivateContentPage } from "../src/private-content-pt.js";
 import { publicizeExpansionHtml } from "../src/expansion-publication.js";
 import { enhanceExpansionSearchContent, PT_SEARCH_GROWTH_ROUTES } from "../src/expansion-search-content.js";
@@ -81,4 +84,18 @@ test("Portugal DC-DC guide keeps smart-alternator and lithium safety evidence ex
   assert.match(html, /12[,.]5[^<]{0,30}15 V/);
   assert.match(html, /900 Wh/);
   assert.match(html, /12→24 V/);
+});
+
+test("localized MPPT buyer comparisons match the actual LiFePO4 sizing engine", () => {
+  const cases = [[300, 12, 30], [550, 12, 50], [550, 24, 30], [400, 12, 40]];
+  for (const [solarWatts, systemVoltage, expected] of cases) assert.equal(calculateControllerSizing({ solarWatts, systemVoltage, batteryType: "lifepo4" }).controllerAmps, expected);
+  for (const [market, route, render] of [
+    ["pt", "/pt/guias/como-escolher-controlador-mppt/", renderPortugalPrivateContentPage],
+    ["ro", "/ro/ghiduri/regulator-mppt-autorulota/", renderRomaniaPrivateContentPage],
+    ["si", "/si/vodici/mppt-regulator-avtodom/", renderSloveniaPrivateContentPage],
+  ]) {
+    const html = publicizeExpansionHtml(render(route), market, route, { home: false });
+    for (const token of ["300 Wp, 12 V", "550 Wp, 12 V", "550 Wp, 24 V", "25,7 A", "47,1 A", "23,5 A", "250/60-MC4", "450/900 W", "860/1720 W", "14,6 V", "29,2 V", `href="/${market}/#calculator-preview"`, '"dateModified":"2026-12-26"']) assert.ok(html.includes(token), `${market}: ${token}`);
+    assert.ok(!html.includes("41,7 A"), market);
+  }
 });
