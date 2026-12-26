@@ -349,6 +349,18 @@ const RO_GROWTH_CONTENT = Object.freeze({
   <p>Pentru a completa 120 Ah, un încărcător de 20 A are nevoie de cel puțin 6 ore ideale, iar unul de 30 A de cel puțin 4 ore. Dacă frigiderul, luminile și electronica folosesc 5 A, dintr-un încărcător de 20 A rămân aproximativ 15 A pentru baterie.</p>
   <p>Nu alege automat 50 A. Bateria și BMS-ul trebuie să accepte curentul, cablurile DC trebuie dimensionate pentru el, iar încărcătorul are nevoie de ventilație pentru a evita reducerea termică.</p>
 
+
+  <h2 id="alegere-10-20-40a">Încărcător LiFePO₄ de 10, 20 sau 40 A: ce alegi?</h2>
+  <p>Pentru o baterie de servicii de 12,8 V și 100 Ah, presupunem că trebuie să refaci 60 Ah și că aparatele DC consumă în medie 5 A în timpul încărcării. Timpii următori sunt limite teoretice inferioare la curent constant, nu timpi măsurați sau garantați.</p>
+  <ul>
+    <li><a href="https://www.ipowerqueen.de/en/products/power-queen-14-6v-10a-lifepo4-battery-charger">Power Queen 14,6 V / 10 A</a>: 10 A la ieșire, 5 A net pentru baterie; 12 ore ideale pentru 60 Ah. Poate fi suficient în timpul unei șederi lungi, dacă profilul este acceptat de baterie.</li>
+    <li><a href="https://www.ipowerqueen.de/en/products/power-queen-14-6v-20a-lifepo4-battery-charger-2-stage-automatic-intelligent-lifepo4-lithium-battery-charger-suitable-for-12v-12-8v-lithium-battery">Power Queen 14,6 V / 20 A</a>: 20 A la ieșire, 15 A net; 4 ore ideale. Dacă stai șase ore la priză, e posibil să nu ai nevoie de un model mai mare.</li>
+    <li><a href="https://www.ipowerqueen.de/en/products/power-queen-14-6v-40a-lifepo4-charger-without-handle">Power Queen 14,6 V / 40 A</a>: 40 A la ieșire, 35 A net; aproximativ 1 h 43 min ideale. Alege-l numai dacă bateria, BMS-ul, cablurile și instalația acceptă 40 A împreună cu celelalte surse active.</li>
+    <li><a href="https://www.ipowerqueen.de/en/products/power-queen-29-2v-20-amp-lithium-lifepo4-battery-charger">Power Queen 29,2 V / 20 A</a>: pentru bateria LiFePO₄ de 25,6 V (sistem de 24 V), nu pentru cea de 12 V. La 20 A, refacerea a 60 Ah durează ideal 3 ore fără alți consumatori.</li>
+  </ul>
+  <p>Modelele de 14,6 V și 29,2 V au tensiuni diferite de încărcare. La 14,6 V × 40 A sau 29,2 V × 20 A rezultă aproximativ 584 W DC la valorile nominale, nu puterea măsurată la intrarea AC. Verifică puterea de intrare și limitele de temperatură din manual. Nu utiliza un încărcător dedicat LiFePO₄ pentru AGM fără aprobarea explicită a producătorului.</p>
+  <p>Compară produsul, garanția și livrarea în România în <a href="/ro/#calculator-preview">calculatorul cu oferte compatibile</a>. Cele patru modele sunt exemple documentate din catalogul Power Queen; prețul final, TVA-ul, stocul și livrarea se verifică în oferta actuală. Nu înlocui un încărcător funcțional dacă ai suficient timp la priză.</p>
+
   <h2>LiFePO₄ și AGM cer profile diferite</h2>
   <p>Alege un profil confirmat pentru chimia instalată. Tensiunea de absorbție, menținerea și încărcarea la temperatură joasă nu se copiază de la altă baterie. Pentru LiFePO₄, BMS-ul sau un senzor compatibil trebuie să blocheze încărcarea sub temperatura permisă de producător.</p>
   <p><a href="https://www.victronenergy.com/upload/documents/Blue_Smart_IP65_Charger_230V_manual/181363-Blue_Smart_Charger-pdf-pt.pdf">Manualul oficial Victron Blue Smart IP65 230 V</a> documentează etapele de încărcare și configurarea. Verifică întotdeauna manualul versiunii exacte cumpărate.</p>

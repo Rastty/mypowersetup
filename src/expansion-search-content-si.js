@@ -345,6 +345,18 @@ const SI_GROWTH_CONTENT = Object.freeze({
   <p>Za dopolnitev 120 Ah potrebuje 20 A polnilnik najmanj 6 idealnih ur, 30 A pa najmanj 4 ure. Če hladilnik, luči in elektronika porabijo 5 A, ostane od 20 A polnilnika približno 15 A za baterijo.</p>
   <p>Ne izberi samodejno 50 A. Baterija in BMS morata tok dovoljevati, DC kabli ga morajo prenesti, polnilnik pa potrebuje prezračevanje, da ne zmanjša moči zaradi temperature.</p>
 
+
+  <h2 id="izbira-10-20-40a">10, 20 ali 40 A: kateri LiFePO₄ polnilnik izbrati?</h2>
+  <p>Pri bivalni bateriji 12,8 V in 100 Ah predpostavimo, da želiš nadomestiti 60 Ah ter da DC porabniki med polnjenjem povprečno potrebujejo 5 A. Spodnji časi so teoretične spodnje meje pri stalnem toku, ne izmerjeni ali zagotovljeni časi polnjenja.</p>
+  <ul>
+    <li><a href="https://www.ipowerqueen.de/en/products/power-queen-14-6v-10a-lifepo4-battery-charger">Power Queen 14,6 V / 10 A</a>: izhod 10 A, za baterijo ostane 5 A; 60 Ah v idealnih 12 urah. Lahko zadostuje pri daljšem postanku, če baterija dopušča ta profil.</li>
+    <li><a href="https://www.ipowerqueen.de/en/products/power-queen-14-6v-20a-lifepo4-battery-charger-2-stage-automatic-intelligent-lifepo4-lithium-battery-charger-suitable-for-12v-12-8v-lithium-battery">Power Queen 14,6 V / 20 A</a>: izhod 20 A, neto 15 A; idealne 4 ure. Pri šestih urah priklopa večji model morda ni potreben.</li>
+    <li><a href="https://www.ipowerqueen.de/en/products/power-queen-14-6v-40a-lifepo4-charger-without-handle">Power Queen 14,6 V / 40 A</a>: izhod 40 A, neto 35 A; približno 1 h 43 min idealno. Izberi ga le, če baterija, BMS, kabli in napeljava dopuščajo 40 A in istočasno delovanje drugih polnilnih virov.</li>
+    <li><a href="https://www.ipowerqueen.de/en/products/power-queen-29-2v-20-amp-lithium-lifepo4-battery-charger">Power Queen 29,2 V / 20 A</a>: za baterijo LiFePO₄ 25,6 V (24 V sistem), ne 12 V. Pri 20 A nadomesti 60 Ah v idealnih 3 urah brez sočasnih porabnikov.</li>
+  </ul>
+  <p>Modeli s 14,6 V in 29,2 V imajo različne polnilne napetosti. 14,6 V × 40 A ter 29,2 V × 20 A pomenita približno 584 W DC pri nazivnih vrednostih, ne izmerjene vhodne AC moči. Preveri vhodno moč, temperaturne omejitve in priročnik. Namenskega LiFePO₄ polnilnika za AGM ne uporabljaj brez izrecne potrditve proizvajalca.</p>
+  <p>V <a href="/si/#calculator-preview">kalkulatorju z združljivimi ponudbami</a> primerjaj izdelek, garancijo in dostavo v Slovenijo. Štirje modeli so dokumentirani primeri iz kataloga Power Queen; končno ceno, DDV, zalogo in dostavo preveri pri aktualni ponudbi. Delujočega polnilnika ne zamenjaj samo zato, ker lahko polniš hitreje.</p>
+
   <h2>LiFePO₄ in AGM potrebujeta različna profila</h2>
   <p>Izberi profil, ki ga proizvajalec potrjuje za vgrajeno kemijo. Absorpcijske napetosti, vzdrževanja in polnjenja pri nizki temperaturi ne prepisuj z druge baterije. Pri LiFePO₄ mora BMS ali združljiv senzor preprečiti polnjenje pod dovoljeno temperaturo.</p>
   <p><a href="https://www.victronenergy.com/upload/documents/Blue_Smart_IP65_Charger_230V_manual/181363-Blue_Smart_Charger-pdf-pt.pdf">Uradni priročnik Victron Blue Smart IP65 230 V</a> opisuje faze polnjenja in nastavitve. Vedno uporabi priročnik natančne različice naprave.</p>
