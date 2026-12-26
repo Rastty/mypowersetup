@@ -11,6 +11,7 @@ import {
   buildScenarioSetup,
 } from "../src/commercial-scenarios.js";
 import { acquisitionRequirement } from "../src/acquisition-requirements.js";
+import { syncButlerEu } from "../scripts/lib/sync-butler-eu.mjs";
 
 function product(category, suffix, specs = {}) {
   const productUrl = `https://shop.example/products/${suffix}`;
@@ -174,10 +175,10 @@ test("current Slovenia audit recognizes the verified portable winter route", asy
   const catalog = JSON.parse(await readFile(new URL("../data/products-si.json", import.meta.url), "utf8"));
   const report = assessMarketScenarioCoverage(catalog, "sl");
   const winter = report.scenarios.find((scenario) => scenario.id === "winter-basic");
-  assert.equal(winter.componentReady, false);
   assert.equal(winter.portableReady, true);
-  assert.equal(winter.purchaseRoute, "portable");
-  assert.ok(report.purchaseReadyRatio > report.componentReadyRatio);
+  assert.equal(winter.purchaseReady, true);
+  assert.equal(winter.purchaseRoute, winter.componentReady ? "components" : "portable");
+  assert.ok(report.purchaseReadyRatio >= report.componentReadyRatio);
 });
 
 
@@ -188,7 +189,16 @@ test("30A Power Queen MPPT clears family but not winter controller demand in exp
     ["products-si.json", "sl"],
   ]) {
     const catalog = JSON.parse(await readFile(new URL(`../data/${file}`, import.meta.url), "utf8"));
-    const report = assessMarketScenarioCoverage(catalog, locale);
+    // Isolate the 30A Power Queen controller. A verified 60A alternative may
+    // now pass the same winter demand in the full live catalogue.
+    const controllers = catalog.products.filter(({ category, merchant, specs }) =>
+      category === "controller" && merchant === "powerqueen_eu" && specs?.currentA === 30);
+    assert.ok(controllers.length > 0, `${catalog.market}: expected current 30A Power Queen controller`);
+    const isolated = { ...catalog, products: [
+      ...catalog.products.filter(({ category }) => category !== "controller"),
+      ...controllers,
+    ] };
+    const report = assessMarketScenarioCoverage(isolated, locale);
     const family = report.scenarios.find((scenario) => scenario.id === "family-touring");
     const winter = report.scenarios.find((scenario) => scenario.id === "winter-basic");
 
@@ -199,5 +209,34 @@ test("30A Power Queen MPPT clears family but not winter controller demand in exp
     assert.equal(winter.setup.solarWatts, 550);
     assert.equal(winter.setup.controllerAmps, 50);
     assert.equal(winter.missing.includes("controller"), true, `${catalog.market}: 30A MPPT must not cover 550Wp winter sizing`);
+  }
+});
+
+test("validated 60A Butler MPPT clears 550Wp winter sizing without admitting the 30A alternative", async () => {
+  const activation = JSON.parse(await readFile(new URL("../data/butler-affiliate-activation.json", import.meta.url), "utf8"));
+  activation.approvalConfirmed = true;
+  activation.approvalSource = "synthetic historical approval";
+  activation.trackingVerifiedAt = "2026-09-22";
+  for (const product of Object.values(activation.products)) {
+    product.stockStatus = "in_stock";
+    product.stockVerifiedAt = "2026-09-22";
+  }
+  for (const [file, market, locale] of [
+    ["products-pt.json", "pt-PT", "pt"],
+    ["products-ro.json", "ro-RO", "ro"],
+    ["products-si.json", "sl-SI", "sl"],
+  ]) {
+    const catalog = JSON.parse(await readFile(new URL(`../data/${file}`, import.meta.url), "utf8"));
+    const butler = syncButlerEu(market, activation, { now: Date.parse("2026-09-22T20:00:00Z") });
+    assert.equal(butler.source.status, "ok", market);
+    assert.equal(butler.products.length, 2, market);
+    const candidate = {
+      ...catalog,
+      sources: { ...catalog.sources, butler_technik: butler.source },
+      products: [...catalog.products.filter(({ merchant }) => merchant !== "butler_technik"), ...butler.products],
+    };
+    const winter = assessMarketScenarioCoverage(candidate, locale).scenarios.find(({ id }) => id === "winter-basic");
+    assert.equal(winter.setup.controllerAmps, 50, market);
+    assert.equal(winter.missing.includes("controller"), false, market);
   }
 });

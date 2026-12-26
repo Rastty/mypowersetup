@@ -1,3 +1,5 @@
+import { BUTLER_TECHNIK_AWIN, BUTLER_EXACT_PRODUCTS, validateButlerAffiliateUrl } from "./affiliate-butler.js";
+
 const CORE_CATEGORIES = Object.freeze(["battery", "solar_panel", "controller"]);
 const COMMERCIAL_CATEGORIES = Object.freeze([
   "battery", "solar_panel", "controller", "inverter", "dc_charger", "shore_charger", "power_station",
@@ -26,6 +28,7 @@ const APPROVED_AFFILIATE_IDS = Object.freeze({
   allpowers_pl: ["awin", "121776", "https://allpowers.com.pl"],
   allpowers_pt: ["awin", "125820", "https://allpowers-pt.com"],
   powerqueen_eu: ["awin", "97025", "https://www.ipowerqueen.de"],
+  butler_technik: ["awin", String(BUTLER_TECHNIK_AWIN.merchantId), `https://${BUTLER_TECHNIK_AWIN.hostname}`],
   oxe_sk: ["dognet", "2mRVFbhJ", "https://www.oxepower.sk"],
   oxe_pl: ["dognet", "2mRVFbhJ", "https://www.oxepower.pl"],
   oxe_hu: ["dognet", "v9mcMMKw", "https://www.oxe.hu"],
@@ -37,6 +40,11 @@ export function hasApprovedAffiliateIdentity(product) {
   const contract = Object.hasOwn(APPROVED_AFFILIATE_IDS, product?.merchant)
     ? APPROVED_AFFILIATE_IDS[product.merchant] : null;
   if (!contract) return false;
+  if (product.merchant === "butler_technik") {
+    const expected = BUTLER_EXACT_PRODUCTS.find(({ id, category }) => id === product.id && category === product.category);
+    if (!expected || product.productUrl !== `https://${BUTLER_TECHNIK_AWIN.hostname}${expected.exactPath}`
+      || !validateButlerAffiliateUrl(product.affiliateUrl, product.productUrl)) return false;
+  }
   try {
     const [network, program, approvedOrigin] = contract;
     const outbound = new URL(product.affiliateUrl);

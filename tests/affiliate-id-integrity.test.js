@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { affiliatePointsToExactProduct, hasApprovedAffiliateIdentity, isCommerciallyEligibleProduct } from "../src/commercial-coverage.js";
+import { BUTLER_EXACT_PRODUCTS, BUTLER_TECHNIK_AWIN, buildButlerAffiliateUrl } from "../src/affiliate-butler.js";
 import { auditAffiliateIds, checkPublicAffiliateCatalogIds, PUBLIC_CATALOGS } from "../scripts/check-affiliate-ids.mjs";
 
 async function catalog(file) {
@@ -75,4 +76,35 @@ test("catalog validation blocks an unexpected merchant or a missing source snaps
     "AFFILIATE_ID_OR_EXACT_DESTINATION_NOT_APPROVED", "PRODUCT_LIST_INVALID_OR_EMPTY",
   ]);
   assert.equal(auditAffiliateIds([{ file: "empty", data: { products: [] } }]).status, "BLOCKED");
+});
+
+test("Butler affiliate identity admits only the two exact owner-approved products and publisher", () => {
+  for (const definition of BUTLER_EXACT_PRODUCTS) {
+    const productUrl = `https://${BUTLER_TECHNIK_AWIN.hostname}${definition.exactPath}`;
+    const product = { id: definition.id, category: definition.category, merchant: "butler_technik",
+      productUrl, affiliateUrl: buildButlerAffiliateUrl(productUrl, { approvalConfirmed: true }) };
+    assert.equal(hasApprovedAffiliateIdentity(product), true);
+    assert.equal(affiliatePointsToExactProduct(product), true);
+    assert.equal(auditAffiliateIds([{ file: "synthetic", data: { products: [product] } }]).status, "PASS");
+    for (const [key, val] of [["awinmid", "wrong"], ["awinaffid", "wrong"], ["ued", "https://www.butlertechnik.com/item/wrong"]]) {
+      for (const mutation of ["wrong", "missing", "duplicate"]) {
+        const url = new URL(product.affiliateUrl);
+        if (mutation === "wrong") url.searchParams.set(key, val);
+        if (mutation === "missing") url.searchParams.delete(key);
+        if (mutation === "duplicate") url.searchParams.append(key, val);
+        const invalid = { ...product, affiliateUrl: url.toString() };
+        assert.equal(hasApprovedAffiliateIdentity(invalid), false, key + mutation);
+        assert.equal(affiliatePointsToExactProduct(invalid), false, key + mutation);
+      }
+    }
+    const altered = new URL(product.affiliateUrl);
+    const wrongUrl = "https://www.butlertechnik.com/item/wrong";
+    altered.searchParams.set("ued", wrongUrl);
+    assert.equal(hasApprovedAffiliateIdentity({ ...product, productUrl: wrongUrl, affiliateUrl: altered.toString() }), false);
+    assert.equal(hasApprovedAffiliateIdentity({ ...product, id: "wrong" }), false);
+    assert.equal(hasApprovedAffiliateIdentity({ ...product, category: "inverter" }), false);
+    assert.equal(hasApprovedAffiliateIdentity({ ...product, affiliateUrl: product.affiliateUrl.replace("/cread.php", "/wrong.php") }), false);
+    const extra = new URL(product.affiliateUrl); extra.searchParams.set("extra_redirect", wrongUrl);
+    assert.equal(hasApprovedAffiliateIdentity({ ...product, affiliateUrl: extra.toString() }), false);
+  }
 });
