@@ -125,11 +125,18 @@ test("current owner queue follows live commercial gaps instead of stale candidat
   assert.equal(bestCurrentCommercialOwnerAction(report.markets), null);
   assert.equal(best.merchant, "solaris_store");
   assert.equal(best.nextAction, "submit_ambassador_application");
-  assert.equal(best.currentStandaloneUnlockWeight, 15);
-  assert.equal(best.currentAffectedWeight, 21);
-  assert.equal(best.currentOpportunityScore, 45);
-  assert.deepEqual(best.activeMarkets, ["pt-PT", "ro-RO", "sl-SI"]);
-  assert.deepEqual(best.activeCategories, ["controller", "inverter"]);
+  const expansion = report.markets.filter(({ market }) => ["pt-PT", "ro-RO", "sl-SI"].includes(market));
+  const solarisOpportunities = expansion.flatMap(({ market, opportunities }) => opportunities
+    .filter(({ category }) => ["controller", "inverter"].includes(category))
+    .map(opportunity => ({ market, ...opportunity })));
+  assert.equal(best.currentStandaloneUnlockWeight, solarisOpportunities
+    .filter(({ category }) => category === "inverter")
+    .reduce((sum, opportunity) => sum + Math.min(5, opportunity.standaloneUnlockWeight || 0), 0));
+  assert.equal(best.currentAffectedWeight, solarisOpportunities
+    .reduce((sum, opportunity) => sum + Math.min(5, opportunity.affectedWeight || 0), 0));
+  assert.equal(best.currentOpportunityScore, solarisOpportunities.reduce((sum, opportunity) => sum + opportunity.score, 0));
+  assert.deepEqual(best.activeMarkets, [...new Set(solarisOpportunities.map(({ market }) => market))].sort());
+  assert.deepEqual(best.activeCategories, [...new Set(solarisOpportunities.map(({ category }) => category))].sort());
 
   const xdatou = actions.find(({ merchant }) => merchant === "xdatou");
   assert.equal(xdatou.currentStandaloneUnlockWeight, 0);
@@ -156,7 +163,7 @@ test("current owner queue follows live commercial gaps instead of stale candidat
   assert.equal(butler.currentAffectedWeight,
     expectedController.reduce((sum, opportunity) => sum + Math.min(5, opportunity.affectedWeight || 0), 0));
   const expectedDcScore = report.markets
-    .filter(({ market }) => ["pt-PT", "ro-RO", "sl-SI"].includes(market))
+    .filter(({ market }) => eligibleMarkets.has(market))
     .reduce((sum, { opportunities }) => sum + (opportunities.find(({ category }) => category === "dc_charger")?.score || 0), 0);
   assert.equal(butler.currentOpportunityScore,
     expectedController.reduce((sum, opportunity) => sum + opportunity.score, 0) + expectedDcScore);

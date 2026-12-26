@@ -1,6 +1,8 @@
 import { spawn, spawnSync } from "node:child_process";
 import { readFile, rm } from "node:fs/promises";
 import { setTimeout as delay } from "node:timers/promises";
+import { BUTLER_TECHNIK_AWIN, BUTLER_EXACT_PRODUCTS } from "../src/affiliate-butler.js";
+import { hasApprovedAffiliateIdentity } from "../src/commercial-coverage.js";
 
 class CdpClient {
   static async connect(url) { const client = new CdpClient(url); await client.opened; return client; }
@@ -48,12 +50,13 @@ try {
   assert(guideLinks.length === 3, `result guides=${guideLinks.length}`); assert(guideLinks.every((href) => href.startsWith("/pt/guias/")), `wrong result guide=${guideLinks.join(",")}`);
   const componentLinks = await evaluate(cdp, `[...document.querySelectorAll("[data-component-guide]")].map((link) => link.getAttribute("href"))`);
   assert(componentLinks.length === 4, `component guides=${componentLinks.length}`); assert(componentLinks.every((href) => href.startsWith("/pt/guias/")), `wrong component guide=${componentLinks.join(",")}`);
-  const result = await evaluate(cdp, `(() => { const links=[...document.querySelectorAll('[data-affiliate-product]')]; return {cards:links.length,links:links.map((link)=>({href:link.href,rel:link.rel,merchant:link.dataset.merchant})),merchants:[...new Set(links.map((link)=>link.dataset.merchant).filter(Boolean))],scrollWidth:document.documentElement.scrollWidth,width:innerWidth}; })()`);
+  const result = await evaluate(cdp, `(() => { const links=[...document.querySelectorAll('[data-affiliate-product]')]; return {cards:links.length,links:links.map((link)=>({href:link.href,rel:link.rel,merchant:link.dataset.merchant,id:link.dataset.productId,category:link.dataset.category})),merchants:[...new Set(links.map((link)=>link.dataset.merchant).filter(Boolean))],scrollWidth:document.documentElement.scrollWidth,width:innerWidth}; })()`);
   assert(result.cards > 0, "no verified PT recommendation");
   const productPhotos = await evaluate(cdp, `[...document.querySelectorAll(".expansion-product-media img")].map(img => ({host:new URL(img.src).hostname,loading:img.loading,alt:img.alt}))`);
   assert(productPhotos.length > 0, "PT recommendation photos missing");
   assert(productPhotos.every(img => ["cdn.shopify.com", "www.oxe.cz"].includes(img.host) && img.loading === "lazy" && img.alt === ""), "PT product photo attribution or lazy-loading invalid");
   for (const link of result.links) {
+    if (link.merchant === "butler_technik") { assertButlerLink(link); continue; }
     const merchant = VERIFIED_AWIN_MERCHANTS[link.merchant];
     assert(Boolean(merchant), `merchant=${link.merchant}`);
     const url = new URL(link.href);
@@ -76,4 +79,10 @@ async function waitForDevToolsPort(directory){ const path=`${directory}/DevTools
 async function waitForChromeTarget(port){ for(let i=0;i<80;i++){ try{const r=await fetch(`http://127.0.0.1:${port}/json/list`); if(r.ok){const t=(await r.json()).find((x)=>x.type==="page"&&x.webSocketDebuggerUrl);if(t)return t;}}catch{} await delay(100);} throw new Error("PT_MOBILE_SMOKE_TARGET_TIMEOUT"); }
 async function waitFor(predicate){ for(let i=0;i<100;i++){ if(await predicate())return; await delay(100);} throw new Error("PT_MOBILE_SMOKE_CONDITION_TIMEOUT"); }
 async function evaluate(cdp,expression){ const r=await cdp.send("Runtime.evaluate",{expression,awaitPromise:true,returnByValue:true,userGesture:true}); if(r.exceptionDetails)throw new Error("PT_MOBILE_SMOKE_EVALUATION_FAILED"); return r.result?.value; }
+function assertButlerLink(link) {
+  const definition = BUTLER_EXACT_PRODUCTS.find(({ id, category }) => id === link.id && category === link.category);
+  assert(Boolean(definition) && link.rel?.includes("sponsored"), `unexpected Butler product ${link.id}`);
+  const productUrl = `https://${BUTLER_TECHNIK_AWIN.hostname}${definition.exactPath}`;
+  assert(hasApprovedAffiliateIdentity({ id: definition.id, category: definition.category, merchant: "butler_technik", productUrl, affiliateUrl: link.href }), `invalid Butler affiliate link ${link.id}`);
+}
 function assert(condition,message){ if(!condition)throw new Error(`PT_MOBILE_SMOKE_ASSERTION:${message}`); }

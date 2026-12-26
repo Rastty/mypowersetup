@@ -1,6 +1,8 @@
 import { spawn, spawnSync } from "node:child_process";
 import { readFile, rm } from "node:fs/promises";
 import { setTimeout as delay } from "node:timers/promises";
+import { BUTLER_TECHNIK_AWIN, BUTLER_EXACT_PRODUCTS } from "../src/affiliate-butler.js";
+import { hasApprovedAffiliateIdentity } from "../src/commercial-coverage.js";
 
 class CdpClient {
   static async connect(url) { const client = new CdpClient(url); await client.opened; return client; }
@@ -53,7 +55,7 @@ try {
     const links = [...document.querySelectorAll('[data-affiliate-product]')];
     return {
       cards: links.length,
-      links: links.map((link) => ({ href: link.href, rel: link.rel, merchant: link.dataset.merchant })),
+      links: links.map((link) => ({ href: link.href, rel: link.rel, merchant: link.dataset.merchant, id: link.dataset.productId, category: link.dataset.category })),
       merchants: [...new Set(links.map((link) => link.dataset.merchant).filter(Boolean))],
       invalidPanel: links.some((link) => /oxe-sp100w-solarni-panel-za-elektrarno/i.test(decodeURIComponent(link.href))),
       scrollWidth: document.documentElement.scrollWidth,
@@ -65,9 +67,10 @@ try {
   assert(productPhotos.length > 0, "SI recommendation photos missing");
   assert(productPhotos.every(img => ["cdn.shopify.com", "www.oxe.cz"].includes(img.host) && img.loading === "lazy" && img.alt === ""), "SI product photo attribution or lazy-loading invalid");
   assert(result.invalidPanel === false, "OXE SP100W panel was recommended as a power station");
-  assert(result.merchants.every((merchant) => Object.hasOwn(VERIFIED_AWIN_MERCHANTS, merchant) || merchant === "oxe_si"), `unexpected merchants=${result.merchants.join(",")}`);
+  assert(result.merchants.every((merchant) => Object.hasOwn(VERIFIED_AWIN_MERCHANTS, merchant) || merchant === "oxe_si" || merchant === "butler_technik"), `unexpected merchants=${result.merchants.join(",")}`);
   for (const link of result.links) {
     assert(link.rel?.includes("sponsored"), `rel sponsored missing for ${link.merchant}`);
+    if (link.merchant === "butler_technik") { assertButlerLink(link); continue; }
     if (Object.hasOwn(VERIFIED_AWIN_MERCHANTS, link.merchant)) {
       const merchant = VERIFIED_AWIN_MERCHANTS[link.merchant];
       const url = new URL(link.href);
@@ -92,4 +95,10 @@ async function waitForDevToolsPort(directory){ const path=`${directory}/DevTools
 async function waitForChromeTarget(port){ for(let i=0;i<80;i++){ try{const r=await fetch(`http://127.0.0.1:${port}/json/list`); if(r.ok){const t=(await r.json()).find((x)=>x.type==="page"&&x.webSocketDebuggerUrl);if(t)return t;}}catch{} await delay(100);} throw new Error("SI_MOBILE_SMOKE_TARGET_TIMEOUT"); }
 async function waitFor(predicate){ for(let i=0;i<100;i++){ if(await predicate())return; await delay(100);} throw new Error("SI_MOBILE_SMOKE_CONDITION_TIMEOUT"); }
 async function evaluate(cdp,expression){ const r=await cdp.send("Runtime.evaluate",{expression,awaitPromise:true,returnByValue:true,userGesture:true}); if(r.exceptionDetails)throw new Error("SI_MOBILE_SMOKE_EVALUATION_FAILED"); return r.result?.value; }
+function assertButlerLink(link) {
+  const definition = BUTLER_EXACT_PRODUCTS.find(({ id, category }) => id === link.id && category === link.category);
+  assert(Boolean(definition) && link.rel?.includes("sponsored"), `unexpected Butler product ${link.id}`);
+  const productUrl = `https://${BUTLER_TECHNIK_AWIN.hostname}${definition.exactPath}`;
+  assert(hasApprovedAffiliateIdentity({ id: definition.id, category: definition.category, merchant: "butler_technik", productUrl, affiliateUrl: link.href }), `invalid Butler affiliate link ${link.id}`);
+}
 function assert(condition,message){ if(!condition)throw new Error(`SI_MOBILE_SMOKE_ASSERTION:${message}`); }

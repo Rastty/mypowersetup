@@ -73,3 +73,22 @@ test("current deployed CZ/SK/PL/HU catalog unions retain exact-product core cove
     assert.ok(market.merchants.length > 0);
   }
 });
+
+test("public expansion Butler rows agree with exact source evidence and cannot signal stale commercial supply", async () => {
+  for (const [file, market] of [["products-pt.json", "pt-PT"], ["products-ro.json", "ro-RO"], ["products-si.json", "sl-SI"]]) {
+    const catalog = await loadCatalog(file);
+    const source = catalog.sources.butler_technik;
+    const rows = catalog.products.filter(({ merchant }) => merchant === "butler_technik");
+    assert.ok(source, market);
+    assert.equal(source.exactProducts, rows.length, market);
+    assert.equal(new Set(rows.map(({ id }) => id)).size, rows.length, market);
+    assert.equal(source.status === "ok", rows.length > 0, market);
+    for (const product of rows) {
+      assert.equal(source.targetMarket, market);
+      assert.equal(isCommerciallyEligibleProduct(product, catalog.sources), true, market);
+      assert.equal(product.priceCurrency, "GBP", market);
+      assert.equal(isCommerciallyEligibleProduct(product,
+        { ...catalog.sources, butler_technik: { ...source, status: "stale" } }), false, market);
+    }
+  }
+});
