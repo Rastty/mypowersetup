@@ -258,6 +258,18 @@ const PT_GROWTH_CONTENT = Object.freeze({
   <p>Se for preciso repor 120 Ah, um carregador de 20 A precisa de pelo menos 6 horas ideais; um de 30 A, pelo menos 4 horas. Se o frigorífico, iluminação e eletrónica usarem 5 A enquanto estás ligado, um carregador de 20 A deixa aproximadamente 15 A líquidos para a bateria.</p>
   <p>Não subas automaticamente para 50 A. A bateria e o BMS têm de aceitar essa corrente, a cablagem DC tem de suportá-la e o carregador precisa de ventilação para não reduzir a potência por temperatura.</p>
 
+
+  <h2 id="escolha-10-20-40a">10, 20 ou 40 A: compara carregadores LiFePO₄ pelo tempo disponível</h2>
+  <p>Para uma bateria de serviço de 12,8 V e 100 Ah, imagina que tens de repor 60 Ah e que os consumos DC mantêm uma média de 5 A durante a carga. Os tempos abaixo são mínimos teóricos, calculados com corrente de saída constante; não são tempos de carga medidos nem garantidos.</p>
+  <ul>
+    <li><a href="https://www.ipowerqueen.de/en/products/power-queen-14-6v-10a-lifepo4-battery-charger">Power Queen 14,6 V / 10 A</a>: 10 A de saída, 5 A líquidos; 60 Ah em 12 horas ideais. Pode ser suficiente para uma estadia longa, se a bateria permitir este perfil.</li>
+    <li><a href="https://www.ipowerqueen.de/en/products/power-queen-14-6v-20a-lifepo4-battery-charger-2-stage-automatic-intelligent-lifepo4-lithium-battery-charger-suitable-for-12v-12-8v-lithium-battery">Power Queen 14,6 V / 20 A</a>: 20 A de saída, 15 A líquidos; 4 horas ideais. Com seis horas de ligação, pode evitar comprar um modelo maior.</li>
+    <li><a href="https://www.ipowerqueen.de/en/products/power-queen-14-6v-40a-lifepo4-charger-without-handle">Power Queen 14,6 V / 40 A</a>: 40 A de saída, 35 A líquidos; cerca de 1 h 43 min ideais. Só escolhes esta opção se a bateria, BMS, cablagem e instalação aceitarem o máximo de 40 A e os outros carregadores simultâneos.</li>
+    <li><a href="https://www.ipowerqueen.de/en/products/power-queen-29-2v-20-amp-lithium-lifepo4-battery-charger">Power Queen 29,2 V / 20 A</a>: para bateria LiFePO₄ de 25,6 V (sistema de 24 V), não para a de 12 V. A 20 A repõe 60 Ah em 3 horas ideais sem consumos simultâneos.</li>
+  </ul>
+  <p>Os modelos de 14,6 V e 29,2 V têm tensões de carga diferentes. Os 40 A a 14,6 V e os 20 A a 29,2 V correspondem ambos a cerca de 584 W DC no ponto nominal de tensão e corrente, não a consumo AC medido. Confirma potência de entrada, limitações de temperatura e compatibilidade no manual. Não uses estes carregadores dedicados a LiFePO₄ para AGM sem aprovação expressa do fabricante.</p>
+  <p>Compara o preço total, garantia e portes para Portugal na <a href="/pt/#calculator-preview">calculadora com ofertas compatíveis</a>. Os modelos são exemplos documentados do catálogo Power Queen; stock, preço final, IVA e entrega dependem da oferta atual. Não substituas um carregador funcional se apenas precisares de mais tempo ligado.</p>
+
   <h2>LiFePO₄ e AGM precisam de perfis diferentes</h2>
   <p>Seleciona um perfil explicitamente compatível com a química instalada. Tensão de absorção, manutenção e comportamento a baixa temperatura não devem ser copiados de outra bateria. Em LiFePO₄, o BMS ou um sensor compatível deve impedir carga abaixo da temperatura permitida pelo fabricante.</p>
   <p>O <a href="https://www.victronenergy.com/upload/documents/Blue_Smart_IP65_Charger_230V_manual/181363-Blue_Smart_Charger-pdf-pt.pdf">manual oficial do Victron Blue Smart IP65 230 V</a> documenta os modos de carga e a configuração do equipamento. Usa sempre o manual da versão exata que compras.</p>
