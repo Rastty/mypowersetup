@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T03:24:02.795Z",
+  "generatedAt": "2026-12-26T09:52:35.530Z",
   "market": "pt-PT",
   "currency": "EUR",
   "private": false,
@@ -80,35 +80,39 @@
       ]
     },
     "butler_technik": {
-      "status": "blocked",
-      "blocker": "awin_program_approval_pending",
+      "status": "ok",
+      "blocker": null,
       "network": "awin",
       "merchantId": 31291,
       "affiliateId": 3044971,
-      "approvalConfirmed": false,
-      "approvalSource": null,
-      "trackingVerifiedAt": null,
+      "approvalConfirmed": true,
+      "approvalSource": "Owner-confirmed Awin advertiser 31291, publisher 3044971, approved-program table and both exact Awin Link Builder URLs, 2026-12-26. Destinations checked without affiliate click.",
+      "trackingVerifiedAt": "2026-12-26",
       "targetMarket": "pt-PT",
       "marketCode": "pt",
-      "exactProducts": 0,
+      "exactProducts": 2,
       "verifiedProductMarkets": {
-        "butler-victron-scc125060321": [],
-        "butler-victron-orion-xs-12-12-50": []
+        "butler-victron-scc125060321": [
+          "pt"
+        ],
+        "butler-victron-orion-xs-12-12-50": [
+          "pt"
+        ]
       },
       "productStates": [
         {
           "candidateId": "butler-victron-scc125060321",
-          "stockVerified": false,
-          "ready": false,
-          "blocker": "awin_program_approval_pending",
-          "stockVerifiedAt": "2026-09-22"
+          "stockVerified": true,
+          "ready": true,
+          "blocker": null,
+          "stockVerifiedAt": "2026-12-26"
         },
         {
           "candidateId": "butler-victron-orion-xs-12-12-50",
-          "stockVerified": false,
-          "ready": false,
-          "blocker": "awin_program_approval_pending",
-          "stockVerifiedAt": "2026-09-22"
+          "stockVerified": true,
+          "ready": true,
+          "blocker": null,
+          "stockVerifiedAt": "2026-12-26"
         }
       ],
       "shippingEvidenceUrl": "https://www.butlertechnik.com/affiliate-program",
@@ -1260,6 +1264,82 @@
       },
       "verifiedAt": "2026-09-07",
       "marketEligible": true
+    },
+    {
+      "id": "butler-victron-scc125060321",
+      "merchant": "butler_technik",
+      "network": "awin",
+      "name": "Victron SmartSolar MPPT 250/60-MC4",
+      "description": "Victron SmartSolar MPPT 250/60-MC4, 60 A controller for 12/24/48 V systems.",
+      "categoryPath": "Solar Charge Controller",
+      "category": "controller",
+      "brand": "Victron Energy",
+      "priceCzk": 275,
+      "priceCurrency": "GBP",
+      "available": true,
+      "marketEligible": true,
+      "productUrl": "https://www.butlertechnik.com/item/Victron/SmartSolar-MPPT-250-60-MC4/BT2",
+      "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=31291&awinaffid=3044971&ued=https%3A%2F%2Fwww.butlertechnik.com%2Fitem%2FVictron%2FSmartSolar-MPPT-250-60-MC4%2FBT2",
+      "imageUrl": null,
+      "verifiedAt": "2026-12-26",
+      "evidence": {
+        "trackingVerifiedAt": "2026-12-26",
+        "stockVerifiedAt": "2026-12-26",
+        "stockEvidenceUrl": "https://www.butlertechnik.com/victron-energy/solar-charge-controllers",
+        "priceBasis": "ex_vat"
+      },
+      "specs": {
+        "mppt": true,
+        "currentA": 60,
+        "systemVoltagesV": [
+          12,
+          24,
+          48
+        ],
+        "maxPvWattsBySystemVoltage": {
+          "12": 860,
+          "24": 1720
+        }
+      }
+    },
+    {
+      "id": "butler-victron-orion-xs-12-12-50",
+      "merchant": "butler_technik",
+      "network": "awin",
+      "name": "Victron Orion XS Smart Buckboost 50A 12V",
+      "description": "Victron Orion XS 12/12 50A, 700 W smart-alternator compatible DC-DC charger.",
+      "categoryPath": "DC-DC Charger",
+      "category": "dc_charger",
+      "brand": "Victron Energy",
+      "priceCzk": 232.46,
+      "priceCurrency": "GBP",
+      "available": true,
+      "marketEligible": true,
+      "productUrl": "https://www.butlertechnik.com/item/Victron/Smart-Buckboost-50A-700W-non-iso-DC-DC-charger/BPV",
+      "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=31291&awinaffid=3044971&ued=https%3A%2F%2Fwww.butlertechnik.com%2Fitem%2FVictron%2FSmart-Buckboost-50A-700W-non-iso-DC-DC-charger%2FBPV",
+      "imageUrl": null,
+      "verifiedAt": "2026-12-26",
+      "evidence": {
+        "trackingVerifiedAt": "2026-12-26",
+        "stockVerifiedAt": "2026-12-26",
+        "stockEvidenceUrl": "https://www.butlertechnik.com/item/Victron/Smart-Buckboost-50A-700W-non-iso-DC-DC-charger/BPV",
+        "priceBasis": "ex_vat"
+      },
+      "specs": {
+        "currentA": 50,
+        "powerW": 700,
+        "inputVoltagesV": [
+          12
+        ],
+        "chargingVoltagesV": [
+          12
+        ],
+        "batteryTypes": [
+          "lifepo4",
+          "lead_acid"
+        ],
+        "smartAlternatorCompatible": true
+      }
     }
   ]
 }

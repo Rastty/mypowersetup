@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-26T03:23:40.849Z",
+  "generatedAt": "2026-12-26T09:52:13.030Z",
   "market": "sk-SK",
   "currency": "EUR",
   "sources": {
     "padabo_sk": {
       "status": "ok",
-      "parsedProducts": 16248,
+      "parsedProducts": 16247,
       "relevantProducts": 228
     },
     "allpowers_eu": {
@@ -32,7 +32,7 @@
       "relevantProducts": 15,
       "liveSupplements": 0,
       "liveOfferChecks": 12,
-      "liveOfferVerified": 9,
+      "liveOfferVerified": 10,
       "liveOfferRedirects": 2,
       "powerStations": 12,
       "technicallyVerifiedPowerStations": 6,
@@ -465,7 +465,7 @@
     {
       "id": "padabo_sk:19287_21292",
       "merchant": "padabo_sk",
-      "name": "Sínusový menič Dometic SinePower DSP-T stály / špičkový výkon 2300 W / 4000 W napätie 24 V",
+      "name": "Sínusový menič Dometic SinePower DSP-T napätie 24 V stály / špičkový výkon 2300 W / 4000 W",
       "description": "Konverzia prúdu z 12 V na 230 V pomocou sínusového meniča DometicSínusový menič napätia DSP-T Dometic SinePower je určený na premenu prúdu z 12 V batérie na 230 V AC. To zabezpečuje spoľahlivú prevádzku elektrických spotrebičov s výkonom až 1200 W pri napájaní z akumulátora vozidla. Inteligentný sieťový prioritný obvod zabezpečuje plynulé prepínanie z napájania z batérie na napájanie zo siete hneď po pripojení vozidla k sieti. Keď je zaťaženie nižšie, dôjde k automatickému prepnutiu do energetic",
       "categoryPath": "Elektro pre karavany, obytné autá a dodávky | Meniče napätia",
       "category": "inverter",
@@ -8769,7 +8769,7 @@
       "categoryPath": "",
       "category": "power_station",
       "brand": "OXE",
-      "priceCzk": null,
+      "priceCzk": 367.25,
       "priceCurrency": "EUR",
       "available": false,
       "productUrl": "https://www.oxepower.sk/oxe-powerstation-s200-multifunkcna-dobijacia-elektrocentrala-200w193wh/",
