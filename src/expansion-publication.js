@@ -21,6 +21,9 @@ const CONFIG = Object.freeze({
 
 const EXPANSION_ARTICLE_DATES = Object.freeze({ datePublished: "2026-08-30", dateModified: "2026-09-07" });
 const EXPANSION_ARTICLE_MODIFIED_OVERRIDES = Object.freeze({
+  "/pt/guias/carregador-dc-dc-autocaravana/": "2026-12-26",
+  "/ro/ghiduri/incarcator-dc-dc-autorulota/": "2026-12-26",
+  "/si/vodici/dc-dc-polnilnik-avtodom/": "2026-12-26",
   "/pt/guias/como-escolher-controlador-mppt/": "2026-12-26",
   "/ro/ghiduri/regulator-mppt-autorulota/": "2026-12-26",
   "/si/vodici/mppt-regulator-avtodom/": "2026-12-26",
