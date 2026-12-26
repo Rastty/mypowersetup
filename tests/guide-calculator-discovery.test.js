@@ -74,8 +74,9 @@ test("weekend purchase guides offer the exact editable local examples and honest
   assert.ok(block,path);
   for(const id of ["weekend-no-charge","weekend-solar"])assert.ok(block.includes('href="'+target+'?trip_example='+id+'#trip-planner"'),path);
   for(const value of ["180 Wh","780 Wh","1 460 Wh","2 560 Wh"])assert.ok(block.includes(value),path+" "+value);
-  assert.match(html,/"dateModified":"2026-12-08"/);
-  assert.ok(sitemap.includes("<loc>https://mypowersetup.com/"+path.replace("index.html","")+"</loc><lastmod>2026-12-08</lastmod>"),path);
+  const modified=path.startsWith("pl/")?"2026-12-26":"2026-12-08";
+  assert.ok(html.includes(`"dateModified":"${modified}"`),path);
+  assert.ok(sitemap.includes("<loc>https://mypowersetup.com/"+path.replace("index.html","")+`</loc><lastmod>${modified}</lastmod>`),path);
  }
 });
 
@@ -97,7 +98,7 @@ test("power station guides open three real editable local two-day scenarios", as
  const sitemap=await read("sitemap.xml");
  for(const [locale,path,catalog,route] of entries){
   const html=await read(path);
-  const modified=locale==="cs"?"2026-12-19":"2026-12-09";
+  const modified=locale==="cs"?"2026-12-19":locale==="pl"?"2026-12-26":"2026-12-09";
   assert.ok(html.includes(`"dateModified":"${modified}"`),path);
   assert.ok(sitemap.includes("<loc>https://mypowersetup.com/"+path.replace("index.html","")+`</loc><lastmod>${modified}</lastmod>`),path);
   const links=[...html.matchAll(/href="([^"]*\?loads=[^"]+)"/g)].map(m=>m[1]);
