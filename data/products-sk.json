@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T14:35:57.260Z",
+  "generatedAt": "2026-12-27T16:57:52.859Z",
   "market": "sk-SK",
   "currency": "EUR",
   "sources": {
@@ -7262,7 +7262,7 @@
       "categoryPath": "Solar Panel",
       "category": "solar_panel",
       "brand": "ALLPOWERS",
-      "priceCzk": 239,
+      "priceCzk": 240,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://iallpowers.eu/products/allpowers-sp035-foldable-solar-panel-200w",
@@ -7497,7 +7497,7 @@
       "categoryPath": "Portable Power Station",
       "category": "power_station",
       "brand": "ALLPOWERS",
-      "priceCzk": 621,
+      "priceCzk": 622,
       "priceCurrency": "EUR",
       "available": false,
       "productUrl": "https://iallpowers.eu/products/allpowers-r1500-portable-home-backup-power-station-1800w-1152wh-lifep04-battery",
@@ -7616,7 +7616,7 @@
       "categoryPath": "Solar Panel",
       "category": "solar_panel",
       "brand": "ALLPOWERS",
-      "priceCzk": 179,
+      "priceCzk": 180,
       "priceCurrency": "EUR",
       "available": false,
       "productUrl": "https://iallpowers.eu/products/allpowers-sp029-portable-solar-panel-140w-polycrystalline-cells",
