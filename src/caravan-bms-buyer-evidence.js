@@ -3,7 +3,7 @@
 // module URLs. Source provenance and battery Ah must never stand in for a
 // reviewed BMS continuous-discharge rating.
 import { minimumBatteryDischargeAmps, advertisedBatteryBmsAmps, batteryBmsLoadWithinAdvertisedLimit } from "./battery-discharge-safety.js?v=20261117-bms-load1";
-import { verifiedBatteryContinuousDischargeAmps } from "./caravan-bms-manufacturer-proof.js?v=20261122-pq200a1-24vhigh1-pq100a1-pqstdheat1-pq320proof1-caratec1";
+import { knownDualPurposeContinuousDischargeLimit, verifiedBatteryContinuousDischargeAmps } from "./caravan-bms-manufacturer-proof.js?v=20261122-pq200a1-24vhigh1-pq100a1-pqstdheat1-pq320proof1-caratec1-pqdual1";
 
 // Manufacturer facts must be reviewed for the exact already-approved product
 // identity. A merchant feed's verifiedAt or numeric specs field is not proof.
@@ -18,6 +18,8 @@ export function documentedBatteryContinuousBmsAmps(product) {
 export function batteryContinuousLimitNotBelowRequirement(product, setup) {
   const minimum = minimumBatteryDischargeAmps(setup);
   if (minimum === null) return true;
+  const reviewedLimit = knownDualPurposeContinuousDischargeLimit(product);
+  if (reviewedLimit !== null && reviewedLimit < minimum) return false;
   const specified = product?.category === "battery" ? product.specs?.bmsContinuousCurrentA : null;
   return !(typeof specified === "number" && Number.isFinite(specified)
     && specified > 0 && specified < minimum);
