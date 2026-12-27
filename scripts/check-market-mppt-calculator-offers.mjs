@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { projectMarketMpptOffers,acceptMarketMpptSnapshot,selectMarketMpptOffers } from "../src/market-mppt-calculator-offers.js";
-for (const market of ["sk","pl"]){
+for (const market of (process.argv.includes("--hu-only")?["hu"]:process.argv.includes("--legacy-only")?["sk","pl"]:["sk","pl","hu"])){
  const full=JSON.parse(await readFile(`data/products-${market}.json`,"utf8"));
  const path=`/data/mppt-calculator-offers-${market}.json`;
  const raw=await readFile(path.slice(1),"utf8"),compact=JSON.parse(raw);

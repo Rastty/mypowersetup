@@ -7,10 +7,10 @@ import {
 } from "./calculator-attribution.js";
 import { classifyCalculatorContinuation } from "./calculator-copy.js";
 import { calculateDcDcCharger } from "./dc-dc-charger.js";
-import { mountMarketDcdcBuyers } from "./market-dcdc-calculator-offers-browser.js?v=20261129-dcdc-card1";
+import { mountMarketDcdcBuyers } from "./market-dcdc-calculator-offers-browser.js?v=20261227-hu-dcdc1";
 
 // One shared electrical engine for all markets. Only the explanation is localized.
-// SK/PL use independently reviewed local offers; HU has no buyer block.
+// SK/PL/HU use independently reviewed local offers.
 const COPY = Object.freeze({
   sk: {
     numberLocale: "sk-SK", yes: "Áno", no: "Nie",

@@ -1,6 +1,6 @@
 import { addVerifiedSmartSolarChargingProfiles } from "./victron-smartsolar-charging-profiles.js";
 const MAX_AGE=72*3600000;
-const config=locale=>locale==="sk"?{market:"sk-SK",currency:"EUR",merchant:"padabo_sk"}:locale==="pl"?{market:"pl-PL",currency:"PLN",merchant:"padabo_pl"}:null;
+const config=locale=>locale==="sk"?{market:"sk-SK",currency:"EUR",merchant:"padabo_sk"}:locale==="pl"?{market:"pl-PL",currency:"PLN",merchant:"padabo_pl"}:locale==="hu"?{market:"hu-HU",currency:"HUF",merchant:"padabo_hu"}:null;
 const BLUE=Object.freeze({
   "padabo_sk:101984": {
     "name": "Solárny regulátor MPPT Victron Energy BlueSolar 100/30",

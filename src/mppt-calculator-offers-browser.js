@@ -6,8 +6,9 @@ import {
   isMpptOfferStillEligible, mpptOfferExpiresAt, selectMpptCalculatorOffers,
 } from "./mppt-calculator-offers.js";
 
-import { loadMarketMpptOffers,selectMarketMpptOffers,isMarketMpptStillEligible,marketMpptExpiresAt } from "./market-mppt-calculator-offers.js?v=20261128-market-mppt1";
+import { loadMarketMpptOffers,selectMarketMpptOffers,isMarketMpptStillEligible,marketMpptExpiresAt } from "./market-mppt-calculator-offers.js?v=20261227-hu-mppt1";
 const LOCAL=Object.freeze({
+  hu:{merchant:"padabo_hu",currency:"HUF",numberLocale:"hu-HU",loading:"Elérhető MPPT készülékek ellenőrzése…",empty:"A megadott paraméterekhez nincs friss, ellenőrzött ajánlat. Folytasd a rendszertervezővel.",expired:"Az ajánlat érvényessége lejárt. Indíts új számítást.",nominal:" A · névleges PV-teljesítmény ",at:" Wp ",pv:" V mellett · max. Voc ",isc:" V / Isc ",price:" · a legutóbbi termékadat ára",link:"Ár ellenőrzése és vásárlás →"},
   "sk": {
     "merchant": "padabo_sk",
     "currency": "EUR",
@@ -40,6 +41,7 @@ const LOCAL=Object.freeze({
 // Exact SKU photos from the approved full catalog snapshots of 2026-11-29.
 // Bluetooth distinction: VictronConnect compatible products documentation.
 const PHOTOS=Object.freeze({
+  "padabo_hu:101985":"https://data.svetkaravanu.cz/data/tmp/102/0/167410_102.jpg?1723111301_1",
   "vselektro:victron-smartsolar-100-20":"https://vselektro.eu/solarni-regulator-victron-energy-mppt-smartsolar-100v-20a-145158--0-wm0.jpg",
   "vselektro:victron-smartsolar-100-30":"https://vselektro.eu/solarni-regulator-victron-energy-mppt-smartsolar-30a-868777--0-wm0.jpg",
   "vselektro:victron-smartsolar-100-50":"https://vselektro.eu/solarni-regulator-victron-energy-mppt-smartsolar-100v-50a-173640--0-wm0.jpg",
@@ -51,6 +53,7 @@ const PHOTOS=Object.freeze({
   "padabo_pl:101985":"https://data.svetkaravanu.cz/data/tmp/102/0/167410_102.jpg?1723111301_1"
 });
 const CARD=Object.freeze({
+ hu:{merchant:"Padabo.hu",lowest:"A megjelenített ajánlatok legalacsonyabb ára",output:"Töltőáram",headroom:"A számított áram felett",pv:"PV-teljesítmény a kiválasztott feszültségen",voc:"Max. PV Voc",isc:"Max. PV Isc",smart:"Beépített Bluetooth",blue:"A Bluetooth külön VE.Direct adaptert igényel",note:"Ellenőrizd a hidegben várható Voc értéket, Isc-t, a panelek kapcsolását, az akkumulátor töltési korlátját és profilját. A Wp és áram alapján történő választás nem igazolja a teljes rendszer kompatibilitását. Partnerlink."},
  cs:{merchant:"VSelektro.eu",lowest:"Nejnižší cena ze zobrazených",output:"Nabíjecí proud",headroom:"Nad vypočtený proud",pv:"FV výkon při zvoleném napětí",voc:"Max. PV Voc",isc:"Max. PV Isc",smart:"Integrovaný Bluetooth",blue:"Bluetooth vyžaduje samostatný VE.Direct adaptér",note:"Ověřte Voc v mrazu, Isc, zapojení panelů, nabíjecí limit a profil baterie. Výběr podle proudu a Wp není ověření instalace. Affiliate odkaz."},
  sk:{merchant:"Padabo.sk",lowest:"Najnižšia cena zo zobrazených",output:"Nabíjací prúd",headroom:"Nad vypočítaný prúd",pv:"FV výkon pri zvolenom napätí",voc:"Max. PV Voc",isc:"Max. PV Isc",smart:"Integrovaný Bluetooth",blue:"Bluetooth vyžaduje samostatný VE.Direct adaptér",note:"Overte Voc v mraze, Isc, zapojenie panelov, nabíjací limit a profil batérie. Výber podľa prúdu a Wp nie je overenie inštalácie. Affiliate odkaz."},
  pl:{merchant:"Padabo.pl",lowest:"Najniższa cena spośród pokazanych",output:"Prąd ładowania",headroom:"Ponad obliczony prąd",pv:"Moc PV przy wybranym napięciu",voc:"Maks. PV Voc",isc:"Maks. PV Isc",smart:"Wbudowany Bluetooth",blue:"Bluetooth wymaga osobnego adaptera VE.Direct",note:"Sprawdź Voc na mrozie, Isc, połączenie paneli, limit ładowania i profil akumulatora. Dobór według prądu i Wp nie potwierdza instalacji. Link afiliacyjny."}

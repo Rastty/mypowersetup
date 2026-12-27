@@ -1,6 +1,7 @@
 // Presentation only; callers pass already eligible offers. No electrical gate,
 // affiliate URL or timing calculation lives here. Exact feed SKU photos 2026-11-29.
 const PHOTOS=Object.freeze({
+ "padabo_hu:106299":"https://data.svetkaravanu.cz/data/tmp/102/1/187901_102.jpg?1759387751_1",
  "vselektro:victron-orion-tr-12-12-18-isolated":"https://vselektro.eu/nabijecka-dc-dc-orion-tr-smart-12-12-18a-124331--0-wm0.png",
  "vselektro:victron-orion-tr-12-12-30-isolated":"https://vselektro.eu/nabijecka-dc-dc-orion-tr-smart-12-12-30a-32199--0-wm0.png",
  "vselektro:victron-orion-tr-12-12-30-nonisolated":"https://vselektro.eu/nabijecka-dc-dc-orion-tr-smart-12-12-30a-neizolovana-100611--0-wm0.jpg",
@@ -15,6 +16,7 @@ const PHOTOS=Object.freeze({
  "padabo_pl:107371":"https://data.svetkaravanu.cz/data/tmp/102/9/191149_102.jpg?1772981004_1"
 });
 const COPY=Object.freeze({
+ hu:{merchant:"Padabo.hu",number:"hu-HU",lowest:"A megjelenített ajánlatok legalacsonyabb ára",output:"Névleges kimeneti áram",voltage:"Bemenet → akkumulátor",needed:"Pótlandó töltés",time:"Ideális minimális menetidő",target:"Célként megadott menetidő",fit:"A cél az ideális modellben elérhető",slow:"A cél hosszabb menetidőt igényel",note:"Az ideális becslés nem kompatibilitási igazolás. Ellenőrizd a tényleges bemeneti áramot, a generátort, BMS-t, töltési profilt, földelést, vezetékeket és biztosítékokat. Partnerlink."},
  cs:{merchant:"VSelektro.eu",number:"cs-CZ",lowest:"Nejnižší cena ze zobrazených",output:"Výstupní proud",voltage:"Vstup → baterie",needed:"Doplnit do baterie",time:"Ideální minimum jízdy",target:"Váš cílový čas",fit:"Cíl možný v ideálním modelu",slow:"Cíl vyžaduje delší jízdu",note:"Ideální odhad předpokládá stálý plný proud. Ověřte skutečný vstupní proud, alternátor, BMS, nabíjecí profil, uzemnění, kabely a jištění. Affiliate odkaz."},
  sk:{merchant:"Padabo.sk",number:"sk-SK",lowest:"Najnižšia cena zo zobrazených",output:"Výstupný prúd",voltage:"Vstup → batéria",needed:"Doplniť do batérie",time:"Ideálne minimum jazdy",target:"Váš cieľový čas",fit:"Cieľ možný v ideálnom modeli",slow:"Cieľ vyžaduje dlhšiu jazdu",note:"Ideálny odhad predpokladá stály plný prúd. Overte skutočný vstupný prúd, alternátor, BMS, nabíjací profil, uzemnenie, káble a istenie. Affiliate odkaz."},
  pl:{merchant:"Padabo.pl",number:"pl-PL",lowest:"Najniższa cena spośród pokazanych",output:"Prąd wyjściowy",voltage:"Wejście → akumulator",needed:"Do uzupełnienia",time:"Idealny minimalny czas jazdy",target:"Twój czas docelowy",fit:"Cel możliwy w idealnym modelu",slow:"Cel wymaga dłuższej jazdy",note:"Idealne oszacowanie zakłada stały pełny prąd. Sprawdź rzeczywisty prąd wejściowy, alternator, BMS, profil ładowania, uziemienie, przewody i zabezpieczenia. Link afiliacyjny."}
