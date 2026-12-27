@@ -220,7 +220,7 @@ test("tracked receiving and sending pages reference the current handoff module b
       ? "20261208-trip1-roof1"
       : path === "/hu/kalkulatorok/napelem-teljesitmeny/" ? "20261129-solar-card1-roof1"
       : ["/hu/kalkulatorok/mppt-szabalyozo/"].includes(path)
-      ? "20261115-placement-events1"
+      ? "20261227-hu-mppt1"
       : ["/kalkulacky/mppt-regulator/", "/kalkulacky/kapacita-baterie/"].includes(path)
         ? "20261115-placement-events1" : "20261107-handoff1";
     assert.ok(html.includes('src="/src/calculator-landing-browser.js?v=' + expectedVersion + '"'), path);

@@ -24,6 +24,11 @@ const VERIFIED = Object.freeze({
 // landing pages, unlike its shared 75/10–100/20 variant landing. Preserve the
 // strict SKU/merchant/URL and eHub attribution boundary before adding specs.
 const APPROVED_DEALER = Object.freeze({
+  "padabo_hu:101985": {
+    merchant: "padabo_hu", currency: "HUF", bid: "0f2a2252", current: 50,
+    name: "MPPT napelemes vezérlő Victron Energy SmartSolar 100/50",
+    url: "https://www.padabo.hu/mppt-napelemes-vezerlo-victron-energy-smartsolar-100-50_z101985/",
+  },
   // Exact approved SvětKaravanů CZK affiliate listings already present in
   // the live seller feed. Unlike the shared 75/10–100/20 variant page,
   // 100/30 and 100/50 have distinct item-specific landing pages.
@@ -65,7 +70,7 @@ function validApprovedSmartSolar(product, specs, record) {
     || product.productUrl !== record.url || Number(specs?.currentA) !== record.current
     // Never attach manufacturer proof to an out-of-stock or stale CZ SKU.
     // SK/PL legacy profiles retain their original validation contract.
-    || (record.merchant === "svetkaravanu" && (product.available !== true
+    || (["svetkaravanu","padabo_hu"].includes(record.merchant) && (product.available !== true
       || product.staleSource === true || !Number.isFinite(product.priceCzk)
       || product.priceCzk <= 0))) return false;
   const power = record.current === 30 ? { 12: 440, 24: 880 } : { 12: 700, 24: 1400 };

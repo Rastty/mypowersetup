@@ -1,7 +1,15 @@
 import { addVerifiedVictronChargingProfiles } from "./victron-orion-charging-profiles.js";
+import { addReviewedDcdcValueProfile } from "./reviewed-dcdc-value-profiles.js";
 const MAX_AGE=72*3600000;
-const config=locale=>locale==="sk"?{market:"sk-SK",currency:"EUR",merchant:"padabo_sk"}:locale==="pl"?{market:"pl-PL",currency:"PLN",merchant:"padabo_pl"}:null;
+const config=locale=>locale==="sk"?{market:"sk-SK",currency:"EUR",merchant:"padabo_sk"}:locale==="pl"?{market:"pl-PL",currency:"PLN",merchant:"padabo_pl"}:locale==="hu"?{market:"hu-HU",currency:"HUF",merchant:"padabo_hu"}:null;
 const MODELS=Object.freeze({
+  "padabo_hu:106299": {
+    name: "Renogy DC-DC akkumulátortöltő, 12V/60A",
+    url: "https://www.padabo.hu/renogy-dc-dc-akkumulatortolto-12v-60a_z106299/",
+    bid: "0f2a2252", input: 12, output: 12, amps: 60,
+    model: "Renogy RNG-DCC1212-60", variant: false, isolated: true,
+    ratedWatts: 750, maxBoostVoltage: 14.7, requiresDplus: true
+  },
   "padabo_sk:26963_28360": {
     "name": "Nabíjačka Victron Energy Orion-Tr Smart DC-DC neizolovaná variant 12/12 V, 30 A",
     "url": "https://www.padabo.sk/nabijacka-victron-energy-orion-tr-smart-dc-dc-neizolovana_z26963/",
@@ -104,6 +112,12 @@ function proof(p){
  try{const a=new URL(p.affiliateUrl);
  if(a.origin!=="https://ehub.cz"||a.pathname!=="/system/scripts/click.php"||a.username||a.password||a.hash||a.searchParams.size!==3||["a_aid","a_bid","desturl"].some(k=>a.searchParams.getAll(k).length!==1)||a.searchParams.get("a_aid")!=="f34c86c8"||a.searchParams.get("a_bid")!==m.bid||a.searchParams.get("desturl")!==m.url)return null;
  }catch{return null;}
+ if(m.requiresDplus){
+  if(s.powerW!==m.ratedWatts)return null;
+  const reviewed=addReviewedDcdcValueProfile(p,s);
+  if(reviewed.currentA!==m.amps||reviewed.chargingManufacturerModel!==m.model||!reviewed.chargingProfileEvidenceUrl)return null;
+  return {...m,chargingProfileEvidenceUrl:reviewed.chargingProfileEvidenceUrl};
+ }
  const specs=addVerifiedVictronChargingProfiles(p,{currentA:s.currentA,voltageV:s.voltageV,chargingInputVoltagesV:s.chargingInputVoltagesV,chargingVoltagesV:s.chargingVoltagesV});
  if(!specs.chargingProfileEvidenceUrl||specs.chargingInputVoltagesV?.[0]!==m.input||specs.chargingVoltagesV?.[0]!==m.output)return null;
  return {...m,chargingProfileEvidenceUrl:specs.chargingProfileEvidenceUrl};
@@ -122,7 +136,7 @@ export function acceptMarketDcdcSnapshot(locale,payload){
 export function projectMarketDcdcOffers(locale,full,now=Date.parse(full?.generatedAt)){
  const cfg=config(locale);if(!cfg)throw Error("UNKNOWN_DCDC_MARKET");
  const ids=new Set(reviewed(locale,full,now).map(p=>p.id));
- return {schemaVersion:1,projection:"dc_charger",market:cfg.market,generatedAt:full?.generatedAt??null,sources:{[cfg.merchant]:{status:full?.sources?.[cfg.merchant]?.status==="ok"?"ok":"stale"}},products:(full?.products||[]).filter(p=>ids.has(p.id)).map(p=>({id:p.id,name:p.name,merchant:p.merchant,category:p.category,available:p.available,staleSource:p.staleSource===true,marketEligible:p.marketEligible!==false,priceCzk:p.priceCzk,priceCurrency:p.priceCurrency,productUrl:p.productUrl,affiliateUrl:p.affiliateUrl,specs:{currentA:p.specs.currentA,voltageV:p.specs.voltageV,chargingInputVoltagesV:p.specs.chargingInputVoltagesV,chargingVoltagesV:p.specs.chargingVoltagesV}}))};
+ return {schemaVersion:1,projection:"dc_charger",market:cfg.market,generatedAt:full?.generatedAt??null,sources:{[cfg.merchant]:{status:full?.sources?.[cfg.merchant]?.status==="ok"?"ok":"stale"}},products:(full?.products||[]).filter(p=>ids.has(p.id)).map(p=>({id:p.id,name:p.name,merchant:p.merchant,category:p.category,available:p.available,staleSource:p.staleSource===true,marketEligible:p.marketEligible!==false,priceCzk:p.priceCzk,priceCurrency:p.priceCurrency,productUrl:p.productUrl,affiliateUrl:p.affiliateUrl,specs:{currentA:p.specs.currentA,voltageV:p.specs.voltageV,chargingInputVoltagesV:p.specs.chargingInputVoltagesV,chargingVoltagesV:p.specs.chargingVoltagesV,...(locale==="hu"?{powerW:p.specs.powerW}:{})}}))};
 }
 export function selectMarketDcdcOffers(locale,payload,r,now=Date.now()){
  if(!acceptMarketDcdcSnapshot(locale,payload)||![12,24].includes(r?.batteryVoltage)||![r.sourceVoltage,r.spareAlternatorCurrentA,r.batteryMaxChargeCurrentA,r.efficiencyPercent,r.recommendedChargerCurrentA,r.feasibleOutputCurrentA,r.batteryCapacityAh,r.replenishPercent,r.targetDriveHours].every(v=>Number.isFinite(v)&&v>0)||r.efficiencyPercent>100||r.replenishPercent>100)return [];
@@ -131,10 +145,12 @@ export function selectMarketDcdcOffers(locale,payload,r,now=Date.now()){
  // Use charging voltage, not nominal battery voltage, for the more conservative buyer filter.
  // This is still only a model: manufacturer input current and actual charging voltage must be checked.
  const ceiling=Math.min(r.feasibleOutputCurrentA,r.recommendedChargerCurrentA,r.batteryMaxChargeCurrentA,r.spareAlternatorCurrentA*r.sourceVoltage*(r.efficiencyPercent/100)/(r.batteryVoltage===12?14.6:29.2));
- return reviewed(locale,payload,now).filter(p=>p.model.input===input&&p.model.output===r.batteryVoltage&&p.model.amps<=ceiling).sort((a,b)=>b.model.amps-a.model.amps||a.priceCzk-b.priceCzk).slice(0,3);
+ return reviewed(locale,payload,now).filter(p=>p.model.input===input&&p.model.output===r.batteryVoltage&&p.model.amps<=ceiling&&(!p.model.maxBoostVoltage||p.model.amps<=r.spareAlternatorCurrentA*r.sourceVoltage*(r.efficiencyPercent/100)/p.model.maxBoostVoltage)).sort((a,b)=>b.model.amps-a.model.amps||a.priceCzk-b.priceCzk).slice(0,3);
 }
 export function marketDcdcTiming(r,offer){
- const hours=r.batteryCapacityAh*r.replenishPercent/100/offer.model.amps;
+ // Renogy lists both 60 A and 750 W: do not promise 60 A at 14.7 V.
+ const modeledA=offer.model.ratedWatts?Math.min(offer.model.amps,offer.model.ratedWatts/offer.model.maxBoostVoltage):offer.model.amps;
+ const hours=r.batteryCapacityAh*r.replenishPercent/100/modeledA;
  return {minimumHours:Math.ceil(hours*10-1e-10)/10,meets:hours<=r.targetDriveHours+1e-9};
 }
 export function isMarketDcdcStillEligible(locale,payload,result,offer,now=Date.now()){

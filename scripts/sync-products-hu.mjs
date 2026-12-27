@@ -5,6 +5,8 @@ import { syncPowerQueenEu } from "./lib/sync-powerqueen-eu.mjs";
 import { syncOxeMarket } from "./lib/sync-oxe.mjs";
 import { syncPadaboMarket } from "./lib/sync-padabo.mjs";
 import { disableStaleProducts } from "./lib/stale-products.mjs";
+import { projectMarketMpptOffers } from "../src/market-mppt-calculator-offers.js";
+import { projectMarketDcdcOffers } from "../src/market-dcdc-calculator-offers.js";
 import { projectMarketSolarCalculatorOffers } from "../src/pl-hu-solar-calculator-offers.js";
 
 const feedUrl = process.env.AMPUL_HU_FEED_URL;
@@ -60,3 +62,6 @@ const nextCatalog = {
 await mkdir("data", { recursive: true });
 await writeFile(outputPath, `${JSON.stringify(nextCatalog, null, 2)}\n`);
 await writeFile("data/solar-calculator-offers-hu.json", JSON.stringify(projectMarketSolarCalculatorOffers("hu", nextCatalog)) + "\n");
+
+await writeFile("data/mppt-calculator-offers-hu.json", JSON.stringify(projectMarketMpptOffers("hu", nextCatalog)) + "\n");
+await writeFile("data/dcdc-calculator-offers-hu.json", JSON.stringify(projectMarketDcdcOffers("hu", nextCatalog)) + "\n");

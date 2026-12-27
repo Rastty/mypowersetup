@@ -10,6 +10,7 @@ const SELLERS=Object.freeze({
  svetkaravanu:{bid:"38137ac4",currency:"CZK",host:"https://www.svetkaravanu.cz"},
  padabo_sk:{bid:"7aed5c13",currency:"EUR",host:"https://www.padabo.sk"},
  padabo_pl:{bid:"95d61abf",currency:"PLN",host:"https://www.padabo.pl"},
+ padabo_hu:{bid:"0f2a2252",currency:"HUF",host:"https://www.padabo.hu"},
  solarimport:{bid:"35cb7fb0",currency:"CZK",host:"https://www.solar-import.cz"},
  batterycz:{bid:"7095cb16",currency:"CZK",host:"https://www.battery.cz"},
 });
@@ -24,6 +25,7 @@ const OFFERS=Object.freeze({
  "svetkaravanu:106299":["renogy","Nabíječka baterií Renogy DC-DC, 12V/60A","/nabijecka-baterii-renogy-dc-dc-12v-60a_z106299/"],
  "padabo_sk:106299":["renogy","Nabíjačka batérií Renogy DC-DC, 12V/60A","/nabijacka-baterii-renogy-dc-dc-12v-60a_z106299/"],
  "padabo_pl:106299":["renogy","Ładowarka akumulatorów DC-DC Renogy, 12V/60A","/ladowarka-akumulatorow-dc-dc-renogy-12v-60a_z106299/"],
+ "padabo_hu:106299":["renogy","Renogy DC-DC akkumulátortöltő, 12V/60A","/renogy-dc-dc-akkumulatortolto-12v-60a_z106299/"],
  "svetkaravanu:101357":["xs","DC-DC neizolovaná nabíječka Victron Energy Orion XS 12/12-50 A","/dc-dc-neizolovana-nabijecka-victron-energy-orion-xs-12-12-50-a_z101357/"],
  "solarimport:E7477":["tr30","Victron Energy DC-DC nabíječka Orion-Tr Smart 24/12-30A (360W)","/nabijecky-dc-dc/victron-energy-nabijecka-dc-dc-orion-tr-smart-24-12-30a--360w-neizolovana/"],
  "batterycz:E7477":["tr30","Victron Energy DC-DC nabíječka Orion-Tr Smart 24/12-30A (360W)","/victron-nabijecka-dc-dc-orion-tr-smart-24-12-30a--360w-neizolovana/"],
@@ -70,5 +72,6 @@ export function dcdcValueNote(product,locale){
   cs:`${direction}, jmenovitě ${amps}. ${renogy?"Vyžaduje signál D+ a správně nastavený nabíjecí režim; D+ kabel není součástí balení. ":""}Před nákupem ověřte rezervu alternátoru, součet nabíjecích proudů a limit baterie/BMS.`,
   sk:`${direction}, menovite ${amps}. ${renogy?"Vyžaduje signál D+ a správny režim nabíjania; kábel D+ nie je súčasťou balenia. ":""}Pred nákupom overte rezervu alternátora, súčet nabíjacích prúdov a limit batérie/BMS.`,
   pl:`${direction}, znamionowo ${amps}. ${renogy?"Wymaga sygnału D+ i właściwego trybu ładowania; przewodu D+ nie ma w zestawie. ":""}Przed zakupem sprawdź rezerwę alternatora, sumę prądów ładowania i limit akumulatora/BMS.`,
+  hu:`${direction}, névlegesen ${amps}. ${renogy?"D+ gyújtásjel és megfelelő töltési mód szükséges; a D+ kábel nem tartozék. ":""}Vásárlás előtt ellenőrizd a generátor tartalékát, az összes töltőáramot és az akkumulátor/BMS korlátját.`,
  })[locale]||null;
 }
