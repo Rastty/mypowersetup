@@ -1,0 +1,35 @@
+{
+  "id": "powerqueen_eu:15452515238108",
+  "merchant": "powerqueen_eu",
+  "name": "Power Queen 12V 100Ah Dual Purpose Group 24 LiFePO4 Outboard Motor Battery",
+  "description": "All-round power for your fishing boat: Replaces your heavy lead-acid starter battery 1:1 (Group 24) – for full ignition power at the outboard motor at all times and effortless echo sounder operation all day and beyond. Powerful engine start (1000A MCA / 900A CCA): Reliable ignition on cold mornings: Extremely high impulse currents of 1000A MCA (0°C) and 900A CCA (-10°C) start gasoline outboard motors from Yamaha, Mercury, Suzuki, and Honda with absolute ease. With its standardized Group 24 fit ,",
+  "categoryPath": "Batteries",
+  "category": "battery",
+  "brand": "PQ-DE",
+  "priceCzk": 332.99,
+  "priceCurrency": "EUR",
+  "available": true,
+  "productUrl": "https://www.ipowerqueen.de/en/products/power-queen-12v-100ah-dual-purpose-group-24-lifepo4-aussenbordmotor-batterie",
+  "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=97025&awinaffid=3044971&ued=https%3A%2F%2Fwww.ipowerqueen.de%2Fen%2Fproducts%2Fpower-queen-12v-100ah-dual-purpose-group-24-lifepo4-aussenbordmotor-batterie",
+  "imageUrl": "https://cdn.shopify.com/s/files/1/0652/8086/8572/files/12V_100Ah_Gruppe_24_Dual_Purpose-A70.jpg?v=1793090041",
+  "specs": {
+    "voltageV": 12,
+    "capacityAh": 100,
+    "capacityWh": null,
+    "powerW": null,
+    "currentA": 1000,
+    "chargingVoltagesV": [
+      12
+    ],
+    "chargingInputVoltagesV": [
+      12
+    ],
+    "chargingBatteryTypes": [
+      "lifepo4"
+    ],
+    "batteryType": "lifepo4",
+    "pureSine": null,
+    "solarInputW": null,
+    "dcOutputA": null
+  }
+}

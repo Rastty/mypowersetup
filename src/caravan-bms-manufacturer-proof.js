@@ -215,7 +215,19 @@ const POWERQUEEN_STANDARD_300AH = Object.freeze({
   dischargeKind:"manufacturer_max_continuous",model:"EF-13CA28N-12",
   evidenceUrl:"https://www.ipowerqueen.de/en/products/power-queen-12v-300ah-lifepo4-battery-integrated-200a-bms",
 });
+// Group 24 Dual Purpose is NOT the Group 24 Smart deep-cycle SKU.
+// Manufacturer lists 100A max continuous discharge / 1280W max DC output;
+// 1000A MCA and 900A CCA in the feed describe engine cranking only.
+const POWERQUEEN_DUAL_GROUP24 = Object.freeze({
+  id:"powerqueen_eu:15452515238108",merchant:"powerqueen_eu",
+  name:"Power Queen 12V 100Ah Dual Purpose Group 24 LiFePO4 Outboard Motor Battery",
+  url:"https://www.ipowerqueen.de/en/products/power-queen-12v-100ah-dual-purpose-group-24-lifepo4-aussenbordmotor-batterie",
+  currency:"EUR",voltageV:12,capacityAh:100,continuousDischargeA:100,
+  dischargeKind:"manufacturer_max_continuous",model:"Power Queen 12V 100Ah Dual Purpose Group 24",
+  evidenceUrl:"https://www.ipowerqueen.de/products/power-queen-12v-100ah-dual-purpose-group-24-lifepo4-aussenbordmotor-batterie",
+});
 const POWERQUEEN_REVIEWED = Object.freeze({
+  [POWERQUEEN_DUAL_GROUP24.id]:POWERQUEEN_DUAL_GROUP24,
   [POWERQUEEN_STANDARD_300AH.id]:POWERQUEEN_STANDARD_300AH,
   [POWERQUEEN_DENSE_320AH.id]:POWERQUEEN_DENSE_320AH,
   [POWERQUEEN_STANDARD_200AH.id]:POWERQUEEN_STANDARD_200AH,
@@ -236,13 +248,18 @@ function exactReviewedPowerQueenSku(product) {
     || product.specs?.voltageV!==record.voltageV
     || product.specs?.capacityAh!==record.capacityAh
     || product.specs?.batteryType!=="lifepo4"
-    || product.specs?.currentA!==record.continuousDischargeA) return null;
+    || product.specs?.currentA!==(record===POWERQUEEN_DUAL_GROUP24 ? 1000 : record.continuousDischargeA)) return null;
   const description=String(product.description||"");
   // For the 200Ah products require the existing corroborating live text.
   // The exact 100Ah Deep Cycle feed lacks an output-W field; its independent
   // manufacturer specification supplies the continuous limit. A missing
   // parsed W is allowed ONLY for this reviewed SKU, never a conflicting W.
-  if(record===POWERQUEEN_DENSE_320AH){
+  if(record===POWERQUEEN_DUAL_GROUP24){
+    if (product.specs?.powerW!=null && product.specs.powerW!==1280) return null;
+    if (product.specs?.capacityWh!=null && product.specs.capacityWh!==1280) return null;
+    if (!/1000A MCA\s*\/\s*900A CCA/i.test(description)
+      || !/Group 24/i.test(description)) return null;
+  } else if(record===POWERQUEEN_DENSE_320AH){
     if(product.specs?.powerW!==2560 || product.specs?.capacityWh!==4096
       || !/4096 Wh of energy, this 12V 320Ah LiFePO4 battery/i.test(description))return null;
   } else if(record===POWERQUEEN_STANDARD_300AH){
@@ -285,6 +302,13 @@ function caratecRawMatches(item, specs) {
     && specs.batteryType==="lifepo4" && specs.currentA===300);
 }
 
+export function knownDualPurposeContinuousDischargeLimit(product) {
+  const r=POWERQUEEN_DUAL_GROUP24;
+  return product?.category==="battery" && product.id===r.id
+    && product.merchant===r.merchant && product.productUrl===r.url
+    ? r.continuousDischargeA : null;
+}
+
 function exactBatteryEvidence(product) {
   return exactReviewedSku(product) || exactReviewedPowerQueenSku(product);
 }
@@ -317,6 +341,15 @@ function exactReviewedSku(product) {
 // maximum. Require exact known product identity AND technical voltage/chemistry.
 // This is a conservative purchase-screening figure, not proof of total installation.
 export function addReviewedBatteryContinuousSpecs(product,specs) {
+  // A lower explicitly reported continuous limit is negative evidence even
+  // on a non-verified merchant row. Do not lose that restriction when its
+  // parser strips unrelated unverified extras; never upgrade it to proof.
+  const knownLimit=knownDualPurposeContinuousDischargeLimit(product);
+  const rawContinuous=product?.specs?.bmsContinuousCurrentA;
+  if (knownLimit!==null && Number.isFinite(rawContinuous)
+    && rawContinuous>0 && rawContinuous<knownLimit) {
+    return {...specs,bmsContinuousCurrentA:rawContinuous};
+  }
   const item=exactBatteryEvidence(product);
   if (!item || (product.specs?.voltageV!=null && product.specs.voltageV!==item.voltageV)
     || (product.specs?.capacityAh!=null && product.specs.capacityAh!==item.capacityAh)

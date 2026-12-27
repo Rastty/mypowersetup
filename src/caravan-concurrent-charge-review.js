@@ -1,10 +1,12 @@
-import { verifiedBatteryContinuousDischargeAmps } from "./caravan-bms-manufacturer-proof.js?v=20261122-pq200a1-24vhigh1-pq100a1";
+import { verifiedBatteryContinuousDischargeAmps } from "./caravan-bms-manufacturer-proof.js?v=20261122-pq200a1-24vhigh1-pq100a1-pqdual1";
 // Manufacturer charge and discharge ratings are DIFFERENT. The exact
 // SuperPack NG 100Ah models have a recommended charging current of 30A and
 // max continuous charging current 100A, not the 50A recommended discharge.
 // https://www.victronenergy.com/media/pg/Lithium_SuperPack_NG/en/technical-data.html
 const EVIDENCE="https://www.victronenergy.com/media/pg/Lithium_SuperPack_NG/en/technical-data.html";
 const CHARGING=Object.freeze({
+ // Separate manufacturer charge figures for the exact Group 24 Dual Purpose SKU.
+ "Power Queen 12V 100Ah Dual Purpose Group 24":{recommendedA:20,maxA:100,voltageV:12,capacityAh:100,dischargeA:100,evidenceUrl:"https://www.ipowerqueen.de/products/power-queen-12v-100ah-dual-purpose-group-24-lifepo4-aussenbordmotor-batterie"},
  BAT512110740:{recommendedA:30,maxA:100,voltageV:12},
  BAT524110740:{recommendedA:30,maxA:100,voltageV:24},
  // Exact reviewed EU Power Queen product records; independently specified
