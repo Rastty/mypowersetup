@@ -240,8 +240,10 @@ test("localized DC/DC pages render one shared charger engine with safe market-sp
     assert.ok(html.includes(`href="${families.cable[locale]}"`), `${route} needs cable-sizing handoff`);
     assert.match(html, /BMS/);
     assert.match(html, /src="\/src\/dcdc-localized-landing-browser\.js\?v=/);
-    if (["sk","pl"].includes(locale)) { assert.match(html,/data-dcdc-buyers/); assert.match(html,/data-dcdc-offer-list/); assert.ok(html.indexOf("data-dcdc-buyers") < html.indexOf('class="calculator-actions"')); }
-    else assert.doesNotMatch(html,/data-dcdc-buyers/);
+    assert.match(html,/data-dcdc-buyers data-live-offers="0" hidden/);
+    assert.match(html,/data-dcdc-offer-list hidden/);
+    assert.ok(html.indexOf("data-dcdc-buyers") < html.indexOf('class="calculator-actions"'));
+    if(locale==="hu")assert.match(html,/Partnerlink/);
     assert.doesNotMatch(html,/data-affiliate|ehub\.cz|dognet\.sk/, `${route} must not present static unverified market offers`);
     const schema = JSON.parse([...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)][0][1]);
     assert.deepEqual(schema["@graph"].map(({ "@type": type }) => type), ["WebApplication", "BreadcrumbList", "FAQPage"]);

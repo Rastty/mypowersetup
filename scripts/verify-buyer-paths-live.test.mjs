@@ -123,7 +123,7 @@ test("twenty-one CZ, SK, PL and HU buyer pages, exact JS and catalogs are public
   assert.ok(result.assets.some(row => row.asset === "src/battery-calculator-offers-browser.js" &&
     row.servedPath.includes("?v=20261128-battery-card1")));
   assert.ok(result.assets.some(row => row.asset === "src/mppt-calculator-offers-browser.js" &&
-    row.servedPath.includes("?v=20261129-mppt-card1")));
+    row.servedPath.includes("?v=20261227-hu-mppt1")));
   assert.ok(result.assets.some(row => row.asset === "src/inverter-calculator-offers-browser.js" &&
     row.servedPath.includes("?v=20261129-inverter-card1")));
   assert.ok(result.assets.some(row => row.asset === "src/solar-calculator-offers-browser.js" &&
