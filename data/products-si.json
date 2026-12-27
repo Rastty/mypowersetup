@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T09:28:58.055Z",
+  "generatedAt": "2026-12-27T03:31:21.976Z",
   "market": "sl-SI",
   "currency": "EUR",
   "private": false,
@@ -163,7 +163,7 @@
       "categoryPath": "Solar Panel",
       "category": "solar_panel",
       "brand": "ALLPOWERS",
-      "priceCzk": 239,
+      "priceCzk": 240,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://iallpowers.eu/products/allpowers-sp035-foldable-solar-panel-200w",
@@ -184,7 +184,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-26"
+      "verifiedAt": "2026-12-27"
     },
     {
       "id": "allpowers_eu:8205919715635",
@@ -215,7 +215,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-26"
+      "verifiedAt": "2026-12-27"
     },
     {
       "id": "allpowers_eu:10143263129907",
@@ -246,7 +246,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-26"
+      "verifiedAt": "2026-12-27"
     },
     {
       "id": "allpowers_eu:10143246418227",
@@ -277,7 +277,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-26"
+      "verifiedAt": "2026-12-27"
     },
     {
       "id": "allpowers_eu:9948837937459",
@@ -308,7 +308,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-26"
+      "verifiedAt": "2026-12-27"
     },
     {
       "id": "allpowers_eu:9875554074931",
@@ -339,7 +339,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-26"
+      "verifiedAt": "2026-12-27"
     },
     {
       "id": "allpowers_eu:9801383051571",
@@ -370,7 +370,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-26"
+      "verifiedAt": "2026-12-27"
     },
     {
       "id": "allpowers_eu:9763001073971",
@@ -413,7 +413,7 @@
       "categoryPath": "Portable Power Station",
       "category": "power_station",
       "brand": "ALLPOWERS",
-      "priceCzk": 621,
+      "priceCzk": 622,
       "priceCurrency": "EUR",
       "available": false,
       "productUrl": "https://iallpowers.eu/products/allpowers-r1500-portable-home-backup-power-station-1800w-1152wh-lifep04-battery",
@@ -467,7 +467,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-26"
+      "verifiedAt": "2026-12-27"
     },
     {
       "id": "allpowers_eu:8431037645107",
@@ -498,7 +498,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-26"
+      "verifiedAt": "2026-12-27"
     },
     {
       "id": "allpowers_eu:8300246663475",
@@ -529,7 +529,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-26"
+      "verifiedAt": "2026-12-27"
     },
     {
       "id": "allpowers_eu:8205920469299",
@@ -539,7 +539,7 @@
       "categoryPath": "Solar Panel",
       "category": "solar_panel",
       "brand": "ALLPOWERS",
-      "priceCzk": 179,
+      "priceCzk": 180,
       "priceCurrency": "EUR",
       "available": false,
       "productUrl": "https://iallpowers.eu/products/allpowers-sp029-portable-solar-panel-140w-polycrystalline-cells",
@@ -560,7 +560,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-26"
+      "verifiedAt": "2026-12-27"
     },
     {
       "id": "allpowers_eu:8205916733747",
@@ -591,7 +591,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-26"
+      "verifiedAt": "2026-12-27"
     },
     {
       "id": "allpowers_eu:8205905887539",
@@ -622,7 +622,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-26"
+      "verifiedAt": "2026-12-27"
     },
     {
       "id": "allpowers_eu:8205901234483",
@@ -653,7 +653,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-26"
+      "verifiedAt": "2026-12-27"
     },
     {
       "id": "allpowers_eu:8205897105715",
@@ -684,7 +684,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-26"
+      "verifiedAt": "2026-12-27"
     },
     {
       "id": "allpowers_eu:8205889012019",
@@ -715,7 +715,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-26"
+      "verifiedAt": "2026-12-27"
     },
     {
       "id": "allpowers_eu:8205880623411",
