@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T03:31:19.493Z",
+  "generatedAt": "2026-12-28T03:33:44.597Z",
   "market": "ro-RO",
   "currency": "EUR",
   "private": false,
@@ -154,7 +154,7 @@
       "relevantProducts": 21,
       "liveSupplements": 0,
       "liveOfferChecks": 15,
-      "liveOfferVerified": 9,
+      "liveOfferVerified": 10,
       "liveOfferRedirects": 5,
       "powerStations": 15,
       "technicallyVerifiedPowerStations": 8,
@@ -171,7 +171,7 @@
       "categoryPath": "Solar Panel",
       "category": "solar_panel",
       "brand": "ALLPOWERS",
-      "priceCzk": 240,
+      "priceCzk": 239,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://iallpowers.eu/products/allpowers-sp035-foldable-solar-panel-200w",
@@ -192,7 +192,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-27"
+      "verifiedAt": "2026-12-28"
     },
     {
       "id": "allpowers_eu:8205919715635",
@@ -223,7 +223,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-27"
+      "verifiedAt": "2026-12-28"
     },
     {
       "id": "allpowers_eu:10143263129907",
@@ -254,7 +254,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-27"
+      "verifiedAt": "2026-12-28"
     },
     {
       "id": "allpowers_eu:10143246418227",
@@ -285,7 +285,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-27"
+      "verifiedAt": "2026-12-28"
     },
     {
       "id": "allpowers_eu:9948837937459",
@@ -295,7 +295,7 @@
       "categoryPath": "Solar Panel",
       "category": "solar_panel",
       "brand": "ALLPOWERS",
-      "priceCzk": 207,
+      "priceCzk": 206,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://iallpowers.eu/products/solax-se200",
@@ -316,7 +316,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-27"
+      "verifiedAt": "2026-12-28"
     },
     {
       "id": "allpowers_eu:9875554074931",
@@ -326,7 +326,7 @@
       "categoryPath": "Solar Panel",
       "category": "solar_panel",
       "brand": "ALLPOWERS",
-      "priceCzk": 109,
+      "priceCzk": 108,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://iallpowers.eu/products/solax-se100",
@@ -347,7 +347,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-27"
+      "verifiedAt": "2026-12-28"
     },
     {
       "id": "allpowers_eu:9801383051571",
@@ -378,7 +378,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-27"
+      "verifiedAt": "2026-12-28"
     },
     {
       "id": "allpowers_eu:9763001073971",
@@ -421,7 +421,7 @@
       "categoryPath": "Portable Power Station",
       "category": "power_station",
       "brand": "ALLPOWERS",
-      "priceCzk": 622,
+      "priceCzk": 621,
       "priceCurrency": "EUR",
       "available": false,
       "productUrl": "https://iallpowers.eu/products/allpowers-r1500-portable-home-backup-power-station-1800w-1152wh-lifep04-battery",
@@ -475,7 +475,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-27"
+      "verifiedAt": "2026-12-28"
     },
     {
       "id": "allpowers_eu:8431037645107",
@@ -485,7 +485,7 @@
       "categoryPath": "Solar Panel",
       "category": "solar_panel",
       "brand": "ALLPOWERS",
-      "priceCzk": 109,
+      "priceCzk": 108,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://iallpowers.eu/products/allpowers-sf100-flexible-solar-panel-100w",
@@ -506,7 +506,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-27"
+      "verifiedAt": "2026-12-28"
     },
     {
       "id": "allpowers_eu:8300246663475",
@@ -516,7 +516,7 @@
       "categoryPath": "Solar Panel",
       "category": "solar_panel",
       "brand": "ALLPOWERS",
-      "priceCzk": 709,
+      "priceCzk": 708,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://iallpowers.eu/products/allpowers-sp039-600w-monocrystalline-portable-solar-panel",
@@ -537,7 +537,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-27"
+      "verifiedAt": "2026-12-28"
     },
     {
       "id": "allpowers_eu:8205920469299",
@@ -547,7 +547,7 @@
       "categoryPath": "Solar Panel",
       "category": "solar_panel",
       "brand": "ALLPOWERS",
-      "priceCzk": 180,
+      "priceCzk": 179,
       "priceCurrency": "EUR",
       "available": false,
       "productUrl": "https://iallpowers.eu/products/allpowers-sp029-portable-solar-panel-140w-polycrystalline-cells",
@@ -568,7 +568,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-27"
+      "verifiedAt": "2026-12-28"
     },
     {
       "id": "allpowers_eu:8205916733747",
@@ -578,7 +578,7 @@
       "categoryPath": "Solar Panel",
       "category": "solar_panel",
       "brand": "ALLPOWERS",
-      "priceCzk": 98,
+      "priceCzk": 97,
       "priceCurrency": "EUR",
       "available": false,
       "productUrl": "https://iallpowers.eu/products/allpowers-sp026-60w-foldable-solar-panelpolysilicon-cells",
@@ -599,7 +599,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-27"
+      "verifiedAt": "2026-12-28"
     },
     {
       "id": "allpowers_eu:8205905887539",
@@ -630,7 +630,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-27"
+      "verifiedAt": "2026-12-28"
     },
     {
       "id": "allpowers_eu:8205901234483",
@@ -640,7 +640,7 @@
       "categoryPath": "Solar Panel",
       "category": "solar_panel",
       "brand": "ALLPOWERS",
-      "priceCzk": 207,
+      "priceCzk": 206,
       "priceCurrency": "EUR",
       "available": false,
       "productUrl": "https://iallpowers.eu/products/allpowers-sp033-portable-solar-panel-200w-polycrystalline-cells",
@@ -661,7 +661,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-27"
+      "verifiedAt": "2026-12-28"
     },
     {
       "id": "allpowers_eu:8205897105715",
@@ -671,7 +671,7 @@
       "categoryPath": "Solar Panel",
       "category": "solar_panel",
       "brand": "ALLPOWERS",
-      "priceCzk": 491,
+      "priceCzk": 490,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://iallpowers.eu/products/allpowers-sp037-portable-solar-panel-400w",
@@ -692,7 +692,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-27"
+      "verifiedAt": "2026-12-28"
     },
     {
       "id": "allpowers_eu:8205889012019",
@@ -723,7 +723,7 @@
         "dcOutputA": null
       },
       "marketEligible": true,
-      "verifiedAt": "2026-12-27"
+      "verifiedAt": "2026-12-28"
     },
     {
       "id": "allpowers_eu:8205880623411",
@@ -733,7 +733,7 @@
       "categoryPath": "Portable Power Station",
       "category": "power_station",
       "brand": "ALLPOWERS",
-      "priceCzk": 1855,
+      "priceCzk": 1852,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://iallpowers.eu/products/allpowers-r4000-portable-power-station-4000w-3600wh",
@@ -766,7 +766,7 @@
       "categoryPath": "Portable Power Station",
       "category": "power_station",
       "brand": "ALLPOWERS",
-      "priceCzk": 218,
+      "priceCzk": 217,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://iallpowers.eu/products/allpowers-r600-portable-power-station-600w-299wh-with-lifep04-battery-1",
@@ -1842,7 +1842,7 @@
       "categoryPath": "",
       "category": "power_station",
       "brand": "OXE",
-      "priceCzk": null,
+      "priceCzk": 3230.1,
       "priceCurrency": "RON",
       "available": false,
       "productUrl": "https://www.oxe.ro/oxe-powerstation-s200-si-panou-solar-sp100w/",
