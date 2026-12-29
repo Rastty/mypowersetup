@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T03:27:25.166Z",
+  "generatedAt": "2026-12-29T12:00:02.970Z",
   "market": "pl-PL",
   "currency": "mixed",
   "sources": {
@@ -7,41 +7,6 @@
       "status": "disabled",
       "reason": "affiliate_program_ends_2026-12-31",
       "recommendationsDisabled": true
-    },
-    "powerqueen_eu": {
-      "status": "ok",
-      "parsedProducts": 63,
-      "relevantProducts": 23,
-      "batteries": 17,
-      "controllers": 1,
-      "inverters": 1,
-      "shoreChargers": 4
-    },
-    "oxe_pl": {
-      "status": "ok",
-      "feedUrl": "https://www.oxepower.pl/export/google-dognet-pl.xml",
-      "merchant": "oxe_pl",
-      "dognetChannel": "2mRVFbhJ",
-      "parsedProducts": 168,
-      "relevantProducts": 17,
-      "liveSupplements": 0,
-      "liveOfferChecks": 11,
-      "liveOfferVerified": 10,
-      "liveOfferRedirects": 1,
-      "powerStations": 11,
-      "technicallyVerifiedPowerStations": 6,
-      "solarPanels": 6
-    },
-    "allpowers_pl": {
-      "status": "ok",
-      "parsedProducts": 36,
-      "relevantProducts": 28,
-      "technicallyVerifiedPowerStations": 3
-    },
-    "ampul_pl": {
-      "status": "ok",
-      "parsedProducts": 7759,
-      "relevantProducts": 15
     },
     "butler_technik": {
       "status": "ok",
@@ -79,9 +44,120 @@
           "stockVerifiedAt": "2026-12-26"
         }
       ]
+    },
+    "powerqueen_eu": {
+      "status": "ok",
+      "parsedProducts": 63,
+      "relevantProducts": 23,
+      "batteries": 17,
+      "controllers": 1,
+      "inverters": 1,
+      "shoreChargers": 4
+    },
+    "oxe_pl": {
+      "status": "ok",
+      "feedUrl": "https://www.oxepower.pl/export/google-dognet-pl.xml",
+      "merchant": "oxe_pl",
+      "dognetChannel": "2mRVFbhJ",
+      "parsedProducts": 168,
+      "relevantProducts": 17,
+      "liveSupplements": 0,
+      "liveOfferChecks": 11,
+      "liveOfferVerified": 10,
+      "liveOfferRedirects": 1,
+      "powerStations": 11,
+      "technicallyVerifiedPowerStations": 6,
+      "solarPanels": 6
+    },
+    "allpowers_pl": {
+      "status": "ok",
+      "parsedProducts": 36,
+      "relevantProducts": 28,
+      "technicallyVerifiedPowerStations": 3
+    },
+    "ampul_pl": {
+      "status": "ok",
+      "parsedProducts": 7759,
+      "relevantProducts": 15
     }
   },
   "products": [
+    {
+      "id": "butler-victron-scc125060321",
+      "merchant": "butler_technik",
+      "network": "awin",
+      "name": "Victron SmartSolar MPPT 250/60-MC4",
+      "description": "Victron SmartSolar MPPT 250/60-MC4, 60 A controller for 12/24/48 V systems.",
+      "categoryPath": "Solar Charge Controller",
+      "category": "controller",
+      "brand": "Victron Energy",
+      "priceCzk": 275,
+      "priceCurrency": "GBP",
+      "available": true,
+      "marketEligible": true,
+      "productUrl": "https://www.butlertechnik.com/item/Victron/SmartSolar-MPPT-250-60-MC4/BT2",
+      "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=31291&awinaffid=3044971&ued=https%3A%2F%2Fwww.butlertechnik.com%2Fitem%2FVictron%2FSmartSolar-MPPT-250-60-MC4%2FBT2",
+      "imageUrl": null,
+      "verifiedAt": "2026-12-26",
+      "evidence": {
+        "trackingVerifiedAt": "2026-12-26",
+        "stockVerifiedAt": "2026-12-26",
+        "stockEvidenceUrl": "https://www.butlertechnik.com/victron-energy/solar-charge-controllers",
+        "priceBasis": "ex_vat"
+      },
+      "specs": {
+        "mppt": true,
+        "currentA": 60,
+        "systemVoltagesV": [
+          12,
+          24,
+          48
+        ],
+        "maxPvWattsBySystemVoltage": {
+          "12": 860,
+          "24": 1720
+        }
+      }
+    },
+    {
+      "id": "butler-victron-orion-xs-12-12-50",
+      "merchant": "butler_technik",
+      "network": "awin",
+      "name": "Victron Orion XS Smart Buckboost 50A 12V",
+      "description": "Victron Orion XS 12/12 50A, 700 W smart-alternator compatible DC-DC charger.",
+      "categoryPath": "DC-DC Charger",
+      "category": "dc_charger",
+      "brand": "Victron Energy",
+      "priceCzk": 232.46,
+      "priceCurrency": "GBP",
+      "available": true,
+      "marketEligible": true,
+      "productUrl": "https://www.butlertechnik.com/item/Victron/Smart-Buckboost-50A-700W-non-iso-DC-DC-charger/BPV",
+      "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=31291&awinaffid=3044971&ued=https%3A%2F%2Fwww.butlertechnik.com%2Fitem%2FVictron%2FSmart-Buckboost-50A-700W-non-iso-DC-DC-charger%2FBPV",
+      "imageUrl": null,
+      "verifiedAt": "2026-12-26",
+      "evidence": {
+        "trackingVerifiedAt": "2026-12-26",
+        "stockVerifiedAt": "2026-12-26",
+        "stockEvidenceUrl": "https://www.butlertechnik.com/item/Victron/Smart-Buckboost-50A-700W-non-iso-DC-DC-charger/BPV",
+        "priceBasis": "ex_vat"
+      },
+      "specs": {
+        "currentA": 50,
+        "powerW": 700,
+        "inputVoltagesV": [
+          12
+        ],
+        "chargingVoltagesV": [
+          12
+        ],
+        "batteryTypes": [
+          "lifepo4",
+          "lead_acid"
+        ],
+        "smartAlternatorCompatible": true
+      }
+    },
     {
       "id": "powerqueen_eu:15452515238108",
       "merchant": "powerqueen_eu",
@@ -2633,82 +2709,6 @@
         "pureSine": null,
         "solarInputW": null,
         "dcOutputA": null
-      }
-    },
-    {
-      "id": "butler-victron-scc125060321",
-      "merchant": "butler_technik",
-      "network": "awin",
-      "name": "Victron SmartSolar MPPT 250/60-MC4",
-      "description": "Victron SmartSolar MPPT 250/60-MC4, 60 A controller for 12/24/48 V systems.",
-      "categoryPath": "Solar Charge Controller",
-      "category": "controller",
-      "brand": "Victron Energy",
-      "priceCzk": 275,
-      "priceCurrency": "GBP",
-      "available": true,
-      "marketEligible": true,
-      "productUrl": "https://www.butlertechnik.com/item/Victron/SmartSolar-MPPT-250-60-MC4/BT2",
-      "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=31291&awinaffid=3044971&ued=https%3A%2F%2Fwww.butlertechnik.com%2Fitem%2FVictron%2FSmartSolar-MPPT-250-60-MC4%2FBT2",
-      "imageUrl": null,
-      "verifiedAt": "2026-12-26",
-      "evidence": {
-        "trackingVerifiedAt": "2026-12-26",
-        "stockVerifiedAt": "2026-12-26",
-        "stockEvidenceUrl": "https://www.butlertechnik.com/victron-energy/solar-charge-controllers",
-        "priceBasis": "ex_vat"
-      },
-      "specs": {
-        "mppt": true,
-        "currentA": 60,
-        "systemVoltagesV": [
-          12,
-          24,
-          48
-        ],
-        "maxPvWattsBySystemVoltage": {
-          "12": 860,
-          "24": 1720
-        }
-      }
-    },
-    {
-      "id": "butler-victron-orion-xs-12-12-50",
-      "merchant": "butler_technik",
-      "network": "awin",
-      "name": "Victron Orion XS Smart Buckboost 50A 12V",
-      "description": "Victron Orion XS 12/12 50A, 700 W smart-alternator compatible DC-DC charger.",
-      "categoryPath": "DC-DC Charger",
-      "category": "dc_charger",
-      "brand": "Victron Energy",
-      "priceCzk": 232.46,
-      "priceCurrency": "GBP",
-      "available": true,
-      "marketEligible": true,
-      "productUrl": "https://www.butlertechnik.com/item/Victron/Smart-Buckboost-50A-700W-non-iso-DC-DC-charger/BPV",
-      "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=31291&awinaffid=3044971&ued=https%3A%2F%2Fwww.butlertechnik.com%2Fitem%2FVictron%2FSmart-Buckboost-50A-700W-non-iso-DC-DC-charger%2FBPV",
-      "imageUrl": null,
-      "verifiedAt": "2026-12-26",
-      "evidence": {
-        "trackingVerifiedAt": "2026-12-26",
-        "stockVerifiedAt": "2026-12-26",
-        "stockEvidenceUrl": "https://www.butlertechnik.com/item/Victron/Smart-Buckboost-50A-700W-non-iso-DC-DC-charger/BPV",
-        "priceBasis": "ex_vat"
-      },
-      "specs": {
-        "currentA": 50,
-        "powerW": 700,
-        "inputVoltagesV": [
-          12
-        ],
-        "chargingVoltagesV": [
-          12
-        ],
-        "batteryTypes": [
-          "lifepo4",
-          "lead_acid"
-        ],
-        "smartAlternatorCompatible": true
       }
     }
   ]

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T03:27:13.308Z",
+  "generatedAt": "2026-12-29T11:59:56.252Z",
   "market": "sk-SK",
   "currency": "EUR",
   "sources": {
@@ -7,41 +7,6 @@
       "status": "disabled",
       "reason": "affiliate_program_ends_2026-12-31",
       "recommendationsDisabled": true
-    },
-    "allpowers_eu": {
-      "status": "ok",
-      "parsedProducts": 42,
-      "relevantProducts": 20,
-      "technicallyVerifiedPowerStations": 4
-    },
-    "powerqueen_eu": {
-      "status": "ok",
-      "parsedProducts": 63,
-      "relevantProducts": 23,
-      "batteries": 17,
-      "controllers": 1,
-      "inverters": 1,
-      "shoreChargers": 4
-    },
-    "oxe_sk": {
-      "status": "ok",
-      "feedUrl": "https://www.oxepower.sk/export/google-dognet-sk.xml",
-      "merchant": "oxe_sk",
-      "dognetChannel": "2mRVFbhJ",
-      "parsedProducts": 157,
-      "relevantProducts": 15,
-      "liveSupplements": 0,
-      "liveOfferChecks": 12,
-      "liveOfferVerified": 10,
-      "liveOfferRedirects": 2,
-      "powerStations": 12,
-      "technicallyVerifiedPowerStations": 6,
-      "solarPanels": 3
-    },
-    "ampul_sk": {
-      "status": "ok",
-      "parsedProducts": 7759,
-      "relevantProducts": 15
     },
     "butler_technik": {
       "status": "ok",
@@ -79,9 +44,120 @@
           "stockVerifiedAt": "2026-12-26"
         }
       ]
+    },
+    "allpowers_eu": {
+      "status": "ok",
+      "parsedProducts": 42,
+      "relevantProducts": 20,
+      "technicallyVerifiedPowerStations": 4
+    },
+    "powerqueen_eu": {
+      "status": "ok",
+      "parsedProducts": 63,
+      "relevantProducts": 23,
+      "batteries": 17,
+      "controllers": 1,
+      "inverters": 1,
+      "shoreChargers": 4
+    },
+    "oxe_sk": {
+      "status": "ok",
+      "feedUrl": "https://www.oxepower.sk/export/google-dognet-sk.xml",
+      "merchant": "oxe_sk",
+      "dognetChannel": "2mRVFbhJ",
+      "parsedProducts": 157,
+      "relevantProducts": 15,
+      "liveSupplements": 0,
+      "liveOfferChecks": 12,
+      "liveOfferVerified": 10,
+      "liveOfferRedirects": 2,
+      "powerStations": 12,
+      "technicallyVerifiedPowerStations": 6,
+      "solarPanels": 3
+    },
+    "ampul_sk": {
+      "status": "ok",
+      "parsedProducts": 7759,
+      "relevantProducts": 15
     }
   },
   "products": [
+    {
+      "id": "butler-victron-scc125060321",
+      "merchant": "butler_technik",
+      "network": "awin",
+      "name": "Victron SmartSolar MPPT 250/60-MC4",
+      "description": "Victron SmartSolar MPPT 250/60-MC4, 60 A controller for 12/24/48 V systems.",
+      "categoryPath": "Solar Charge Controller",
+      "category": "controller",
+      "brand": "Victron Energy",
+      "priceCzk": 275,
+      "priceCurrency": "GBP",
+      "available": true,
+      "marketEligible": true,
+      "productUrl": "https://www.butlertechnik.com/item/Victron/SmartSolar-MPPT-250-60-MC4/BT2",
+      "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=31291&awinaffid=3044971&ued=https%3A%2F%2Fwww.butlertechnik.com%2Fitem%2FVictron%2FSmartSolar-MPPT-250-60-MC4%2FBT2",
+      "imageUrl": null,
+      "verifiedAt": "2026-12-26",
+      "evidence": {
+        "trackingVerifiedAt": "2026-12-26",
+        "stockVerifiedAt": "2026-12-26",
+        "stockEvidenceUrl": "https://www.butlertechnik.com/victron-energy/solar-charge-controllers",
+        "priceBasis": "ex_vat"
+      },
+      "specs": {
+        "mppt": true,
+        "currentA": 60,
+        "systemVoltagesV": [
+          12,
+          24,
+          48
+        ],
+        "maxPvWattsBySystemVoltage": {
+          "12": 860,
+          "24": 1720
+        }
+      }
+    },
+    {
+      "id": "butler-victron-orion-xs-12-12-50",
+      "merchant": "butler_technik",
+      "network": "awin",
+      "name": "Victron Orion XS Smart Buckboost 50A 12V",
+      "description": "Victron Orion XS 12/12 50A, 700 W smart-alternator compatible DC-DC charger.",
+      "categoryPath": "DC-DC Charger",
+      "category": "dc_charger",
+      "brand": "Victron Energy",
+      "priceCzk": 232.46,
+      "priceCurrency": "GBP",
+      "available": true,
+      "marketEligible": true,
+      "productUrl": "https://www.butlertechnik.com/item/Victron/Smart-Buckboost-50A-700W-non-iso-DC-DC-charger/BPV",
+      "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=31291&awinaffid=3044971&ued=https%3A%2F%2Fwww.butlertechnik.com%2Fitem%2FVictron%2FSmart-Buckboost-50A-700W-non-iso-DC-DC-charger%2FBPV",
+      "imageUrl": null,
+      "verifiedAt": "2026-12-26",
+      "evidence": {
+        "trackingVerifiedAt": "2026-12-26",
+        "stockVerifiedAt": "2026-12-26",
+        "stockEvidenceUrl": "https://www.butlertechnik.com/item/Victron/Smart-Buckboost-50A-700W-non-iso-DC-DC-charger/BPV",
+        "priceBasis": "ex_vat"
+      },
+      "specs": {
+        "currentA": 50,
+        "powerW": 700,
+        "inputVoltagesV": [
+          12
+        ],
+        "chargingVoltagesV": [
+          12
+        ],
+        "batteryTypes": [
+          "lifepo4",
+          "lead_acid"
+        ],
+        "smartAlternatorCompatible": true
+      }
+    },
     {
       "id": "allpowers_eu:8205926072627",
       "merchant": "allpowers_eu",
@@ -177,7 +253,7 @@
       "categoryPath": "Solar Panel",
       "category": "solar_panel",
       "brand": "ALLPOWERS",
-      "priceCzk": 414,
+      "priceCzk": 413,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://iallpowers.eu/products/allpowers-2pcs-sf200-flexible-solar-panel-200w",
@@ -206,7 +282,7 @@
       "categoryPath": "Solar Panel",
       "category": "solar_panel",
       "brand": "ALLPOWERS",
-      "priceCzk": 206,
+      "priceCzk": 217,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://iallpowers.eu/products/solax-se200",
@@ -235,7 +311,7 @@
       "categoryPath": "Solar Panel",
       "category": "solar_panel",
       "brand": "ALLPOWERS",
-      "priceCzk": 108,
+      "priceCzk": 119,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://iallpowers.eu/products/solax-se100",
@@ -293,7 +369,7 @@
       "categoryPath": "Portable Power Station",
       "category": "power_station",
       "brand": "ALLPOWERS",
-      "priceCzk": 512,
+      "priceCzk": 511,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://iallpowers.eu/products/allpowers-r1500-lite-portable-power-station",
@@ -325,9 +401,9 @@
       "categoryPath": "Portable Power Station",
       "category": "power_station",
       "brand": "ALLPOWERS",
-      "priceCzk": 621,
+      "priceCzk": 620,
       "priceCurrency": "EUR",
-      "available": false,
+      "available": true,
       "productUrl": "https://iallpowers.eu/products/allpowers-r1500-portable-home-backup-power-station-1800w-1152wh-lifep04-battery",
       "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=38934&awinaffid=3044971&ued=https%3A%2F%2Fiallpowers.eu%2Fproducts%2Fallpowers-r1500-portable-home-backup-power-station-1800w-1152wh-lifep04-battery",
       "imageUrl": "https://cdn.shopify.com/s/files/1/0747/3135/6467/files/ALLPOWERS-R1500-Portable-Power-Station-1800W-1152Wh-LiFeP04-Battery-ALLPOWERS-123497827.webp?v=1783440297",
@@ -357,7 +433,7 @@
       "categoryPath": "Solar Panel",
       "category": "solar_panel",
       "brand": "ALLPOWERS",
-      "priceCzk": 250,
+      "priceCzk": 310,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://iallpowers.eu/products/allpowers-sf200-flexible-solar-panel-200w",
@@ -386,7 +462,7 @@
       "categoryPath": "Solar Panel",
       "category": "solar_panel",
       "brand": "ALLPOWERS",
-      "priceCzk": 108,
+      "priceCzk": 119,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://iallpowers.eu/products/allpowers-sf100-flexible-solar-panel-100w",
@@ -415,7 +491,7 @@
       "categoryPath": "Solar Panel",
       "category": "solar_panel",
       "brand": "ALLPOWERS",
-      "priceCzk": 708,
+      "priceCzk": 729,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://iallpowers.eu/products/allpowers-sp039-600w-monocrystalline-portable-solar-panel",
@@ -560,7 +636,7 @@
       "categoryPath": "Solar Panel",
       "category": "solar_panel",
       "brand": "ALLPOWERS",
-      "priceCzk": 490,
+      "priceCzk": 517,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://iallpowers.eu/products/allpowers-sp037-portable-solar-panel-400w",
@@ -618,7 +694,7 @@
       "categoryPath": "Portable Power Station",
       "category": "power_station",
       "brand": "ALLPOWERS",
-      "priceCzk": 1852,
+      "priceCzk": 2069,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://iallpowers.eu/products/allpowers-r4000-portable-power-station-4000w-3600wh",
@@ -2346,82 +2422,6 @@
         "pureSine": true,
         "solarInputW": null,
         "dcOutputA": null
-      }
-    },
-    {
-      "id": "butler-victron-scc125060321",
-      "merchant": "butler_technik",
-      "network": "awin",
-      "name": "Victron SmartSolar MPPT 250/60-MC4",
-      "description": "Victron SmartSolar MPPT 250/60-MC4, 60 A controller for 12/24/48 V systems.",
-      "categoryPath": "Solar Charge Controller",
-      "category": "controller",
-      "brand": "Victron Energy",
-      "priceCzk": 275,
-      "priceCurrency": "GBP",
-      "available": true,
-      "marketEligible": true,
-      "productUrl": "https://www.butlertechnik.com/item/Victron/SmartSolar-MPPT-250-60-MC4/BT2",
-      "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=31291&awinaffid=3044971&ued=https%3A%2F%2Fwww.butlertechnik.com%2Fitem%2FVictron%2FSmartSolar-MPPT-250-60-MC4%2FBT2",
-      "imageUrl": null,
-      "verifiedAt": "2026-12-26",
-      "evidence": {
-        "trackingVerifiedAt": "2026-12-26",
-        "stockVerifiedAt": "2026-12-26",
-        "stockEvidenceUrl": "https://www.butlertechnik.com/victron-energy/solar-charge-controllers",
-        "priceBasis": "ex_vat"
-      },
-      "specs": {
-        "mppt": true,
-        "currentA": 60,
-        "systemVoltagesV": [
-          12,
-          24,
-          48
-        ],
-        "maxPvWattsBySystemVoltage": {
-          "12": 860,
-          "24": 1720
-        }
-      }
-    },
-    {
-      "id": "butler-victron-orion-xs-12-12-50",
-      "merchant": "butler_technik",
-      "network": "awin",
-      "name": "Victron Orion XS Smart Buckboost 50A 12V",
-      "description": "Victron Orion XS 12/12 50A, 700 W smart-alternator compatible DC-DC charger.",
-      "categoryPath": "DC-DC Charger",
-      "category": "dc_charger",
-      "brand": "Victron Energy",
-      "priceCzk": 232.46,
-      "priceCurrency": "GBP",
-      "available": true,
-      "marketEligible": true,
-      "productUrl": "https://www.butlertechnik.com/item/Victron/Smart-Buckboost-50A-700W-non-iso-DC-DC-charger/BPV",
-      "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=31291&awinaffid=3044971&ued=https%3A%2F%2Fwww.butlertechnik.com%2Fitem%2FVictron%2FSmart-Buckboost-50A-700W-non-iso-DC-DC-charger%2FBPV",
-      "imageUrl": null,
-      "verifiedAt": "2026-12-26",
-      "evidence": {
-        "trackingVerifiedAt": "2026-12-26",
-        "stockVerifiedAt": "2026-12-26",
-        "stockEvidenceUrl": "https://www.butlertechnik.com/item/Victron/Smart-Buckboost-50A-700W-non-iso-DC-DC-charger/BPV",
-        "priceBasis": "ex_vat"
-      },
-      "specs": {
-        "currentA": 50,
-        "powerW": 700,
-        "inputVoltagesV": [
-          12
-        ],
-        "chargingVoltagesV": [
-          12
-        ],
-        "batteryTypes": [
-          "lifepo4",
-          "lead_acid"
-        ],
-        "smartAlternatorCompatible": true
       }
     }
   ]
