@@ -1,3 +1,4 @@
+import { affiliateProgramEnded } from "./retired-affiliate-merchants.js";
 // Exact standalone 12 V panel pages reviewed individually; variant-parent URLs are excluded.
 // PL slim PSM100WP-S: Padabo z104344 and Dometic 9620008171 reviewed 2026-12-09.
 const PL_SLIM = Object.freeze({id:"padabo_pl:104344",name:"Panel słoneczny Dometic Büttner Solenergy PSM Slim",watts:100,destination:"https://www.padabo.pl/panel-sloneczny-dometic-buttner-solenergy-psm-slim_z104344/"});
@@ -29,7 +30,7 @@ function generatedDate(payload) {
 export function marketSolarFresh(market, payload, now = Date.now()) {
   const config = MARKETS[market];
   const generated = generatedDate(payload);
-  return Boolean(config && payload?.market === config.market &&
+  return Boolean(config && !affiliateProgramEnded(config.merchant,now) && payload?.market === config.market &&
     payload?.sources?.[config.merchant]?.status === "ok" && Array.isArray(payload.products)
     && Number.isFinite(generated) && generated <= now && now - generated <= MAX_AGE);
 }

@@ -1,3 +1,4 @@
+import { affiliateProgramEnded } from "./retired-affiliate-merchants.js";
 import { addVerifiedVictronChargingProfiles } from "./victron-orion-charging-profiles.js";
 import { addReviewedDcdcValueProfile } from "./reviewed-dcdc-value-profiles.js";
 const MAX_AGE=72*3600000;
@@ -124,7 +125,7 @@ function proof(p){
 }
 function reviewed(locale,payload,now){
  const cfg=config(locale),date=generated(payload);
- if(!cfg||payload?.market!==cfg.market||!Array.isArray(payload.products)||payload.sources?.[cfg.merchant]?.status!=="ok"||!Number.isFinite(date)||date>now||now-date>=MAX_AGE)return [];
+ if(!cfg||affiliateProgramEnded(cfg.merchant,now)||payload?.market!==cfg.market||!Array.isArray(payload.products)||payload.sources?.[cfg.merchant]?.status!=="ok"||!Number.isFinite(date)||date>now||now-date>=MAX_AGE)return [];
  const counts=new Map();
  for(const p of payload.products)counts.set(p?.id,(counts.get(p?.id)||0)+1);
  return payload.products.filter(p=>p&&counts.get(p.id)===1&&p.merchant===cfg.merchant&&p.category==="dc_charger"&&p.available===true&&p.staleSource!==true&&p.marketEligible!==false&&p.priceCurrency===cfg.currency&&Number.isFinite(p.priceCzk)&&p.priceCzk>0).map(p=>({...p,model:proof(p)})).filter(p=>p.model);

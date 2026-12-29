@@ -29,7 +29,9 @@ for (const [market, url] of publicCatalogFiles) catalogs.set(market, JSON.parse(
 // owner-approved exact Butler rows emitted by the existing activation adapter.
 // Do not turn a merchant approval into blanket admission of other SKUs/markets.
 const butlerActivation = JSON.parse(await readFile(new URL("../data/butler-affiliate-activation.json", import.meta.url), "utf8"));
-const approvedButlerMarkets = new Set(["pt-PT", "ro-RO", "sl-SI"]);
+// Existing approved exact two SKUs and recorded shipping eligibility, extended
+// only to the three Padabo exit markets. Exact per-product and source checks below remain mandatory.
+const approvedButlerMarkets = new Set(["sk-SK", "pl-PL", "hu-HU", "pt-PT", "ro-RO", "sl-SI"]);
 for (const [market, catalog] of catalogs) {
   const rows = (catalog.products || []).filter(product => product.merchant === "butler_technik");
   if (!rows.length) continue;

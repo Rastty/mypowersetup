@@ -1,7 +1,7 @@
 import { selectCzStationOffers,CZ_STATION_MAX_AGE } from "./cz-station-offers.js";
 import { createVerifiedGuideImpressionTracker } from "./guide-offer-impressions.js";
 import { trackAffiliateClick } from "./affiliate-analytics.js";
-const price=new Intl.NumberFormat("cs-CZ",{style:"currency",currency:"CZK",maximumFractionDigits:2});
+const price=(product)=>new Intl.NumberFormat("cs-CZ",{style:"currency",currency:product.priceCurrency,maximumFractionDigits:2}).format(product.priceCzk);
 function add(parent,tag,value){
  const node=document.createElement(tag);node.textContent=value;parent.append(node);return node;
 }
@@ -9,7 +9,7 @@ async function init(){
  const root=document.querySelector("[data-cz-station-offers]");
  if(!root)return;
  const fallback=root.querySelector("[data-station-fallback]");
- const tracker=createVerifiedGuideImpressionTracker({documentRoot:document,sections:[root],getAnalytics:()=>window.MyPowerSetupAnalytics,allowedMerchants:["svetkaravanu"]});
+ const tracker=createVerifiedGuideImpressionTracker({documentRoot:document,sections:[root],getAnalytics:()=>window.MyPowerSetupAnalytics,allowedMerchants:["svetkaravanu","ecoflow_eu"]});
  let snapshot=null,pending=null,timer;
  const clear=()=>{clearTimeout(timer);root.querySelector("[data-station-list]")?.remove();root.dataset.liveOffers="0";fallback.hidden=false;tracker?.scan();};
  const render=()=>{
@@ -20,7 +20,7 @@ async function init(){
   const expires=Date.parse(snapshot.generatedAt)+CZ_STATION_MAX_AGE;
   for(const {product,specs} of offers){
    const item=document.createElement("li");add(item,"strong",specs.name+" · ");
-   add(item,"span",price.format(product.priceCzk)+" podle feedu. ");
+   add(item,"span",price(product)+" podle obchodu; konečnou cenu a doručení ověřte. ");
    const link=add(item,"a","Ověřit cenu a dostupnost u prodejce →");
    link.href=product.affiliateUrl;link.rel="sponsored noopener noreferrer";link.target="_blank";
    Object.assign(link.dataset,{affiliateClick:"",merchant:product.merchant,category:"power_station",source:"editorial-comparison",productId:product.id,offerExpiresAt:String(expires)});

@@ -1,3 +1,4 @@
+import { affiliateProgramEnded } from "./retired-affiliate-merchants.js";
 import { addReviewedBatteryContinuousSpecs, verifiedBatteryContinuousDischargeAmps } from "./caravan-bms-manufacturer-proof.js?v=20261122-pq200a1-24vhigh1-pq100a1";
 const MAX_AGE = 72 * 60 * 60 * 1000;
 const MARKETS = Object.freeze({ sk:{market:"sk-SK",currency:"EUR",bid:"7aed5c13",merchants:["padabo_sk","powerqueen_eu"]}, pl:{market:"pl-PL",currency:"PLN",bid:"95d61abf",merchants:["padabo_pl"]} });
@@ -93,7 +94,7 @@ export function reviewedMarketBatteryOffers(locale,payload,now=Date.now()){
  if(!cfg||payload?.market!==cfg.market||!Array.isArray(payload.products)||!Number.isFinite(generated)||generated>now||now-generated>=MAX_AGE)return [];
  const counts=new Map(),urls=new Map();
  for(const p of payload.products){counts.set(p?.id,(counts.get(p?.id)||0)+1);urls.set(p?.productUrl,(urls.get(p?.productUrl)||0)+1);}
- return payload.products.filter(p=>counts.get(p?.id)===1&&urls.get(p?.productUrl)===1)
+ return payload.products.filter(p=>!affiliateProgramEnded(p?.merchant,now)&&counts.get(p?.id)===1&&urls.get(p?.productUrl)===1)
   .map(p=>reviewedProduct(locale,p,payload)).filter(Boolean);
 }
 export function selectMarketBatteryCalculatorOffers(locale,payload,result,now=Date.now()){

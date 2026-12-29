@@ -1,6 +1,7 @@
+// Historical electrical/offer-contract fixture from 2026-12-28; not active stock.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
+import { readHistoricalCatalog as readFile } from "./fixtures/merchant-retirement-history.mjs";
 import {calculateLanding} from '../src/calculator-landing.js';
 import {calculateDcDcCharger} from '../src/dc-dc-charger.js';
 import {projectMarketMpptOffers,selectMarketMpptOffers,isMarketMpptStillEligible,marketMpptExpiresAt} from '../src/market-mppt-calculator-offers.js';

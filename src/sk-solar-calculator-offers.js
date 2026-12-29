@@ -1,3 +1,4 @@
+import { affiliateProgramEnded } from "./retired-affiliate-merchants.js";
 // Exact standalone SK solar panel SKUs verified against Padabo's product pages.
 // Variants sharing a destination URL are intentionally excluded because the
 // landing page might not preselect the claimed wattage or price.
@@ -26,7 +27,7 @@ function sourceDate(payload) {
 
 export function skSolarFresh(payload, now = Date.now()) {
   const generated = sourceDate(payload);
-  return payload?.sources?.padabo_sk?.status === "ok" && Array.isArray(payload.products)
+  return !affiliateProgramEnded("padabo_sk",now) && payload?.sources?.padabo_sk?.status === "ok" && Array.isArray(payload.products)
     && Number.isFinite(generated) && generated <= now && now - generated <= MAX_AGE;
 }
 

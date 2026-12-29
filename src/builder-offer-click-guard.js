@@ -1,3 +1,4 @@
+import { affiliateProgramEnded } from "./retired-affiliate-merchants.js";
 // Full Builder purchase offers are read-only snapshots of verified merchant
 // feeds. A page left open for days must not keep an expired affiliate link live.
 export const BUILDER_OFFER_MAX_AGE_MS = 72 * 60 * 60 * 1000;
@@ -69,7 +70,7 @@ export function isCurrentBuilderOffer(link, evidence, now = Date.now()) {
   const id = link?.dataset?.productId;
   const merchant = link?.dataset?.merchant;
   const offer = id && evidence instanceof Map ? evidence.get(id) : null;
-  if (!offer || offer.merchant !== merchant || !Number.isFinite(offer.observedAt)
+  if (affiliateProgramEnded(merchant,now) || !offer || offer.merchant !== merchant || !Number.isFinite(offer.observedAt)
     || !Number.isFinite(now) || now < offer.observedAt
     || now - offer.observedAt > BUILDER_OFFER_MAX_AGE_MS) return false;
   return builderAffiliateHrefMatches(offer.affiliateUrl, link?.href);
