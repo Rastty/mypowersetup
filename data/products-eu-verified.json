@@ -35,6 +35,28 @@
       "verifiedAt": "2026-09-02",
       "description": "Capacity 3456 Wh. Continuous AC output 4000 W with pure sine wave. Solar input up to 2000 W. Regulated 12 V DC output up to 10 A. LiFePO4 battery.",
       "specs": { "capacityWh": 3456, "powerW": 4000, "pureSine": true, "solarInputW": 2000, "dcOutputA": 10, "batteryType": "lifepo4" }
+    },
+    {
+      "productUrl": "https://iallpowers.eu/products/volix-p300",
+      "verifiedAt": "2026-12-29",
+      "name": "ALLPOWERS VOLIX P300 Portable Power Station 300W 256Wh",
+      "categoryPath": "Portable Power Station",
+      "description": "256 Wh LiFePO4. AC 300 W pure sine wave, 600 W surge. PV input 110 W max (11–30 V, 8 A). Cigarette lighter output 11.2–14.4 V, 10 A / 120 W max.",
+      "variantPin": {
+        "productId": 9935348629811,
+        "variantId": 52607632703795,
+        "sku": "VOLIX-P300-EU"
+      },
+      "specs": {
+        "voltageV": null,
+        "currentA": null,
+        "capacityWh": 256,
+        "powerW": 300,
+        "pureSine": true,
+        "solarInputW": 110,
+        "dcOutputA": 10,
+        "batteryType": "lifepo4"
+      }
     }
   ]
 }

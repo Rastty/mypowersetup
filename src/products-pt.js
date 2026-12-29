@@ -1,3 +1,4 @@
+import { selectPinnedShopifyVariant } from "./shopify-variant-pin.js";
 import { buildAllpowersPtDeeplink, parseAllpowersPtDeeplink } from "./affiliate-allpowers-pt.js";
 import { isPowerQueenExpansionProduct, validatePowerQueenExpansionProduct } from "./powerqueen-expansion.js?v=20261117-pq-region1";
 import { isXdatouExpansionProduct, validateXdatouExpansionProduct } from "./affiliate-xdatou.js";
@@ -66,14 +67,21 @@ export function parseAllpowersPtProducts(payload, { verifiedProducts = [] } = {}
   return payload.products.flatMap((product) => {
     if (!product?.id || !product?.title || !product?.handle) return [];
     const variants = Array.isArray(product.variants) ? product.variants : [];
-    const variant = variants.find((item) => item?.available) || variants[0];
-    if (!variant) return [];
-
     let productUrl;
     let classified;
+    let verified;
+    let pinned;
+    let variant;
     try {
       productUrl = exactProductUrl(product.handle);
+      verified = verifiedByUrl.get(productUrl);
+      pinned = Object.hasOwn(verified || {}, "variantPin");
+      if (pinned && payload.products.filter((item) => item?.id === product.id).length !== 1) return [];
+      variant = pinned ? selectPinnedShopifyVariant(product, verified.variantPin)
+        : variants.find((item) => item?.available) || variants[0];
+      if (!variant) return [];
       classified = classifyPortugueseProduct(product, verifiedByUrl);
+      if (pinned) productUrl += `?variant=${variant.id}`;
     } catch {
       return [];
     }
@@ -84,18 +92,19 @@ export function parseAllpowersPtProducts(payload, { verifiedProducts = [] } = {}
       id: `allpowers_pt-${product.id}`,
       merchant: "allpowers_pt",
       name: cleanText(product.title),
-      description: cleanText(product.body_html).slice(0, 500),
+      description: cleanText(pinned ? verified.description : product.body_html).slice(0, 500),
       categoryPath: classified.category === "solar_panel" ? "Solar Panel" : "Portable Power Station",
       category: classified.category,
       brand: cleanText(product.vendor || "ALLPOWERS"),
       priceCzk: Number.isFinite(price) && price >= 0 ? price : null,
       priceCurrency: "EUR",
-      available: variants.some((item) => item?.available === true),
+      available: pinned ? variant.available === true : variants.some((item) => item?.available === true),
       productUrl,
       affiliateUrl: buildAllpowersPtDeeplink(productUrl),
       imageUrl: product.images?.[0]?.src || product.image?.src || null,
       specs: classified.specs,
       verifiedAt: classified.verifiedAt,
+      ...(pinned ? { variantId: variant.id, sku: variant.sku } : {}),
     }];
   });
 }
