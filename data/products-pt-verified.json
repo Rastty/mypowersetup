@@ -29,6 +29,26 @@
       "verifiedAt": "2026-09-02",
       "description": "Capacidade 3456 Wh. Saída AC contínua de 4000 W com onda sinusoidal pura. Entrada solar até 2000 W. Saída DC regulada de 12 V até 10 A. Bateria LiFePO4.",
       "specs": { "capacityWh": 3456, "powerW": 4000, "pureSine": true, "solarInputW": 2000, "dcOutputA": 10, "batteryType": "lifepo4" }
+    },
+    {
+      "productUrl": "https://allpowers-pt.com/products/allpowers-volix-p300-estacao-de-energia-portatil-300w-256wh",
+      "verifiedAt": "2026-12-29",
+      "name": "ALLPOWERS VOLIX P300 Estação de energia portátil 300W 256Wh",
+      "categoryPath": "Portable Power Station",
+      "description": "256 Wh LiFePO4. Saída AC 300 W onda sinusoidal pura, pico 600 W. Entrada solar 110 W máx. (11–30 V, 8 A). Saída de isqueiro 11,2–14,4 V, 10 A / 120 W máx.",
+      "variantPin": {
+        "productId": 10195313164605,
+        "variantId": 51209363489085,
+        "sku": "VOLIX-P300-EU"
+      },
+      "specs": {
+        "capacityWh": 256,
+        "powerW": 300,
+        "pureSine": true,
+        "solarInputW": 110,
+        "dcOutputA": 10,
+        "batteryType": "lifepo4"
+      }
     }
   ]
 }

@@ -6,9 +6,9 @@
   "sources": {
     "allpowers_pt": {
       "status": "ok",
-      "relevantProducts": 14,
+      "relevantProducts": 15,
       "solarPanels": 9,
-      "technicallyVerifiedPowerStations": 5
+      "technicallyVerifiedPowerStations": 6
     },
     "powerqueen_eu": {
       "status": "ok",
@@ -422,6 +422,32 @@
         "batteryType": "lifepo4"
       },
       "verifiedAt": "2026-08-30"
+    },
+    {
+      "id": "allpowers_pt-10195313164605",
+      "merchant": "allpowers_pt",
+      "name": "ALLPOWERS VOLIX P300 Estação de energia portátil 300W 256Wh",
+      "description": "256 Wh LiFePO4. Saída AC 300 W onda sinusoidal pura, pico 600 W. Entrada solar 110 W máx. (11–30 V, 8 A). Saída de isqueiro 11,2–14,4 V, 10 A / 120 W máx.",
+      "categoryPath": "Portable Power Station",
+      "category": "power_station",
+      "brand": "ALLPOWERS",
+      "priceCzk": 159,
+      "priceCurrency": "EUR",
+      "available": true,
+      "productUrl": "https://allpowers-pt.com/products/allpowers-volix-p300-estacao-de-energia-portatil-300w-256wh?variant=51209363489085",
+      "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=125820&awinaffid=3044971&ued=https%3A%2F%2Fallpowers-pt.com%2Fproducts%2Fallpowers-volix-p300-estacao-de-energia-portatil-300w-256wh%3Fvariant%3D51209363489085",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0953/4495/1613/files/10015_1.webp?v=1770518304",
+      "specs": {
+        "capacityWh": 256,
+        "powerW": 300,
+        "pureSine": true,
+        "solarInputW": 110,
+        "dcOutputA": 10,
+        "batteryType": "lifepo4"
+      },
+      "verifiedAt": "2026-12-29",
+      "variantId": 51209363489085,
+      "sku": "VOLIX-P300-EU"
     },
     {
       "id": "powerqueen_eu:15452515238108",

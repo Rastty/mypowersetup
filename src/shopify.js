@@ -1,5 +1,7 @@
 import { classifyProduct, normalizeProduct } from "./products.js";
 
+import { selectPinnedShopifyVariant } from "./shopify-variant-pin.js";
+
 export function parseShopifyProducts(payload, merchantKey, {
   origin,
   verifiedProducts = [],
@@ -18,14 +20,22 @@ export function parseShopifyProducts(payload, merchantKey, {
   );
 
   return payload.products.flatMap((product) => {
-    if (allowedProductTypes && !allowedProductTypes.includes(product?.product_type)) return [];
     if (!product?.id || !product.title || !/^[a-z0-9-]+$/.test(product.handle || "")) return [];
     const variants = Array.isArray(product.variants) ? product.variants : [];
-    const variant = variants.find((item) => item?.available) || variants[0];
+    const canonicalUrl = new URL(`${productPathPrefix}${product.handle}`, storeOrigin).toString();
+    const verified = verifiedByUrl.get(canonicalUrl);
+    const pinned = Object.hasOwn(verified || {}, "variantPin");
+    if (pinned && payload.products.filter((item) => item?.id === product.id).length !== 1) return [];
+    const variant = pinned ? selectPinnedShopifyVariant(product, verified.variantPin)
+      : variants.find((item) => item?.available) || variants[0];
     if (!variant) return [];
-
-    const productUrl = new URL(`${productPathPrefix}${product.handle}`, storeOrigin).toString();
-    const verified = verifiedByUrl.get(productUrl);
+    // The verified ALLPOWERS EU P300 arrives with an empty product_type. Only
+    // a matching exact pin and reviewed station classification can admit it.
+    if (allowedProductTypes && !allowedProductTypes.includes(product.product_type)
+      && !(merchantKey === "allpowers_eu" && product.product_type === "" && pinned
+        && verified.categoryPath === "Portable Power Station"
+        && allowedProductTypes.includes(verified.categoryPath))) return [];
+    const productUrl = pinned ? `${canonicalUrl}?variant=${variant.id}` : canonicalUrl;
     try {
       const normalized = sanitizeBatteryEnergy(normalizeProduct({
         id: product.id,
@@ -34,7 +44,7 @@ export function parseShopifyProducts(payload, merchantKey, {
         category: verified?.categoryPath || product.product_type,
         brand: product.vendor,
         price: variant.price,
-        available: variants.some((item) => item?.available),
+        available: pinned ? variant.available === true : variants.some((item) => item?.available),
         imageUrl: product.images?.[0]?.src || product.image?.src,
         url: productUrl
       }, merchantKey));
@@ -47,7 +57,8 @@ export function parseShopifyProducts(payload, merchantKey, {
         category: classifyProduct({ name: normalized.name, categoryPath, specs }),
         description: verified.description || normalized.description,
         specs,
-        verifiedAt: verified.verifiedAt
+        verifiedAt: verified.verifiedAt,
+        ...(pinned ? { variantId: variant.id, sku: variant.sku } : {})
       }];
     } catch {
       return [];
