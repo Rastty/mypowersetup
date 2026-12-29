@@ -450,7 +450,7 @@ test("calculator assets are cache-busted and submit errors are visible", async (
     readFile("src/app.js", "utf8"),
     readFile("src/engine.js", "utf8"),
   ]);
-  assert.ok(html.includes('src="/src/app.js?v=20261122-shore-mca1-result-scroll1-cz-mca1-superpack-cz1-orion-cz1-mppt-cz1-featured6-budget-preview1-legacy70a-ehubsrc1-merchant-count1-unpriced1-bmslabels1-shopbreakdown1-dpsi1-pq200a1-24vhigh1-pq100a1-pqstdheat1-cz1-value1-stockvalue1-carbest1-shorepair1-dcdcvalue1-chargesum3-renderfresh1-partial1-plancta1-pq320proof1-monitor1-expansion1-caratec1-pqdual1"'));
+  assert.ok(html.includes('src="/src/app.js?v=20261122-shore-mca1-result-scroll1-cz-mca1-superpack-cz1-orion-cz1-mppt-cz1-featured6-budget-preview1-legacy70a-ehubsrc1-merchant-count1-unpriced1-bmslabels1-shopbreakdown1-dpsi1-pq200a1-24vhigh1-pq100a1-pqstdheat1-cz1-value1-stockvalue1-carbest1-shorepair1-dcdcvalue1-chargesum3-renderfresh1-partial1-plancta1-pq320proof1-monitor1-expansion1-caratec1-pqdual1-retirement1"'));
   assert.ok(html.includes('id="calculator-error"'));
   assert.ok(app.includes('from "./engine.js?v=20261119-voltage-dc-load1"'));
   assert.ok(app.includes('from "./products.js?v=20261122-legacy70a-dpsi1-pq200a1-24vhigh1-pq100a1-pqstdheat1-cz1-value1-carbest1-dcdcvalue1-pq320proof1-monitor1-expansion1-caratec1-pqdual1"'));
@@ -547,7 +547,7 @@ test("Slovak calculator is localized, indexable and isolated from Czech products
   assert.ok(html.includes('hreflang="cs-CZ"'));
   assert.ok(html.includes('hreflang="sk-SK"'));
   assert.doesNotMatch(html, /\\n/);
-  assert.ok(html.includes('src="/src/app-sk.js?v=20261122-shore-mca1-result-scroll1-cz-mca1-superpack-cz1-orion-cz1-mppt-cz1-featured6-budget-preview1-legacy70a-ehubsrc1-merchant-count1-unpriced1-bmslabels1-shopbreakdown1-dpsi1-pq200a1-24vhigh1-pq100a1-pqstdheat1-stockvalue1-carbest1-shorepair1-dcdcvalue1-chargesum3-renderfresh1-plancta1-pq320proof1-monitor1-expansion1-caratec1-pqdual1"'));
+  assert.ok(html.includes('src="/src/app-sk.js?v=20261122-shore-mca1-result-scroll1-cz-mca1-superpack-cz1-orion-cz1-mppt-cz1-featured6-budget-preview1-legacy70a-ehubsrc1-merchant-count1-unpriced1-bmslabels1-shopbreakdown1-dpsi1-pq200a1-24vhigh1-pq100a1-pqstdheat1-stockvalue1-carbest1-shorepair1-dcdcvalue1-chargesum3-renderfresh1-plancta1-pq320proof1-monitor1-expansion1-caratec1-pqdual1-retirement1"'));
   assert.ok(app.includes('fetch("/data/products-sk.json"'));
   assert.ok(app.includes('locale: "sk"'));
   assert.ok(app.includes('currency = "EUR"'));
@@ -583,7 +583,7 @@ test("Polish calculator is localized, indexable and isolated to its verified cat
   assert.ok(html.includes('"@id": "https://mypowersetup.com/pl/o-projekcie/#petr-galik"'));
   assert.ok(html.includes('"url": "https://mypowersetup.com/pl/o-projekcie/"'));
   assert.doesNotMatch(html, /placeholder="napr\./);
-  assert.ok(html.includes('src="/src/app-pl.js?v=20261122-shore-mca1-result-scroll1-cz-mca1-superpack-cz1-orion-cz1-mppt-cz1-featured6-budget-preview1-legacy70a-ehubsrc1-merchant-count1-unpriced1-bmslabels1-shopbreakdown1-dpsi1-pq200a1-24vhigh1-pq100a1-pqstdheat1-stockvalue1-carbest1-shorepair1-dcdcvalue1-chargesum3-renderfresh1-plancta1-pq320proof1-monitor1-expansion1-caratec1-pqdual1"'));
+  assert.ok(html.includes('src="/src/app-pl.js?v=20261122-shore-mca1-result-scroll1-cz-mca1-superpack-cz1-orion-cz1-mppt-cz1-featured6-budget-preview1-legacy70a-ehubsrc1-merchant-count1-unpriced1-bmslabels1-shopbreakdown1-dpsi1-pq200a1-24vhigh1-pq100a1-pqstdheat1-stockvalue1-carbest1-shorepair1-dcdcvalue1-chargesum3-renderfresh1-plancta1-pq320proof1-monitor1-expansion1-caratec1-pqdual1-retirement1"'));
   assert.ok(app.includes('products.js?v=20261122-legacy70a'));
   assert.match(html, /Jakiego akumulatora i paneli naprawdę potrzebujesz/);
   assert.match(html, /Zanim zaczniesz kupować/);
@@ -608,12 +608,13 @@ test("Polish calculator is localized, indexable and isolated to its verified cat
       || product.affiliateUrl.includes("awinmid=97025")
       || product.affiliateUrl.includes("a_bid=ddb5edae")
       || (
-        product.merchant === "padabo_pl"
-        && new URL(product.affiliateUrl).hostname === "ehub.cz"
-        && new URL(product.affiliateUrl).searchParams.get("a_aid") === "f34c86c8"
-        && new URL(product.affiliateUrl).searchParams.get("a_bid") === "95d61abf"
-        && new URL(product.affiliateUrl).searchParams.get("desturl") === product.productUrl
-        && new URL(product.productUrl).hostname === "www.padabo.pl"
+        product.merchant === "butler_technik"
+        && new URL(product.affiliateUrl).hostname === "www.awin1.com"
+        && new URL(product.affiliateUrl).searchParams.get("awinaffid") === "3044971"
+        && new URL(product.affiliateUrl).searchParams.get("awinmid") === "31291"
+        && new URL(product.affiliateUrl).searchParams.get("ued") === product.productUrl
+        && new URL(product.productUrl).hostname === "www.butlertechnik.com"
+        && product.evidence?.priceBasis === "ex_vat"
       )
       || (
         product.merchant === "oxe_pl"

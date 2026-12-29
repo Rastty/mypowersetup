@@ -19,6 +19,7 @@ function atomFeed(url, title) {
 for (const [market, merchant, destination, title] of CASES) {
   test(`${market} Padabo feed produces an exact eligible affiliate product`, async () => {
     const result = await syncPadaboMarket(market, { products: [] }, {
+      now:Date.parse("2026-12-28T00:00:00Z"),
       feedUrl: `https://feeds.example.test/${market}.xml`,
       fetchImpl: async () => ({ ok: true, async text() { return feed(destination, title); } }),
     });
@@ -35,6 +36,7 @@ for (const [market, merchant, destination, title] of CASES) {
 test("Padabo Atom entry feed is parsed for SK and PL exports", async () => {
   const destination = "https://www.padabo.sk/solarny-panel-200-w/";
   const result = await syncPadaboMarket("sk", { products: [] }, {
+    now:Date.parse("2026-12-28T00:00:00Z"),
     feedUrl: "https://feeds.example.test/padabo-sk.xml",
     fetchImpl: async () => ({ ok: true, async text() { return atomFeed(destination, "Solárny panel 200 W"); } }),
   });
@@ -47,6 +49,7 @@ test("Padabo Atom entry feed is parsed for SK and PL exports", async () => {
 test("Padabo sync preserves stale diagnostics but disables recommendations on a feed failure", async () => {
   const previous = { products: [{ merchant: "padabo_pl", id: "safe", available: true }] };
   const result = await syncPadaboMarket("pl", previous, {
+    now:Date.parse("2026-12-28T00:00:00Z"),
     feedUrl: "https://feeds.example.test/pl.xml",
     fetchImpl: async () => { throw new TypeError("fetch failed"); },
   });
@@ -56,7 +59,7 @@ test("Padabo sync preserves stale diagnostics but disables recommendations on a 
 
 test("Padabo sync disables preserved recommendations when the workflow secret is missing", async () => {
   const previous = { products: [{ merchant: "padabo_sk", id: "safe", available: true }] };
-  const result = await syncPadaboMarket("sk", previous);
+  const result = await syncPadaboMarket("sk", previous,{now:Date.parse("2026-12-28T00:00:00Z")});
   assert.equal(result.source.status, "stale");
   assert.equal(result.products[0].available, false);
   assert.equal(result.products[0].staleSource, true);

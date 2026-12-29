@@ -140,26 +140,10 @@ test("committed Polish catalog offers panels and only fully verified power stati
     reviewedFullSizeIds.includes(product.id) ? { ...product, available: false } : product
   );
   assert.equal(recommendProducts(unavailableCatalog, setup).power_station.length, 0);
-  const padaboFresh = catalog.sources?.padabo_pl?.status === "ok";
-  assert.equal(
-    recommendations.solar_panel.some(({ product }) => product.merchant === "padabo_pl"),
-    padaboFresh,
-  );
-  if (!padaboFresh) {
-    const stalePadaboProducts = catalog.products.filter((product) => product.merchant === "padabo_pl");
-    assert.ok(stalePadaboProducts.length > 0);
-    assert.ok(stalePadaboProducts.every((product) => product.available === false && product.staleSource === true));
-  }
-  assert.ok(recommendations.solar_panel.every(({ product }) => {
-    if (product.affiliateUrl.includes("awinaffid=3044971")) return true;
-    const affiliate = new URL(product.affiliateUrl);
-    return product.merchant === "padabo_pl"
-      && affiliate.hostname === "ehub.cz"
-      && affiliate.searchParams.get("a_aid") === "f34c86c8"
-      && affiliate.searchParams.get("a_bid") === "95d61abf"
-      && affiliate.searchParams.get("desturl") === product.productUrl
-      && new URL(product.productUrl).hostname === "www.padabo.pl";
-  }));
+  assert.equal(catalog.sources.padabo_pl.status,"disabled");
+  assert.ok(!catalog.products.some(product=>product.merchant==="padabo_pl"));
+  assert.ok(!recommendations.solar_panel.some(({product})=>product.merchant==="padabo_pl"));
+  assert.ok(recommendations.solar_panel.every(({ product })=>product.affiliateUrl.includes("awinaffid=3044971") || product.merchant==="oxe_pl"));
 
   const compactRecommendations = recommendProducts(catalog.products, {
     ...setup,

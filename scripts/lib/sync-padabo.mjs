@@ -1,3 +1,4 @@
+import { affiliateProgramEnded,retiredAffiliateSource } from "../../src/retired-affiliate-merchants.js";
 import { parseProductFeed } from "../../src/feed.js";
 import { disableStaleProducts } from "./stale-products.mjs";
 
@@ -10,9 +11,11 @@ const CONFIG = Object.freeze({
 export async function syncPadaboMarket(market, previousCatalog = { products: [] }, {
   feedUrl,
   fetchImpl = globalThis.fetch,
+  now = Date.now(),
 } = {}) {
   const config = CONFIG[market];
   if (!config) throw new Error(`PADABO_MARKET_UNSUPPORTED:${market}`);
+  if(affiliateProgramEnded(config.merchant,now))return {products:[],source:retiredAffiliateSource(config.merchant)};
   const preserved = (previousCatalog.products || []).filter((product) => product.merchant === config.merchant);
   const disabledPreserved = disableStaleProducts(preserved);
   if (!feedUrl) {

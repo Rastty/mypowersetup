@@ -191,14 +191,12 @@ test("Hungarian launch gate reports exact catalog and review blockers", async ()
     && Object.values(catalog.sources || {}).every((source) => source?.status === "ok");
   assert.equal(report.checks.catalogSource, allSourcesFresh);
   assert.equal(report.ready, false);
-  for (const category of ["inverter", "dc_charger", "shore_charger", "solar_panel", "battery"]) {
-    assert.ok(
-      report.categoryCounts[category] >= HU_REQUIRED_PRODUCT_COVERAGE[category],
-      `${category} should meet the Hungarian launch minimum without freezing catalog growth`
-    );
+  assert.equal(catalog.sources.padabo_hu.status,"disabled");
+  assert.ok(!catalog.products.some(p=>p.merchant==="padabo_hu"));
+  // Report actual gaps rather than certify the lost merchant as a purchase path.
+  for(const [category,minimum] of Object.entries(HU_REQUIRED_PRODUCT_COVERAGE)){
+    assert.equal(report.missingCategories.some(row=>row.category===category),report.categoryCounts[category]<minimum,category);
   }
-  assert.ok(report.categoryCounts.controller >= HU_REQUIRED_PRODUCT_COVERAGE.controller);
-  assert.deepEqual(report.missingCategories, []);
   assert.match(report.blockers.join(" "), /HU_LANGUAGE_REVIEW_REQUIRED/);
   assert.match(report.blockers.join(" "), /HU_MOBILE_JOURNEY_REVIEW_REQUIRED/);
   assert.throws(() => requireHungarianLaunchReady({ catalog }), /HU_LAUNCH_BLOCKED/);

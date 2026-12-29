@@ -14,15 +14,100 @@
     {
       "category": "inverter",
       "label": "inverter",
-      "score": 42,
+      "score": 63,
       "markets": [
         {
-          "market": "hu-HU",
-          "priority": "P2",
-          "score": 3,
-          "maxPurchaseReadyGain": 0,
-          "standalonePurchaseReadyGain": 0,
+          "market": "sk-SK",
+          "priority": "P0",
+          "score": 8,
+          "maxPurchaseReadyGain": 0.2631578947368421,
+          "standalonePurchaseReadyGain": 0.2631578947368421,
           "primaryRequirements": [
+            {
+              "requirement": {
+                "category": "inverter",
+                "systemVoltage": 12,
+                "waveform": "pure_sine",
+                "minContinuousPowerW": 100,
+                "maxContinuousPowerW": 300
+              },
+              "weight": 5,
+              "scenarioIds": [
+                "family-touring"
+              ]
+            },
+            {
+              "requirement": {
+                "category": "inverter",
+                "systemVoltage": 24,
+                "waveform": "pure_sine",
+                "minContinuousPowerW": 100,
+                "maxContinuousPowerW": 300
+              },
+              "weight": 3,
+              "scenarioIds": [
+                "remote-work"
+              ]
+            }
+          ],
+          "secondaryRequirements": []
+        },
+        {
+          "market": "pl-PL",
+          "priority": "P0",
+          "score": 8,
+          "maxPurchaseReadyGain": 0.42105263157894735,
+          "standalonePurchaseReadyGain": 0.42105263157894735,
+          "primaryRequirements": [
+            {
+              "requirement": {
+                "category": "inverter",
+                "systemVoltage": 12,
+                "waveform": "pure_sine",
+                "minContinuousPowerW": 100,
+                "maxContinuousPowerW": 300
+              },
+              "weight": 5,
+              "scenarioIds": [
+                "family-touring"
+              ]
+            },
+            {
+              "requirement": {
+                "category": "inverter",
+                "systemVoltage": 24,
+                "waveform": "pure_sine",
+                "minContinuousPowerW": 100,
+                "maxContinuousPowerW": 300
+              },
+              "weight": 3,
+              "scenarioIds": [
+                "remote-work"
+              ]
+            }
+          ],
+          "secondaryRequirements": []
+        },
+        {
+          "market": "hu-HU",
+          "priority": "P0",
+          "score": 8,
+          "maxPurchaseReadyGain": 0.2631578947368421,
+          "standalonePurchaseReadyGain": 0.2631578947368421,
+          "primaryRequirements": [
+            {
+              "requirement": {
+                "category": "inverter",
+                "systemVoltage": 12,
+                "waveform": "pure_sine",
+                "minContinuousPowerW": 100,
+                "maxContinuousPowerW": 300
+              },
+              "weight": 5,
+              "scenarioIds": [
+                "family-touring"
+              ]
+            },
             {
               "requirement": {
                 "category": "inverter",
@@ -226,8 +311,8 @@
           "secondaryRequirements": []
         }
       ],
-      "maxPurchaseReadyGain": 0.7894736842105263,
-      "standalonePurchaseReadyGain": 0.7894736842105263
+      "maxPurchaseReadyGain": 1.7368421052631575,
+      "standalonePurchaseReadyGain": 1.7368421052631575
     },
     {
       "category": "dc_charger",
@@ -360,15 +445,100 @@
     {
       "category": "inverter",
       "label": "inverter",
-      "score": 42,
+      "score": 63,
       "markets": [
         {
-          "market": "hu-HU",
-          "priority": "P2",
-          "score": 3,
-          "maxPurchaseReadyGain": 0,
-          "standalonePurchaseReadyGain": 0,
+          "market": "sk-SK",
+          "priority": "P0",
+          "score": 8,
+          "maxPurchaseReadyGain": 0.2631578947368421,
+          "standalonePurchaseReadyGain": 0.2631578947368421,
           "primaryRequirements": [
+            {
+              "requirement": {
+                "category": "inverter",
+                "systemVoltage": 12,
+                "waveform": "pure_sine",
+                "minContinuousPowerW": 100,
+                "maxContinuousPowerW": 300
+              },
+              "weight": 5,
+              "scenarioIds": [
+                "family-touring"
+              ]
+            },
+            {
+              "requirement": {
+                "category": "inverter",
+                "systemVoltage": 24,
+                "waveform": "pure_sine",
+                "minContinuousPowerW": 100,
+                "maxContinuousPowerW": 300
+              },
+              "weight": 3,
+              "scenarioIds": [
+                "remote-work"
+              ]
+            }
+          ],
+          "secondaryRequirements": []
+        },
+        {
+          "market": "pl-PL",
+          "priority": "P0",
+          "score": 8,
+          "maxPurchaseReadyGain": 0.42105263157894735,
+          "standalonePurchaseReadyGain": 0.42105263157894735,
+          "primaryRequirements": [
+            {
+              "requirement": {
+                "category": "inverter",
+                "systemVoltage": 12,
+                "waveform": "pure_sine",
+                "minContinuousPowerW": 100,
+                "maxContinuousPowerW": 300
+              },
+              "weight": 5,
+              "scenarioIds": [
+                "family-touring"
+              ]
+            },
+            {
+              "requirement": {
+                "category": "inverter",
+                "systemVoltage": 24,
+                "waveform": "pure_sine",
+                "minContinuousPowerW": 100,
+                "maxContinuousPowerW": 300
+              },
+              "weight": 3,
+              "scenarioIds": [
+                "remote-work"
+              ]
+            }
+          ],
+          "secondaryRequirements": []
+        },
+        {
+          "market": "hu-HU",
+          "priority": "P0",
+          "score": 8,
+          "maxPurchaseReadyGain": 0.2631578947368421,
+          "standalonePurchaseReadyGain": 0.2631578947368421,
+          "primaryRequirements": [
+            {
+              "requirement": {
+                "category": "inverter",
+                "systemVoltage": 12,
+                "waveform": "pure_sine",
+                "minContinuousPowerW": 100,
+                "maxContinuousPowerW": 300
+              },
+              "weight": 5,
+              "scenarioIds": [
+                "family-touring"
+              ]
+            },
             {
               "requirement": {
                 "category": "inverter",
@@ -572,8 +742,8 @@
           "secondaryRequirements": []
         }
       ],
-      "maxPurchaseReadyGain": 0.7894736842105263,
-      "standalonePurchaseReadyGain": 0.7894736842105263
+      "maxPurchaseReadyGain": 1.7368421052631575,
+      "standalonePurchaseReadyGain": 1.7368421052631575
     },
     {
       "category": "dc_charger",
@@ -718,12 +888,152 @@
     {
       "market": "sk-SK",
       "generatedAt": "2026-12-28T03:27:13.308Z",
-      "purchaseReadyRatio": 1,
-      "componentReadyRatio": 1,
+      "purchaseReadyRatio": 0.7368421052631579,
+      "componentReadyRatio": 0.5789473684210527,
       "portableFitRatio": 0.7368421052631579,
-      "weightedCoverage": 1,
-      "topOpportunity": null,
-      "opportunities": [],
+      "weightedCoverage": 0.8947368421052632,
+      "topOpportunity": {
+        "category": "inverter",
+        "label": "inverter",
+        "priority": "P0",
+        "score": 8,
+        "maxPurchaseReadyGain": 0.2631578947368421,
+        "standalonePurchaseReadyGain": 0.2631578947368421,
+        "affectedWeight": 8,
+        "unlockWeight": 5,
+        "standaloneUnlockWeight": 5,
+        "primaryScenarioIds": [
+          "family-touring",
+          "remote-work"
+        ],
+        "unlockScenarioIds": [
+          "family-touring"
+        ],
+        "standaloneUnlockScenarioIds": [
+          "family-touring"
+        ],
+        "secondaryScenarioIds": [],
+        "primaryRequirements": [
+          {
+            "weight": 5,
+            "scenarioIds": [
+              "family-touring"
+            ],
+            "requirement": {
+              "category": "inverter",
+              "systemVoltage": 12,
+              "waveform": "pure_sine",
+              "minContinuousPowerW": 100,
+              "maxContinuousPowerW": 300
+            }
+          },
+          {
+            "weight": 3,
+            "scenarioIds": [
+              "remote-work"
+            ],
+            "requirement": {
+              "category": "inverter",
+              "systemVoltage": 24,
+              "waveform": "pure_sine",
+              "minContinuousPowerW": 100,
+              "maxContinuousPowerW": 300
+            }
+          }
+        ],
+        "secondaryRequirements": [],
+        "bestSourcingRoute": {
+          "id": "eza-12v-300w-pure-sine",
+          "category": "inverter",
+          "merchant": "eza",
+          "productName": "EZA Pure Sine Inverter 12V 300W",
+          "status": "blocked_affiliate_verification",
+          "blocker": "affiliate_and_market_eligibility_not_verified",
+          "secondaryBlocker": null,
+          "standaloneUnlockWeight": 0,
+          "affectedWeight": 0,
+          "shippingVerified": false,
+          "stockStatus": null,
+          "nextActionOwner": null,
+          "nextAction": null,
+          "applicationUrl": null,
+          "applicationPacketPath": null,
+          "activationFieldsNeeded": null,
+          "checkoutStatus": null
+        }
+      },
+      "opportunities": [
+        {
+          "category": "inverter",
+          "label": "inverter",
+          "priority": "P0",
+          "score": 8,
+          "maxPurchaseReadyGain": 0.2631578947368421,
+          "standalonePurchaseReadyGain": 0.2631578947368421,
+          "affectedWeight": 8,
+          "unlockWeight": 5,
+          "standaloneUnlockWeight": 5,
+          "primaryScenarioIds": [
+            "family-touring",
+            "remote-work"
+          ],
+          "unlockScenarioIds": [
+            "family-touring"
+          ],
+          "standaloneUnlockScenarioIds": [
+            "family-touring"
+          ],
+          "secondaryScenarioIds": [],
+          "primaryRequirements": [
+            {
+              "weight": 5,
+              "scenarioIds": [
+                "family-touring"
+              ],
+              "requirement": {
+                "category": "inverter",
+                "systemVoltage": 12,
+                "waveform": "pure_sine",
+                "minContinuousPowerW": 100,
+                "maxContinuousPowerW": 300
+              }
+            },
+            {
+              "weight": 3,
+              "scenarioIds": [
+                "remote-work"
+              ],
+              "requirement": {
+                "category": "inverter",
+                "systemVoltage": 24,
+                "waveform": "pure_sine",
+                "minContinuousPowerW": 100,
+                "maxContinuousPowerW": 300
+              }
+            }
+          ],
+          "secondaryRequirements": [],
+          "bestSourcingRoute": {
+            "id": "eza-12v-300w-pure-sine",
+            "category": "inverter",
+            "merchant": "eza",
+            "productName": "EZA Pure Sine Inverter 12V 300W",
+            "status": "blocked_affiliate_verification",
+            "blocker": "affiliate_and_market_eligibility_not_verified",
+            "secondaryBlocker": null,
+            "standaloneUnlockWeight": 0,
+            "affectedWeight": 0,
+            "shippingVerified": false,
+            "stockStatus": null,
+            "nextActionOwner": null,
+            "nextAction": null,
+            "applicationUrl": null,
+            "applicationPacketPath": null,
+            "activationFieldsNeeded": null,
+            "checkoutStatus": null
+          }
+        }
+      ],
       "topSourcingRoute": {
         "id": "butler-victron-scc125060321",
         "category": "controller",
@@ -768,12 +1078,156 @@
     {
       "market": "pl-PL",
       "generatedAt": "2026-12-28T03:27:25.166Z",
-      "purchaseReadyRatio": 1,
-      "componentReadyRatio": 1,
+      "purchaseReadyRatio": 0.5789473684210527,
+      "componentReadyRatio": 0.5789473684210527,
       "portableFitRatio": 0.21052631578947367,
-      "weightedCoverage": 1,
-      "topOpportunity": null,
-      "opportunities": [],
+      "weightedCoverage": 0.8947368421052632,
+      "topOpportunity": {
+        "category": "inverter",
+        "label": "inverter",
+        "priority": "P0",
+        "score": 8,
+        "maxPurchaseReadyGain": 0.42105263157894735,
+        "standalonePurchaseReadyGain": 0.42105263157894735,
+        "affectedWeight": 8,
+        "unlockWeight": 8,
+        "standaloneUnlockWeight": 8,
+        "primaryScenarioIds": [
+          "family-touring",
+          "remote-work"
+        ],
+        "unlockScenarioIds": [
+          "family-touring",
+          "remote-work"
+        ],
+        "standaloneUnlockScenarioIds": [
+          "family-touring",
+          "remote-work"
+        ],
+        "secondaryScenarioIds": [],
+        "primaryRequirements": [
+          {
+            "weight": 5,
+            "scenarioIds": [
+              "family-touring"
+            ],
+            "requirement": {
+              "category": "inverter",
+              "systemVoltage": 12,
+              "waveform": "pure_sine",
+              "minContinuousPowerW": 100,
+              "maxContinuousPowerW": 300
+            }
+          },
+          {
+            "weight": 3,
+            "scenarioIds": [
+              "remote-work"
+            ],
+            "requirement": {
+              "category": "inverter",
+              "systemVoltage": 24,
+              "waveform": "pure_sine",
+              "minContinuousPowerW": 100,
+              "maxContinuousPowerW": 300
+            }
+          }
+        ],
+        "secondaryRequirements": [],
+        "bestSourcingRoute": {
+          "id": "eza-12v-300w-pure-sine",
+          "category": "inverter",
+          "merchant": "eza",
+          "productName": "EZA Pure Sine Inverter 12V 300W",
+          "status": "blocked_affiliate_verification",
+          "blocker": "affiliate_and_market_eligibility_not_verified",
+          "secondaryBlocker": null,
+          "standaloneUnlockWeight": 0,
+          "affectedWeight": 0,
+          "shippingVerified": false,
+          "stockStatus": null,
+          "nextActionOwner": null,
+          "nextAction": null,
+          "applicationUrl": null,
+          "applicationPacketPath": null,
+          "activationFieldsNeeded": null,
+          "checkoutStatus": null
+        }
+      },
+      "opportunities": [
+        {
+          "category": "inverter",
+          "label": "inverter",
+          "priority": "P0",
+          "score": 8,
+          "maxPurchaseReadyGain": 0.42105263157894735,
+          "standalonePurchaseReadyGain": 0.42105263157894735,
+          "affectedWeight": 8,
+          "unlockWeight": 8,
+          "standaloneUnlockWeight": 8,
+          "primaryScenarioIds": [
+            "family-touring",
+            "remote-work"
+          ],
+          "unlockScenarioIds": [
+            "family-touring",
+            "remote-work"
+          ],
+          "standaloneUnlockScenarioIds": [
+            "family-touring",
+            "remote-work"
+          ],
+          "secondaryScenarioIds": [],
+          "primaryRequirements": [
+            {
+              "weight": 5,
+              "scenarioIds": [
+                "family-touring"
+              ],
+              "requirement": {
+                "category": "inverter",
+                "systemVoltage": 12,
+                "waveform": "pure_sine",
+                "minContinuousPowerW": 100,
+                "maxContinuousPowerW": 300
+              }
+            },
+            {
+              "weight": 3,
+              "scenarioIds": [
+                "remote-work"
+              ],
+              "requirement": {
+                "category": "inverter",
+                "systemVoltage": 24,
+                "waveform": "pure_sine",
+                "minContinuousPowerW": 100,
+                "maxContinuousPowerW": 300
+              }
+            }
+          ],
+          "secondaryRequirements": [],
+          "bestSourcingRoute": {
+            "id": "eza-12v-300w-pure-sine",
+            "category": "inverter",
+            "merchant": "eza",
+            "productName": "EZA Pure Sine Inverter 12V 300W",
+            "status": "blocked_affiliate_verification",
+            "blocker": "affiliate_and_market_eligibility_not_verified",
+            "secondaryBlocker": null,
+            "standaloneUnlockWeight": 0,
+            "affectedWeight": 0,
+            "shippingVerified": false,
+            "stockStatus": null,
+            "nextActionOwner": null,
+            "nextAction": null,
+            "applicationUrl": null,
+            "applicationPacketPath": null,
+            "activationFieldsNeeded": null,
+            "checkoutStatus": null
+          }
+        }
+      ],
       "topSourcingRoute": {
         "id": "butler-victron-scc125060321",
         "category": "controller",
@@ -818,27 +1272,45 @@
     {
       "market": "hu-HU",
       "generatedAt": "2026-12-28T03:27:34.761Z",
-      "purchaseReadyRatio": 1,
-      "componentReadyRatio": 0.8421052631578947,
+      "purchaseReadyRatio": 0.7368421052631579,
+      "componentReadyRatio": 0.5789473684210527,
       "portableFitRatio": 0.7368421052631579,
-      "weightedCoverage": 0.9605263157894737,
+      "weightedCoverage": 0.8947368421052632,
       "topOpportunity": {
         "category": "inverter",
         "label": "inverter",
-        "priority": "P2",
-        "score": 3,
-        "maxPurchaseReadyGain": 0,
-        "standalonePurchaseReadyGain": 0,
-        "affectedWeight": 3,
-        "unlockWeight": 0,
-        "standaloneUnlockWeight": 0,
+        "priority": "P0",
+        "score": 8,
+        "maxPurchaseReadyGain": 0.2631578947368421,
+        "standalonePurchaseReadyGain": 0.2631578947368421,
+        "affectedWeight": 8,
+        "unlockWeight": 5,
+        "standaloneUnlockWeight": 5,
         "primaryScenarioIds": [
+          "family-touring",
           "remote-work"
         ],
-        "unlockScenarioIds": [],
-        "standaloneUnlockScenarioIds": [],
+        "unlockScenarioIds": [
+          "family-touring"
+        ],
+        "standaloneUnlockScenarioIds": [
+          "family-touring"
+        ],
         "secondaryScenarioIds": [],
         "primaryRequirements": [
+          {
+            "weight": 5,
+            "scenarioIds": [
+              "family-touring"
+            ],
+            "requirement": {
+              "category": "inverter",
+              "systemVoltage": 12,
+              "waveform": "pure_sine",
+              "minContinuousPowerW": 100,
+              "maxContinuousPowerW": 300
+            }
+          },
           {
             "weight": 3,
             "scenarioIds": [
@@ -878,20 +1350,38 @@
         {
           "category": "inverter",
           "label": "inverter",
-          "priority": "P2",
-          "score": 3,
-          "maxPurchaseReadyGain": 0,
-          "standalonePurchaseReadyGain": 0,
-          "affectedWeight": 3,
-          "unlockWeight": 0,
-          "standaloneUnlockWeight": 0,
+          "priority": "P0",
+          "score": 8,
+          "maxPurchaseReadyGain": 0.2631578947368421,
+          "standalonePurchaseReadyGain": 0.2631578947368421,
+          "affectedWeight": 8,
+          "unlockWeight": 5,
+          "standaloneUnlockWeight": 5,
           "primaryScenarioIds": [
+            "family-touring",
             "remote-work"
           ],
-          "unlockScenarioIds": [],
-          "standaloneUnlockScenarioIds": [],
+          "unlockScenarioIds": [
+            "family-touring"
+          ],
+          "standaloneUnlockScenarioIds": [
+            "family-touring"
+          ],
           "secondaryScenarioIds": [],
           "primaryRequirements": [
+            {
+              "weight": 5,
+              "scenarioIds": [
+                "family-touring"
+              ],
+              "requirement": {
+                "category": "inverter",
+                "systemVoltage": 12,
+                "waveform": "pure_sine",
+                "minContinuousPowerW": 100,
+                "maxContinuousPowerW": 300
+              }
+            },
             {
               "weight": 3,
               "scenarioIds": [

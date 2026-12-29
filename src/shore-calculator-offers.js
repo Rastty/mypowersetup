@@ -1,3 +1,4 @@
+import { affiliateProgramEnded } from "./retired-affiliate-merchants.js";
 import {addVerifiedCarbestShoreProfile} from "./carbest-shore-profiles.js";
 import {addVerifiedDometicMcaShoreProfile} from "./dometic-mca-shore-profiles.js";
 import {estimateShoreCharge} from "./shore-charge-estimator.js?v=20261128-1";
@@ -31,7 +32,7 @@ function time(v){
 }
 export function shoreOfferExpiry(locale,payload,now=Date.now()){
  const c=Object.hasOwn(MARKETS,locale)?MARKETS[locale]:null,t=time(payload?.generatedAt);
- if(!c||!Number.isFinite(t)||t>now||now-t>=AGE||payload?.sources?.[c.merchant]?.status!=="ok"||payload.sources[c.merchant].recommendationsDisabled===true||!Array.isArray(payload.products))return null;
+ if(!c||affiliateProgramEnded(c.merchant,now)||!Number.isFinite(t)||t>now||now-t>=AGE||payload?.sources?.[c.merchant]?.status!=="ok"||payload.sources[c.merchant].recommendationsDisabled===true||!Array.isArray(payload.products))return null;
  if(payload.market!==c.market && !(locale==="cs"&&payload.market==null&&payload.projection==null))return null;
  return t+AGE;
 }

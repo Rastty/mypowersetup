@@ -1,3 +1,4 @@
+import { affiliateProgramEnded } from "./retired-affiliate-merchants.js";
 import { addReviewedDometicDpsiInverterSpecs } from "./dometic-dpsi-inverter-profiles.js";
 const MAX_AGE=72*3600000;
 const VARIANTS=new Set(["30466","30467","30472","30473","30474","30475"]);
@@ -11,7 +12,7 @@ function generated(payload){
 export function marketInverterExpiresAt(payload){const d=generated(payload);return Number.isFinite(d)?d+MAX_AGE:null;}
 function reviewed(locale,payload,now){
  const cfg=config(locale),date=generated(payload);
- if(!cfg||payload?.market!==cfg.market||!Array.isArray(payload.products)||payload.sources?.[cfg.merchant]?.status!=="ok"||!Number.isFinite(date)||date>now||now-date>=MAX_AGE)return [];
+ if(!cfg||affiliateProgramEnded(cfg.merchant,now)||payload?.market!==cfg.market||!Array.isArray(payload.products)||payload.sources?.[cfg.merchant]?.status!=="ok"||!Number.isFinite(date)||date>now||now-date>=MAX_AGE)return [];
  const counts=new Map();
  for(const p of payload.products)counts.set(p?.id,(counts.get(p?.id)||0)+1);
  return payload.products.filter(p=>p&&counts.get(p.id)===1&&p.merchant===cfg.merchant&&p.category==="inverter"&&typeof p.id==="string"&&p.id.startsWith(cfg.merchant+":104292_")&&VARIANTS.has(p.id.split("_").at(-1))&&p.marketEligible!==false&&p.priceCurrency===cfg.currency).map(p=>({...p,specs:addReviewedDometicDpsiInverterSpecs(p,p.specs)})).filter(p=>p.specs?.inverterVariantMustBeSelected===true&&p.specs?.pureSine===true&&Number.isFinite(p.specs?.inverterPeakPowerW)&&Number.isFinite(p.specs?.powerW));

@@ -1,17 +1,17 @@
+import { retiredAffiliateSource } from "../src/retired-affiliate-merchants.js";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { parseProductFeed } from "../src/feed.js";
 import { parseVselektroVerifiedFeed } from "../src/vselektro-feed.js";
 import { projectCalculatorOffers, projectDcdcGuideOffers, projectInverterCalculatorOffers, projectSolarCalculatorOffers } from "../src/calculator-offer-catalog.js";
 import { stageCzShoreOffers } from "./stage-cz-shore-offers.mjs";
 import { observeCzStationCandidates } from "./lib/observe-cz-station-candidates.mjs";
-import { projectCzStationOffers, selectCzStationOffers } from "../src/cz-station-offers.js";
+import { projectCzEcoFlowStation, ECOFLOW_CZ_PRODUCT_API, selectCzStationOffers } from "../src/cz-station-offers.js";
 import { assertCzBuyerFeedContinuity } from "../src/cz-buyer-feed-continuity.js";
 import { syncPowerQueenEu } from "./lib/sync-powerqueen-eu.mjs";
 import { loadSolarImportGoogleFallback, solarImportNeedsFallback } from "./lib/sync-solarimport-google.mjs";
 
 const feeds = [
   ["reslshop", process.env.RESLSHOP_FEED_URL, true],
-  ["svetkaravanu", process.env.SVETKARAVANU_FEED_URL, true],
   ["solarimport", process.env.SOLAR_IMPORT_FEED_URL, false],
   ["batterycz", process.env.BATTERY_CZ_FEED_URL, false],
   // Approved VSelektro: no public recommendation eligibility until a live
@@ -34,7 +34,7 @@ try {
 const previousProducts = previousCatalog.products || [];
 
 const products = [];
-const sources = {};
+const sources = {svetkaravanu:retiredAffiliateSource("svetkaravanu")};
 
 // Power Queen EU is an approved EU affiliate source already used by SK/PL/HU.
 // Reuse the same fail-closed live sync for CZ instead of duplicating product
@@ -196,8 +196,14 @@ if (solarCatalog.products.length > 3 || solarBytes > 2700) {
 await writeFile("data/solar-calculator-offers-cz.json", JSON.stringify(solarCatalog) + "\n");
 console.log(`Solární panely: ${solarCatalog.products.length} přesných 12V SKU, ${solarBytes} B.`);
 
-const stationOffers = projectCzStationOffers(products, sources.svetkaravanu?.status, fullCatalog.generatedAt);
-if (stationOffers.products.length !== selectCzStationOffers(stationOffers, Date.parse(fullCatalog.generatedAt)).length || Buffer.byteLength(JSON.stringify(stationOffers)) > 4000) throw new Error("CZ_STATION_PROJECTION_INVALID");
+// Only the approved EU standalone DELTA 3 Max variant, no bundle fallback.
+let ecoflow=null;
+try{
+ const response=await fetch(ECOFLOW_CZ_PRODUCT_API,{redirect:"error",signal:AbortSignal.timeout(15000),headers:{"accept":"application/json","user-agent":"MyPowerSetup/1.0 (+https://mypowersetup.com/)"}});
+ if(response.ok)ecoflow=await response.json();
+}catch{}
+const stationOffers=projectCzEcoFlowStation(ecoflow,new Date().toISOString());
+if (stationOffers.products.length !== selectCzStationOffers(stationOffers, Date.parse(stationOffers.generatedAt)).length || Buffer.byteLength(JSON.stringify(stationOffers)) > 4000) throw new Error("CZ_STATION_PROJECTION_INVALID");
 await writeFile("data/cz-station-offers.json", JSON.stringify(stationOffers) + "\n");
 console.log("CZ_STATION_OFFERS_PROJECTED " + stationOffers.products.length);
 

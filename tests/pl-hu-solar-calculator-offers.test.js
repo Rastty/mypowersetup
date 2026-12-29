@@ -1,3 +1,4 @@
+import { readHistoricalCatalog } from "./fixtures/merchant-retirement-history.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -166,8 +167,8 @@ for (const config of configs) {
   });
 }
 
-test("PL slim exact SKU provides a second nominal option, not an unrestricted match", async () => {
-  const full=JSON.parse(await readFile("data/products-pl.json","utf8"));
+test("historical PL slim exact SKU provides a second nominal option, not an unrestricted match", async () => {
+  const full=JSON.parse(await readHistoricalCatalog("data/products-pl.json","utf8"));
   const projected=projectMarketSolarCalculatorOffers("pl",full,Date.parse(full.generatedAt));
   assert.equal(acceptMarketSolarCalculatorSnapshot("pl",projected),true);
   const slim=projected.products.find(p=>p.id==="padabo_pl:104344");

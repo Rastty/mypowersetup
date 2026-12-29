@@ -5,7 +5,8 @@ import { projectMarketBatteryCalculatorOffers } from "../src/market-battery-calc
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { parseProductFeed } from "../src/feed.js";
 import { syncAllpowersEu } from "./lib/sync-allpowers-eu.mjs";
-import { syncPadaboMarket } from "./lib/sync-padabo.mjs";
+import { syncButlerEu } from "./lib/sync-butler-eu.mjs";
+import { retiredAffiliateSource } from "../src/retired-affiliate-merchants.js";
 import { syncPowerQueenEu } from "./lib/sync-powerqueen-eu.mjs";
 import { syncOxeMarket } from "./lib/sync-oxe.mjs";
 import { disableStaleProducts } from "./lib/stale-products.mjs";
@@ -25,9 +26,12 @@ const feeds = [
 
 const products = [];
 const sources = {};
-const padabo = await syncPadaboMarket("sk", previousCatalog, { feedUrl: process.env.PADABO_SK_FEED_URL || process.env.PADABO_FEED_URL });
+const padabo = {products:[],source:retiredAffiliateSource("padabo_sk")};
+const butler=syncButlerEu("sk-SK",JSON.parse(await readFile("data/butler-affiliate-activation.json","utf8")));
 products.push(...padabo.products);
 sources.padabo_sk = padabo.source;
+products.push(...butler.products);
+sources.butler_technik=butler.source;
 const allpowers = await syncAllpowersEu(previousCatalog);
 products.push(...allpowers.products);
 sources.allpowers_eu = allpowers.source;
