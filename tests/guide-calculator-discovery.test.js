@@ -16,6 +16,16 @@ const routes = [
   ["vykon-menice", "/kalkulacky/vykon-menice/"],
 ];
 
+// The mature-guide SEO job moves these dates forward after every real content
+// edit. Require the page and the sitemap to agree and never go backwards,
+// instead of pinning one day that the next legitimate edit makes obsolete.
+function assertModified(html, sitemap, url, earliest, label) {
+  const modified = html.match(/"dateModified":"(\d{4}-\d{2}-\d{2})"/)?.[1];
+  assert.ok(modified, `${label}: dateModified missing`);
+  assert.ok(modified >= earliest, `${label}: ${modified} is older than ${earliest}`);
+  assert.ok(sitemap.includes(`<loc>${url}</loc><lastmod>${modified}</lastmod>`), `${label}: sitemap lastmod differs from ${modified}`);
+}
+
 test("guide hub offers human-readable direct paths to the three relevant calculators", async () => {
   const hub = await read("pruvodce/index.html");
   assert.match(hub, /id="rychle-kalkulacky"/);
@@ -46,8 +56,7 @@ test("changed Czech guide URLs have matching semantic and sitemap modification d
     ["pruvodce/power-station-nebo-pevna-instalace-karavan/", "2026-12-19"],
   ]) {
     const html = await read(`${path}index.html`);
-    assert.ok(html.includes(`"dateModified":"${modified}"`), path);
-    assert.ok(sitemap.includes(`<loc>https://mypowersetup.com/${path}</loc><lastmod>${modified}</lastmod>`), path);
+    assertModified(html, sitemap, `https://mypowersetup.com/${path}`, modified, path);
   }
 });
 
@@ -75,8 +84,7 @@ test("weekend purchase guides offer the exact editable local examples and honest
   for(const id of ["weekend-no-charge","weekend-solar"])assert.ok(block.includes('href="'+target+'?trip_example='+id+'#trip-planner"'),path);
   for(const value of ["180 Wh","780 Wh","1 460 Wh","2 560 Wh"])assert.ok(block.includes(value),path+" "+value);
   const modified=path.startsWith("pl/")?"2026-12-26":"2026-12-08";
-  assert.ok(html.includes(`"dateModified":"${modified}"`),path);
-  assert.ok(sitemap.includes("<loc>https://mypowersetup.com/"+path.replace("index.html","")+`</loc><lastmod>${modified}</lastmod>`),path);
+  assertModified(html,sitemap,"https://mypowersetup.com/"+path.replace("index.html",""),modified,path);
  }
 });
 
@@ -99,8 +107,7 @@ test("power station guides open three real editable local two-day scenarios", as
  for(const [locale,path,catalog,route] of entries){
   const html=await read(path);
   const modified=locale==="cs"?"2026-12-19":locale==="pl"?"2026-12-26":"2026-12-09";
-  assert.ok(html.includes(`"dateModified":"${modified}"`),path);
-  assert.ok(sitemap.includes("<loc>https://mypowersetup.com/"+path.replace("index.html","")+`</loc><lastmod>${modified}</lastmod>`),path);
+  assertModified(html,sitemap,"https://mypowersetup.com/"+path.replace("index.html",""),modified,path);
   const links=[...html.matchAll(/href="([^"]*\?loads=[^"]+)"/g)].map(m=>m[1]);
   assert.equal(links.length,3,path);
   for(const [i,href] of links.entries()){
