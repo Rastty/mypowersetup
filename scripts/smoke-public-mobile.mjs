@@ -133,6 +133,7 @@ try {
   const marketBatteryBuyerMatches = await smokeMarketBatteryBuyers(cdp);
   const expansionEditorial = await smokeExpansionEditorial(cdp);
   const expansionNavigation = await smokeExpansionNavigation(cdp);
+  const euStationGuides = await smokeEuStationGuides(cdp);
 
   console.log(JSON.stringify({
     ok: true,
@@ -149,6 +150,7 @@ try {
     marketBatteryBuyerMatches,
     expansionEditorial,
     expansionNavigation,
+    euStationGuides,
   }, null, 2));
 } finally {
   if (cdp) await cdp.send("Browser.close").catch(() => {});
@@ -258,6 +260,34 @@ async function smokeExpansionEditorial(client) {
     }
   }
   return reports;
+}
+
+async function smokeEuStationGuides(client) {
+  const paths=[
+    "/sk/sprievodca/power-station-alebo-pevna-instalacia-karavan/",
+    "/pl/poradnik/power-station-czy-stala-instalacja-kamper/",
+    "/hu/utmutatok/power-station-vagy-beepitett-rendszer-lakoauto/",
+    "/pt/guias/power-station-ou-instalacao-fixa-autocaravana/",
+    "/ro/ghiduri/statie-portabila-sau-instalatie-fixa-autorulota/",
+    "/si/vodici/prenosna-elektrarna-ali-fiksna-instalacija-avtodom/",
+  ];
+  const { projectCzEcoFlowStation,ECOFLOW_CZ_STATION }=await import("../src/cz-station-offers.js");
+  const payload=projectCzEcoFlowStation({handle:ECOFLOW_CZ_STATION.handle,variants:[{id:ECOFLOW_CZ_STATION.variantId,sku:ECOFLOW_CZ_STATION.sku,available:true,price:129900}]},new Date().toISOString());
+  const fixture=await client.send("Page.addScriptToEvaluateOnNewDocument",{source:`(() => {const prior=window.fetch.bind(window);window.__mpsStationMode="fresh";window.fetch=(input,options)=>{if(String(input)!=="/data/cz-station-offers.json")return prior(input,options);const value=${JSON.stringify(payload)};value.generatedAt=window.__mpsStationMode==="fresh"?new Date().toISOString():"2020-01-01T00:00:00.000Z";return Promise.resolve(new Response(JSON.stringify(value),{headers:{"Content-Type":"application/json"}}));};})()`});
+  try {
+    await client.send("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:3,mobile:true,screenWidth:390,screenHeight:844});
+    const reports=[];
+    for(const path of paths){
+      await client.send("Page.navigate",{url:origin+path});
+      await waitFor(async()=>await evaluate(client,`location.pathname===${JSON.stringify(path)}&&Boolean(document.querySelector('[data-eu-station-offers] a[data-affiliate-click]'))`));
+      const actual=await evaluate(client,`(()=>{const a=document.querySelector('[data-eu-station-offers] a[data-affiliate-click]');const u=new URL(a.href);return {id:a.dataset.productId,merchant:u.searchParams.get('awinmid'),publisher:u.searchParams.get('awinaffid'),rel:a.rel,height:a.getBoundingClientRect().height,overflow:document.documentElement.scrollWidth>innerWidth+2,background:getComputedStyle(a).backgroundColor};})()`);
+      assert(actual.id==="ecoflow_eu:51787034460503"&&actual.merchant==="59181"&&actual.publisher==="3044971"&&actual.rel.includes("sponsored")&&actual.height>=44&&!actual.overflow&&actual.background!=="rgba(0, 0, 0, 0)",path+": exact localized offer/mobile layout "+JSON.stringify(actual));
+      await evaluate(client,'window.__mpsStationMode="stale";window.dispatchEvent(new Event("focus"))');
+      await waitFor(async()=>await evaluate(client,'document.querySelector("[data-eu-station-offers]").dataset.liveOffers==="0"&&!document.querySelector("[data-eu-station-offers] a[data-affiliate-click]")&&!document.querySelector("[data-station-fallback]").hidden'));
+      reports.push({path,exactOffer:true,staleBlocked:true});
+    }
+    return reports;
+  } finally {await client.send("Page.removeScriptToEvaluateOnNewDocument",{identifier:fixture.identifier});}
 }
 
 async function smokeExpansionNavigation(client) {

@@ -163,6 +163,15 @@ const CONTENT = Object.freeze({
   }),
 });
 
+const EU_OFFER_CONTENT = Object.freeze({
+  pt: `<section class="example" id="ecoflow-eu-example"><h2>Exemplo prático: estação portátil de 2 kWh</h2><p>Segundo o fabricante, a EcoFlow DELTA 3 Max tem 2 048 Wh de capacidade e 2 400 W de potência AC contínua. Com uma carga constante de 250 W e uma hipótese de 85% de energia utilizável, a estimativa é de cerca de 7 horas (2 048 × 0,85 ÷ 250). Não é uma medição: o consumo do inversor, a temperatura e o estado da bateria influenciam o resultado. Para uma instalação fixa de 12 V, confirma também o limite da saída DC.</p><p><a href="https://manuals.ecoflow.com/eu/product/delta-3-max?lang=en_US" rel="noopener">Manual do fabricante</a></p><div data-eu-station-offers data-station-market="pt-PT" data-live-offers="0"><p>Ligação de afiliado: podemos receber uma comissão. Confirma o preço final, o stock e os custos de envio para Portugal no carrinho.</p><p data-station-fallback>Sem oferta atual verificada neste momento.</p></div></section>
+`,
+  ro: `<section class="example" id="ecoflow-eu-example"><h2>Exemplu practic: stație portabilă de 2 kWh</h2><p>Conform producătorului, EcoFlow DELTA 3 Max are o capacitate de 2 048 Wh și o putere AC continuă de 2 400 W. La un consum constant de 250 W și o ipoteză de 85% energie utilizabilă, rezultă aproximativ 7 ore (2 048 × 0,85 ÷ 250). Este un calcul orientativ, nu o măsurătoare; consumul propriu al invertorului, temperatura și starea bateriei schimbă rezultatul. Pentru o instalație fixă de 12 V verifică separat limita ieșirii DC.</p><p><a href="https://manuals.ecoflow.com/eu/product/delta-3-max?lang=en_US" rel="noopener">Manualul producătorului</a></p><div data-eu-station-offers data-station-market="ro-RO" data-live-offers="0"><p>Link afiliat: putem primi un comision. Confirmă prețul final, stocul și costul livrării în România în coș.</p><p data-station-fallback>Momentan nu avem o ofertă verificată recent.</p></div></section>
+`,
+  si: `<section class="example" id="ecoflow-eu-example"><h2>Praktični primer: prenosna elektrarna z 2 kWh</h2><p>Po podatkih proizvajalca ima EcoFlow DELTA 3 Max kapaciteto 2 048 Wh in stalno AC moč 2 400 W. Pri stalni obremenitvi 250 W in predpostavki 85 % uporabne energije ocenimo približno 7 ur (2 048 × 0,85 ÷ 250). To je izračun, ne meritev; lastna poraba razsmernika, temperatura in stanje baterije vplivajo na rezultat. Za fiksno 12 V napeljavo ločeno preveri omejitev DC izhoda.</p><p><a href="https://manuals.ecoflow.com/eu/product/delta-3-max?lang=en_US" rel="noopener">Priročnik proizvajalca</a></p><div data-eu-station-offers data-station-market="sl-SI" data-live-offers="0"><p>Partnerska povezava: ob nakupu lahko prejmemo provizijo. Končno ceno, zalogo in dostavo v Slovenijo preveri v košarici.</p><p data-station-fallback>Trenutno ni sveže preverjene ponudbe.</p></div></section>
+`,
+});
+
 function faqHtml(entry) {
   return `<section class="related" data-power-station-faq><h2>${entry.faqTitle}</h2>${entry.faq.map(([question, answer]) => `<h3>${question}</h3><p>${answer}</p>`).join("")}</section>`;
 }
@@ -180,12 +189,19 @@ function schema(entry) {
 export function enhanceExpansionPowerStationContent(html, market, route) {
   const entry = CONTENT[market];
   if (!entry || entry.route !== route || typeof html !== "string") return html;
-  if (html.includes("data-power-station-growth=")) return html;
-  if (!html.includes('<aside class="cta">') || !html.includes("</head>")) return html;
-  const body = `<section data-power-station-growth="${entry.marker}">${entry.body}</section>${faqHtml(entry)}`;
-  return html
-    .replace('<aside class="cta">', `${body}<aside class="cta">`)
-    .replace("</head>", `<script type="application/ld+json" data-power-station-schema>${schema(entry)}</script></head>`);
+  let output=html;
+  if (!output.includes("data-power-station-growth=")) {
+    if (!output.includes('<aside class="cta">') || !output.includes("</head>")) return output;
+    const body = `<section data-power-station-growth="${entry.marker}">${entry.body}</section>${faqHtml(entry)}`;
+    output = output
+      .replace('<aside class="cta">', `${body}<aside class="cta">`)
+      .replace("</head>", `<script type="application/ld+json" data-power-station-schema>${schema(entry)}</script></head>`);
+  }
+  if (output.includes('data-eu-station-offers')) return output;
+  const beforeFaq='<section class="related" data-power-station-faq>';
+  if (!output.includes(beforeFaq)||!output.includes('</body>'))return output;
+  return output.replace(beforeFaq,EU_OFFER_CONTENT[market]+beforeFaq)
+    .replace('</body>','<script type="module" src="/src/cz-station-guide-offers.js?v=20261229-eu1"></script></body>');
 }
 
 export const EXPANSION_POWER_STATION_ROUTES = Object.freeze(Object.fromEntries(Object.entries(CONTENT).map(([market, entry]) => [market, entry.route])));
