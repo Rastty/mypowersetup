@@ -44,8 +44,32 @@ test("six localized guide sections use one existing guarded renderer with no sta
   assert.equal(html.match(/data-eu-station-offers/g)?.length,1,market);
   assert.ok(html.includes('data-station-market="'+market+'"'));
   assert.ok(html.includes('data-station-fallback'));
-  assert.ok(html.includes('/src/cz-station-guide-offers.js?v=20261229-eu1'));
+  assert.ok(html.includes('/src/cz-station-guide-offers.js?v=20261229-'+(market==="pl-PL"?"eu1":"p300")));
   assert.ok(html.includes('manuals.ecoflow.com/eu/product/delta-3-max?lang=en_US'));
   assert.equal(html.includes('awin1.com/cread.php'),false);
  }
+});
+
+import { selectP300GuideOffer,selectCombinedStationGuideOffers,P300_GUIDE_CATALOGS } from "../src/cz-station-guide-offers.js";
+for(const [market,locale] of Object.entries(P300_GUIDE_CATALOGS))test(`${market}: P300 exact catalog row remains independent from the large station`,()=>{
+ const pt=market==="pt-PT";
+ const productUrl=pt?"https://allpowers-pt.com/products/allpowers-volix-p300-estacao-de-energia-portatil-300w-256wh?variant=51209363489085":"https://iallpowers.eu/products/volix-p300?variant=52607632703795";
+ const merchant=pt?"allpowers_pt":"allpowers_eu";
+ const u=new URL("https://www.awin1.com/cread.php");u.searchParams.set("awinmid",pt?"125820":"38934");u.searchParams.set("awinaffid","3044971");u.searchParams.set("ued",productUrl);
+ const row={id:pt?"allpowers_pt-10195313164605":"allpowers_eu:9935348629811",merchant,variantId:pt?51209363489085:52607632703795,sku:"VOLIX-P300-EU",category:"power_station",available:true,priceCurrency:"EUR",priceCzk:159,productUrl,affiliateUrl:u.href,marketEligible:true,specs:{capacityWh:256,powerW:300,pureSine:true,batteryType:"lifepo4",solarInputW:110,dcOutputA:10}};
+ const fixture={market,generatedAt:date,products:[row],sources:{[merchant]:{status:"ok"}}};
+ const result=selectP300GuideOffer(fixture,market,now);
+ assert.equal(result.length,1);
+ assert.equal(result[0].specs.capacityWh,256);
+ assert.equal(new URL(result[0].product.affiliateUrl).searchParams.get("awinmid"),market==="pt-PT"?"125820":"38934");
+ assert.equal(new URL(result[0].product.affiliateUrl).searchParams.get("awinaffid"),"3044971");
+ for(const mod of [{available:false},{staleSource:true},{marketEligible:false},{sku:"bundle"},{variantId:12},{productUrl:row.productUrl+"&bundle=1"},{affiliateUrl:row.affiliateUrl.replace("3044971","123")},{priceCurrency:"USD"},{priceCzk:0},{specs:{...row.specs,powerW:600}}])assert.equal(selectP300GuideOffer({...fixture,products:[{...row,...mod}]},market,now).length,0);
+ for(const bad of [{...fixture,market:"de-DE"},{...fixture,sources:{[row.merchant]:{status:"stale"}}},{...fixture,products:[row,row]}])assert.equal(selectP300GuideOffer(bad,market,now).length,0);
+ assert.equal(selectP300GuideOffer(fixture,market,now-1).length,0);
+ assert.equal(selectP300GuideOffer(fixture,market,now+CZ_STATION_MAX_AGE+1).length,0);
+ assert.equal(selectCombinedStationGuideOffers(eu,fixture,market,now).length,2);
+ assert.equal(selectCombinedStationGuideOffers(null,fixture,market,now).length,1);
+ assert.equal(selectCombinedStationGuideOffers(eu,null,market,now).length,1);
+ assert.equal(selectP300GuideOffer(fixture,"pl-PL",now).length,0);
+ assert.ok(readFileSync(pages[market]+"/index.html","utf8").includes('id="p300-example"'));
 });
