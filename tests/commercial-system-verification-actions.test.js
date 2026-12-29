@@ -22,6 +22,10 @@ async function liveInputs() {
     readFile(new URL("../data/ampul-expansion-market-verification.json", import.meta.url), "utf8").then(JSON.parse),
     readFile(new URL("../data/products-ampul-cz.json", import.meta.url), "utf8").then(JSON.parse),
   ]);
+  // The catalog was refreshed moments ago, so a merchant outage marks it stale.
+  // These tests check the queue rules, not whether the merchant is up today:
+  // start from a healthy source and let each test break it on purpose.
+  ampulSourceCatalog.sources.ampul_cz.status = "ok";
   return { report, ampulMarketVerification, ampulSourceCatalog };
 }
 
