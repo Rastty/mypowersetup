@@ -1,7 +1,7 @@
 import { affiliateProgramEnded } from "./retired-affiliate-merchants.js";
 import { addReviewedBatteryContinuousSpecs, verifiedBatteryContinuousDischargeAmps } from "./caravan-bms-manufacturer-proof.js?v=20261122-pq200a1-24vhigh1-pq100a1";
 const MAX_AGE = 72 * 60 * 60 * 1000;
-const MARKETS = Object.freeze({ sk:{market:"sk-SK",currency:"EUR",bid:"7aed5c13",merchants:["padabo_sk","powerqueen_eu"]}, pl:{market:"pl-PL",currency:"PLN",bid:"95d61abf",merchants:["padabo_pl"]} });
+const MARKETS = Object.freeze({ sk:{market:"sk-SK",currency:"EUR",bid:"7aed5c13",merchants:["padabo_sk","powerqueen_eu"]}, pl:{market:"pl-PL",currency:"EUR",merchants:["powerqueen_eu"]} });
 const PQ = new Set(["powerqueen_eu:7752838578396","powerqueen_eu:7881294676188","powerqueen_eu:7752840380636"]);
 // Single exact standalone Carbest SKUs; manufacturer non-peak maximum discharge
 // is distinct from short-time surge and not inferred from feed currentA.
@@ -85,7 +85,7 @@ function reviewedProduct(locale,p,payload){
    ||p.specs?.batteryType!=="lifepo4"||![12,24].includes(p.specs?.voltageV)||!Number.isSafeInteger(p.specs?.capacityAh))return null;
  if(p.merchant===`padabo_${locale}`&&p.id.startsWith(`padabo_${locale}:`)&&Object.hasOwn(CARBEST,p.id))return exactCarbest(p,cfg);
  // Shared variant parents excluded: clickout must land on exact capacity.
- if(p.id!==`padabo_${locale}:107358`&&!(locale==="sk"&&PQ.has(p.id)))return null;
+ if(p.id!==`padabo_${locale}:107358`&&!PQ.has(p.id))return null;
  const reviewed={...p,specs:addReviewedBatteryContinuousSpecs(p,p.specs)};
  return verifiedBatteryContinuousDischargeAmps(reviewed)!==null?reviewed:null;
 }
@@ -112,7 +112,7 @@ export function isMarketBatteryOfferStillEligible(locale,payload,result,offer,no
 export function acceptMarketBatterySnapshot(locale,payload){
  const cfg=config(locale);
  return Boolean(cfg&&payload?.schemaVersion===1&&payload.projection==="battery"&&payload.market===cfg.market
-   &&Number.isFinite(generatedDate(payload))&&Array.isArray(payload.products)&&payload.products.length<=(locale==="sk"?7:4)
+   &&Number.isFinite(generatedDate(payload))&&Array.isArray(payload.products)&&payload.products.length<=(locale==="sk"?7:PQ.size)
    &&cfg.merchants.every(m=>["ok","stale"].includes(payload.sources?.[m]?.status))
    &&payload.products.every(p=>p&&p.category==="battery"&&cfg.merchants.includes(p.merchant)&&p.priceCurrency===cfg.currency));
 }

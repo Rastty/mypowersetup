@@ -5,10 +5,10 @@ import { reviewedMarketBatteryOffers,selectMarketBatteryCalculatorOffers,isMarke
 import { calculateLanding } from "../src/calculator-landing.js";
 const fixture=JSON.parse(await readFile("tests/fixtures/market-battery-calculator-offers.json","utf8"));
 for(const locale of ["sk","pl"]){
- const feed=fixture[locale],now=Date.parse(feed.generatedAt)+1000,currency=locale==="sk"?"EUR":"PLN";
+ const feed=fixture[locale],now=Date.parse(feed.generatedAt)+1000,currency="EUR";
  const calc=(voltage,wh=300,type="lifepo4")=>calculateLanding("battery-capacity",{dailyWh:wh,autonomyDays:2,batteryType:type,systemVoltage:voltage},locale).result;
  test(locale+" exact standalone local battery matches across both voltages",()=>{
-  assert.equal(reviewedMarketBatteryOffers(locale,feed,now).length,locale==="sk"?7:4);
+  assert.equal(reviewedMarketBatteryOffers(locale,feed,now).length,locale==="sk"?7:3);
   for(const voltage of [12,24]){
    const result=calc(voltage),rows=selectMarketBatteryCalculatorOffers(locale,feed,result,now);
    assert.ok(rows.length>=1&&rows.length<=3);
@@ -24,9 +24,9 @@ for(const locale of ["sk","pl"]){
   assert.deepEqual(selectMarketBatteryCalculatorOffers(locale,feed,calc(12,9000),now),[]);
  });
  test(locale+" bad identity, stale source, cross-currency, duplicates and missing feed fail closed",async()=>{
-  const item=feed.products.find(p=>p.id===`padabo_${locale}:26753`);
+  const item=feed.products.find(p=>p.id===(locale==="sk"?"padabo_sk:26753":"powerqueen_eu:7752838578396"));
   const only=(p)=>({...feed,products:[p]});
-  for(const p of [{...item,available:false},{...item,staleSource:true},{...item,marketEligible:false},{...item,priceCzk:0},{...item,priceCurrency:"USD"},{...item,name:"other"},{...item,productUrl:item.productUrl+"?variant=other"},{...item,affiliateUrl:item.affiliateUrl+"&a_bid=invalid"},{...item,specs:{...item.specs,capacityAh:200}}])assert.deepEqual(selectMarketBatteryCalculatorOffers(locale,only(p),calc(12),now),[]);
+  for(const p of [{...item,available:false},{...item,staleSource:true},{...item,marketEligible:false},{...item,priceCzk:0},{...item,priceCurrency:"USD"},{...item,name:"other"},{...item,productUrl:item.productUrl+"?variant=other"},{...item,affiliateUrl:item.affiliateUrl+"&a_bid=invalid"},{...item,specs:{...item.specs,capacityAh:300}}])assert.deepEqual(selectMarketBatteryCalculatorOffers(locale,only(p),calc(12),now),[]);
   assert.deepEqual(selectMarketBatteryCalculatorOffers(locale,{...only(item),products:[item,item]},calc(12),now),[]);
   assert.deepEqual(selectMarketBatteryCalculatorOffers(locale,{...only(item),generatedAt:"2026-02-31T00:00:00Z"},calc(12),now),[]);
   assert.deepEqual(selectMarketBatteryCalculatorOffers(locale,{...only(item),sources:{...feed.sources,[item.merchant]:{status:"stale"}}},calc(12),now),[]);

@@ -212,7 +212,8 @@ test("tracked receiving and sending pages reference the current handoff module b
     const html = await readFile(new URL("../" + path.slice(1) + "index.html", import.meta.url), "utf8");
     const expectedVersion = ["/kalkulacky/12v-nebo-24v/", "/kalkulacky/kapacita-baterie/"].includes(path)
       ? "20261219-cz-voltage-wh1"
-      : ["/sk/kalkulacky/kapacita-baterie/", "/pl/kalkulatory/pojemnosc-akumulatora/"].includes(path)
+      : path === "/pl/kalkulatory/pojemnosc-akumulatora/" ? "20261230-pl-powerqueen1"
+      : path === "/sk/kalkulacky/kapacita-baterie/"
       ? "20261208-trip1"
       : ["/kalkulacky/mppt-regulator/", "/sk/kalkulacky/mppt-regulator/", "/pl/kalkulatory/regulator-mppt/"].includes(path)
       ? "20261129-mppt-card1"
