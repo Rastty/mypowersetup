@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T13:28:09.232Z",
+  "generatedAt": "2026-12-30T03:25:15.776Z",
   "market": "pt-PT",
   "currency": "EUR",
   "private": false,
@@ -209,9 +209,9 @@
       "categoryPath": "Portable Power Station",
       "category": "power_station",
       "brand": "ALLPOWERS",
-      "priceCzk": 545,
+      "priceCzk": 564,
       "priceCurrency": "EUR",
-      "available": false,
+      "available": true,
       "productUrl": "https://allpowers-pt.com/products/allpowers-r1500-estacao-de-energia-portatil-1800w-1152wh",
       "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=125820&awinaffid=3044971&ued=https%3A%2F%2Fallpowers-pt.com%2Fproducts%2Fallpowers-r1500-estacao-de-energia-portatil-1800w-1152wh",
       "imageUrl": "https://cdn.shopify.com/s/files/1/0953/4495/1613/files/R1500_B1000_df399f79-09d7-4b2a-a8e5-ca7771ff214b.jpg?v=1767076821",
