@@ -38,6 +38,7 @@ const SI_GROWTH_CONTENT = Object.freeze({
   </ul>
   <p>Scenarij najprej preveri v <a href="/si/#calculator-preview">MyPowerSetup kalkulatorju</a>, nato pa podatke konkretne baterije primerjaj z izračunano energijo in tokovi.</p>
 
+<section class="example" data-expansion-battery-guide="si" data-live-offers="0"><h2>Trije primeri baterij LiFePO₄ za premišljeno izbiro</h2><p>Pri 830 Wh/dan in dveh dneh avtonomije je izračunana nazivna potreba približno 2.386 Wh. Bateriji 12,8 V / 200 Ah in 25,6 V / 100 Ah imata vsaka 2.560 Wh nazivne energije. Različica 25,6 V / 200 Ah ima 5.120 Wh; smiselna je za primerjavo pri večji zahtevani avtonomiji. Napetosti instalacije ne spreminjaj samo zaradi nižje cene. To so izračuni, ne meritve avtonomije.</p><p>Ločeno preveri meje BMS, polnjenje, mere, temperaturo in instalacijo; to niso univerzalna priporočila. Partnerske povezave: ob nakupu lahko prejmemo provizijo. Ceno, zalogo in dostavo v Slovenijo preveri pri prodajalcu.</p><p data-battery-guide-fallback>Trenutno ni sveže preverjene ponudbe.</p><script type="module" src="/src/expansion-battery-guide-offers.js?v=20261230-eu1"></script></section>
 </section>`,
     faq: Object.freeze([
       ["Koliko Ah baterije potrebujem v avtodomu?", "Ni univerzalnega števila. Najprej izračunaj Wh na dan, avtonomijo, kemijo baterije in napetost sistema, šele nato pretvori rezultat v Ah."],

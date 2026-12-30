@@ -1,7 +1,7 @@
 import { affiliateProgramEnded } from "./retired-affiliate-merchants.js";
 import { addReviewedBatteryContinuousSpecs, verifiedBatteryContinuousDischargeAmps } from "./caravan-bms-manufacturer-proof.js?v=20261122-pq200a1-24vhigh1-pq100a1";
 const MAX_AGE = 72 * 60 * 60 * 1000;
-const MARKETS = Object.freeze({ sk:{market:"sk-SK",currency:"EUR",bid:"7aed5c13",merchants:["padabo_sk","powerqueen_eu"]}, pl:{market:"pl-PL",currency:"EUR",merchants:["powerqueen_eu"]}, hu:{market:"hu-HU",currency:"EUR",merchants:["powerqueen_eu"]} });
+const MARKETS = Object.freeze({ sk:{market:"sk-SK",currency:"EUR",bid:"7aed5c13",merchants:["padabo_sk","powerqueen_eu"]}, pl:{market:"pl-PL",currency:"EUR",merchants:["powerqueen_eu"]}, hu:{market:"hu-HU",currency:"EUR",merchants:["powerqueen_eu"]}, ro:{market:"ro-RO",currency:"EUR",merchants:["powerqueen_eu"]}, si:{market:"sl-SI",currency:"EUR",merchants:["powerqueen_eu"]}, pt:{market:"pt-PT",currency:"EUR",merchants:["powerqueen_eu"]} });
 const PQ = new Set(["powerqueen_eu:7752838578396","powerqueen_eu:7881294676188","powerqueen_eu:7752840380636"]);
 // Single exact standalone Carbest SKUs; manufacturer non-peak maximum discharge
 // is distinct from short-time surge and not inferred from feed currentA.
@@ -83,6 +83,7 @@ function reviewedProduct(locale,p,payload){
    ||payload.sources?.[p.merchant]?.status!=="ok"||p.available!==true||p.staleSource===true||p.marketEligible===false
    ||p.priceCurrency!==cfg.currency||!Number.isFinite(p.priceCzk)||p.priceCzk<=0
    ||p.specs?.batteryType!=="lifepo4"||![12,24].includes(p.specs?.voltageV)||!Number.isSafeInteger(p.specs?.capacityAh))return null;
+ if(["ro","si","pt"].includes(locale)&&p.marketEligible!==true)return null;
  if(p.merchant===`padabo_${locale}`&&p.id.startsWith(`padabo_${locale}:`)&&Object.hasOwn(CARBEST,p.id))return exactCarbest(p,cfg);
  // Shared variant parents excluded: clickout must land on exact capacity.
  if(p.id!==`padabo_${locale}:107358`&&!PQ.has(p.id))return null;
