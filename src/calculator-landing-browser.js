@@ -5,7 +5,7 @@ import { classifyCalculatorContinuation, classifyCalculatorSpecialistHandoff, ge
 import { invalidateCalculatedResult } from "./calculator-result-visibility.js";
 import { applyCalculatorHandoffPrefill, buildCalculatorHandoffUrl, calculatorHandoffTarget } from "./calculator-handoff.js?v=20261219-cz-voltage-wh1";
 import { mountMpptCalculatorBuyers } from "./mppt-calculator-offers-browser.js?v=20261227-hu-mppt1";
-import { mountBatteryCalculatorBuyers } from "./battery-calculator-offers-browser.js?v=20261128-battery-card1";
+import { mountBatteryCalculatorBuyers } from "./battery-calculator-offers-browser.js?v=20261230-pl-powerqueen1";
 import { mountInverterCalculatorBuyers } from "./inverter-calculator-offers-browser.js?v=20261129-inverter-card1";
 import { mountSolarCalculatorBuyers } from "./solar-calculator-offers-browser.js?v=20261129-solar-card1-pl-slim1-roof1";
 
