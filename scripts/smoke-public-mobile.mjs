@@ -134,6 +134,7 @@ try {
   const expansionEditorial = await smokeExpansionEditorial(cdp);
   const expansionNavigation = await smokeExpansionNavigation(cdp);
   const euStationGuides = await smokeEuStationGuides(cdp);
+  const euBatteryGuides = await smokeExpansionBatteryGuides(cdp);
 
   console.log(JSON.stringify({
     ok: true,
@@ -151,6 +152,7 @@ try {
     expansionEditorial,
     expansionNavigation,
     euStationGuides,
+    euBatteryGuides,
   }, null, 2));
 } finally {
   if (cdp) await cdp.send("Browser.close").catch(() => {});
@@ -302,6 +304,32 @@ async function smokeEuStationGuides(client) {
     }
     return reports;
   } finally {await client.send("Page.removeScriptToEvaluateOnNewDocument",{identifier:fixture.identifier});}
+}
+
+
+async function smokeExpansionBatteryGuides(client) {
+  const routes={ro:"/ro/ghiduri/capacitate-baterie-autorulota/",si:"/si/vodici/kapaciteta-baterije-avtodom/",pt:"/pt/guias/capacidade-bateria-autocaravana/"};
+  const data=JSON.parse(await readFile("tests/fixtures/eu-battery-current.json","utf8"));
+  const fixtures=Object.fromEntries(Object.entries(data).map(([m,p])=>[`/data/products-${m}.json`,p]));
+  const fixture=await client.send("Page.addScriptToEvaluateOnNewDocument",{source:`(() => {const prior=window.fetch.bind(window);window.__mpsBatteryGuideMode="fresh";const fixtures=${JSON.stringify(fixtures)};window.fetch=(input,options)=>{const key=String(input);if(!Object.hasOwn(fixtures,key))return prior(input,options);if(window.__mpsBatteryGuideMode==="failed")return Promise.resolve(new Response("",{status:503}));const value=fixtures[key];value.generatedAt=window.__mpsBatteryGuideMode==="stale"?"2020-01-01T00:00:00Z":new Date().toISOString();return Promise.resolve(new Response(JSON.stringify(value),{headers:{"Content-Type":"application/json"}}));};})()`});
+  try {
+    await client.send("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:3,mobile:true,screenWidth:390,screenHeight:844});
+    const reports=[];
+    for (const [locale,path] of Object.entries(routes)){
+      await client.send("Page.navigate",{url:origin+path});
+      await waitFor(async()=>await evaluate(client,`location.pathname===${JSON.stringify(path)}&&document.querySelector('[data-expansion-battery-guide]')?.dataset.liveOffers==="3"`));
+      const actual=await evaluate(client,`(()=>{const root=document.querySelector('[data-expansion-battery-guide]');return {overflow:document.documentElement.scrollWidth>innerWidth+2,links:[...root.querySelectorAll('a[data-affiliate-click]')].map(a=>{const u=new URL(a.href);return {id:a.dataset.productId,merchant:u.searchParams.get('awinmid'),publisher:u.searchParams.get('awinaffid'),clickref:u.searchParams.get('clickref'),placement:u.searchParams.get('clickref4'),rel:a.rel,height:a.getBoundingClientRect().height,price:a.closest('li').querySelector('.guide-offer-price').textContent};})};})()`);
+      assert(!actual.overflow&&actual.links.length===3&&new Set(actual.links.map(a=>a.id)).size===3&&actual.links.every(a=>a.merchant==="97025"&&a.publisher==="3044971"&&a.clickref==="mps_"+locale+"_battery"&&a.placement==="placement_battery_guide"&&a.rel.includes("sponsored")&&a.height>=44&&/€|EUR/.test(a.price)),path+": exact battery offers/mobile layout "+JSON.stringify(actual));
+      await evaluate(client,'window.__mpsBatteryGuideMode="stale";window.dispatchEvent(new Event("focus"))');
+      await waitFor(async()=>await evaluate(client,'document.querySelector("[data-expansion-battery-guide]").dataset.batteryGuideState==="empty"&&document.querySelector("[data-expansion-battery-guide]").dataset.liveOffers==="0"&&!document.querySelector("[data-expansion-battery-guide] a[data-affiliate-click]")&&!document.querySelector("[data-battery-guide-fallback]").hidden'));
+      await evaluate(client,'window.__mpsBatteryGuideMode="fresh";window.dispatchEvent(new Event("focus"))');
+      await waitFor(async()=>await evaluate(client,'document.querySelector("[data-expansion-battery-guide]").dataset.liveOffers==="3"'));
+      await evaluate(client,'window.__mpsBatteryGuideMode="failed";window.dispatchEvent(new Event("focus"))');
+      await waitFor(async()=>await evaluate(client,'document.querySelector("[data-expansion-battery-guide]").dataset.batteryGuideState==="empty"&&document.querySelector("[data-expansion-battery-guide]").dataset.liveOffers==="0"&&!document.querySelector("[data-expansion-battery-guide] a[data-affiliate-click]")'));
+      reports.push({path,exactOffers:3,staleBlocked:true,failedRefreshBlocked:true,mobileHorizontalOverflow:false});
+    }
+    return reports;
+  }finally{await client.send("Page.removeScriptToEvaluateOnNewDocument",{identifier:fixture.identifier});}
 }
 
 async function smokeExpansionNavigation(client) {
