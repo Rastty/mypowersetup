@@ -1,7 +1,7 @@
 import { affiliateProgramEnded } from "./retired-affiliate-merchants.js";
 import { addReviewedBatteryContinuousSpecs, verifiedBatteryContinuousDischargeAmps } from "./caravan-bms-manufacturer-proof.js?v=20261122-pq200a1-24vhigh1-pq100a1";
 const MAX_AGE = 72 * 60 * 60 * 1000;
-const MARKETS = Object.freeze({ sk:{market:"sk-SK",currency:"EUR",bid:"7aed5c13",merchants:["padabo_sk","powerqueen_eu"]}, pl:{market:"pl-PL",currency:"EUR",merchants:["powerqueen_eu"]} });
+const MARKETS = Object.freeze({ sk:{market:"sk-SK",currency:"EUR",bid:"7aed5c13",merchants:["padabo_sk","powerqueen_eu"]}, pl:{market:"pl-PL",currency:"EUR",merchants:["powerqueen_eu"]}, hu:{market:"hu-HU",currency:"EUR",merchants:["powerqueen_eu"]} });
 const PQ = new Set(["powerqueen_eu:7752838578396","powerqueen_eu:7881294676188","powerqueen_eu:7752840380636"]);
 // Single exact standalone Carbest SKUs; manufacturer non-peak maximum discharge
 // is distinct from short-time surge and not inferred from feed currentA.

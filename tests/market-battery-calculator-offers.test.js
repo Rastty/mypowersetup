@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import { reviewedMarketBatteryOffers,selectMarketBatteryCalculatorOffers,isMarketBatteryOfferStillEligible,acceptMarketBatterySnapshot,projectMarketBatteryCalculatorOffers,loadMarketBatteryCalculatorOffers } from "../src/market-battery-calculator-offers.js";
 import { calculateLanding } from "../src/calculator-landing.js";
 const fixture=JSON.parse(await readFile("tests/fixtures/market-battery-calculator-offers.json","utf8"));
-for(const locale of ["sk","pl"]){
+for(const locale of ["sk","pl","hu"]){
  const feed=fixture[locale],now=Date.parse(feed.generatedAt)+1000,currency="EUR";
  const calc=(voltage,wh=300,type="lifepo4")=>calculateLanding("battery-capacity",{dailyWh:wh,autonomyDays:2,batteryType:type,systemVoltage:voltage},locale).result;
  test(locale+" exact standalone local battery matches across both voltages",()=>{

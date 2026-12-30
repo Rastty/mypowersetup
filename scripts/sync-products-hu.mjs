@@ -8,6 +8,7 @@ import { retiredAffiliateSource } from "../src/retired-affiliate-merchants.js";
 import { disableStaleProducts } from "./lib/stale-products.mjs";
 import { projectMarketMpptOffers } from "../src/market-mppt-calculator-offers.js";
 import { projectMarketDcdcOffers } from "../src/market-dcdc-calculator-offers.js";
+import { projectMarketBatteryCalculatorOffers } from "../src/market-battery-calculator-offers.js";
 import { projectMarketSolarCalculatorOffers } from "../src/pl-hu-solar-calculator-offers.js";
 
 const feedUrl = process.env.AMPUL_HU_FEED_URL;
@@ -67,3 +68,5 @@ await writeFile("data/solar-calculator-offers-hu.json", JSON.stringify(projectMa
 
 await writeFile("data/mppt-calculator-offers-hu.json", JSON.stringify(projectMarketMpptOffers("hu", nextCatalog)) + "\n");
 await writeFile("data/dcdc-calculator-offers-hu.json", JSON.stringify(projectMarketDcdcOffers("hu", nextCatalog)) + "\n");
+
+await writeFile("data/battery-calculator-offers-hu.json", JSON.stringify(projectMarketBatteryCalculatorOffers("hu", nextCatalog, Date.parse(nextCatalog.generatedAt))) + "\n");

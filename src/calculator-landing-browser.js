@@ -5,7 +5,7 @@ import { classifyCalculatorContinuation, classifyCalculatorSpecialistHandoff, ge
 import { invalidateCalculatedResult } from "./calculator-result-visibility.js";
 import { applyCalculatorHandoffPrefill, buildCalculatorHandoffUrl, calculatorHandoffTarget } from "./calculator-handoff.js?v=20261219-cz-voltage-wh1";
 import { mountMpptCalculatorBuyers } from "./mppt-calculator-offers-browser.js?v=20261227-hu-mppt1";
-import { mountBatteryCalculatorBuyers } from "./battery-calculator-offers-browser.js?v=20261230-pl-powerqueen1";
+import { mountBatteryCalculatorBuyers } from "./battery-calculator-offers-browser.js?v=20261230-hu-powerqueen1";
 import { mountInverterCalculatorBuyers } from "./inverter-calculator-offers-browser.js?v=20261129-inverter-card1";
 import { mountSolarCalculatorBuyers } from "./solar-calculator-offers-browser.js?v=20261129-solar-card1-pl-slim1-roof1";
 
@@ -33,7 +33,7 @@ if (root) {
   const landingParameters = buildCalculatorLandingAnalyticsParameters({ sourcePath: landingPath, intent, locale });
   const mpptBuyers = intent === "mppt-sizing" && ["cs","sk","pl","hu"].includes(locale)
     ? mountMpptCalculatorBuyers(root) : null;
-  const batteryBuyers = intent === "battery-capacity" && ["cs","sk","pl"].includes(locale)
+  const batteryBuyers = intent === "battery-capacity" && ["cs","sk","pl","hu"].includes(locale)
     ? mountBatteryCalculatorBuyers(root) : null;
   const inverterBuyers = intent === "inverter-sizing" && ["cs","sk","pl"].includes(locale)
     ? mountInverterCalculatorBuyers(root) : null;
