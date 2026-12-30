@@ -739,7 +739,7 @@ async function smokeMpptBuyerMatches(client) {
 async function smokeMarketBatteryBuyers(client) {
  const fixtures=JSON.parse(await readFile("tests/fixtures/market-battery-calculator-offers.json","utf8"));
  const reports=[];
- for(const [market,path,currency] of [["sk","/sk/kalkulacky/kapacita-baterie/","EUR"],["pl","/pl/kalkulatory/pojemnosc-akumulatora/","PLN"]]){
+ for(const [market,path,currency] of [["sk","/sk/kalkulacky/kapacita-baterie/","EUR"],["pl","/pl/kalkulatory/pojemnosc-akumulatora/","EUR"]]){
   await client.send("Page.addScriptToEvaluateOnNewDocument",{source:`(() => {const prior=window.fetch.bind(window);window.__mpsBatteryFixtureMode="fresh";window.fetch=(input,options)=>{if(String(input)!=="/data/battery-calculator-offers-${market}.json")return prior(input,options);const payload=${JSON.stringify(fixtures[market])};payload.generatedAt=window.__mpsBatteryFixtureMode==="fresh"?new Date().toISOString():"2020-01-01T00:00:00Z";return Promise.resolve({ok:true,json:async()=>payload});};})()`});
   await client.send("Page.navigate",{url:origin+path});
   await waitFor(async()=>await evaluate(client,'document.readyState==="complete" && Boolean(document.querySelector("[data-battery-buyers]"))'));
@@ -751,7 +751,8 @@ async function smokeMarketBatteryBuyers(client) {
    assert(found.links.length>=1&&found.links.length<=3&&!found.overflow,"market battery offers "+market+" "+voltage);
    const matching=new Set(fixtures[market].products.filter(p=>p.specs.voltageV===Number(voltage)&&p.priceCurrency===currency).map(p=>p.id));
    assert(found.links.every(p=>matching.has(p.id)&&p.source==="battery-calculator-match"&&p.href.includes("mps_"+market+"_battery")),"wrong market/voltage/placement");
-   assert(found.links.every(p=>p.text.includes(voltage+" V LiFePO₄")&&(market==="sk"?p.text.includes("€"):p.text.includes("zł"))),"wrong display currency");
+   assert(found.links.every(p=>p.text.includes(voltage+" V LiFePO₄")&&p.text.includes("€")&&!p.text.includes("zł")),"wrong display currency");
+   if(market==="pl")assert(found.links.length===(voltage==="12"?1:2)&&found.links.every(p=>{const u=new URL(p.href);return p.merchant==="powerqueen_eu"&&u.origin==="https://www.awin1.com"&&u.searchParams.get("awinmid")==="97025"&&u.searchParams.get("awinaffid")==="3044971"&&u.searchParams.get("clickref")==="mps_pl_battery"&&u.searchParams.get("clickref4")==="placement_battery_calculator";}),"PL must show exact reviewed Power Queen cards and tracked placement");
   }
   await evaluate(client,'(() => {const f=document.querySelector("[data-calculator-form]");f.elements.namedItem("batteryType").value="lead";f.dispatchEvent(new Event("input",{bubbles:true}));f.requestSubmit();})()');
   await waitFor(async()=>await evaluate(client,'!document.querySelector("[data-battery-offer-fallback]").hidden && !document.querySelector("[data-battery-buyers] a")'));
