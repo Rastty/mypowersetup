@@ -24,6 +24,7 @@ export const PAGES = Object.freeze([
   Object.freeze({ path: "/kalkulacky/kapacita-baterie/", kind: "battery_capacity" }),
   Object.freeze({ path: "/sk/kalkulacky/kapacita-baterie/", kind: "sk_battery_capacity" }),
   Object.freeze({ path: "/pl/kalkulatory/pojemnosc-akumulatora/", kind: "pl_battery_capacity" }),
+  Object.freeze({ path: "/hu/kalkulatorok/akkumulator-kapacitas/", kind: "hu_battery_capacity" }),
   Object.freeze({ path: "/kalkulacky/mppt-regulator/", kind: "mppt_calculator" }),
   Object.freeze({ path: "/kalkulacky/vykon-menice/", kind: "inverter_calculator" }),
   Object.freeze({ path: "/kalkulacky/solarni-panely/", kind: "solar_calculator" }),
@@ -149,9 +150,9 @@ export function checkPublicHtml(html, local, { path, kind }) {
     if (!localScript || liveScript !== localScript) fail("PUBLIC_DCDC_VERSION_DRIFT:" + path);
     return localScript;
   }
-  if (["battery_runtime", "mppt_calculator", "battery_capacity", "sk_battery_capacity", "pl_battery_capacity", "inverter_calculator", "solar_calculator", "sk_solar_calculator", "pl_solar_calculator", "hu_solar_calculator"].includes(kind)) {
+  if (["battery_runtime", "mppt_calculator", "battery_capacity", "sk_battery_capacity", "pl_battery_capacity", "hu_battery_capacity", "inverter_calculator", "solar_calculator", "sk_solar_calculator", "pl_solar_calculator", "hu_solar_calculator"].includes(kind)) {
     const intent = kind === "battery_runtime" ? "battery-autonomy"
-      : ["battery_capacity","sk_battery_capacity","pl_battery_capacity"].includes(kind) ? "battery-capacity"
+      : ["battery_capacity","sk_battery_capacity","pl_battery_capacity","hu_battery_capacity"].includes(kind) ? "battery-capacity"
       : kind === "inverter_calculator" ? "inverter-sizing"
         : ["solar_calculator", "sk_solar_calculator", "pl_solar_calculator", "hu_solar_calculator"].includes(kind) ? "solar-sizing" : "mppt-sizing";
     if (!html.includes('data-calculator-intent="' + intent + '"') ||
@@ -165,7 +166,7 @@ export function checkPublicHtml(html, local, { path, kind }) {
         (!html.includes('data-battery-buyers') || !html.includes('data-battery-offer-list') ||
          !html.includes("Nejde o automatické potvrzení kompatibility")))
       fail("PUBLIC_BATTERY_BUYER_GUARD_MISSING");
-    if (["sk_battery_capacity","pl_battery_capacity"].includes(kind) && (!html.includes('data-calculator-locale="'+kind.slice(0,2)+'"') || !html.includes("data-battery-buyers") || !html.includes("data-battery-offer-list"))) fail("PUBLIC_LOCAL_BATTERY_BUYER_GUARD_MISSING:"+path);
+    if (["sk_battery_capacity","pl_battery_capacity","hu_battery_capacity"].includes(kind) && (!html.includes('data-calculator-locale="'+kind.slice(0,2)+'"') || !html.includes("data-battery-buyers") || !html.includes("data-battery-offer-list"))) fail("PUBLIC_LOCAL_BATTERY_BUYER_GUARD_MISSING:"+path);
     if (kind === "inverter_calculator" &&
         (!html.includes('data-inverter-buyers') || !html.includes('data-inverter-offer-list')
          || !html.includes("není potvrzení úplné kompatibility")))
@@ -412,7 +413,7 @@ export async function verifyBuyerPathsLive({
     checkedPages.push({ path: page.path, http: 200, canonical: "exact", content: "verified" });
   }
   if (!browserVersions.has("battery_runtime") || !browserVersions.has("battery_capacity") ||
-      !browserVersions.has("sk_battery_capacity") || !browserVersions.has("pl_battery_capacity") || !browserVersions.has("mppt_calculator") || !browserVersions.has("inverter_calculator") ||
+      !browserVersions.has("sk_battery_capacity") || !browserVersions.has("pl_battery_capacity") || !browserVersions.has("hu_battery_capacity") || !browserVersions.has("mppt_calculator") || !browserVersions.has("inverter_calculator") ||
       !browserVersions.has("solar_calculator") || !browserVersions.has("sk_solar_calculator") ||
       !browserVersions.has("pl_solar_calculator") || !browserVersions.has("hu_solar_calculator") ||
       !browserVersions.has("dcdc_calculator") || !browserVersions.has("pl_s400_guide") || !browserVersions.has("cz_station_guide"))
@@ -524,7 +525,7 @@ export async function verifyBuyerPathsLive({
       await readLocal(path.slice(1)), now());
   }
   const marketBatteryCatalogs={};
-  for(const market of ["sk","pl"]){
+  for(const market of ["sk","pl","hu"]){
    const path=`/data/battery-calculator-offers-${market}.json`;
    const served=await fetchPage(fetchImpl,new URL(path,base),"json",sleep,()=>retries++);
    const local=await readLocal(path.slice(1));

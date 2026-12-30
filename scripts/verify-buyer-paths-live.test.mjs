@@ -41,14 +41,14 @@ function mockResponse(url, body, type = "text/html", status = 200) {
   };
 }
 
-test("twenty-one CZ, SK, PL and HU buyer pages, exact JS and catalogs are public-evidence verified", async () => {
+test("twenty-two CZ, SK, PL and HU buyer pages, exact JS and catalogs are public-evidence verified", async () => {
   const fetchImpl = mockFetch();
   const solarFixture = JSON.parse(await local("data/solar-calculator-offers-cz.json"));
   const result = await verifyBuyerPathsLive({ fetchImpl, now: () => Date.parse(solarFixture.generatedAt) });
   assert.equal(result.status, "PUBLIC_BUYER_HTML_JS_AND_CATALOG_VERIFIED");
   assert.equal(result.pages.length, PAGES.length);
-  assert.equal(result.pages.length, 21);
-  assert.equal(result.assets.length, ASSETS.length + 7, "eight landing browser versions including the scoped Polish battery release");
+  assert.equal(result.pages.length, 22);
+  assert.equal(result.assets.length, ASSETS.length + 8, "nine landing browser versions including the scoped Hungarian battery release");
   assert.equal(fetchImpl.calls.filter(url => url.endsWith("/src/calculator-landing-browser.js?v=20261219-cz-voltage-wh1")).length, 1);
   assert.equal(fetchImpl.calls.filter(url => url.endsWith("/src/calculator-landing-browser.js?v=20261208-trip1")).length, 1);
   assert.equal(result.productionActions, 0);
@@ -56,7 +56,7 @@ test("twenty-one CZ, SK, PL and HU buyer pages, exact JS and catalogs are public
   assert.equal(result.seoUpliftMeasured, false);
   assert.equal(result.transientRetries, 0);
   const dcdcPublished = await dcdcReady();
-  assert.equal(fetchImpl.calls.length, PAGES.length + ASSETS.length + 17 + Number(dcdcPublished));
+  assert.equal(fetchImpl.calls.length, PAGES.length + ASSETS.length + 19 + Number(dcdcPublished));
   assert.equal(result.dcdcCatalog.status, dcdcPublished
     ? "PUBLIC_DCDC_CATALOG_VERIFIED" : "LEGACY_FULL_CATALOG_UNTIL_FIRST_SYNC");
   if (dcdcPublished) {
@@ -116,12 +116,17 @@ test("twenty-one CZ, SK, PL and HU buyer pages, exact JS and catalogs are public
   assert.ok(result.browserVersions.battery_capacity.includes("20261219-cz-voltage-wh1"));
   assert.ok(result.browserVersions.sk_battery_capacity.includes("20261208-trip1"));
   assert.ok(result.browserVersions.pl_battery_capacity.includes("20261230-pl-powerqueen1"));
+  assert.ok(result.browserVersions.hu_battery_capacity.includes("20261230-hu-powerqueen1"));
+  assert.equal(fetchImpl.calls.filter(url=>url.includes("/data/battery-calculator-offers-hu.json")).length,1);
+  assert.equal(result.marketBatteryCatalogs.hu.source,"exact");
+  assert.ok(result.marketBatteryCatalogs.hu.reviewedProducts<=3);
+  assert.equal(result.marketBatteryCatalogs.hu.commissionVerified,false);
   for (const kind of ["solar_calculator", "sk_solar_calculator", "pl_solar_calculator"])
     assert.ok(result.browserVersions[kind].includes("20261208-trip1"), kind);
   assert.ok(result.browserVersions.pl_solar_calculator.includes("20261208-trip1-roof1"));
   assert.ok(result.browserVersions.hu_solar_calculator.includes("20261129-solar-card1-roof1"));
   assert.ok(result.assets.some(row => row.asset === "src/battery-calculator-offers-browser.js" &&
-    row.servedPath.includes("?v=20261230-pl-powerqueen1")));
+    row.servedPath.includes("?v=20261230-hu-powerqueen1")));
   assert.ok(result.assets.some(row => row.asset === "src/mppt-calculator-offers-browser.js" &&
     row.servedPath.includes("?v=20261227-hu-mppt1")));
   assert.ok(result.assets.some(row => row.asset === "src/inverter-calculator-offers-browser.js" &&
@@ -212,7 +217,7 @@ test("bounded 503 retries recover once, while permanent 502 fails closed", async
   const success = await verifyBuyerPathsLive({ fetchImpl: transient, sleep: async ms => { delays.push(ms); } });
   assert.equal(success.transientRetries, 1);
   assert.deepEqual(delays, [250]);
-  assert.equal(transient.calls.length, PAGES.length + ASSETS.length + 18 + Number(await dcdcReady()));
+  assert.equal(transient.calls.length, PAGES.length + ASSETS.length + 20 + Number(await dcdcReady()));
   let calls = 0;
   await assert.rejects(verifyBuyerPathsLive({ sleep: async () => {}, fetchImpl: async input => {
     calls++;
