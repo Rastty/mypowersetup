@@ -21,6 +21,7 @@ const CONFIG = Object.freeze({
 
 const EXPANSION_ARTICLE_DATES = Object.freeze({ datePublished: "2026-08-30", dateModified: "2026-09-07" });
 const EXPANSION_ARTICLE_MODIFIED_OVERRIDES = Object.freeze({
+  "/pt/guias/quantos-watts-paineis-solares-autocaravana/": "2026-12-31",
   "/ro/ghiduri/cate-panouri-solare-autorulota/": "2026-12-31",
   "/si/vodici/koliko-soncnih-panelov-avtodom/": "2026-12-31",
   "/pt/guias/carregador-230v-bateria-autocaravana/": "2026-12-26",

@@ -335,8 +335,9 @@ async function smokeExpansionBatteryGuides(client) {
 }
 
 async function smokeMarketSolarGuides(client) {
-  const routes={sk:"/sk/sprievodca/kolko-w-solarnych-panelov/",hu:"/hu/utmutatok/hany-watt-napelem-lakoautohoz/",ro:"/ro/ghiduri/cate-panouri-solare-autorulota/",si:"/si/vodici/koliko-soncnih-panelov-avtodom/"};
+  const routes={sk:"/sk/sprievodca/kolko-w-solarnych-panelov/",hu:"/hu/utmutatok/hany-watt-napelem-lakoautohoz/",ro:"/ro/ghiduri/cate-panouri-solare-autorulota/",si:"/si/vodici/koliko-soncnih-panelov-avtodom/",pl:"/pl/poradnik/ile-wat-paneli-solarnych-do-kampera/",pt:"/pt/guias/quantos-watts-paineis-solares-autocaravana/"};
   const data=JSON.parse(await readFile("tests/fixtures/eu-solar-current.json","utf8"));
+  Object.assign(data,JSON.parse(await readFile("tests/fixtures/local-solar-current.json","utf8")));
   data.sk=JSON.parse(await readFile("tests/fixtures/sk-solar-current.json","utf8"));
   const fixtures=Object.fromEntries(Object.entries(data).map(([m,p])=>["/data/products-"+m+".json",p]));
   const fixture=await client.send("Page.addScriptToEvaluateOnNewDocument",{source:`(() => {const prior=window.fetch.bind(window);window.__mpsSolarGuideMode="fresh";const fixtures=${JSON.stringify(fixtures)};window.fetch=(input,options)=>{const key=String(input);if(!Object.hasOwn(fixtures,key))return prior(input,options);const value=fixtures[key];value.generatedAt=window.__mpsSolarGuideMode==="stale"?"2020-01-01T00:00:00Z":new Date().toISOString();return Promise.resolve(new Response(JSON.stringify(value),{headers:{"Content-Type":"application/json"}}));};})()`});
@@ -344,13 +345,14 @@ async function smokeMarketSolarGuides(client) {
     await client.send("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:3,mobile:true,screenWidth:390,screenHeight:844});
     const reports=[];
     for(const [locale,path] of Object.entries(routes)){
+      const count=["pl","pt"].includes(locale)?2:3,merchant=locale==="pl"?"121776":locale==="pt"?"125820":"38934";
       await client.send("Page.navigate",{url:origin+path});
-      await waitFor(async()=>await evaluate(client,`location.pathname===${JSON.stringify(path)}&&document.querySelector('[data-sk-solar-guide],[data-solar-guide-market]')?.dataset.liveOffers==="3"`));
+      await waitFor(async()=>await evaluate(client,`location.pathname===${JSON.stringify(path)}&&document.querySelector('[data-sk-solar-guide],[data-solar-guide-market]')?.dataset.liveOffers===${JSON.stringify(String(count))}`));
       const actual=await evaluate(client,`(()=>{const root=document.querySelector('[data-sk-solar-guide],[data-solar-guide-market]');return {overflow:document.documentElement.scrollWidth>innerWidth+2,links:[...root.querySelectorAll('a[data-affiliate-click]')].map(a=>{const u=new URL(a.href);return {id:a.dataset.productId,merchant:u.searchParams.get('awinmid'),publisher:u.searchParams.get('awinaffid'),clickref:u.searchParams.get('clickref'),placement:u.searchParams.get('clickref4'),rel:a.rel,height:a.getBoundingClientRect().height,price:a.closest('li').querySelector('.guide-offer-price').textContent};})};})()`);
-      assert(!actual.overflow&&actual.links.length===3&&new Set(actual.links.map(a=>a.id)).size===3&&actual.links.every(a=>a.merchant==="38934"&&a.publisher==="3044971"&&a.clickref==="mps_"+locale+"_solar_panel"&&a.placement==="placement_solar_guide"&&a.rel.includes("sponsored")&&a.height>=44&&/€|EUR/.test(a.price)),path+": exact solar guide offers/mobile layout "+JSON.stringify(actual));
+      assert(!actual.overflow&&actual.links.length===count&&new Set(actual.links.map(a=>a.id)).size===count&&actual.links.every(a=>a.merchant===merchant&&a.publisher==="3044971"&&a.clickref==="mps_"+locale+"_solar_panel"&&a.placement==="placement_solar_guide"&&a.rel.includes("sponsored")&&a.height>=44&&(locale==="pl"?/zł|PLN/.test(a.price):/€|EUR/.test(a.price))),path+": exact solar guide offers/mobile layout "+JSON.stringify(actual));
       await evaluate(client,'window.__mpsSolarGuideMode="stale";window.dispatchEvent(new Event("focus"))');
       await waitFor(async()=>await evaluate(client,'document.querySelector("[data-sk-solar-guide],[data-solar-guide-market]").dataset.liveOffers==="0"&&!document.querySelector("[data-sk-solar-guide],[data-solar-guide-market]").querySelector("a[data-affiliate-click]")&&!document.querySelector("[data-sk-solar-fallback]").hidden'));
-      reports.push({path,exactOffers:3,staleBlocked:true,mobileHorizontalOverflow:false});
+      reports.push({path,exactOffers:count,staleBlocked:true,mobileHorizontalOverflow:false});
     }
     return reports;
   }finally{await client.send("Page.removeScriptToEvaluateOnNewDocument",{identifier:fixture.identifier});}

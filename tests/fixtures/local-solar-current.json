@@ -1,0 +1,112 @@
+{
+  "pl": {
+    "market": "pl-PL",
+    "currency": "mixed",
+    "generatedAt": "2026-12-31T03:25:18.306Z",
+    "sources": {
+      "allpowers_pl": {
+        "status": "ok",
+        "parsedProducts": 36,
+        "relevantProducts": 28,
+        "technicallyVerifiedPowerStations": 3
+      }
+    },
+    "products": [
+      {
+        "id": "allpowers_pl:8719681585307",
+        "merchant": "allpowers_pl",
+        "name": "ALLPOWERS SOLAX SE100 Monokrystaliczny Panel Słoneczny 100W",
+        "category": "solar_panel",
+        "priceCzk": 469,
+        "priceCurrency": "PLN",
+        "available": true,
+        "productUrl": "https://allpowers.com.pl/products/solax-se100",
+        "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=121776&awinaffid=3044971&ued=https%3A%2F%2Fallpowers.com.pl%2Fproducts%2Fsolax-se100",
+        "specs": {
+          "voltageV": null,
+          "capacityAh": null,
+          "capacityWh": 154,
+          "powerW": 100,
+          "currentA": null,
+          "chargingVoltagesV": [],
+          "chargingInputVoltagesV": [],
+          "chargingBatteryTypes": [],
+          "batteryType": null,
+          "pureSine": null,
+          "solarInputW": null,
+          "dcOutputA": null
+        }
+      },
+      {
+        "id": "allpowers_pl:8428255510683",
+        "merchant": "allpowers_pl",
+        "name": "ALLPOWERS SF100 Elastyczny Panel Fotowoltaiczny 100W",
+        "category": "solar_panel",
+        "priceCzk": 525,
+        "priceCurrency": "PLN",
+        "available": true,
+        "productUrl": "https://allpowers.com.pl/products/allpowers-sf100-flexible-solar-panel-100w",
+        "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=121776&awinaffid=3044971&ued=https%3A%2F%2Fallpowers.com.pl%2Fproducts%2Fallpowers-sf100-flexible-solar-panel-100w",
+        "specs": {
+          "voltageV": null,
+          "capacityAh": null,
+          "capacityWh": null,
+          "powerW": 100,
+          "currentA": null,
+          "chargingVoltagesV": [],
+          "chargingInputVoltagesV": [],
+          "chargingBatteryTypes": [],
+          "batteryType": null,
+          "pureSine": null,
+          "solarInputW": null,
+          "dcOutputA": null
+        }
+      }
+    ]
+  },
+  "pt": {
+    "market": "pt-PT",
+    "currency": "EUR",
+    "generatedAt": "2026-12-31T03:25:25.803Z",
+    "sources": {
+      "allpowers_pt": {
+        "status": "ok",
+        "relevantProducts": 15,
+        "solarPanels": 9,
+        "technicallyVerifiedPowerStations": 6
+      }
+    },
+    "products": [
+      {
+        "id": "allpowers_pt-10037469806909",
+        "merchant": "allpowers_pt",
+        "name": "ALLPOWERS SF200 Painel Solar Flexível 200W",
+        "category": "solar_panel",
+        "priceCzk": 219.99,
+        "priceCurrency": "EUR",
+        "available": true,
+        "productUrl": "https://allpowers-pt.com/products/painel-solar-flexivel-allpowers-sf200-de-200w",
+        "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=125820&awinaffid=3044971&ued=https%3A%2F%2Fallpowers-pt.com%2Fproducts%2Fpainel-solar-flexivel-allpowers-sf200-de-200w",
+        "specs": {
+          "powerW": 200
+        },
+        "verifiedAt": null
+      },
+      {
+        "id": "allpowers_pt-10037469675837",
+        "merchant": "allpowers_pt",
+        "name": "ALLPOWERS SF100 Painel Solar Flexível 100W",
+        "category": "solar_panel",
+        "priceCzk": 89.99,
+        "priceCurrency": "EUR",
+        "available": true,
+        "productUrl": "https://allpowers-pt.com/products/painel-solar-flexivel-allpowers-sf100-de-100w",
+        "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=125820&awinaffid=3044971&ued=https%3A%2F%2Fallpowers-pt.com%2Fproducts%2Fpainel-solar-flexivel-allpowers-sf100-de-100w",
+        "specs": {
+          "powerW": 100
+        },
+        "verifiedAt": null
+      }
+    ]
+  }
+}
