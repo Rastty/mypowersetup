@@ -42,6 +42,7 @@ function routeFile(route) {
 }
 
 const TECHNICAL_ONLY_CTA = new Map([
+  ["/hu/utmutatok/hany-watt-napelem-lakoautohoz/", "Az eredmény tájékoztató Wp-számítás, nem konkrét termék jóváhagyása."],
   ["/sk/sprievodca/kolko-w-solarnych-panelov/", "Výsledok je orientačný výpočet Wp, nie potvrdenie kompatibility konkrétneho výrobku."],
   ["/pruvodce/kabely-a-pojistky-12-v/", "Výsledek je podklad ke kontrole, nikoli instalační pokyn."],
   ["/pruvodce/jak-vybrat-dc-dc-nabijecku/", "Konkrétní modely automaticky neschvaluje"],

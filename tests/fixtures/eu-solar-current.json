@@ -1,0 +1,284 @@
+{
+  "hu": {
+    "market": "hu-HU",
+    "currency": "EUR",
+    "generatedAt": "2026-12-31T03:25:24.190Z",
+    "sources": {
+      "allpowers_eu": {
+        "status": "ok",
+        "parsedProducts": 43,
+        "relevantProducts": 21,
+        "technicallyVerifiedPowerStations": 5
+      }
+    },
+    "products": [
+      {
+        "id": "allpowers_eu:10143263129907",
+        "merchant": "allpowers_eu",
+        "name": "ALLPOWERS 4PCS SF100 Flexible Solar Panel 100W",
+        "category": "solar_panel",
+        "priceCzk": 378,
+        "priceCurrency": "EUR",
+        "available": true,
+        "productUrl": "https://iallpowers.eu/products/allpowers-4pcs-sf100-flexible-solar-panel-100w",
+        "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=38934&awinaffid=3044971&ued=https%3A%2F%2Fiallpowers.eu%2Fproducts%2Fallpowers-4pcs-sf100-flexible-solar-panel-100w",
+        "specs": {
+          "voltageV": 24,
+          "capacityAh": null,
+          "capacityWh": null,
+          "powerW": 100,
+          "currentA": 4.58,
+          "chargingVoltagesV": [],
+          "chargingInputVoltagesV": [],
+          "chargingBatteryTypes": [],
+          "batteryType": null,
+          "pureSine": null,
+          "solarInputW": null,
+          "dcOutputA": null
+        }
+      },
+      {
+        "id": "allpowers_eu:9875554074931",
+        "merchant": "allpowers_eu",
+        "name": "ALLPOWERS SE100 Solar Panel 100W",
+        "category": "solar_panel",
+        "priceCzk": 118,
+        "priceCurrency": "EUR",
+        "available": true,
+        "productUrl": "https://iallpowers.eu/products/solax-se100",
+        "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=38934&awinaffid=3044971&ued=https%3A%2F%2Fiallpowers.eu%2Fproducts%2Fsolax-se100",
+        "specs": {
+          "voltageV": 12,
+          "capacityAh": null,
+          "capacityWh": null,
+          "powerW": 100,
+          "currentA": 5.33,
+          "chargingVoltagesV": [],
+          "chargingInputVoltagesV": [],
+          "chargingBatteryTypes": [],
+          "batteryType": null,
+          "pureSine": null,
+          "solarInputW": null,
+          "dcOutputA": null
+        }
+      },
+      {
+        "id": "allpowers_eu:8431037645107",
+        "merchant": "allpowers_eu",
+        "name": "ALLPOWERS SF100 Flexible Solar Panel 100W",
+        "category": "solar_panel",
+        "priceCzk": 118,
+        "priceCurrency": "EUR",
+        "available": true,
+        "productUrl": "https://iallpowers.eu/products/allpowers-sf100-flexible-solar-panel-100w",
+        "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=38934&awinaffid=3044971&ued=https%3A%2F%2Fiallpowers.eu%2Fproducts%2Fallpowers-sf100-flexible-solar-panel-100w",
+        "specs": {
+          "voltageV": 24,
+          "capacityAh": null,
+          "capacityWh": null,
+          "powerW": 100,
+          "currentA": 4.58,
+          "chargingVoltagesV": [],
+          "chargingInputVoltagesV": [],
+          "chargingBatteryTypes": [],
+          "batteryType": null,
+          "pureSine": null,
+          "solarInputW": null,
+          "dcOutputA": null
+        }
+      }
+    ]
+  },
+  "ro": {
+    "market": "ro-RO",
+    "currency": "EUR",
+    "generatedAt": "2026-12-31T03:31:01.907Z",
+    "sources": {
+      "allpowers_eu": {
+        "status": "ok",
+        "awinMerchantId": 38934,
+        "affiliateId": 3044971,
+        "exactProducts": 21
+      }
+    },
+    "products": [
+      {
+        "id": "allpowers_eu:10143263129907",
+        "merchant": "allpowers_eu",
+        "name": "ALLPOWERS 4PCS SF100 Flexible Solar Panel 100W",
+        "category": "solar_panel",
+        "priceCzk": 378,
+        "priceCurrency": "EUR",
+        "available": true,
+        "productUrl": "https://iallpowers.eu/products/allpowers-4pcs-sf100-flexible-solar-panel-100w",
+        "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=38934&awinaffid=3044971&ued=https%3A%2F%2Fiallpowers.eu%2Fproducts%2Fallpowers-4pcs-sf100-flexible-solar-panel-100w",
+        "specs": {
+          "voltageV": 24,
+          "capacityAh": null,
+          "capacityWh": null,
+          "powerW": 100,
+          "currentA": 4.58,
+          "chargingVoltagesV": [],
+          "chargingInputVoltagesV": [],
+          "chargingBatteryTypes": [],
+          "batteryType": null,
+          "pureSine": null,
+          "solarInputW": null,
+          "dcOutputA": null
+        },
+        "marketEligible": true,
+        "verifiedAt": "2026-12-31"
+      },
+      {
+        "id": "allpowers_eu:9875554074931",
+        "merchant": "allpowers_eu",
+        "name": "ALLPOWERS SE100 Solar Panel 100W",
+        "category": "solar_panel",
+        "priceCzk": 118,
+        "priceCurrency": "EUR",
+        "available": true,
+        "productUrl": "https://iallpowers.eu/products/solax-se100",
+        "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=38934&awinaffid=3044971&ued=https%3A%2F%2Fiallpowers.eu%2Fproducts%2Fsolax-se100",
+        "specs": {
+          "voltageV": 12,
+          "capacityAh": null,
+          "capacityWh": null,
+          "powerW": 100,
+          "currentA": 5.33,
+          "chargingVoltagesV": [],
+          "chargingInputVoltagesV": [],
+          "chargingBatteryTypes": [],
+          "batteryType": null,
+          "pureSine": null,
+          "solarInputW": null,
+          "dcOutputA": null
+        },
+        "marketEligible": true,
+        "verifiedAt": "2026-12-31"
+      },
+      {
+        "id": "allpowers_eu:8431037645107",
+        "merchant": "allpowers_eu",
+        "name": "ALLPOWERS SF100 Flexible Solar Panel 100W",
+        "category": "solar_panel",
+        "priceCzk": 118,
+        "priceCurrency": "EUR",
+        "available": true,
+        "productUrl": "https://iallpowers.eu/products/allpowers-sf100-flexible-solar-panel-100w",
+        "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=38934&awinaffid=3044971&ued=https%3A%2F%2Fiallpowers.eu%2Fproducts%2Fallpowers-sf100-flexible-solar-panel-100w",
+        "specs": {
+          "voltageV": 24,
+          "capacityAh": null,
+          "capacityWh": null,
+          "powerW": 100,
+          "currentA": 4.58,
+          "chargingVoltagesV": [],
+          "chargingInputVoltagesV": [],
+          "chargingBatteryTypes": [],
+          "batteryType": null,
+          "pureSine": null,
+          "solarInputW": null,
+          "dcOutputA": null
+        },
+        "marketEligible": true,
+        "verifiedAt": "2026-12-31"
+      }
+    ]
+  },
+  "si": {
+    "market": "sl-SI",
+    "currency": "EUR",
+    "generatedAt": "2026-12-31T03:31:04.770Z",
+    "sources": {
+      "allpowers_eu": {
+        "status": "ok",
+        "awinMerchantId": 38934,
+        "affiliateId": 3044971,
+        "exactProducts": 21
+      }
+    },
+    "products": [
+      {
+        "id": "allpowers_eu:10143263129907",
+        "merchant": "allpowers_eu",
+        "name": "ALLPOWERS 4PCS SF100 Flexible Solar Panel 100W",
+        "category": "solar_panel",
+        "priceCzk": 378,
+        "priceCurrency": "EUR",
+        "available": true,
+        "productUrl": "https://iallpowers.eu/products/allpowers-4pcs-sf100-flexible-solar-panel-100w",
+        "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=38934&awinaffid=3044971&ued=https%3A%2F%2Fiallpowers.eu%2Fproducts%2Fallpowers-4pcs-sf100-flexible-solar-panel-100w",
+        "specs": {
+          "voltageV": 24,
+          "capacityAh": null,
+          "capacityWh": null,
+          "powerW": 100,
+          "currentA": 4.58,
+          "chargingVoltagesV": [],
+          "chargingInputVoltagesV": [],
+          "chargingBatteryTypes": [],
+          "batteryType": null,
+          "pureSine": null,
+          "solarInputW": null,
+          "dcOutputA": null
+        },
+        "marketEligible": true,
+        "verifiedAt": "2026-12-31"
+      },
+      {
+        "id": "allpowers_eu:9875554074931",
+        "merchant": "allpowers_eu",
+        "name": "ALLPOWERS SE100 Solar Panel 100W",
+        "category": "solar_panel",
+        "priceCzk": 118,
+        "priceCurrency": "EUR",
+        "available": true,
+        "productUrl": "https://iallpowers.eu/products/solax-se100",
+        "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=38934&awinaffid=3044971&ued=https%3A%2F%2Fiallpowers.eu%2Fproducts%2Fsolax-se100",
+        "specs": {
+          "voltageV": 12,
+          "capacityAh": null,
+          "capacityWh": null,
+          "powerW": 100,
+          "currentA": 5.33,
+          "chargingVoltagesV": [],
+          "chargingInputVoltagesV": [],
+          "chargingBatteryTypes": [],
+          "batteryType": null,
+          "pureSine": null,
+          "solarInputW": null,
+          "dcOutputA": null
+        },
+        "marketEligible": true,
+        "verifiedAt": "2026-12-31"
+      },
+      {
+        "id": "allpowers_eu:8431037645107",
+        "merchant": "allpowers_eu",
+        "name": "ALLPOWERS SF100 Flexible Solar Panel 100W",
+        "category": "solar_panel",
+        "priceCzk": 118,
+        "priceCurrency": "EUR",
+        "available": true,
+        "productUrl": "https://iallpowers.eu/products/allpowers-sf100-flexible-solar-panel-100w",
+        "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=38934&awinaffid=3044971&ued=https%3A%2F%2Fiallpowers.eu%2Fproducts%2Fallpowers-sf100-flexible-solar-panel-100w",
+        "specs": {
+          "voltageV": 24,
+          "capacityAh": null,
+          "capacityWh": null,
+          "powerW": 100,
+          "currentA": 4.58,
+          "chargingVoltagesV": [],
+          "chargingInputVoltagesV": [],
+          "chargingBatteryTypes": [],
+          "batteryType": null,
+          "pureSine": null,
+          "solarInputW": null,
+          "dcOutputA": null
+        },
+        "marketEligible": true,
+        "verifiedAt": "2026-12-31"
+      }
+    ]
+  }
+}
