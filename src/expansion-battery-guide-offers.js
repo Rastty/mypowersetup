@@ -43,6 +43,35 @@ export function selectExpansionComponentGuideOffers(locale,kind,payload,now=Date
 export function expansionComponentGuideLink(locale,kind,offer){
   return decorateAwinAffiliateUrl(offer.affiliateUrl,{market:locale,category:kind,source:"product-card",placement:EXACT_COMPONENTS[kind].placement,scenarioCampaign:""});
 }
+// Czech winter guide: exact single-product Power Queen catalogue identities,
+// not a general winter-compatibility certification. Same existing Awin feed,
+// rendering, expiry and measurement, with no new network adapter or scheduler.
+const CZ_WINTER_COPY=Object.freeze({market:"cs-CZ",lang:"cs",price:" · cena z poslední aktualizace; konečnou cenu a dopravu ověřte v košíku",cta:"Ověřit cenu a dostupnost →"});
+const CZ_WINTER_PRODUCTS=Object.freeze([
+  Object.freeze({id:"powerqueen_eu:7752821768412",name:"Power Queen 12V 100Ah LiFePO4 Battery, Built-in 100A BMS",path:"power-queen-12v-100ah-lifepo4-deep-cycle-battery",label:"Základní 100 Ah / 12,8 V · nabíjení od 0 °C podle výrobce; nepočítejte s vyhříváním ani automatickou blokací chladu."}),
+  Object.freeze({id:"powerqueen_eu:7896665686236",name:"Power Queen 12V 100Ah Self-Heating LiFePO4 Battery, Built-in 100A BMS",path:"power-queen-12v-100ah-self-heating-lifepo4-battery",label:"Samovyhřívaná 100 Ah / 12,8 V · výrobce uvádí minimálně 15 A pro ohřev a jeho ukončení při +5 °C; ověřte revizi a všechny zdroje."})
+]);
+export function selectCzWinterBatteryGuideOffers(payload,now=Date.now()){
+  const expires=marketBatteryOfferExpiresAt(payload);
+  // The Czech core catalogue has no market field; reject a foreign catalogue.
+  if(payload?.market!=null||payload?.currency!=null||!Array.isArray(payload?.products)||payload.sources?.powerqueen_eu?.status!=="ok"||!Number.isFinite(expires)||expires<=now||expires-now>72*3600000)return [];
+  const result=[];
+  for(const exact of CZ_WINTER_PRODUCTS){
+    const dest="https://www.ipowerqueen.de/en/products/"+exact.path;
+    const matches=payload.products.filter(p=>p?.id===exact.id||p?.productUrl===dest);
+    if(matches.length!==1)continue;
+    const p=matches[0],spec=p.specs;
+    if(p.id!==exact.id||p.name!==exact.name||p.productUrl!==dest||p.merchant!=="powerqueen_eu"||p.category!=="battery"||(p.network!=null&&p.network!=="awin")||p.marketEligible===false||p.available!==true||p.staleSource===true||p.priceCurrency!=="EUR"||!Number.isFinite(p.priceCzk)||p.priceCzk<=0||p.priceCzk>=10000||spec?.voltageV!==12||spec.capacityAh!==100||spec.batteryType!=="lifepo4"||spec.currentA!==100)continue;
+    const expected=new URL("https://www.awin1.com/cread.php");
+    expected.searchParams.set("awinmid","97025");expected.searchParams.set("awinaffid","3044971");expected.searchParams.set("ued",dest);
+    if(p.affiliateUrl!==expected.href)continue;
+    result.push(p);
+  }
+  return result;
+}
+export function czWinterBatteryGuideLink(offer){
+  return decorateAwinAffiliateUrl(offer.affiliateUrl,{market:"cz",category:"battery",source:"product-card",placement:"winter_battery_guide",scenarioCampaign:""});
+}
 function append(parent,tag,value,cls) {
   const node=parent.ownerDocument.createElement(tag);node.textContent=value;
   if(cls)node.className=cls;parent.append(node);return node;
@@ -52,14 +81,15 @@ export function mountExpansionBatteryGuide(root,options){
 }
 export function mountExpansionComponentGuide(root,options){
   const kind=root?.dataset?.componentKind;
-  if(!Object.hasOwn(EXACT_COMPONENTS,kind))return null;
+  if(!Object.hasOwn(EXACT_COMPONENTS,kind)&&kind!=="winter_battery")return null;
   return mountGuide(root,root?.dataset?.expansionComponentGuide,kind,options);
 }
 async function mountGuide(root,locale,kind,{fetchImpl=globalThis.fetch,now=Date.now,windowRoot=globalThis.window}={}) {
-  if(!Object.hasOwn(COPY,locale)||typeof fetchImpl!=="function")return null;
-  const copy=COPY[locale],doc=root.ownerDocument,battery=kind==="battery";
+  const winter=kind==="winter_battery";
+  if((winter?locale!=="cz":!Object.hasOwn(COPY,locale))||typeof fetchImpl!=="function")return null;
+  const copy=winter?CZ_WINTER_COPY:COPY[locale],doc=root.ownerDocument,battery=kind==="battery";
   const key=battery?"battery":"component",listKey=key+"GuideList",stateKey=key+"GuideState";
-  const select=(payload,time)=>battery?selectExpansionBatteryGuideOffers(locale,payload,time):selectExpansionComponentGuideOffers(locale,kind,payload,time);
+  const select=(payload,time)=>winter?selectCzWinterBatteryGuideOffers(payload,time):battery?selectExpansionBatteryGuideOffers(locale,payload,time):selectExpansionComponentGuideOffers(locale,kind,payload,time);
   if(doc.documentElement.lang.split("-")[0]!==copy.lang)return null;
   const fallback=root.querySelector("[data-"+key+"-guide-fallback]");
   if(!fallback)return null;
@@ -80,11 +110,11 @@ async function mountGuide(root,locale,kind,{fetchImpl=globalThis.fetch,now=Date.
     for(const offer of offers){
       const item=doc.createElement("li");const {voltageV,capacityAh,bmsContinuousCurrentA}=offer.specs;
       append(item,"strong",offer.name);
-      append(item,"p",battery?voltageV+" V · "+capacityAh+" Ah · "+bmsContinuousCurrentA+copy.continuous:EXACT_COMPONENTS[kind].label);
+      append(item,"p",winter?CZ_WINTER_PRODUCTS.find(p=>p.id===offer.id).label:battery?voltageV+" V · "+capacityAh+" Ah · "+bmsContinuousCurrentA+copy.continuous:EXACT_COMPONENTS[kind].label);
       append(item,"p",currency.format(offer.priceCzk)+copy.price,"guide-offer-price");
       const link=append(item,"a",copy.cta,"button button-primary");
-      link.href=battery?expansionBatteryGuideLink(locale,offer):expansionComponentGuideLink(locale,kind,offer);link.target="_blank";link.rel="sponsored noopener noreferrer";
-      Object.assign(link.dataset,{affiliateClick:"",merchant:offer.merchant,category:kind,source:"editorial-comparison",productId:offer.id,offerExpiresAt:String(expires)});
+      link.href=winter?czWinterBatteryGuideLink(offer):battery?expansionBatteryGuideLink(locale,offer):expansionComponentGuideLink(locale,kind,offer);link.target="_blank";link.rel="sponsored noopener noreferrer";
+      Object.assign(link.dataset,{affiliateClick:"",merchant:offer.merchant,category:winter?"battery":kind,source:"editorial-comparison",productId:offer.id,offerExpiresAt:String(expires)});
       const guard=event=>{
         if(token!==version || !select(payload,now()).some(p=>p.id===offer.id&&p.priceCzk===offer.priceCzk&&p.affiliateUrl===offer.affiliateUrl)){
           event.preventDefault();event.stopPropagation();clear();return;
@@ -102,7 +132,7 @@ async function mountGuide(root,locale,kind,{fetchImpl=globalThis.fetch,now=Date.
     version++;payload=null;clear();root.dataset[stateKey]="loading";
     pending=(async()=>{
       try{
-        const r=await fetchImpl(`/data/products-${locale}.json`,{cache:"no-store",redirect:"error",signal:AbortSignal.timeout(12000)});
+        const r=await fetchImpl(winter?"/data/products.json":`/data/products-${locale}.json`,{cache:"no-store",redirect:"error",signal:AbortSignal.timeout(12000)});
         if(r.ok&&/^application\/json\b/i.test(r.headers.get("content-type")||"")) payload=await r.json();
       }catch{payload=null;}
       render();
