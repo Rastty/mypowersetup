@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T21:16:50.106Z",
+  "generatedAt": "2026-12-31T03:25:24.190Z",
   "market": "hu-HU",
   "currency": "EUR",
   "sources": {
@@ -836,7 +836,7 @@
       "categoryPath": "Portable Power Station",
       "category": "power_station",
       "brand": "ALLPOWERS",
-      "priceCzk": 507,
+      "priceCzk": 508,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://iallpowers.eu/products/allpowers-r1500-lite-portable-power-station",
@@ -900,7 +900,7 @@
       "categoryPath": "Solar Panel",
       "category": "solar_panel",
       "brand": "ALLPOWERS",
-      "priceCzk": 307,
+      "priceCzk": 308,
       "priceCurrency": "EUR",
       "available": true,
       "productUrl": "https://iallpowers.eu/products/allpowers-sf200-flexible-solar-panel-200w",
