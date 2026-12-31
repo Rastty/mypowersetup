@@ -95,7 +95,7 @@ test("localized MPPT buyer comparisons match the actual LiFePO4 sizing engine", 
     ["si", "/si/vodici/mppt-regulator-avtodom/", renderSloveniaPrivateContentPage],
   ]) {
     const html = publicizeExpansionHtml(render(route), market, route, { home: false });
-    for (const token of ["300 Wp, 12 V", "550 Wp, 12 V", "550 Wp, 24 V", "25,7 A", "47,1 A", "23,5 A", "250/60-MC4", "450/900 W", "860/1720 W", "14,6 V", "29,2 V", `href="/${market}/#calculator-preview"`, '"dateModified":"2026-12-26"']) assert.ok(html.includes(token), `${market}: ${token}`);
+    for (const token of ["300 Wp, 12 V", "550 Wp, 12 V", "550 Wp, 24 V", "25,7 A", "47,1 A", "23,5 A", "250/60-MC4", "450/900 W", "860/1720 W", "14,6 V", "29,2 V", `href="/${market}/#calculator-preview"`, '"dateModified":"2026-12-31"']) assert.ok(html.includes(token), `${market}: ${token}`);
     assert.ok(!html.includes("41,7 A"), market);
   }
 });

@@ -12,6 +12,14 @@ const products=[
   ['powerqueen_eu:8354785984732',12,40],
   ['powerqueen_eu:7752850145500',24,20],
 ];
+// The exact original German product pages identify the same single Shopify IDs
+// and variants; English translations for the 12 V models currently contradict
+// the manufacturer's technical specifications. Only the 24 V offer is promoted.
+const technicalSources={
+ 'powerqueen_eu:7752841953500':'https://www.ipowerqueen.de/products/power-queen-14-6v-10a-lifepo4-ladegerat-anderson',
+ 'powerqueen_eu:7752846115036':'https://www.ipowerqueen.de/products/power-queen-14-6v-20a-lifepo4-ladegerat-anderson',
+ 'powerqueen_eu:8354785984732':'https://www.ipowerqueen.de/products/power-queen-14-6v-40a-lifepo4-ladegerat'
+};
 const routes=[
  ['pt','/pt/guias/carregador-230v-bateria-autocaravana/','escolha-10-20-40a',renderPortugalPrivateContentPage],
  ['ro','/ro/ghiduri/incarcator-230v-baterie-autorulota/','alegere-10-20-40a',renderRomaniaPrivateContentPage],
@@ -33,14 +41,15 @@ test('230V guides use exact existing locale catalog products and calculator, wit
     assert.equal(affiliate.searchParams.get('awinmid'),'97025');
     assert.equal(affiliate.searchParams.get('awinaffid'),'3044971');
     assert.equal(affiliate.searchParams.get('ued'),p.productUrl);
-    assert.ok(section.includes('href="'+p.productUrl+'"'),sku);
+    assert.ok(section.includes('href="'+(technicalSources[sku]||p.productUrl)+'"'),sku);
+    if(technicalSources[sku])assert.ok(!section.includes('href="'+p.productUrl+'"'),sku);
   }
   assert.ok(section.includes('href="/'+lang+'/#calculator-preview"'));
   assert.ok(!section.includes('awin1.com'));
   assert.ok(section.includes('584 W'));
   assert.ok(section.includes('25,6 V'));
   assert.ok(section.includes('1 h 43 min'));
-  assert.ok(html.includes('"dateModified":"2026-12-26"'));
+  assert.ok(html.includes('"dateModified":"2026-12-31"'));
  }
 });
 test('shore comparison net current and power arithmetic',()=>{

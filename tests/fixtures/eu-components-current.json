@@ -1,0 +1,316 @@
+{
+  "ro": {
+    "generatedAt": "2026-12-31T03:31:01.907Z",
+    "market": "ro-RO",
+    "currency": "EUR",
+    "sources": {
+      "powerqueen_eu": {
+        "status": "ok",
+        "parsedProducts": 63,
+        "relevantProducts": 23,
+        "batteries": 17,
+        "controllers": 1,
+        "inverters": 1,
+        "shoreChargers": 4,
+        "awinMerchantId": 97025,
+        "affiliateId": 3044971,
+        "shippingEligible": true,
+        "shippingEvidenceUrl": "https://www.ipowerqueen.de/en/pages/shipping-policy",
+        "shippingVerifiedAt": "2026-09-01",
+        "exactProducts": 23
+      }
+    },
+    "products": [
+      {
+        "id": "powerqueen_eu:7926322168028",
+        "merchant": "powerqueen_eu",
+        "name": "Power Queen MPPT 12/24V 30A solar charge controller with Bluetooth module",
+        "description": "Power Queen MPPT controller for 12 V and 24 V battery systems; 30 A rated charge current, max PV power 450 W at 12 V and 900 W at 24 V.",
+        "categoryPath": "Battery Charge Controllers",
+        "category": "controller",
+        "brand": "PQ-DE",
+        "priceCzk": 125.99,
+        "priceCurrency": "EUR",
+        "available": true,
+        "productUrl": "https://www.ipowerqueen.de/en/products/power-queen-12-24v-30amp-mppt-solar-charge-controller-and-bluetooth-adapter",
+        "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=97025&awinaffid=3044971&ued=https%3A%2F%2Fwww.ipowerqueen.de%2Fen%2Fproducts%2Fpower-queen-12-24v-30amp-mppt-solar-charge-controller-and-bluetooth-adapter",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0652/8086/8572/files/12V-24V-30A_MPPT_BT.webp?v=1749605693",
+        "specs": {
+          "voltageV": 24,
+          "capacityAh": null,
+          "capacityWh": null,
+          "powerW": 450,
+          "currentA": 30,
+          "chargingVoltagesV": [
+            24
+          ],
+          "chargingInputVoltagesV": [
+            12
+          ],
+          "chargingBatteryTypes": [],
+          "batteryType": null,
+          "pureSine": null,
+          "solarInputW": null,
+          "dcOutputA": null,
+          "systemVoltagesV": [
+            12,
+            24
+          ],
+          "maxPvWattsBySystemVoltage": {
+            "12": 450,
+            "24": 900
+          },
+          "mppt": true
+        },
+        "verifiedAt": "2026-09-07",
+        "marketEligible": true
+      },
+      {
+        "id": "powerqueen_eu:7752850145500",
+        "merchant": "powerqueen_eu",
+        "name": "Power Queen 29.2V 20A LiFePO4 battery charger for 24V LiFePO4 battery",
+        "description": "Power Queen AC to DC charger for 24 V LiFePO4 batteries with 29.2 V charging output at 20 A.",
+        "categoryPath": "Nabíječky",
+        "category": "shore_charger",
+        "brand": "PQ-DE",
+        "priceCzk": 102.99,
+        "priceCurrency": "EUR",
+        "available": true,
+        "productUrl": "https://www.ipowerqueen.de/en/products/power-queen-29-2v-20-amp-lithium-lifepo4-battery-charger",
+        "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=97025&awinaffid=3044971&ued=https%3A%2F%2Fwww.ipowerqueen.de%2Fen%2Fproducts%2Fpower-queen-29-2v-20-amp-lithium-lifepo4-battery-charger",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0652/8086/8572/files/1_2_3336ec5f-d881-45b5-92f9-70c536dd05d6.webp?v=1785824125",
+        "specs": {
+          "voltageV": 24,
+          "capacityAh": null,
+          "capacityWh": null,
+          "powerW": null,
+          "currentA": 20,
+          "chargingVoltagesV": [
+            24
+          ],
+          "chargingInputVoltagesV": [
+            24
+          ],
+          "chargingBatteryTypes": [
+            "lifepo4"
+          ],
+          "batteryType": "lifepo4",
+          "pureSine": null,
+          "solarInputW": null,
+          "dcOutputA": null
+        },
+        "verifiedAt": "2026-08-29",
+        "marketEligible": true
+      }
+    ]
+  },
+  "si": {
+    "generatedAt": "2026-12-31T03:31:04.770Z",
+    "market": "sl-SI",
+    "currency": "EUR",
+    "sources": {
+      "powerqueen_eu": {
+        "status": "ok",
+        "parsedProducts": 63,
+        "relevantProducts": 23,
+        "batteries": 17,
+        "controllers": 1,
+        "inverters": 1,
+        "shoreChargers": 4,
+        "awinMerchantId": 97025,
+        "affiliateId": 3044971,
+        "shippingEligible": true,
+        "shippingEvidenceUrl": "https://www.ipowerqueen.de/en/pages/shipping-policy",
+        "shippingVerifiedAt": "2026-09-01",
+        "exactProducts": 23
+      }
+    },
+    "products": [
+      {
+        "id": "powerqueen_eu:7926322168028",
+        "merchant": "powerqueen_eu",
+        "name": "Power Queen MPPT 12/24V 30A solar charge controller with Bluetooth module",
+        "description": "Power Queen MPPT controller for 12 V and 24 V battery systems; 30 A rated charge current, max PV power 450 W at 12 V and 900 W at 24 V.",
+        "categoryPath": "Battery Charge Controllers",
+        "category": "controller",
+        "brand": "PQ-DE",
+        "priceCzk": 125.99,
+        "priceCurrency": "EUR",
+        "available": true,
+        "productUrl": "https://www.ipowerqueen.de/en/products/power-queen-12-24v-30amp-mppt-solar-charge-controller-and-bluetooth-adapter",
+        "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=97025&awinaffid=3044971&ued=https%3A%2F%2Fwww.ipowerqueen.de%2Fen%2Fproducts%2Fpower-queen-12-24v-30amp-mppt-solar-charge-controller-and-bluetooth-adapter",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0652/8086/8572/files/12V-24V-30A_MPPT_BT.webp?v=1749605693",
+        "specs": {
+          "voltageV": 24,
+          "capacityAh": null,
+          "capacityWh": null,
+          "powerW": 450,
+          "currentA": 30,
+          "chargingVoltagesV": [
+            24
+          ],
+          "chargingInputVoltagesV": [
+            12
+          ],
+          "chargingBatteryTypes": [],
+          "batteryType": null,
+          "pureSine": null,
+          "solarInputW": null,
+          "dcOutputA": null,
+          "systemVoltagesV": [
+            12,
+            24
+          ],
+          "maxPvWattsBySystemVoltage": {
+            "12": 450,
+            "24": 900
+          },
+          "mppt": true
+        },
+        "verifiedAt": "2026-09-07",
+        "marketEligible": true
+      },
+      {
+        "id": "powerqueen_eu:7752850145500",
+        "merchant": "powerqueen_eu",
+        "name": "Power Queen 29.2V 20A LiFePO4 battery charger for 24V LiFePO4 battery",
+        "description": "Power Queen AC to DC charger for 24 V LiFePO4 batteries with 29.2 V charging output at 20 A.",
+        "categoryPath": "Nabíječky",
+        "category": "shore_charger",
+        "brand": "PQ-DE",
+        "priceCzk": 102.99,
+        "priceCurrency": "EUR",
+        "available": true,
+        "productUrl": "https://www.ipowerqueen.de/en/products/power-queen-29-2v-20-amp-lithium-lifepo4-battery-charger",
+        "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=97025&awinaffid=3044971&ued=https%3A%2F%2Fwww.ipowerqueen.de%2Fen%2Fproducts%2Fpower-queen-29-2v-20-amp-lithium-lifepo4-battery-charger",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0652/8086/8572/files/1_2_3336ec5f-d881-45b5-92f9-70c536dd05d6.webp?v=1785824125",
+        "specs": {
+          "voltageV": 24,
+          "capacityAh": null,
+          "capacityWh": null,
+          "powerW": null,
+          "currentA": 20,
+          "chargingVoltagesV": [
+            24
+          ],
+          "chargingInputVoltagesV": [
+            24
+          ],
+          "chargingBatteryTypes": [
+            "lifepo4"
+          ],
+          "batteryType": "lifepo4",
+          "pureSine": null,
+          "solarInputW": null,
+          "dcOutputA": null
+        },
+        "verifiedAt": "2026-08-29",
+        "marketEligible": true
+      }
+    ]
+  },
+  "pt": {
+    "generatedAt": "2026-12-31T03:25:25.803Z",
+    "market": "pt-PT",
+    "currency": "EUR",
+    "sources": {
+      "powerqueen_eu": {
+        "status": "ok",
+        "parsedProducts": 63,
+        "relevantProducts": 23,
+        "batteries": 17,
+        "controllers": 1,
+        "inverters": 1,
+        "shoreChargers": 4,
+        "awinMerchantId": 97025,
+        "affiliateId": 3044971,
+        "shippingEligible": true,
+        "shippingEvidenceUrl": "https://www.ipowerqueen.de/en/pages/shipping-policy",
+        "shippingVerifiedAt": "2026-09-01"
+      }
+    },
+    "products": [
+      {
+        "id": "powerqueen_eu:7926322168028",
+        "merchant": "powerqueen_eu",
+        "name": "Power Queen MPPT 12/24V 30A solar charge controller with Bluetooth module",
+        "description": "Power Queen MPPT controller for 12 V and 24 V battery systems; 30 A rated charge current, max PV power 450 W at 12 V and 900 W at 24 V.",
+        "categoryPath": "Battery Charge Controllers",
+        "category": "controller",
+        "brand": "PQ-DE",
+        "priceCzk": 125.99,
+        "priceCurrency": "EUR",
+        "available": true,
+        "productUrl": "https://www.ipowerqueen.de/en/products/power-queen-12-24v-30amp-mppt-solar-charge-controller-and-bluetooth-adapter",
+        "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=97025&awinaffid=3044971&ued=https%3A%2F%2Fwww.ipowerqueen.de%2Fen%2Fproducts%2Fpower-queen-12-24v-30amp-mppt-solar-charge-controller-and-bluetooth-adapter",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0652/8086/8572/files/12V-24V-30A_MPPT_BT.webp?v=1749605693",
+        "specs": {
+          "voltageV": 24,
+          "capacityAh": null,
+          "capacityWh": null,
+          "powerW": 450,
+          "currentA": 30,
+          "chargingVoltagesV": [
+            24
+          ],
+          "chargingInputVoltagesV": [
+            12
+          ],
+          "chargingBatteryTypes": [],
+          "batteryType": null,
+          "pureSine": null,
+          "solarInputW": null,
+          "dcOutputA": null,
+          "systemVoltagesV": [
+            12,
+            24
+          ],
+          "maxPvWattsBySystemVoltage": {
+            "12": 450,
+            "24": 900
+          },
+          "mppt": true
+        },
+        "verifiedAt": "2026-09-07",
+        "marketEligible": true
+      },
+      {
+        "id": "powerqueen_eu:7752850145500",
+        "merchant": "powerqueen_eu",
+        "name": "Power Queen 29.2V 20A LiFePO4 battery charger for 24V LiFePO4 battery",
+        "description": "Power Queen AC to DC charger for 24 V LiFePO4 batteries with 29.2 V charging output at 20 A.",
+        "categoryPath": "Nabíječky",
+        "category": "shore_charger",
+        "brand": "PQ-DE",
+        "priceCzk": 102.99,
+        "priceCurrency": "EUR",
+        "available": true,
+        "productUrl": "https://www.ipowerqueen.de/en/products/power-queen-29-2v-20-amp-lithium-lifepo4-battery-charger",
+        "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=97025&awinaffid=3044971&ued=https%3A%2F%2Fwww.ipowerqueen.de%2Fen%2Fproducts%2Fpower-queen-29-2v-20-amp-lithium-lifepo4-battery-charger",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0652/8086/8572/files/1_2_3336ec5f-d881-45b5-92f9-70c536dd05d6.webp?v=1785824125",
+        "specs": {
+          "voltageV": 24,
+          "capacityAh": null,
+          "capacityWh": null,
+          "powerW": null,
+          "currentA": 20,
+          "chargingVoltagesV": [
+            24
+          ],
+          "chargingInputVoltagesV": [
+            24
+          ],
+          "chargingBatteryTypes": [
+            "lifepo4"
+          ],
+          "batteryType": "lifepo4",
+          "pureSine": null,
+          "solarInputW": null,
+          "dcOutputA": null
+        },
+        "verifiedAt": "2026-08-29",
+        "marketEligible": true
+      }
+    ]
+  }
+}

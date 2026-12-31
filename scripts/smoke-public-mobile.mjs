@@ -136,6 +136,7 @@ try {
   const euStationGuides = await smokeEuStationGuides(cdp);
   const euBatteryGuides = await smokeExpansionBatteryGuides(cdp);
   const euSolarGuides = await smokeMarketSolarGuides(cdp);
+  const euComponentGuides = await smokeExpansionComponentGuides(cdp);
 
   console.log(JSON.stringify({
     ok: true,
@@ -154,6 +155,7 @@ try {
     expansionNavigation,
     euStationGuides,
     euBatteryGuides,
+    euComponentGuides,
     euSolarGuides,
   }, null, 2));
 } finally {
@@ -329,6 +331,35 @@ async function smokeExpansionBatteryGuides(client) {
       await evaluate(client,'window.__mpsBatteryGuideMode="failed";window.dispatchEvent(new Event("focus"))');
       await waitFor(async()=>await evaluate(client,'document.querySelector("[data-expansion-battery-guide]").dataset.batteryGuideState==="empty"&&document.querySelector("[data-expansion-battery-guide]").dataset.liveOffers==="0"&&!document.querySelector("[data-expansion-battery-guide] a[data-affiliate-click]")'));
       reports.push({path,exactOffers:3,staleBlocked:true,failedRefreshBlocked:true,mobileHorizontalOverflow:false});
+    }
+    return reports;
+  }finally{await client.send("Page.removeScriptToEvaluateOnNewDocument",{identifier:fixture.identifier});}
+}
+
+async function smokeExpansionComponentGuides(client) {
+  const routes=[
+    ["ro","controller","/ro/ghiduri/regulator-mppt-autorulota/"],["ro","shore_charger","/ro/ghiduri/incarcator-230v-baterie-autorulota/"],
+    ["si","controller","/si/vodici/mppt-regulator-avtodom/"],["si","shore_charger","/si/vodici/230v-polnilnik-baterije-avtodom/"],
+    ["pt","controller","/pt/guias/como-escolher-controlador-mppt/"],["pt","shore_charger","/pt/guias/carregador-230v-bateria-autocaravana/"]
+  ];
+  const data=JSON.parse(await readFile("tests/fixtures/eu-components-current.json","utf8"));
+  const fixtures=Object.fromEntries(Object.entries(data).map(([m,p])=>[`/data/products-${m}.json`,p]));
+  const fixture=await client.send("Page.addScriptToEvaluateOnNewDocument",{source:`(() => {const prior=window.fetch.bind(window);window.__mpsComponentGuideMode="fresh";const fixtures=${JSON.stringify(fixtures)};window.fetch=(input,options)=>{const key=String(input);if(!Object.hasOwn(fixtures,key))return prior(input,options);if(window.__mpsComponentGuideMode==="failed")return Promise.resolve(new Response("",{status:503}));const value=fixtures[key];value.generatedAt=window.__mpsComponentGuideMode==="stale"?"2020-01-01T00:00:00Z":new Date().toISOString();return Promise.resolve(new Response(JSON.stringify(value),{headers:{"Content-Type":"application/json"}}));};})()`});
+  try {
+    await client.send("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:3,mobile:true,screenWidth:390,screenHeight:844});
+    const reports=[];
+    for (const [locale,kind,path] of routes){
+      await client.send("Page.navigate",{url:origin+path});
+      await waitFor(async()=>await evaluate(client,`location.pathname===${JSON.stringify(path)}&&document.querySelector('[data-expansion-component-guide]')?.dataset.liveOffers==="1"`));
+      const actual=await evaluate(client,`(()=>{const root=document.querySelector('[data-expansion-component-guide]');return {overflow:document.documentElement.scrollWidth>innerWidth+2,links:[...root.querySelectorAll('a[data-affiliate-click]')].map(a=>{const u=new URL(a.href);return {id:a.dataset.productId,merchant:u.searchParams.get('awinmid'),publisher:u.searchParams.get('awinaffid'),clickref:u.searchParams.get('clickref'),placement:u.searchParams.get('clickref4'),rel:a.rel,height:a.getBoundingClientRect().height,price:a.closest('li').querySelector('.guide-offer-price').textContent};})};})()`);
+      assert(!actual.overflow&&actual.links.length===1&&actual.links.every(a=>a.merchant==="97025"&&a.publisher==="3044971"&&a.id===(kind==="controller"?"powerqueen_eu:7926322168028":"powerqueen_eu:7752850145500")&&a.clickref==="mps_"+locale+"_"+kind&&a.placement===(kind==="controller"?"placement_mppt_guide":"placement_shore_guide")&&a.rel.includes("sponsored")&&a.height>=44&&/€|EUR/.test(a.price)),path+": exact component offer/mobile layout "+JSON.stringify(actual));
+      await evaluate(client,'window.__mpsComponentGuideMode="stale";window.dispatchEvent(new Event("focus"))');
+      await waitFor(async()=>await evaluate(client,'document.querySelector("[data-expansion-component-guide]").dataset.componentGuideState==="empty"&&document.querySelector("[data-expansion-component-guide]").dataset.liveOffers==="0"&&!document.querySelector("[data-expansion-component-guide] a[data-affiliate-click]")&&!document.querySelector("[data-component-guide-fallback]").hidden'));
+      await evaluate(client,'window.__mpsComponentGuideMode="fresh";window.dispatchEvent(new Event("focus"))');
+      await waitFor(async()=>await evaluate(client,'document.querySelector("[data-expansion-component-guide]").dataset.liveOffers==="1"'));
+      await evaluate(client,'window.__mpsComponentGuideMode="failed";window.dispatchEvent(new Event("focus"))');
+      await waitFor(async()=>await evaluate(client,'document.querySelector("[data-expansion-component-guide]").dataset.componentGuideState==="empty"&&document.querySelector("[data-expansion-component-guide]").dataset.liveOffers==="0"&&!document.querySelector("[data-expansion-component-guide] a[data-affiliate-click]")'));
+      reports.push({path,exactOffers:1,staleBlocked:true,failedRefreshBlocked:true,mobileHorizontalOverflow:false});
     }
     return reports;
   }finally{await client.send("Page.removeScriptToEvaluateOnNewDocument",{identifier:fixture.identifier});}

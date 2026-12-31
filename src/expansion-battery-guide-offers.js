@@ -21,41 +21,72 @@ export function expansionBatteryGuideLink(locale, offer) {
     market:locale,category:"battery",source:"product-card",placement:"battery_guide",scenarioCampaign:""
   });
 }
+// Editorial examples only. Keep the existing source catalog, exact Awin
+// destination, and guarded display; no inferred electrical compatibility.
+const EXACT_COMPONENTS=Object.freeze({
+  controller:Object.freeze({id:"powerqueen_eu:7926322168028",name:"Power Queen MPPT 12/24V 30A solar charge controller with Bluetooth module",path:"power-queen-12-24v-30amp-mppt-solar-charge-controller-and-bluetooth-adapter",category:"controller",placement:"mppt_guide",label:"12/24 V · 30 A · 450/900 Wp · 100 V PV max.",specs:s=>s?.mppt===true&&s.currentA===30&&s.systemVoltagesV?.length===2&&s.systemVoltagesV.includes(12)&&s.systemVoltagesV.includes(24)&&s.maxPvWattsBySystemVoltage?.[12]===450&&s.maxPvWattsBySystemVoltage?.[24]===900}),
+  shore_charger:Object.freeze({id:"powerqueen_eu:7752850145500",name:"Power Queen 29.2V 20A LiFePO4 battery charger for 24V LiFePO4 battery",path:"power-queen-29-2v-20-amp-lithium-lifepo4-battery-charger",category:"shore_charger",placement:"shore_guide",label:"24 V LiFePO₄ · 29,2 V / 20 A · 100–240 V AC / 50–60 Hz",specs:s=>s?.voltageV===24&&s.currentA===20&&s.batteryType==="lifepo4"&&s.chargingVoltagesV?.length===1&&s.chargingVoltagesV[0]===24&&s.chargingBatteryTypes?.length===1&&s.chargingBatteryTypes[0]==="lifepo4"})
+});
+export function selectExpansionComponentGuideOffers(locale,kind,payload,now=Date.now()){
+  const c=COPY[locale],exact=EXACT_COMPONENTS[kind],expires=marketBatteryOfferExpiresAt(payload),source=payload?.sources?.powerqueen_eu;
+  if(!Object.hasOwn(COPY,locale)||!Object.hasOwn(EXACT_COMPONENTS,kind)||payload?.market!==c.market||payload.currency!=="EUR"||!Array.isArray(payload.products)||source?.status!=="ok"||source.awinMerchantId!==97025||source.affiliateId!==3044971||source.shippingEligible!==true||!Number.isFinite(expires)||expires<=now||expires-now>72*3600000)return [];
+  const dest="https://www.ipowerqueen.de/en/products/"+exact.path;
+  const matches=payload.products.filter(p=>p?.id===exact.id||p?.productUrl===dest);
+  if(matches.length!==1)return [];
+  const p=matches[0];
+  if(p.id!==exact.id||p.productUrl!==dest||p.name!==exact.name||p.merchant!=="powerqueen_eu"||p.category!==kind||(p.network!=null&&p.network!=="awin")||p.marketEligible!==true||p.available!==true||p.staleSource===true||p.priceCurrency!=="EUR"||!Number.isFinite(p.priceCzk)||p.priceCzk<=0||!exact.specs(p.specs))return [];
+  try{const a=new URL(p.affiliateUrl);
+    if(a.origin!=="https://www.awin1.com"||a.pathname!=="/cread.php"||a.username||a.password||a.hash||a.searchParams.size!==3||["awinmid","awinaffid","ued"].some(k=>a.searchParams.getAll(k).length!==1)||a.searchParams.get("awinmid")!=="97025"||a.searchParams.get("awinaffid")!=="3044971"||a.searchParams.get("ued")!==dest)return [];
+  }catch{return [];}
+  return [p];
+}
+export function expansionComponentGuideLink(locale,kind,offer){
+  return decorateAwinAffiliateUrl(offer.affiliateUrl,{market:locale,category:kind,source:"product-card",placement:EXACT_COMPONENTS[kind].placement,scenarioCampaign:""});
+}
 function append(parent,tag,value,cls) {
   const node=parent.ownerDocument.createElement(tag);node.textContent=value;
   if(cls)node.className=cls;parent.append(node);return node;
 }
-export async function mountExpansionBatteryGuide(root,{fetchImpl=globalThis.fetch,now=Date.now,windowRoot=globalThis.window}={}) {
-  const locale=root?.dataset?.expansionBatteryGuide;
+export function mountExpansionBatteryGuide(root,options){
+  return mountGuide(root,root?.dataset?.expansionBatteryGuide,"battery",options);
+}
+export function mountExpansionComponentGuide(root,options){
+  const kind=root?.dataset?.componentKind;
+  if(!Object.hasOwn(EXACT_COMPONENTS,kind))return null;
+  return mountGuide(root,root?.dataset?.expansionComponentGuide,kind,options);
+}
+async function mountGuide(root,locale,kind,{fetchImpl=globalThis.fetch,now=Date.now,windowRoot=globalThis.window}={}) {
   if(!Object.hasOwn(COPY,locale)||typeof fetchImpl!=="function")return null;
-  const copy=COPY[locale],doc=root.ownerDocument;
+  const copy=COPY[locale],doc=root.ownerDocument,battery=kind==="battery";
+  const key=battery?"battery":"component",listKey=key+"GuideList",stateKey=key+"GuideState";
+  const select=(payload,time)=>battery?selectExpansionBatteryGuideOffers(locale,payload,time):selectExpansionComponentGuideOffers(locale,kind,payload,time);
   if(doc.documentElement.lang.split("-")[0]!==copy.lang)return null;
-  const fallback=root.querySelector("[data-battery-guide-fallback]");
+  const fallback=root.querySelector("[data-"+key+"-guide-fallback]");
   if(!fallback)return null;
   const tracker=createVerifiedGuideImpressionTracker({documentRoot:doc,sections:[root],getAnalytics:()=>windowRoot?.MyPowerSetupAnalytics,Observer:windowRoot?.IntersectionObserver,allowedMerchants:["powerqueen_eu"],now});
   let timer,payload=null,pending,version=0;
   const clear=()=>{
     if(timer!==undefined)windowRoot?.clearTimeout?.(timer);
-    timer=undefined;root.querySelector("[data-battery-guide-list]")?.remove();
-    root.dataset.liveOffers="0";root.dataset.batteryGuideState="empty";fallback.hidden=false;tracker?.scan();
+    timer=undefined;root.querySelector("[data-"+key+"-guide-list]")?.remove();
+    root.dataset.liveOffers="0";root.dataset[stateKey]="empty";fallback.hidden=false;tracker?.scan();
   };
   const render=()=>{
     clear();
     const current=now(),expires=marketBatteryOfferExpiresAt(payload);
-    const offers=selectExpansionBatteryGuideOffers(locale,payload,current);
+    const offers=select(payload,current);
     if(!offers.length||!Number.isFinite(expires)||expires<=current)return;
-    const token=version,list=doc.createElement("ul");list.dataset.batteryGuideList="";list.className="guide-offer-list";
+    const token=version,list=doc.createElement("ul");list.dataset[listKey]="";list.className="guide-offer-list";
     const currency=new Intl.NumberFormat(copy.market,{style:"currency",currency:"EUR"});
     for(const offer of offers){
       const item=doc.createElement("li");const {voltageV,capacityAh,bmsContinuousCurrentA}=offer.specs;
       append(item,"strong",offer.name);
-      append(item,"p",voltageV+" V · "+capacityAh+" Ah · "+bmsContinuousCurrentA+copy.continuous);
+      append(item,"p",battery?voltageV+" V · "+capacityAh+" Ah · "+bmsContinuousCurrentA+copy.continuous:EXACT_COMPONENTS[kind].label);
       append(item,"p",currency.format(offer.priceCzk)+copy.price,"guide-offer-price");
       const link=append(item,"a",copy.cta,"button button-primary");
-      link.href=expansionBatteryGuideLink(locale,offer);link.target="_blank";link.rel="sponsored noopener noreferrer";
-      Object.assign(link.dataset,{affiliateClick:"",merchant:offer.merchant,category:"battery",source:"editorial-comparison",productId:offer.id,offerExpiresAt:String(expires)});
+      link.href=battery?expansionBatteryGuideLink(locale,offer):expansionComponentGuideLink(locale,kind,offer);link.target="_blank";link.rel="sponsored noopener noreferrer";
+      Object.assign(link.dataset,{affiliateClick:"",merchant:offer.merchant,category:kind,source:"editorial-comparison",productId:offer.id,offerExpiresAt:String(expires)});
       const guard=event=>{
-        if(token!==version || !selectExpansionBatteryGuideOffers(locale,payload,now()).some(p=>p.id===offer.id&&p.priceCzk===offer.priceCzk&&p.affiliateUrl===offer.affiliateUrl)){
+        if(token!==version || !select(payload,now()).some(p=>p.id===offer.id&&p.priceCzk===offer.priceCzk&&p.affiliateUrl===offer.affiliateUrl)){
           event.preventDefault();event.stopPropagation();clear();return;
         }
         if(event.type==="auxclick"?event.button===1:event.button===0||event.button===undefined)
@@ -63,12 +94,12 @@ export async function mountExpansionBatteryGuide(root,{fetchImpl=globalThis.fetc
       };
       link.addEventListener("click",guard);link.addEventListener("auxclick",guard);list.append(item);
     }
-    root.append(list);fallback.hidden=true;root.dataset.liveOffers=String(offers.length);root.dataset.batteryGuideState="shown";tracker?.scan();
+    root.append(list);fallback.hidden=true;root.dataset.liveOffers=String(offers.length);root.dataset[stateKey]="shown";tracker?.scan();
     timer=windowRoot?.setTimeout?.(render,Math.max(1,expires-now()+1));
   };
   const refresh=()=>{
     if(pending)return pending;
-    version++;payload=null;clear();root.dataset.batteryGuideState="loading";
+    version++;payload=null;clear();root.dataset[stateKey]="loading";
     pending=(async()=>{
       try{
         const r=await fetchImpl(`/data/products-${locale}.json`,{cache:"no-store",redirect:"error",signal:AbortSignal.timeout(12000)});
@@ -86,4 +117,6 @@ export async function mountExpansionBatteryGuide(root,{fetchImpl=globalThis.fetc
 if(typeof document!=="undefined"&&typeof window!=="undefined"){
   const root=document.querySelector("[data-expansion-battery-guide]");
   if(root)void mountExpansionBatteryGuide(root);
+  const component=document.querySelector("[data-expansion-component-guide]");
+  if(component)void mountExpansionComponentGuide(component);
 }
