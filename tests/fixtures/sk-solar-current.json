@@ -1,0 +1,102 @@
+{
+  "generatedAt": "2026-12-31T03:25:13.003Z",
+  "market": "sk-SK",
+  "currency": "EUR",
+  "sources": {
+    "allpowers_eu": {
+      "status": "ok",
+      "parsedProducts": 43,
+      "relevantProducts": 21,
+      "technicallyVerifiedPowerStations": 5
+    }
+  },
+  "products": [
+    {
+      "id": "allpowers_eu:10143263129907",
+      "merchant": "allpowers_eu",
+      "name": "ALLPOWERS 4PCS SF100 Flexible Solar Panel 100W",
+      "description": "ALLPOWERS 4PCS SF100 Flexible Solar Panel 400W Kit Expand your off-grid solar setup with the ALLPOWERS 4PCS SF100 Flexible Solar Panel Kit. Featuring four ALLPOWERS SF100 100W flexible solar panels, this kit delivers a combined rated output of up to 400W. Equipped with high-efficiency monocrystalline solar cells, the panels offer up to 25% solar conversion efficiency to help you make better use of available sunlight. With a lightweight and flexible construction, each SF100 panel weighs only 2.39",
+      "categoryPath": "Solar Panel",
+      "category": "solar_panel",
+      "brand": "ALLPOWERS",
+      "priceCzk": 378,
+      "priceCurrency": "EUR",
+      "available": true,
+      "productUrl": "https://iallpowers.eu/products/allpowers-4pcs-sf100-flexible-solar-panel-100w",
+      "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=38934&awinaffid=3044971&ued=https%3A%2F%2Fiallpowers.eu%2Fproducts%2Fallpowers-4pcs-sf100-flexible-solar-panel-100w",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0747/3135/6467/files/ALLPOWERS-4PCS-SF100-Flexible-Solar-Panel-100W-ALLPOWERS-120473913.jpg?v=1775745984",
+      "specs": {
+        "voltageV": 24,
+        "capacityAh": null,
+        "capacityWh": null,
+        "powerW": 100,
+        "currentA": 4.58,
+        "chargingVoltagesV": [],
+        "chargingInputVoltagesV": [],
+        "chargingBatteryTypes": [],
+        "batteryType": null,
+        "pureSine": null,
+        "solarInputW": null,
+        "dcOutputA": null
+      }
+    },
+    {
+      "id": "allpowers_eu:9875554074931",
+      "merchant": "allpowers_eu",
+      "name": "ALLPOWERS SE100 Solar Panel 100W",
+      "description": "ALLPOWERS SE100 Portable Solar Panel 100W Enjoy convenient solar charging wherever you go with the ALLPOWERS SE100 100W Foldable Solar Panel. Featuring high-efficiency monocrystalline solar cells and a durable ETFE surface, the SE100 delivers up to 100W of solar power with a conversion efficiency of up to 25%. Designed for portability and outdoor use, this lightweight foldable solar panel features an integrated adjustable kickstand, allowing you to position it toward the sun for better solar exp",
+      "categoryPath": "Solar Panel",
+      "category": "solar_panel",
+      "brand": "ALLPOWERS",
+      "priceCzk": 118,
+      "priceCurrency": "EUR",
+      "available": true,
+      "productUrl": "https://iallpowers.eu/products/solax-se100",
+      "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=38934&awinaffid=3044971&ued=https%3A%2F%2Fiallpowers.eu%2Fproducts%2Fsolax-se100",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0747/3135/6467/files/ALLPOWERS-SOLAX-SE100-Solar-Panel-100W-ALLPOWERS-120480567.jpg?v=1776411699",
+      "specs": {
+        "voltageV": 12,
+        "capacityAh": null,
+        "capacityWh": null,
+        "powerW": 100,
+        "currentA": 5.33,
+        "chargingVoltagesV": [],
+        "chargingInputVoltagesV": [],
+        "chargingBatteryTypes": [],
+        "batteryType": null,
+        "pureSine": null,
+        "solarInputW": null,
+        "dcOutputA": null
+      }
+    },
+    {
+      "id": "allpowers_eu:8431037645107",
+      "merchant": "allpowers_eu",
+      "name": "ALLPOWERS SF100 Flexible Solar Panel 100W",
+      "description": "ALLPOWERS SF100 Flexible Solar Panel 100W Harness solar energy wherever you go with the ALLPOWERS SF100 100W Flexible Solar Panel. Featuring high-efficiency monocrystalline solar cells with a conversion efficiency of up to 25%, this lightweight and flexible solar panel provides a convenient charging solution for off-grid applications. Designed for versatile installation, the SF100 is suitable for selected curved and flat surfaces, making it a practical choice for RVs, campervans, boats, caravans",
+      "categoryPath": "Solar Panel",
+      "category": "solar_panel",
+      "brand": "ALLPOWERS",
+      "priceCzk": 118,
+      "priceCurrency": "EUR",
+      "available": true,
+      "productUrl": "https://iallpowers.eu/products/allpowers-sf100-flexible-solar-panel-100w",
+      "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=38934&awinaffid=3044971&ued=https%3A%2F%2Fiallpowers.eu%2Fproducts%2Fallpowers-sf100-flexible-solar-panel-100w",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0747/3135/6467/files/ALLPOWERS-SF100-Flexible-Solar-Panel-100W-ALLPOWERS-30185590.jpg?v=1778256426",
+      "specs": {
+        "voltageV": 24,
+        "capacityAh": null,
+        "capacityWh": null,
+        "powerW": 100,
+        "currentA": 4.58,
+        "chargingVoltagesV": [],
+        "chargingInputVoltagesV": [],
+        "chargingBatteryTypes": [],
+        "batteryType": null,
+        "pureSine": null,
+        "solarInputW": null,
+        "dcOutputA": null
+      }
+    }
+  ]
+}

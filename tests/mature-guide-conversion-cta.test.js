@@ -42,6 +42,7 @@ function routeFile(route) {
 }
 
 const TECHNICAL_ONLY_CTA = new Map([
+  ["/sk/sprievodca/kolko-w-solarnych-panelov/", "Výsledok je orientačný výpočet Wp, nie potvrdenie kompatibility konkrétneho výrobku."],
   ["/pruvodce/kabely-a-pojistky-12-v/", "Výsledek je podklad ke kontrole, nikoli instalační pokyn."],
   ["/pruvodce/jak-vybrat-dc-dc-nabijecku/", "Konkrétní modely automaticky neschvaluje"],
   // Native SK/PL/HU calculators return a transparent technical calculation;
@@ -64,7 +65,6 @@ const TECHNICAL_ONLY_CTA = new Map([
 ]);
 
 const QUALIFIED_BUILDER_CTA = new Map([
-  ["/sk/sprievodca/kolko-w-solarnych-panelov/", "Výpočet je bezplatný a bez registrácie; po výsledku môžete porovnať dostupné ponuky podľa vypočítaných parametrov. Ich konečnú kompatibilitu overte podľa dokumentácie."],
   ["/pl/poradnik/ile-wat-paneli-solarnych-do-kampera/", "Obliczenie jest bezpłatne i nie wymaga rejestracji; po wyniku możesz porównać dostępne oferty według obliczonych parametrów. Ostateczną zgodność sprawdź w dokumentacji."],
   ["/pruvodce/kolik-w-solarnich-panelu/", "Výpočet je zdarma a bez registrace; po výsledku můžete porovnat dostupné nabídky podle vypočtených parametrů. Jejich konečnou kompatibilitu ověřte podle dokumentace."],
   ["/pruvodce/spotreba-kompresorove-lednice/", "Výpočet je zdarma a bez registrace; po výsledku můžete porovnat dostupné ověřené nabídky podle vypočtených parametrů; úplnou kompatibilitu ověřte zvlášť."],
