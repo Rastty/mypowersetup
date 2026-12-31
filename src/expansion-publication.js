@@ -21,6 +21,9 @@ const CONFIG = Object.freeze({
 
 const EXPANSION_ARTICLE_DATES = Object.freeze({ datePublished: "2026-08-30", dateModified: "2026-09-07" });
 const EXPANSION_ARTICLE_MODIFIED_OVERRIDES = Object.freeze({
+  "/pt/guias/lifepo4-vs-agm-autocaravana/": "2026-12-31",
+  "/ro/ghiduri/lifepo4-sau-agm-autorulota/": "2026-12-31",
+  "/si/vodici/lifepo4-ali-agm-avtodom/": "2026-12-31",
   "/pt/guias/quantos-watts-paineis-solares-autocaravana/": "2026-12-31",
   "/ro/ghiduri/cate-panouri-solare-autorulota/": "2026-12-31",
   "/si/vodici/koliko-soncnih-panelov-avtodom/": "2026-12-31",
@@ -334,6 +337,7 @@ export function publicizeExpansionHtml(html, market, route, { home = false } = {
   output = synchronizePublicHreflang(output, route);
   const canonical = `https://mypowersetup.com${route}`;
   const additions = [];
+  if (output.includes('data-component-kind="winter_battery"') && !output.includes('/guide-comparison.css')) additions.push('<link rel="stylesheet" href="/guide-comparison.css">');
   if (!/rel="canonical"/.test(output)) additions.push(`<link rel="canonical" href="${canonical}">`);
   if (home) {
     output = addStaticHomeLanguageLinks(output, market);

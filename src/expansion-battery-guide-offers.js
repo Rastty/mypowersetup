@@ -49,7 +49,11 @@ export function expansionComponentGuideLink(locale,kind,offer){
 const WINTER_COPY=Object.freeze({
   cz:{market:"cs-CZ",lang:"cs",price:" · cena z poslední aktualizace; konečnou cenu a dopravu ověřte v košíku",cta:"Ověřit cenu a dostupnost →",labels:["Základní 100 Ah / 12,8 V · nabíjení od 0 °C podle výrobce; nepočítejte s vyhříváním ani automatickou blokací chladu.","Samovyhřívaná 100 Ah / 12,8 V · výrobce uvádí minimálně 15 A pro ohřev a jeho ukončení při +5 °C; ověřte revizi a všechny zdroje."]},
   sk:{market:"sk-SK",lang:"sk",price:" · cena z poslednej aktualizácie; konečnú cenu a dopravu overte v košíku",cta:"Overiť cenu a dostupnosť →",labels:["Základná 100 Ah / 12,8 V · nabíjanie od 0 °C podľa výrobcu; nepredpokladajte vyhrievanie ani automatickú ochranu proti nabíjaniu v mraze.","Samovyhrievaná 100 Ah / 12,8 V · výrobca uvádza aspoň 15 A na ohrev a ukončenie pri +5 °C; overte revíziu a všetky zdroje."]},
-  pl:{market:"pl-PL",lang:"pl",price:" · cena z ostatniej aktualizacji w EUR; cenę końcową i dostawę sprawdź w koszyku",cta:"Sprawdź cenę i dostępność →",labels:["Standardowy 100 Ah / 12,8 V · ładowanie od 0 °C według producenta; nie zakładaj podgrzewania ani automatycznej blokady ładowania na mrozie.","Samopodgrzewający 100 Ah / 12,8 V · producent podaje co najmniej 15 A do uruchomienia podgrzewania i zakończenie przy +5 °C; sprawdź wersję i wszystkie źródła ładowania."]}
+  pl:{market:"pl-PL",lang:"pl",price:" · cena z ostatniej aktualizacji w EUR; cenę końcową i dostawę sprawdź w koszyku",cta:"Sprawdź cenę i dostępność →",labels:["Standardowy 100 Ah / 12,8 V · ładowanie od 0 °C według producenta; nie zakładaj podgrzewania ani automatycznej blokady ładowania na mrozie.","Samopodgrzewający 100 Ah / 12,8 V · producent podaje co najmniej 15 A do uruchomienia podgrzewania i zakończenie przy +5 °C; sprawdź wersję i wszystkie źródła ładowania."]},
+  hu:{"market":"hu-HU","lang":"hu","price":" · ár az utolsó frissítéskor, euróban; a végleges árat és szállítást a kosárban ellenőrizd","cta":"Ár és készlet ellenőrzése →","labels":["Normál 100 Ah / 12,8 V · a gyártó szerint töltés 0 °C-tól; ne feltételezz fűtést vagy automatikus hidegvédelmet.","Önfűtő 100 Ah / 12,8 V · a gyártó szerint legalább 15 A szükséges a fűtéshez, amely +5 °C-nál leáll; ellenőrizd a verziót és minden töltőforrást."]},
+  ro:{"market":"ro-RO","lang":"ro","price":" · preț din ultima actualizare; verifică prețul final și transportul în coș","cta":"Verifică prețul și disponibilitatea →","labels":["Standard 100 Ah / 12,8 V · încărcare de la 0 °C conform producătorului; nu presupune încălzire sau blocare automată la frig.","Autoîncălzire 100 Ah / 12,8 V · producătorul indică minimum 15 A pentru încălzire și oprire la +5 °C; verifică versiunea și toate sursele."]},
+  si:{"market":"sl-SI","lang":"sl","price":" · cena zadnje posodobitve; končno ceno in dostavo preveri v košarici","cta":"Preveri ceno in zalogo →","labels":["Običajna 100 Ah / 12,8 V · polnjenje od 0 °C po podatkih proizvajalca; ne predpostavljaj gretja ali samodejne zaščite pred polnjenjem v mrazu.","Samogrelna 100 Ah / 12,8 V · proizvajalec navaja vsaj 15 A za gretje in zaključek pri +5 °C; preveri različico in vse polnilne vire."]},
+  pt:{"market":"pt-PT","lang":"pt","price":" · preço da última atualização; confirma preço final e portes no carrinho","cta":"Verificar preço e disponibilidade →","labels":["Normal 100 Ah / 12,8 V · carregamento a partir de 0 °C segundo o fabricante; não pressuponhas aquecimento ou bloqueio automático a frio.","Autoaquecimento 100 Ah / 12,8 V · o fabricante indica pelo menos 15 A para aquecer e fim a +5 °C; verifica a versão e todas as fontes."]}
 });
 const WINTER_PRODUCTS=Object.freeze([
   Object.freeze({id:"powerqueen_eu:7752821768412",name:"Power Queen 12V 100Ah LiFePO4 Battery, Built-in 100A BMS",path:"power-queen-12v-100ah-lifepo4-deep-cycle-battery"}),
@@ -61,13 +65,17 @@ export function selectWinterBatteryGuideOffers(locale,payload,now=Date.now()){
   // PL is a mixed-currency catalog, but these exact two records must be EUR.
   if(!Object.hasOwn(WINTER_COPY,locale)||!Array.isArray(payload?.products)||payload.sources?.powerqueen_eu?.status!=="ok"||!Number.isFinite(expires)||expires<=now||expires-now>72*3600000)return [];
   if(locale==="cz"?(payload.market!=null||payload.currency!=null):(payload.market!==copy.market||!(locale==="pl"?["EUR","mixed"].includes(payload.currency):payload.currency==="EUR")))return [];
+  if(["ro","si","pt"].includes(locale)){
+    const source=payload.sources.powerqueen_eu;
+    if(source.awinMerchantId!==97025||source.affiliateId!==3044971||source.shippingEligible!==true)return [];
+  }
   const result=[];
   for(const exact of WINTER_PRODUCTS){
     const dest="https://www.ipowerqueen.de/en/products/"+exact.path;
     const matches=payload.products.filter(p=>p?.id===exact.id||p?.productUrl===dest);
     if(matches.length!==1)continue;
     const p=matches[0],spec=p.specs;
-    if(p.id!==exact.id||p.name!==exact.name||p.productUrl!==dest||p.merchant!=="powerqueen_eu"||p.category!=="battery"||(p.network!=null&&p.network!=="awin")||p.marketEligible===false||p.available!==true||p.staleSource===true||p.priceCurrency!=="EUR"||!Number.isFinite(p.priceCzk)||p.priceCzk<=0||p.priceCzk>=10000||spec?.voltageV!==12||spec.capacityAh!==100||spec.batteryType!=="lifepo4"||spec.currentA!==100)continue;
+    if(p.id!==exact.id||p.name!==exact.name||p.productUrl!==dest||p.merchant!=="powerqueen_eu"||p.category!=="battery"||(p.network!=null&&p.network!=="awin")||(["ro","si","pt"].includes(locale)?p.marketEligible!==true:p.marketEligible===false)||p.available!==true||p.staleSource===true||p.priceCurrency!=="EUR"||!Number.isFinite(p.priceCzk)||p.priceCzk<=0||p.priceCzk>=10000||spec?.voltageV!==12||spec.capacityAh!==100||spec.batteryType!=="lifepo4"||spec.currentA!==100)continue;
     const expected=new URL("https://www.awin1.com/cread.php");
     expected.searchParams.set("awinmid","97025");expected.searchParams.set("awinaffid","3044971");expected.searchParams.set("ued",dest);
     if(p.affiliateUrl!==expected.href)continue;
