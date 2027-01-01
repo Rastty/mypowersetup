@@ -11,6 +11,13 @@ const COPY = Object.freeze({
   si:{market:"sl-SI",lang:"sl",price:" · cena zadnje posodobitve",cta:"Preveri ceno in zalogo →",continuous:" A, stalni tok praznjenja po podatkih proizvajalca"},
   pt:{market:"pt-PT",lang:"pt",price:" · preço da última atualização",cta:"Verificar preço e disponibilidade →",continuous:" A, descarga contínua segundo o fabricante"}
 });
+// Established exact Butler offer is also verified in the three mature markets.
+const DCDC_COPY=Object.freeze({
+  ...COPY,
+  pl:{market:"pl-PL",lang:"pl",cta:"Sprawdź cenę i dostępność →"},
+  sk:{market:"sk-SK",lang:"sk",cta:"Overiť cenu a dostupnosť →"},
+  hu:{market:"hu-HU",lang:"hu",cta:"Ár és készlet ellenőrzése →"}
+});
 export function selectExpansionBatteryGuideOffers(locale, payload, now=Date.now()) {
   if (!Object.hasOwn(COPY, locale)) return [];
   return reviewedMarketBatteryOffers(locale,payload,now)
@@ -51,7 +58,7 @@ function butlerStockExpiresAt(offer){
   return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===stamp?t+15*86400000:NaN;
 }
 function selectButlerDcdcGuideOffers(locale,payload,now){
-  if(!Object.hasOwn(COPY,locale)||payload?.market!==COPY[locale].market||payload.currency!=="EUR"||!Array.isArray(payload.products))return [];
+  if(!Object.hasOwn(DCDC_COPY,locale)||payload?.market!==DCDC_COPY[locale].market||!(locale==="pl"?["EUR","mixed"].includes(payload.currency):payload.currency==="EUR")||!Array.isArray(payload.products))return [];
   const expires=marketBatteryOfferExpiresAt(payload),def=BUTLER_VICTRON_ORION_XS_12_12_50,dest="https://www.butlertechnik.com"+def.exactPath;
   if(!Number.isFinite(expires)||expires<=now||expires-now>72*3600000)return [];
   const matches=payload.products.filter(p=>p?.id===def.id||p?.productUrl===dest);
@@ -127,9 +134,9 @@ export function mountExpansionComponentGuide(root,options){
   return mountGuide(root,root?.dataset?.expansionComponentGuide,kind,options);
 }
 async function mountGuide(root,locale,kind,{fetchImpl=globalThis.fetch,now=Date.now,windowRoot=globalThis.window}={}) {
-  const winter=kind==="winter_battery";
-  if((winter?!Object.hasOwn(WINTER_COPY,locale):!Object.hasOwn(COPY,locale))||typeof fetchImpl!=="function")return null;
-  const copy=winter?WINTER_COPY[locale]:COPY[locale],doc=root.ownerDocument,battery=kind==="battery";
+  const winter=kind==="winter_battery",copies=winter?WINTER_COPY:kind==="dc_charger"?DCDC_COPY:COPY;
+  if(!Object.hasOwn(copies,locale)||typeof fetchImpl!=="function")return null;
+  const copy=copies[locale],doc=root.ownerDocument,battery=kind==="battery";
   const key=battery?"battery":"component",listKey=key+"GuideList",stateKey=key+"GuideState";
   const select=(payload,time)=>winter?selectWinterBatteryGuideOffers(locale,payload,time):battery?selectExpansionBatteryGuideOffers(locale,payload,time):selectExpansionComponentGuideOffers(locale,kind,payload,time);
   if(doc.documentElement.lang.split("-")[0]!==copy.lang)return null;
@@ -150,7 +157,7 @@ async function mountGuide(root,locale,kind,{fetchImpl=globalThis.fetch,now=Date.
     if(!offers.length||!Number.isFinite(expires)||expires<=current)return;
     const token=version,list=doc.createElement("ul");list.dataset[listKey]="";list.className="guide-offer-list";
     const currency=new Intl.NumberFormat(copy.market,{style:"currency",currency:kind==="dc_charger"?"GBP":"EUR"});
-    const priceNote=kind==="dc_charger"?({ro:" · fără TVA, fără transport și eventuale taxe de import",si:" · brez DDV, dostave in morebitnih uvoznih dajatev",pt:" · sem IVA, portes e eventuais encargos de importação"})[locale]:copy.price;
+    const priceNote=kind==="dc_charger"?({pl:" · bez VAT, dostawy i ewentualnych opłat importowych",sk:" · bez DPH, dopravy a prípadných dovozných poplatkov",hu:" · áfa, szállítás és az esetleges importköltségek nélkül",ro:" · fără TVA, fără transport și eventuale taxe de import",si:" · brez DDV, dostave in morebitnih uvoznih dajatev",pt:" · sem IVA, portes e eventuais encargos de importação"})[locale]:copy.price;
     for(const offer of offers){
       const item=doc.createElement("li");const {voltageV,capacityAh,bmsContinuousCurrentA}=offer.specs;
       append(item,"strong",offer.name);
