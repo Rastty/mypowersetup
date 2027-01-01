@@ -30,9 +30,9 @@ const EXPANSION_ARTICLE_MODIFIED_OVERRIDES = Object.freeze({
   "/pt/guias/carregador-230v-bateria-autocaravana/": "2026-12-31",
   "/ro/ghiduri/incarcator-230v-baterie-autorulota/": "2026-12-31",
   "/si/vodici/230v-polnilnik-baterije-avtodom/": "2026-12-31",
-  "/pt/guias/carregador-dc-dc-autocaravana/": "2026-12-26",
-  "/ro/ghiduri/incarcator-dc-dc-autorulota/": "2026-12-26",
-  "/si/vodici/dc-dc-polnilnik-avtodom/": "2026-12-26",
+  "/pt/guias/carregador-dc-dc-autocaravana/": "2027-01-01",
+  "/ro/ghiduri/incarcator-dc-dc-autorulota/": "2027-01-01",
+  "/si/vodici/dc-dc-polnilnik-avtodom/": "2027-01-01",
   "/pt/guias/como-escolher-controlador-mppt/": "2026-12-31",
   "/ro/ghiduri/regulator-mppt-autorulota/": "2026-12-31",
   "/si/vodici/mppt-regulator-avtodom/": "2026-12-31",
@@ -337,7 +337,7 @@ export function publicizeExpansionHtml(html, market, route, { home = false } = {
   output = synchronizePublicHreflang(output, route);
   const canonical = `https://mypowersetup.com${route}`;
   const additions = [];
-  if (output.includes('data-component-kind="winter_battery"') && !output.includes('/guide-comparison.css')) additions.push('<link rel="stylesheet" href="/guide-comparison.css">');
+  if ((output.includes('data-component-kind="winter_battery"') || output.includes('data-component-kind="dc_charger"')) && !output.includes('/guide-comparison.css')) additions.push('<link rel="stylesheet" href="/guide-comparison.css">');
   if (!/rel="canonical"/.test(output)) additions.push(`<link rel="canonical" href="${canonical}">`);
   if (home) {
     output = addStaticHomeLanguageLinks(output, market);

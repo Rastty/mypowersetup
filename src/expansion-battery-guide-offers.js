@@ -1,3 +1,4 @@
+import { validateButlerExpansionProduct, BUTLER_VICTRON_ORION_XS_12_12_50 } from "./affiliate-butler.js";
 import { reviewedMarketBatteryOffers, marketBatteryOfferExpiresAt } from "./market-battery-calculator-offers.js?v=20261230-eu-guide";
 import { decorateAwinAffiliateUrl } from "./awin-attribution.js";
 import { createVerifiedGuideImpressionTracker } from "./guide-offer-impressions.js";
@@ -24,10 +25,12 @@ export function expansionBatteryGuideLink(locale, offer) {
 // Editorial examples only. Keep the existing source catalog, exact Awin
 // destination, and guarded display; no inferred electrical compatibility.
 const EXACT_COMPONENTS=Object.freeze({
+  dc_charger:Object.freeze({placement:"dcdc_guide",label:"12 → 12 V · 1–50 A · ORI121217040"}),
   controller:Object.freeze({id:"powerqueen_eu:7926322168028",name:"Power Queen MPPT 12/24V 30A solar charge controller with Bluetooth module",path:"power-queen-12-24v-30amp-mppt-solar-charge-controller-and-bluetooth-adapter",category:"controller",placement:"mppt_guide",label:"12/24 V · 30 A · 450/900 Wp · 100 V PV max.",specs:s=>s?.mppt===true&&s.currentA===30&&s.systemVoltagesV?.length===2&&s.systemVoltagesV.includes(12)&&s.systemVoltagesV.includes(24)&&s.maxPvWattsBySystemVoltage?.[12]===450&&s.maxPvWattsBySystemVoltage?.[24]===900}),
   shore_charger:Object.freeze({id:"powerqueen_eu:7752850145500",name:"Power Queen 29.2V 20A LiFePO4 battery charger for 24V LiFePO4 battery",path:"power-queen-29-2v-20-amp-lithium-lifepo4-battery-charger",category:"shore_charger",placement:"shore_guide",label:"24 V LiFePO₄ · 29,2 V / 20 A · 100–240 V AC / 50–60 Hz",specs:s=>s?.voltageV===24&&s.currentA===20&&s.batteryType==="lifepo4"&&s.chargingVoltagesV?.length===1&&s.chargingVoltagesV[0]===24&&s.chargingBatteryTypes?.length===1&&s.chargingBatteryTypes[0]==="lifepo4"})
 });
 export function selectExpansionComponentGuideOffers(locale,kind,payload,now=Date.now()){
+  if(kind==="dc_charger")return selectButlerDcdcGuideOffers(locale,payload,now);
   const c=COPY[locale],exact=EXACT_COMPONENTS[kind],expires=marketBatteryOfferExpiresAt(payload),source=payload?.sources?.powerqueen_eu;
   if(!Object.hasOwn(COPY,locale)||!Object.hasOwn(EXACT_COMPONENTS,kind)||payload?.market!==c.market||payload.currency!=="EUR"||!Array.isArray(payload.products)||source?.status!=="ok"||source.awinMerchantId!==97025||source.affiliateId!==3044971||source.shippingEligible!==true||!Number.isFinite(expires)||expires<=now||expires-now>72*3600000)return [];
   const dest="https://www.ipowerqueen.de/en/products/"+exact.path;
@@ -37,6 +40,29 @@ export function selectExpansionComponentGuideOffers(locale,kind,payload,now=Date
   if(p.id!==exact.id||p.productUrl!==dest||p.name!==exact.name||p.merchant!=="powerqueen_eu"||p.category!==kind||(p.network!=null&&p.network!=="awin")||p.marketEligible!==true||p.available!==true||p.staleSource===true||p.priceCurrency!=="EUR"||!Number.isFinite(p.priceCzk)||p.priceCzk<=0||!exact.specs(p.specs))return [];
   try{const a=new URL(p.affiliateUrl);
     if(a.origin!=="https://www.awin1.com"||a.pathname!=="/cread.php"||a.username||a.password||a.hash||a.searchParams.size!==3||["awinmid","awinaffid","ued"].some(k=>a.searchParams.getAll(k).length!==1)||a.searchParams.get("awinmid")!=="97025"||a.searchParams.get("awinaffid")!=="3044971"||a.searchParams.get("ued")!==dest)return [];
+  }catch{return [];}
+  return [p];
+}
+// Reuse the already activated exact Butler product and source validation.
+function butlerStockExpiresAt(offer){
+  const stamp=offer?.evidence?.stockVerifiedAt;
+  if(typeof stamp!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(stamp))return NaN;
+  const t=Date.parse(stamp+"T00:00:00Z");
+  return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===stamp?t+15*86400000:NaN;
+}
+function selectButlerDcdcGuideOffers(locale,payload,now){
+  if(!Object.hasOwn(COPY,locale)||payload?.market!==COPY[locale].market||payload.currency!=="EUR"||!Array.isArray(payload.products))return [];
+  const expires=marketBatteryOfferExpiresAt(payload),def=BUTLER_VICTRON_ORION_XS_12_12_50,dest="https://www.butlertechnik.com"+def.exactPath;
+  if(!Number.isFinite(expires)||expires<=now||expires-now>72*3600000)return [];
+  const matches=payload.products.filter(p=>p?.id===def.id||p?.productUrl===dest);
+  if(matches.length!==1)return [];
+  const p=matches[0],stockExpiry=butlerStockExpiresAt(p);
+  if(p.name!==def.name||p.id!==def.id||p.productUrl!==dest||p.category!=="dc_charger"||p.network!=="awin"||p.staleSource===true||!Number.isFinite(p.priceCzk)||!Number.isFinite(stockExpiry)||stockExpiry<=now||stockExpiry-now>15*86400000)return [];
+  if(JSON.stringify(p.specs?.inputVoltagesV)!=="[12]"||JSON.stringify(p.specs?.chargingVoltagesV)!=="[12]")return [];
+  const stamp=p.evidence?.trackingVerifiedAt;
+  if(!Number.isFinite(Date.parse(stamp))||Date.parse(stamp)>now)return [];
+  try {validateButlerExpansionProduct(p,{market:locale,source:payload.sources?.butler_technik});
+    const u=new URL(p.affiliateUrl);if(u.searchParams.size!==3)return [];
   }catch{return [];}
   return [p];
 }
@@ -109,7 +135,7 @@ async function mountGuide(root,locale,kind,{fetchImpl=globalThis.fetch,now=Date.
   if(doc.documentElement.lang.split("-")[0]!==copy.lang)return null;
   const fallback=root.querySelector("[data-"+key+"-guide-fallback]");
   if(!fallback)return null;
-  const tracker=createVerifiedGuideImpressionTracker({documentRoot:doc,sections:[root],getAnalytics:()=>windowRoot?.MyPowerSetupAnalytics,Observer:windowRoot?.IntersectionObserver,allowedMerchants:["powerqueen_eu"],now});
+  const tracker=createVerifiedGuideImpressionTracker({documentRoot:doc,sections:[root],getAnalytics:()=>windowRoot?.MyPowerSetupAnalytics,Observer:windowRoot?.IntersectionObserver,allowedMerchants:kind==="dc_charger"?["butler_technik"]:["powerqueen_eu"],now});
   let timer,payload=null,pending,version=0;
   const clear=()=>{
     if(timer!==undefined)windowRoot?.clearTimeout?.(timer);
@@ -118,16 +144,18 @@ async function mountGuide(root,locale,kind,{fetchImpl=globalThis.fetch,now=Date.
   };
   const render=()=>{
     clear();
-    const current=now(),expires=marketBatteryOfferExpiresAt(payload);
+    const current=now();
     const offers=select(payload,current);
+    const expires=kind==="dc_charger"?Math.min(marketBatteryOfferExpiresAt(payload),butlerStockExpiresAt(offers[0])):marketBatteryOfferExpiresAt(payload);
     if(!offers.length||!Number.isFinite(expires)||expires<=current)return;
     const token=version,list=doc.createElement("ul");list.dataset[listKey]="";list.className="guide-offer-list";
-    const currency=new Intl.NumberFormat(copy.market,{style:"currency",currency:"EUR"});
+    const currency=new Intl.NumberFormat(copy.market,{style:"currency",currency:kind==="dc_charger"?"GBP":"EUR"});
+    const priceNote=kind==="dc_charger"?({ro:" · fără TVA, fără transport și eventuale taxe de import",si:" · brez DDV, dostave in morebitnih uvoznih dajatev",pt:" · sem IVA, portes e eventuais encargos de importação"})[locale]:copy.price;
     for(const offer of offers){
       const item=doc.createElement("li");const {voltageV,capacityAh,bmsContinuousCurrentA}=offer.specs;
       append(item,"strong",offer.name);
       append(item,"p",winter?copy.labels[WINTER_PRODUCTS.findIndex(p=>p.id===offer.id)]:battery?voltageV+" V · "+capacityAh+" Ah · "+bmsContinuousCurrentA+copy.continuous:EXACT_COMPONENTS[kind].label);
-      append(item,"p",currency.format(offer.priceCzk)+copy.price,"guide-offer-price");
+      append(item,"p",currency.format(offer.priceCzk)+priceNote,"guide-offer-price");
       const link=append(item,"a",copy.cta,"button button-primary");
       link.href=winter?winterBatteryGuideLink(locale,offer):battery?expansionBatteryGuideLink(locale,offer):expansionComponentGuideLink(locale,kind,offer);link.target="_blank";link.rel="sponsored noopener noreferrer";
       Object.assign(link.dataset,{affiliateClick:"",merchant:offer.merchant,category:winter?"battery":kind,source:"editorial-comparison",productId:offer.id,offerExpiresAt:String(expires)});
