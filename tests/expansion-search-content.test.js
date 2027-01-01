@@ -107,7 +107,7 @@ test("localized DC-DC guides distinguish input limits from 50A output", () => {
     ["si", "/si/vodici/dc-dc-polnilnik-avtodom/", renderSloveniaPrivateContentPage],
   ]) {
     const html = publicizeExpansionHtml(render(route), market, route, { home: false });
-    for (const token of ["ORI121217040", "12→12 V", "1–50 A", "280 W", "420 W", "700 W", "338 W", "3 h 13 min", "2 h 9 min", "1 h 17 min", "2 h 40 min", "12,5 V", "90", "https://www.victronenergy.com/media/pg/Orion_XS_12-12-50A_DC-DC_battery_charger/en/technical-data.html", 'dateModified":"2026-12-26"', 'href="/' + market + '/#calculator-preview"']) {
+    for (const token of ["ORI121217040", "12→12 V", "1–50 A", "280 W", "420 W", "700 W", "338 W", "3 h 13 min", "2 h 9 min", "1 h 17 min", "2 h 40 min", "12,5 V", "90", "https://www.victronenergy.com/media/pg/Orion_XS_12-12-50A_DC-DC_battery_charger/en/technical-data.html", 'dateModified":"2027-01-01"', 'href="/' + market + '/#calculator-preview"']) {
       assert.ok(html.includes(token), market + ": " + token);
     }
     assert.ok(!html.includes("awin1.com/cread.php"), market + ": use catalog through calculator, not a static affiliate link");
