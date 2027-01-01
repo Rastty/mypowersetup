@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T10:58:36.749Z",
+  "generatedAt": "2027-01-01T18:10:58.257Z",
   "market": "sk-SK",
   "currency": "EUR",
   "sources": {
@@ -69,7 +69,7 @@
       "relevantProducts": 15,
       "liveSupplements": 0,
       "liveOfferChecks": 12,
-      "liveOfferVerified": 10,
+      "liveOfferVerified": 9,
       "liveOfferRedirects": 2,
       "powerStations": 12,
       "technicallyVerifiedPowerStations": 6,
@@ -1659,7 +1659,7 @@
       "categoryPath": "",
       "category": "power_station",
       "brand": "OXE",
-      "priceCzk": 2162.4,
+      "priceCzk": null,
       "priceCurrency": "EUR",
       "available": false,
       "productUrl": "https://www.oxepower.sk/oxe-powerstation-s1000-a-2x-solarny-panel-sp100w/",
