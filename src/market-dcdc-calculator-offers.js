@@ -1,6 +1,8 @@
 import { affiliateProgramEnded } from "./retired-affiliate-merchants.js";
 import { addVerifiedVictronChargingProfiles } from "./victron-orion-charging-profiles.js";
 import { addReviewedDcdcValueProfile } from "./reviewed-dcdc-value-profiles.js";
+import { selectExpansionComponentGuideOffers } from "./expansion-battery-guide-offers.js";
+import { BUTLER_VICTRON_ORION_XS_12_12_50 } from "./affiliate-butler.js";
 const MAX_AGE=72*3600000;
 const config=locale=>locale==="sk"?{market:"sk-SK",currency:"EUR",merchant:"padabo_sk"}:locale==="pl"?{market:"pl-PL",currency:"PLN",merchant:"padabo_pl"}:locale==="hu"?{market:"hu-HU",currency:"HUF",merchant:"padabo_hu"}:null;
 const MODELS=Object.freeze({
@@ -106,7 +108,22 @@ function generated(payload){
  const date=Date.parse(stamp);
  return Number.isFinite(date)&&new Date(date).toISOString().slice(0,19)===stamp.slice(0,19)?date:NaN;
 }
-export function marketDcdcExpiresAt(payload){const d=generated(payload);return Number.isFinite(d)?d+MAX_AGE:null;}
+function butlerStockExpiry(p){
+ const stamp=p?.evidence?.stockVerifiedAt;if(typeof stamp!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(stamp))return NaN;
+ const t=Date.parse(stamp+"T00:00:00Z");return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===stamp?t+15*86400000:NaN;
+}
+export function marketDcdcExpiresAt(payload){const d=generated(payload);if(!Number.isFinite(d))return null;
+ if(payload?.schemaVersion===2&&payload.products?.length===1){const stock=butlerStockExpiry(payload.products[0]);return Number.isFinite(stock)?Math.min(d+MAX_AGE,stock):null;}
+ return d+MAX_AGE;
+}
+const BUTLER=Object.freeze({name:BUTLER_VICTRON_ORION_XS_12_12_50.name,input:12,output:12,amps:50,isolated:false,variant:false,ratedWatts:700,maxBoostVoltage:14.6,chargingProfileEvidenceUrl:"https://www.victronenergy.com/media/pg/Orion_XS_12-12-50A_DC-DC_battery_charger/en/technical-data.html"});
+function butlerReviewed(locale,payload,now){
+ // Reuse the exact owner-approved market, merchant, product, freshness, stock,
+ // currency and Awin checks already used by the live DC-DC guides.
+ const source=payload?.sources?.butler_technik,cfg=config(locale);
+ if(!cfg||source?.network!=="awin"||source.merchantId!==31291||source.affiliateId!==3044971||source.targetMarket!==cfg.market||source.marketCode!==locale)return [];
+ return selectExpansionComponentGuideOffers(locale,"dc_charger",payload,now).map(p=>({...p,model:BUTLER}));
+}
 function proof(p){
  const m=Object.hasOwn(MODELS,p.id)?MODELS[p.id]:null,s=p.specs;
  if(!m||!s||p.name!==m.name||p.productUrl!==m.url||s.currentA!==m.amps)return null;
@@ -124,6 +141,7 @@ function proof(p){
  return {...m,chargingProfileEvidenceUrl:specs.chargingProfileEvidenceUrl};
 }
 function reviewed(locale,payload,now){
+ if(payload?.schemaVersion===2)return butlerReviewed(locale,payload,now);
  const cfg=config(locale),date=generated(payload);
  if(!cfg||affiliateProgramEnded(cfg.merchant,now)||payload?.market!==cfg.market||!Array.isArray(payload.products)||payload.sources?.[cfg.merchant]?.status!=="ok"||!Number.isFinite(date)||date>now||now-date>=MAX_AGE)return [];
  const counts=new Map();
@@ -132,10 +150,19 @@ function reviewed(locale,payload,now){
 }
 export function acceptMarketDcdcSnapshot(locale,payload){
  const cfg=config(locale);
+ if(payload?.schemaVersion===2){
+  if(!cfg||!affiliateProgramEnded(cfg.merchant,generated(payload)))return false;
+  const source=payload.sources?.butler_technik;
+  return Boolean(cfg&&payload.projection==="dc_charger"&&payload.market===cfg.market&&Number.isFinite(generated(payload))&&(locale==="pl"?["EUR","mixed"].includes(payload.currency):payload.currency==="EUR")&&Object.keys(payload.sources||{}).length===1&&["ok","stale"].includes(source?.status)&&Array.isArray(payload.products)&&payload.products.length<=1&&payload.products.every(p=>p?.id===BUTLER_VICTRON_ORION_XS_12_12_50.id&&p.merchant==="butler_technik"&&p.category==="dc_charger"&&p.priceCurrency==="GBP"));
+ }
  return Boolean(cfg&&payload?.schemaVersion===1&&payload.projection==="dc_charger"&&payload.market===cfg.market&&Number.isFinite(generated(payload))&&["ok","stale"].includes(payload.sources?.[cfg.merchant]?.status)&&Array.isArray(payload.products)&&payload.products.length<=4&&payload.products.every(p=>p&&p.merchant===cfg.merchant&&p.category==="dc_charger"&&p.priceCurrency===cfg.currency));
 }
 export function projectMarketDcdcOffers(locale,full,now=Date.parse(full?.generatedAt)){
  const cfg=config(locale);if(!cfg)throw Error("UNKNOWN_DCDC_MARKET");
+ if(affiliateProgramEnded(cfg.merchant,now)){
+  const products=butlerReviewed(locale,full,now).map(({model,...p})=>p);
+  return {schemaVersion:2,projection:"dc_charger",market:cfg.market,currency:full?.currency??null,generatedAt:full?.generatedAt??null,sources:{butler_technik:full?.sources?.butler_technik?.status==="ok"?full.sources.butler_technik:{status:"stale"}},products};
+ }
  const ids=new Set(reviewed(locale,full,now).map(p=>p.id));
  return {schemaVersion:1,projection:"dc_charger",market:cfg.market,generatedAt:full?.generatedAt??null,sources:{[cfg.merchant]:{status:full?.sources?.[cfg.merchant]?.status==="ok"?"ok":"stale"}},products:(full?.products||[]).filter(p=>ids.has(p.id)).map(p=>({id:p.id,name:p.name,merchant:p.merchant,category:p.category,available:p.available,staleSource:p.staleSource===true,marketEligible:p.marketEligible!==false,priceCzk:p.priceCzk,priceCurrency:p.priceCurrency,productUrl:p.productUrl,affiliateUrl:p.affiliateUrl,specs:{currentA:p.specs.currentA,voltageV:p.specs.voltageV,chargingInputVoltagesV:p.specs.chargingInputVoltagesV,chargingVoltagesV:p.specs.chargingVoltagesV,...(locale==="hu"?{powerW:p.specs.powerW}:{})}}))};
 }
@@ -149,7 +176,8 @@ export function selectMarketDcdcOffers(locale,payload,r,now=Date.now()){
  return reviewed(locale,payload,now).filter(p=>p.model.input===input&&p.model.output===r.batteryVoltage&&p.model.amps<=ceiling&&(!p.model.maxBoostVoltage||p.model.amps<=r.spareAlternatorCurrentA*r.sourceVoltage*(r.efficiencyPercent/100)/p.model.maxBoostVoltage)).sort((a,b)=>b.model.amps-a.model.amps||a.priceCzk-b.priceCzk).slice(0,3);
 }
 export function marketDcdcTiming(r,offer){
- // Renogy lists both 60 A and 750 W: do not promise 60 A at 14.7 V.
+ // Model conservatively at the published nominal output power; Orion XS 700 W
+ // is specified at typical 14 V, not a measured hard cap at 14.6 V.
  const modeledA=offer.model.ratedWatts?Math.min(offer.model.amps,offer.model.ratedWatts/offer.model.maxBoostVoltage):offer.model.amps;
  const hours=r.batteryCapacityAh*r.replenishPercent/100/modeledA;
  return {minimumHours:Math.ceil(hours*10-1e-10)/10,meets:hours<=r.targetDriveHours+1e-9};
