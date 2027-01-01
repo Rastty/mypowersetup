@@ -44,24 +44,24 @@ test("six localized guide sections use one existing guarded renderer with no sta
   assert.equal(html.match(/data-eu-station-offers/g)?.length,1,market);
   assert.ok(html.includes('data-station-market="'+market+'"'));
   assert.ok(html.includes('data-station-fallback'));
-  assert.ok(html.includes('/src/cz-station-guide-offers.js?v=20261229-'+(market==="pl-PL"?"eu1":"p300")));
+  assert.ok(html.includes((market==="pl-PL"?'/src/cz-station-guide-offers.js?v=20270101-pl-p300':'/src/cz-station-guide-offers.js?v=20261229-p300')));
   assert.ok(html.includes('manuals.ecoflow.com/eu/product/delta-3-max?lang=en_US'));
   assert.equal(html.includes('awin1.com/cread.php'),false);
  }
 });
 
-import { selectP300GuideOffer,selectCombinedStationGuideOffers,P300_GUIDE_CATALOGS } from "../src/cz-station-guide-offers.js";
+import { selectP300GuideOffer,selectCombinedStationGuideOffers,P300_GUIDE_CATALOGS,stationGuideOfferLink } from "../src/cz-station-guide-offers.js";
 for(const [market,locale] of Object.entries(P300_GUIDE_CATALOGS))test(`${market}: P300 exact catalog row remains independent from the large station`,()=>{
- const pt=market==="pt-PT";
- const productUrl=pt?"https://allpowers-pt.com/products/allpowers-volix-p300-estacao-de-energia-portatil-300w-256wh?variant=51209363489085":"https://iallpowers.eu/products/volix-p300?variant=52607632703795";
- const merchant=pt?"allpowers_pt":"allpowers_eu";
- const u=new URL("https://www.awin1.com/cread.php");u.searchParams.set("awinmid",pt?"125820":"38934");u.searchParams.set("awinaffid","3044971");u.searchParams.set("ued",productUrl);
- const row={id:pt?"allpowers_pt-10195313164605":"allpowers_eu:9935348629811",merchant,variantId:pt?51209363489085:52607632703795,sku:"VOLIX-P300-EU",category:"power_station",available:true,priceCurrency:"EUR",priceCzk:159,productUrl,affiliateUrl:u.href,marketEligible:true,specs:{capacityWh:256,powerW:300,pureSine:true,batteryType:"lifepo4",solarInputW:110,dcOutputA:10}};
+ const pt=market==="pt-PT",pl=market==="pl-PL";
+ const productUrl=pl?"https://allpowers.com.pl/products/allpowers-solax-p300?variant=47425585348763":pt?"https://allpowers-pt.com/products/allpowers-volix-p300-estacao-de-energia-portatil-300w-256wh?variant=51209363489085":"https://iallpowers.eu/products/volix-p300?variant=52607632703795";
+ const merchant=pl?"allpowers_pl":pt?"allpowers_pt":"allpowers_eu";
+ const u=new URL("https://www.awin1.com/cread.php");u.searchParams.set("awinmid",pl?"121776":pt?"125820":"38934");u.searchParams.set("awinaffid","3044971");u.searchParams.set("ued",productUrl);
+ const row={id:pl?"allpowers_pl:8736605241499":pt?"allpowers_pt-10195313164605":"allpowers_eu:9935348629811",merchant,variantId:pl?47425585348763:pt?51209363489085:52607632703795,sku:"VOLIX-P300-EU",category:"power_station",available:true,priceCurrency:pl?"PLN":"EUR",priceCzk:pl?759.77:159,productUrl,affiliateUrl:u.href,marketEligible:true,specs:{capacityWh:256,powerW:300,pureSine:true,batteryType:"lifepo4",solarInputW:110,dcOutputA:10}};
  const fixture={market,generatedAt:date,products:[row],sources:{[merchant]:{status:"ok"}}};
  const result=selectP300GuideOffer(fixture,market,now);
  assert.equal(result.length,1);
  assert.equal(result[0].specs.capacityWh,256);
- assert.equal(new URL(result[0].product.affiliateUrl).searchParams.get("awinmid"),market==="pt-PT"?"125820":"38934");
+ assert.equal(new URL(result[0].product.affiliateUrl).searchParams.get("awinmid"),pl?"121776":market==="pt-PT"?"125820":"38934");
  assert.equal(new URL(result[0].product.affiliateUrl).searchParams.get("awinaffid"),"3044971");
  for(const mod of [{available:false},{staleSource:true},{marketEligible:false},{sku:"bundle"},{variantId:12},{productUrl:row.productUrl+"&bundle=1"},{affiliateUrl:row.affiliateUrl.replace("3044971","123")},{priceCurrency:"USD"},{priceCzk:0},{specs:{...row.specs,powerW:600}}])assert.equal(selectP300GuideOffer({...fixture,products:[{...row,...mod}]},market,now).length,0);
  for(const bad of [{...fixture,market:"de-DE"},{...fixture,sources:{[row.merchant]:{status:"stale"}}},{...fixture,products:[row,row]}])assert.equal(selectP300GuideOffer(bad,market,now).length,0);
@@ -70,6 +70,26 @@ for(const [market,locale] of Object.entries(P300_GUIDE_CATALOGS))test(`${market}
  assert.equal(selectCombinedStationGuideOffers(eu,fixture,market,now).length,2);
  assert.equal(selectCombinedStationGuideOffers(null,fixture,market,now).length,1);
  assert.equal(selectCombinedStationGuideOffers(eu,null,market,now).length,1);
- assert.equal(selectP300GuideOffer(fixture,"pl-PL",now).length,0);
+ assert.equal(selectP300GuideOffer(fixture,pl?"sk-SK":"pl-PL",now).length,0);
+ if(pl){const link=new URL(stationGuideOfferLink(result[0].product,market)); assert.equal(link.searchParams.get("clickref"),"mps_pl_power_station"); assert.equal(link.searchParams.get("clickref4"),"placement_power_station_guide"); assert.equal(link.searchParams.get("ued"),productUrl); assert.equal(selectP300GuideOffer({...fixture,products:[{...row,priceCurrency:"EUR"}]},market,now).length,0); }
  assert.ok(readFileSync(pages[market]+"/index.html","utf8").includes('id="p300-example"'));
+});
+
+import { parseShopifyProducts } from "../src/shopify.js";
+test("PL merchant import pins only the reviewed standalone P300, never the available bundle",()=>{
+ const registry=JSON.parse(readFileSync("data/products-pl-verified.json","utf8")).products;
+ const product={id:8736605241499,handle:"allpowers-solax-p300",title:"ALLPOWERS VOLIX P300",vendor:"ALLPOWERS",product_type:"Portable Power Station",variants:[
+  {id:47425585414299,sku:"VOLIX-P300-EU+ AP-SOLAX-SE100",available:true,price:"1099.00"},
+  {id:47425585348763,sku:"VOLIX-P300-EU",available:true,price:"759.77"}
+ ]};
+ const parse=(p)=>parseShopifyProducts({products:[p]},"allpowers_pl",{origin:"https://allpowers.com.pl",verifiedProducts:registry,allowedProductTypes:["Portable Power Station","Solar Panel"]});
+ const [row]=parse(product);
+ assert.equal(row.variantId,47425585348763);assert.equal(row.sku,"VOLIX-P300-EU");assert.equal(row.priceCzk,759.77);assert.equal(row.priceCurrency,"PLN");
+ assert.equal(row.productUrl,"https://allpowers.com.pl/products/allpowers-solax-p300?variant=47425585348763");
+ const catalog={market:"pl-PL",generatedAt:date,sources:{allpowers_pl:{status:"ok"}},products:[row]};
+ assert.equal(selectP300GuideOffer(catalog,"pl-PL",now).length,1);
+ assert.equal(parse({...product,variants:[product.variants[0],{...product.variants[1],available:false}]}).length,0);
+ assert.equal(parse({...product,variants:[product.variants[0]]}).length,0);
+ assert.equal(parse({...product,id:1}).length,0);
+ assert.equal(selectP300GuideOffer({...catalog,products:[{...row,variantId:undefined,sku:undefined}]},"pl-PL",now).length,0);
 });
