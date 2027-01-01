@@ -31,7 +31,7 @@ export function appendDcdcPhoto(item,offer){
 export function appendDcdcFacts(item,{locale,offer,result,amps,input,output,hours,meets,lowest,showLowest}){
  const c=COPY[locale],n=new Intl.NumberFormat(c.number,{maximumFractionDigits:2}),doc=item.ownerDocument;
  const add=(parent,tag,value,cls)=>{const el=doc.createElement(tag);el.textContent=value;if(cls)el.className=cls;parent.append(el);return el;};
- add(item,"small",c.merchant,"dcdc-product-merchant");
+ add(item,"small",offer.merchant==="butler_technik"?"Butler Technik":c.merchant,"dcdc-product-merchant");
  if(showLowest&&offer.priceCzk===lowest)add(item,"small",c.lowest,"dcdc-product-lowest");
  add(item,"strong",meets?c.fit:c.slow,"dcdc-product-status "+(meets?"dcdc-product-ideal":"dcdc-product-slow"));
  const facts=doc.createElement("dl");facts.className="dcdc-product-facts";

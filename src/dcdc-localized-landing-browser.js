@@ -7,7 +7,7 @@ import {
 } from "./calculator-attribution.js";
 import { classifyCalculatorContinuation } from "./calculator-copy.js";
 import { calculateDcDcCharger } from "./dc-dc-charger.js";
-import { mountMarketDcdcBuyers } from "./market-dcdc-calculator-offers-browser.js?v=20261227-hu-dcdc1";
+import { mountMarketDcdcBuyers } from "./market-dcdc-calculator-offers-browser.js?v=20270101-butler-dcdc1";
 
 // One shared electrical engine for all markets. Only the explanation is localized.
 // SK/PL/HU use independently reviewed local offers.

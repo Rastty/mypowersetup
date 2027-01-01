@@ -131,6 +131,7 @@ try {
   const mpptBuyerMatches = await smokeMpptBuyerMatches(cdp);
   const batteryBuyerMatches = await smokeBatteryBuyerMatches(cdp);
   const marketBatteryBuyerMatches = await smokeMarketBatteryBuyers(cdp);
+  const marketDcdcBuyerMatches = await smokeMarketDcdcBuyers(cdp);
   const expansionEditorial = await smokeExpansionEditorial(cdp);
   const expansionNavigation = await smokeExpansionNavigation(cdp);
   const euStationGuides = await smokeEuStationGuides(cdp);
@@ -151,6 +152,7 @@ try {
     mpptBuyerMatches,
     batteryBuyerMatches,
     marketBatteryBuyerMatches,
+    marketDcdcBuyerMatches,
     expansionEditorial,
     expansionNavigation,
     euStationGuides,
@@ -820,6 +822,34 @@ async function smokeMpptBuyerMatches(client) {
 }
 
 
+
+// Local synthetic time fixture for the existing verified product. The date
+// adjustment is only for repeatable browser tests; no source or tracking calls.
+async function smokeMarketDcdcBuyers(client){
+  const routes={sk:"/sk/kalkulacky/dc-dc-nabijacka/",pl:"/pl/kalkulatory/ladowarka-dc-dc/",hu:"/hu/kalkulatorok/dc-dc-tolto/"};
+  const fixtures={};for(const locale of Object.keys(routes))fixtures[`/data/dcdc-calculator-offers-${locale}.json`]=JSON.parse(await readFile(`data/dcdc-calculator-offers-${locale}.json`,"utf8"));
+  // Retain every real offer/merchant field except timing in this fixture;
+  // synthetic timestamps here never enter production JSON.
+  const fixture=await client.send("Page.addScriptToEvaluateOnNewDocument",{source:`(()=>{const f=${JSON.stringify(fixtures)},prior=window.fetch.bind(window);window.__mpsDcdcFixture="fresh";window.__mpsDcdcFetches=[];window.fetch=(input,options)=>{const k=String(input);if(!Object.hasOwn(f,k))return prior(input,options);const value=structuredClone(f[k]);window.__mpsDcdcFetches.push(window.__mpsDcdcFixture);value.generatedAt=new Date(Date.now()-(window.__mpsDcdcFixture==="stale"?73*3600000:0)).toISOString();for(const p of value.products)p.evidence.stockVerifiedAt=new Date().toISOString().slice(0,10);return Promise.resolve(new Response(JSON.stringify(value),{headers:{"Content-Type":"application/json"}}));};})()`});
+  try{
+    await client.send("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:3,mobile:true,screenWidth:390,screenHeight:844});
+    const reports=[];for(const [locale,path] of Object.entries(routes)){
+      await client.send("Page.navigate",{url:origin+path});
+      await waitFor(async()=>await evaluate(client,`location.pathname===${JSON.stringify(path)}&&document.readyState==="complete"&&!!document.querySelector('[data-calculator-form]')`));
+      assert(await evaluate(client,'!document.querySelector("[data-dcdc-buyers] a[data-affiliate-click]")'),path+" unsupported initial preview must not show a buy link");
+      await evaluate(client,'(()=>{const f=document.querySelector("[data-calculator-form]");f.elements.namedItem("targetDriveHours").value="2";f.elements.namedItem("spareAlternatorCurrentA").value="90";f.dispatchEvent(new Event("input",{bubbles:true}));f.requestSubmit()})()');
+      await waitFor(async()=>await evaluate(client,'document.querySelector("[data-dcdc-buyers]").dataset.liveOffers==="1"'));
+      const actual=await evaluate(client,`(()=>{const root=document.querySelector('[data-dcdc-buyers]'),a=root.querySelector('a[data-affiliate-click]'),u=new URL(a.href);return {overflow:document.documentElement.scrollWidth>innerWidth+2,id:a.dataset.productId,merchant:a.dataset.merchant,awinmid:u.searchParams.get('awinmid'),awinaffid:u.searchParams.get('awinaffid'),clickref:u.searchParams.get('clickref'),placement:u.searchParams.get('clickref4'),rel:a.rel,price:root.querySelector('.dcdc-product-price').textContent,merchantLabel:root.querySelector('.dcdc-product-merchant').textContent};})()`);
+      assert(!actual.overflow&&actual.id==="butler-victron-orion-xs-12-12-50"&&actual.merchant==="butler_technik"&&actual.awinmid==="31291"&&actual.awinaffid==="3044971"&&actual.clickref===`mps_${locale}_dc_charger`&&actual.placement==="placement_dcdc_calculator"&&actual.rel.includes("sponsored")&&actual.price.includes("GBP")&&actual.merchantLabel==="Butler Technik",path+": exact Butler mobile buyer "+JSON.stringify(actual));
+      await evaluate(client,'(()=>{const f=document.querySelector("[data-calculator-form]");f.elements.namedItem("spareAlternatorCurrentA").value="30";f.dispatchEvent(new Event("input",{bubbles:true}));f.requestSubmit()})()');
+      const empty={sk:"Pre zadané napätie a prúdový limit nemáme čerstvú overenú ponuku. Nezvyšujte limit len kvôli nákupu.",pl:"Nie mamy aktualnej zweryfikowanej oferty dla podanego napięcia i limitu prądu. Nie zwiększaj limitu tylko po to, aby kupić produkt.",hu:"A megadott feszültséghez és áramkorláthoz jelenleg nincs friss, ellenőrzött ajánlat. Ne növeld a korlátot csak a vásárlás miatt."}[locale];
+      await waitFor(async()=>await evaluate(client,`document.querySelector("[data-dcdc-buyers]").dataset.liveOffers==="0"&&!document.querySelector("[data-dcdc-buyers] a[data-affiliate-click]")&&document.querySelector("[data-dcdc-offer-fallback]").textContent===${JSON.stringify(empty)}`));
+      await evaluate(client,'(()=>{window.__mpsDcdcFixture="stale";const f=document.querySelector("[data-calculator-form]");f.elements.namedItem("spareAlternatorCurrentA").value="90";f.dispatchEvent(new Event("input",{bubbles:true}));f.requestSubmit()})()');
+      await waitFor(async()=>await evaluate(client,`window.__mpsDcdcFetches.includes("stale")&&document.querySelector("[data-dcdc-buyers]").dataset.liveOffers==="0"&&!document.querySelector("[data-dcdc-buyers] a[data-affiliate-click]")&&document.querySelector("[data-dcdc-offer-fallback]").textContent===${JSON.stringify(empty)}`));
+      reports.push({path,exactOffers:1,tightLimitBlocked:true,staleBlocked:true,mobileHorizontalOverflow:false});
+    }return reports;
+  }finally{await client.send("Page.removeScriptToEvaluateOnNewDocument",{identifier:fixture.identifier});}
+}
 
 async function smokeMarketBatteryBuyers(client) {
  const fixtures=JSON.parse(await readFile("tests/fixtures/market-battery-calculator-offers.json","utf8"));
