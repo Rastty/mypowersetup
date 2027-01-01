@@ -38,6 +38,26 @@
         "dcOutputA": 10,
         "batteryType": "lifepo4"
       }
+    },
+    {
+      "productUrl": "https://allpowers.com.pl/products/allpowers-solax-p300",
+      "verifiedAt": "2027-01-01",
+      "name": "ALLPOWERS VOLIX P300 Przenośna stacja zasilania 300 W 256 Wh",
+      "categoryPath": "Portable Power Station",
+      "description": "256 Wh LiFePO4. Wyjście AC 300 W, czysta sinusoida, szczyt 600 W. Wejście solarne do 110 W. Wyjście samochodowe 11,2–14,4 V, 10 A / maks. 120 W.",
+      "variantPin": {
+        "productId": 8736605241499,
+        "variantId": 47425585348763,
+        "sku": "VOLIX-P300-EU"
+      },
+      "specs": {
+        "capacityWh": 256,
+        "powerW": 300,
+        "pureSine": true,
+        "solarInputW": 110,
+        "dcOutputA": 10,
+        "batteryType": "lifepo4"
+      }
     }
   ]
 }

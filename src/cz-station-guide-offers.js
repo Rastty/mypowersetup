@@ -1,6 +1,7 @@
 import { selectCzStationOffers,CZ_STATION_MAX_AGE } from "./cz-station-offers.js";
 import { createVerifiedGuideImpressionTracker } from "./guide-offer-impressions.js";
 import { trackAffiliateClick } from "./affiliate-analytics.js";
+import { decorateAwinAffiliateUrl } from "./awin-attribution.js";
 // EcoFlow uses the existing verified Czech projection. P300 is independently
 // selected from the exact already-approved local catalog, never from another market.
 export const STATION_GUIDE_LOCALES=Object.freeze({
@@ -18,26 +19,30 @@ export function selectStationGuideOffers(snapshot,market,now=Date.now()){
  return market==="cs-CZ"?offers:offers.filter(o=>o.product.merchant==="ecoflow_eu");
 }
 const P300_EU=Object.freeze({merchant:"allpowers_eu",id:"allpowers_eu:9935348629811",variantId:52607632703795,merchantId:"38934",url:"https://iallpowers.eu/products/volix-p300?variant=52607632703795"});
+const P300_PL=Object.freeze({merchant:"allpowers_pl",id:"allpowers_pl:8736605241499",variantId:47425585348763,merchantId:"121776",url:"https://allpowers.com.pl/products/allpowers-solax-p300?variant=47425585348763"});
 const P300_PT=Object.freeze({merchant:"allpowers_pt",id:"allpowers_pt-10195313164605",variantId:51209363489085,merchantId:"125820",url:"https://allpowers-pt.com/products/allpowers-volix-p300-estacao-de-energia-portatil-300w-256wh?variant=51209363489085"});
-export const P300_GUIDE_CATALOGS=Object.freeze({"sk-SK":"sk","hu-HU":"hu","ro-RO":"ro","sl-SI":"si","pt-PT":"pt"});
+export const P300_GUIDE_CATALOGS=Object.freeze({"sk-SK":"sk","pl-PL":"pl","hu-HU":"hu","ro-RO":"ro","sl-SI":"si","pt-PT":"pt"});
 const P300_SPECS=Object.freeze({name:"ALLPOWERS VOLIX P300",capacityWh:256,powerW:300,solarInputW:110,dcOutputA:10});
 export function selectP300GuideOffer(snapshot,market,now=Date.now()){
  if(!Object.hasOwn(P300_GUIDE_CATALOGS,market)||snapshot?.market!==market||!Array.isArray(snapshot.products))return [];
  const when=Date.parse(snapshot.generatedAt);
  if(!Number.isFinite(when)||new Date(when).toISOString()!==snapshot.generatedAt||when>now||now-when>CZ_STATION_MAX_AGE)return [];
- const expected=market==="pt-PT"?P300_PT:P300_EU;
+ const expected=market==="pl-PL"?P300_PL:market==="pt-PT"?P300_PT:P300_EU;
  if(snapshot.sources?.[expected.merchant]?.status!=="ok")return [];
  const matches=snapshot.products.filter(p=>p?.id===expected.id);
  if(matches.length!==1)return [];
  const p=matches[0];
  const u=new URL("https://www.awin1.com/cread.php");
  u.searchParams.set("awinmid",expected.merchantId);u.searchParams.set("awinaffid","3044971");u.searchParams.set("ued",expected.url);
- if(p.merchant!==expected.merchant||p.sku!=="VOLIX-P300-EU"||p.variantId!==expected.variantId||p.category!=="power_station"||p.productUrl!==expected.url||p.affiliateUrl!==u.href||p.available!==true||p.staleSource===true||p.marketEligible===false||p.priceCurrency!=="EUR"||!Number.isFinite(p.priceCzk)||p.priceCzk<=0||p.priceCzk>=10000||p.specs?.capacityWh!==256||p.specs?.powerW!==300||p.specs?.pureSine!==true||p.specs?.batteryType!=="lifepo4"||p.specs?.solarInputW!==110||p.specs?.dcOutputA!==10)return [];
+ if(p.merchant!==expected.merchant||p.sku!=="VOLIX-P300-EU"||p.variantId!==expected.variantId||p.category!=="power_station"||p.productUrl!==expected.url||p.affiliateUrl!==u.href||p.available!==true||p.staleSource===true||p.marketEligible===false||p.priceCurrency!==(market==="pl-PL"?"PLN":"EUR")||!Number.isFinite(p.priceCzk)||p.priceCzk<=0||p.priceCzk>=10000||p.specs?.capacityWh!==256||p.specs?.powerW!==300||p.specs?.pureSine!==true||p.specs?.batteryType!=="lifepo4"||p.specs?.solarInputW!==110||p.specs?.dcOutputA!==10)return [];
  if((market==="ro-RO"||market==="sl-SI")&&p.marketEligible!==true)return [];
  return [{product:p,specs:P300_SPECS,expiresAt:when+CZ_STATION_MAX_AGE}];
 }
 export function selectCombinedStationGuideOffers(snapshot,local,market,now=Date.now()){
  return [...selectStationGuideOffers(snapshot,market,now).map(o=>({...o,expiresAt:Date.parse(snapshot.generatedAt)+CZ_STATION_MAX_AGE})),...selectP300GuideOffer(local,market,now)];
+}
+export function stationGuideOfferLink(product,market){
+ return market==="pl-PL"&&product.merchant==="allpowers_pl"?decorateAwinAffiliateUrl(product.affiliateUrl,{market:"pl",category:"power_station",source:"product-card",placement:"power_station_guide",scenarioCampaign:""}):product.affiliateUrl;
 }
 const price=(product,market)=>new Intl.NumberFormat(market,{style:"currency",currency:product.priceCurrency,maximumFractionDigits:2}).format(product.priceCzk);
 function add(parent,tag,value){
@@ -50,7 +55,7 @@ async function init(){
  const locale=Object.hasOwn(STATION_GUIDE_LOCALES,market)?STATION_GUIDE_LOCALES[market]:null;
  if(!locale||document.documentElement.lang.split("-")[0]!==locale.lang)return;
  const fallback=root.querySelector("[data-station-fallback]");
- const tracker=createVerifiedGuideImpressionTracker({documentRoot:document,sections:[root],getAnalytics:()=>window.MyPowerSetupAnalytics,allowedMerchants:market==="cs-CZ"?["svetkaravanu","ecoflow_eu"]:["ecoflow_eu",...(Object.hasOwn(P300_GUIDE_CATALOGS,market)?[market==="pt-PT"?"allpowers_pt":"allpowers_eu"]:[])]});
+ const tracker=createVerifiedGuideImpressionTracker({documentRoot:document,sections:[root],getAnalytics:()=>window.MyPowerSetupAnalytics,allowedMerchants:market==="cs-CZ"?["svetkaravanu","ecoflow_eu"]:["ecoflow_eu",...(Object.hasOwn(P300_GUIDE_CATALOGS,market)?[market==="pl-PL"?"allpowers_pl":market==="pt-PT"?"allpowers_pt":"allpowers_eu"]:[])]});
  let snapshot=null,local=null,pending=null,timer;
  const clear=()=>{clearTimeout(timer);root.querySelector("[data-station-list]")?.remove();root.dataset.liveOffers="0";fallback.hidden=false;tracker?.scan();};
  const render=()=>{
@@ -64,7 +69,7 @@ async function init(){
    add(item,"span",price(product,market)+locale.price);
    const link=add(item,"a",locale.cta);
    if(market!=="cs-CZ")link.className="button button-primary";
-   link.href=product.affiliateUrl;link.rel="sponsored noopener noreferrer";link.target="_blank";
+   link.href=stationGuideOfferLink(product,market);link.rel="sponsored noopener noreferrer";link.target="_blank";
    Object.assign(link.dataset,{affiliateClick:"",merchant:product.merchant,category:"power_station",source:"editorial-comparison",productId:product.id,offerExpiresAt:String(expiresAt)});
    const guard=event=>{
     if(!selectCombinedStationGuideOffers(snapshot,local,market).some(o=>o.product.id===product.id&&o.product.affiliateUrl===product.affiliateUrl)){event.preventDefault();event.stopPropagation();clear();return;}
