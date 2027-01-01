@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T03:27:00.473Z",
+  "generatedAt": "2027-01-01T10:58:42.317Z",
   "market": "pl-PL",
   "currency": "mixed",
   "sources": {
@@ -73,7 +73,7 @@
       "status": "ok",
       "parsedProducts": 36,
       "relevantProducts": 28,
-      "technicallyVerifiedPowerStations": 3
+      "technicallyVerifiedPowerStations": 4
     },
     "ampul_pl": {
       "status": "ok",
@@ -1597,33 +1597,36 @@
     {
       "id": "allpowers_pl:8736605241499",
       "merchant": "allpowers_pl",
-      "name": "ALLPOWERS VOLIX P300 Przenośna Stacja Zasilania 300W 256Wh Akumulator LiFePO4",
-      "description": "",
+      "name": "ALLPOWERS VOLIX P300 Przenośna stacja zasilania 300 W 256 Wh",
+      "description": "256 Wh LiFePO4. Wyjście AC 300 W, czysta sinusoida, szczyt 600 W. Wejście solarne do 110 W. Wyjście samochodowe 11,2–14,4 V, 10 A / maks. 120 W.",
       "categoryPath": "Portable Power Station",
       "category": "power_station",
       "brand": "ALLPOWERS",
       "priceCzk": 759.77,
       "priceCurrency": "PLN",
       "available": true,
-      "productUrl": "https://allpowers.com.pl/products/allpowers-solax-p300",
-      "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=121776&awinaffid=3044971&ued=https%3A%2F%2Fallpowers.com.pl%2Fproducts%2Fallpowers-solax-p300",
+      "productUrl": "https://allpowers.com.pl/products/allpowers-solax-p300?variant=47425585348763",
+      "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=121776&awinaffid=3044971&ued=https%3A%2F%2Fallpowers.com.pl%2Fproducts%2Fallpowers-solax-p300%3Fvariant%3D47425585348763",
       "imageUrl": "https://cdn.shopify.com/s/files/1/0687/7875/4203/files/Allpowers_VOLIX_P300_EU_przod_1.webp?v=1761211385",
       "specs": {
-        "voltageV": null,
+        "voltageV": 12,
         "capacityAh": null,
         "capacityWh": 256,
         "powerW": 300,
-        "currentA": null,
+        "currentA": 10,
         "chargingVoltagesV": [],
         "chargingInputVoltagesV": [],
         "chargingBatteryTypes": [
           "lifepo4"
         ],
         "batteryType": "lifepo4",
-        "pureSine": null,
-        "solarInputW": null,
-        "dcOutputA": null
-      }
+        "pureSine": true,
+        "solarInputW": 110,
+        "dcOutputA": 10
+      },
+      "verifiedAt": "2027-01-01",
+      "variantId": 47425585348763,
+      "sku": "VOLIX-P300-EU"
     },
     {
       "id": "allpowers_pl:8729446219931",
