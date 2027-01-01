@@ -77,7 +77,7 @@ export function renderPrivateMarketSeedPage(seed) {
   </main>
   ${footerHtml}
   <script type="module" src="/src/analytics.js"></script>
-  <script type="module" src="/src/expansion-calculator-browser.js?v=20261226-butler-price1"></script>
+  <script type="module" src="/src/expansion-calculator-browser.js?v=20270101-dcdc-result1"></script>
 </body>
 </html>
 `;

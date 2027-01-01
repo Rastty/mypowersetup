@@ -3,7 +3,7 @@ import { renderDcLoadVoltageNotice } from "./dc-voltage-help.js";
 import { buildPlainLanguageVerdict } from "./verdict.js";
 import { buildExpansionSetupUrl, decodeExpansionSetupQuery } from "./expansion-setup-url.js";
 import { buildResultShareText, copyText } from "./share.js";
-import { expansionResultGuides } from "./expansion-result-guides.js";
+import { expansionResultGuides } from "./expansion-result-guides.js?v=20270101-dcdc-result1";
 import { expansionComponentPlan } from "./expansion-component-plan.js";
 import { expansionInverterGapAction } from "./expansion-inverter-gap.js";
 import { expansionPvPairingNotice } from "./expansion-pv-pairing.js?v=20261117-pv-check1";
