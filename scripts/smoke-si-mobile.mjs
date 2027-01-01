@@ -48,7 +48,8 @@ try {
   const featured = await evaluate(cdp, `(() => { const top=document.querySelector('[data-featured-products]'); const verdict=document.querySelector('.result-summary'); const metrics=document.querySelector('[data-result] > .result-grid'); const links=[...top.querySelectorAll('a[data-affiliate-product]')]; return {count:links.length,visible:!top.hidden && top.getBoundingClientRect().height>0,order:verdict.getBoundingClientRect().bottom<=top.getBoundingClientRect().top && top.getBoundingClientRect().bottom<=metrics.getBoundingClientRect().top,allSponsored:links.every(link=>link.rel.includes('sponsored') && link.dataset.source==='result-featured' && link.href.startsWith('https:'))}; })()`);
   assert(featured.count === 3 && featured.visible && featured.order && featured.allSponsored, `featured offers above metrics=${JSON.stringify(featured)}`);
   const guideLinks = await evaluate(cdp, `[...document.querySelectorAll("[data-result-guide]")].map((link) => link.getAttribute("href"))`);
-  assert(guideLinks.length === 3, `result guides=${guideLinks.length}`); assert(guideLinks.every((href) => href.startsWith("/si/vodici/")), `wrong result guide=${guideLinks.join(",")}`);
+  assert(guideLinks.length === 4, `result guides=${guideLinks.length}`); assert(guideLinks.every((href) => href.startsWith("/si/vodici/")), `wrong result guide=${guideLinks.join(",")}`);
+  assert(guideLinks.filter(href => href === "/si/vodici/dc-dc-polnilnik-avtodom/").length === 1, "DC-DC result buyer guide missing or duplicate");
   const componentLinks = await evaluate(cdp, `[...document.querySelectorAll("[data-component-guide]")].map((link) => link.getAttribute("href"))`);
   assert(componentLinks.length === 4, `component guides=${componentLinks.length}`); assert(componentLinks.every((href) => href.startsWith("/si/vodici/")), `wrong component guide=${componentLinks.join(",")}`);
   const result = await evaluate(cdp, `(() => {
