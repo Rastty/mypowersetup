@@ -201,7 +201,7 @@ export function enhanceExpansionPowerStationContent(html, market, route) {
   const beforeFaq='<section class="related" data-power-station-faq>';
   if (!output.includes(beforeFaq)||!output.includes('</body>'))return output;
   return output.replace(beforeFaq,EU_OFFER_CONTENT[market]+beforeFaq)
-    .replace('</body>','<script type="module" src="/src/cz-station-guide-offers.js?v=20261229-p300"></script></body>');
+    .replace('</body>','<script type="module" src="/src/cz-station-guide-offers.js?v=20270101-station-attribution"></script></body>');
 }
 
 export const EXPANSION_POWER_STATION_ROUTES = Object.freeze(Object.fromEntries(Object.entries(CONTENT).map(([market, entry]) => [market, entry.route])));

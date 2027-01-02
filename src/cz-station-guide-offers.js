@@ -41,8 +41,15 @@ export function selectP300GuideOffer(snapshot,market,now=Date.now()){
 export function selectCombinedStationGuideOffers(snapshot,local,market,now=Date.now()){
  return [...selectStationGuideOffers(snapshot,market,now).map(o=>({...o,expiresAt:Date.parse(snapshot.generatedAt)+CZ_STATION_MAX_AGE})),...selectP300GuideOffer(local,market,now)];
 }
+const STATION_GUIDE_MARKET_REFS=Object.freeze({"cs-CZ":"cz","sk-SK":"sk","pl-PL":"pl","hu-HU":"hu","pt-PT":"pt","ro-RO":"ro","sl-SI":"si"});
 export function stationGuideOfferLink(product,market){
- return market==="pl-PL"&&product.merchant==="allpowers_pl"?decorateAwinAffiliateUrl(product.affiliateUrl,{market:"pl",category:"power_station",source:"product-card",placement:"power_station_guide",scenarioCampaign:""}):product.affiliateUrl;
+ const marketRef=Object.hasOwn(STATION_GUIDE_MARKET_REFS,market)?STATION_GUIDE_MARKET_REFS[market]:null;
+ const p300=market==="pl-PL"?P300_PL:market==="pt-PT"?P300_PT:P300_EU;
+ // Only the already-verified station offers, never a new destination or merchant.
+ // The selectors above verify the exact offer and its freshness before rendering.
+ const approved=product.merchant==="ecoflow_eu"||(market!=="cs-CZ"&&product.merchant===p300.merchant&&product.id===p300.id&&product.productUrl===p300.url);
+ if(!marketRef||!approved)return product.affiliateUrl;
+ return decorateAwinAffiliateUrl(product.affiliateUrl,{market:marketRef,category:"power_station",source:"product-card",placement:"power_station_guide",scenarioCampaign:""});
 }
 const price=(product,market)=>new Intl.NumberFormat(market,{style:"currency",currency:product.priceCurrency,maximumFractionDigits:2}).format(product.priceCzk);
 function add(parent,tag,value){
