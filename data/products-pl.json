@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T15:04:12.595Z",
+  "generatedAt": "2027-01-02T15:23:39.326Z",
   "market": "pl-PL",
   "currency": "mixed",
   "sources": {
@@ -62,8 +62,8 @@
       "parsedProducts": 168,
       "relevantProducts": 17,
       "liveSupplements": 0,
-      "liveOfferChecks": 11,
-      "liveOfferVerified": 10,
+      "liveOfferChecks": 12,
+      "liveOfferVerified": 11,
       "liveOfferRedirects": 1,
       "powerStations": 11,
       "technicallyVerifiedPowerStations": 6,
@@ -985,7 +985,7 @@
       "categoryPath": "",
       "category": "solar_panel",
       "brand": "OXE",
-      "priceCzk": 1409.96,
+      "priceCzk": 939.35,
       "priceCurrency": "PLN",
       "available": true,
       "productUrl": "https://www.oxepower.pl/oxe-sp100w-panel-sloneczny-do-elektrowni/",
@@ -999,7 +999,8 @@
         "solarInputW": null,
         "dcOutputA": null,
         "pureSine": null
-      }
+      },
+      "liveOfferEvidence": "live_in_stock"
     },
     {
       "id": "oxe_pl:OXE8021",
