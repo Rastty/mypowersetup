@@ -255,3 +255,48 @@ test("PL guide keeps technical claims distinct from live commercial prices and r
   assert.match(script, /allowedMerchants: \["oxe_pl"\]/);
   assert.match(script, /link\.dataset\.offerExpiresAt/);
 });
+
+import { selectPlS400Panel, eligiblePlS400Panel, plS400SeparatePrice } from "../src/pl-s400-guide-offers.js";
+const PANEL_URL="https://www.oxepower.pl/oxe-sp100w-panel-sloneczny-do-elektrowni/";
+function panelOffer() {return { id:"oxe_pl:OXE8020", name:"OXE SP100W", brand:"OXE", merchant:"oxe_pl", category:"solar_panel", available:true, priceCurrency:"PLN", priceCzk:939.35, liveOfferEvidence:"live_in_stock", specs:{powerW:100}, productUrl:PANEL_URL, affiliateUrl:`https://go.dognet.com/?chid=2mRVFbhJ&url=${encodeURIComponent(PANEL_URL)}` };}
+
+test("optional SP100W needs exact live proof and does not change existing station comparison",()=>{
+ const panel=panelOffer(),full=catalog([offer(0),offer(1),panel]);
+ assert.equal(eligiblePlS400Panel(panel),true);
+ assert.equal(selectPlS400Panel(full,NOW),panel);
+ assert.deepEqual(plS400SeparatePrice(full,NOW),{separate:2067.7,bundle:2776.61,saving:708.91});
+ const compact=projectPlS400Offers(full,NOW);
+ assert.equal(compact.products.length,2);assert.equal(compact.panel.id,panel.id);
+ assert.equal(acceptPlS400OffersSnapshot(compact,NOW),true);
+ assert.equal(selectPlS400Panel(compact,NOW).priceCzk,939.35);
+ assert.ok(Buffer.byteLength(JSON.stringify(compact),"utf8")<4000);
+ const cheaperBundle=projectPlS400Offers(catalog([offer(0),{...offer(1),priceCzk:1900},panel]),NOW);
+ assert.equal(plS400SeparatePrice(cheaperBundle,NOW).saving,-167.7);
+ for(const mod of [{liveOfferEvidence:undefined},{available:false},{staleSource:true},{priceCurrency:"EUR"},{priceCzk:0},{specs:{powerW:200}},{productUrl:"https://www.oxepower.pl/"},{affiliateUrl:panel.affiliateUrl+"&url=evil"},{merchant:"unknown"}]){
+  const p={...panel,...mod};assert.equal(eligiblePlS400Panel(p),false);
+  const bad=catalog([offer(0),offer(1),p]);assert.equal(selectPlS400Panel(bad,NOW),null);assert.equal(projectPlS400Offers(bad,NOW).panel,undefined);
+  assert.equal(acceptPlS400OffersSnapshot({...compact,panel:p},NOW),false);
+ }
+ assert.equal(selectPlS400Panel(catalog([offer(0),offer(1),panel,panel]),NOW),null);
+ assert.equal(selectPlS400Panel(catalog([offer(0),panel]),NOW),null);
+ assert.equal(selectPlS400Panel(compact,NOW+72*3600_000),null);
+});
+
+test("render separately priced panel only with proof, remove stale links and computed saving",()=>{
+ const original=globalThis.document;globalThis.document={createElement:tag=>new FakeElement(tag)};
+ try {
+  const root=new FakeElement("section"),fallback=new FakeElement("p");fallback.className="guide-offer-fallback";root.append(fallback);
+  const panel=panelOffer(),full=catalog([offer(0),offer(1),panel]),compact=projectPlS400Offers(full,NOW);
+  assert.equal(mountPlS400Comparison(root,compact,NOW,()=>NOW),3);
+  assert.equal(root.dataset.liveOffers,"3");
+  assert.match(root.querySelector(".guide-separate-price").textContent,/708,91/);
+  const panelLink=root.querySelector(".guide-offer-list").children[2].children[2];
+  assert.equal(panelLink.href,panel.affiliateUrl);assert.equal(panelLink.dataset.category,"solar_panel");assert.equal(panelLink.dataset.productId,panel.id);
+  let tracked=[];assert.equal(trackPlS400Click({type:"click",button:0,target:{closest:()=>panelLink}},{track:(name,params)=>{tracked.push([name,params]);return true;}},NOW),true);
+  assert.equal(tracked[0][1].productId,panel.id);assert.equal(tracked[0][1].category,"solar_panel");
+  mountPlS400Comparison(root,compact,NOW,()=>NOW+72*3600_000);
+  let prevented=false;root.querySelector(".guide-offer-list").children[2].children[2].listeners.click({preventDefault(){prevented=true;},stopPropagation(){}});
+  assert.equal(prevented,true);assert.equal(root.querySelector(".guide-separate-price"),null);
+  assert.equal(mountPlS400Comparison(root,catalog(),NOW),2);assert.equal(root.querySelector(".guide-separate-price"),null);
+ } finally {globalThis.document=original;}
+});
