@@ -70,9 +70,13 @@ export async function syncOxeMarket(market, previousCatalog = { products: [] }, 
 }
 
 async function verifyOxeMarketProduct(product, market, fetchImpl) {
-  // Check every station, not just technically eligible calculator matches:
-  // a feed-only unavailable SKU must not reappear in another surface later.
-  if (product.category !== "power_station") return { product, checked: false, verified: false, redirected: false };
+  // Check every station. The exact standalone Polish SP100W also needs
+  // live confirmation: the same store can advertise a different feed price.
+  const plS400Panel = market === "pl" && product.id === "oxe_pl:OXE8020";
+  if (plS400Panel && (product.category !== "solar_panel" || product.productUrl !== "https://www.oxepower.pl/oxe-sp100w-panel-sloneczny-do-elektrowni/" || product.specs?.powerW !== 100)) {
+    return { product: { ...product, available: false, priceCzk: null }, checked: true, verified: false, redirected: false };
+  }
+  if (product.category !== "power_station" && !plS400Panel) return { product, checked: false, verified: false, redirected: false };
   try {
     const response = await fetchImpl(product.productUrl, {
       ...requestOptions(product.productUrl, market),
@@ -90,6 +94,7 @@ async function verifyOxeMarketProduct(product, market, fetchImpl) {
         ...product,
         available: product.available === true && live.available === true && live.price !== null,
         priceCzk: live.price,
+        ...(plS400Panel ? { liveOfferEvidence: live.evidence } : {}),
       },
       checked: true,
       verified: live.evidence === "live_in_stock" || live.evidence === "live_out_of_stock",
