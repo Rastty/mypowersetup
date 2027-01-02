@@ -31,6 +31,14 @@ test("same exact owner-approved EU offer and fail-closed eligibility throughout 
   assert.equal(offers.length,1,market);const p=offers[0].product,u=new URL(p.affiliateUrl);
   assert.equal(u.searchParams.get("awinmid"),"59181");assert.equal(u.searchParams.get("awinaffid"),"3044971");
   assert.equal(u.searchParams.get("ued"),p.productUrl);
+  const marketRef={"cs-CZ":"cz","sk-SK":"sk","pl-PL":"pl","hu-HU":"hu","pt-PT":"pt","ro-RO":"ro","sl-SI":"si"}[market];
+  const decorated=new URL(stationGuideOfferLink(p,market));
+  assert.equal(decorated.searchParams.get("awinmid"),"59181");
+  assert.equal(decorated.searchParams.get("awinaffid"),"3044971");
+  assert.equal(decorated.searchParams.get("ued"),p.productUrl);
+  assert.equal(decorated.searchParams.get("clickref"),"mps_"+marketRef+"_power_station");
+  assert.equal(decorated.searchParams.get("clickref3"),"source_product-card");
+  assert.equal(decorated.searchParams.get("clickref4"),"placement_power_station_guide");
   for(const snapshot of [{...eu,sourceStatus:"unavailable"},{...eu,products:[{...p,available:false}]},{...eu,products:[{...p,affiliateUrl:"https://example.com"}]},{...eu,market:"de-DE"}])assert.equal(selectStationGuideOffers(snapshot,market,now).length,0);
   assert.equal(selectStationGuideOffers(eu,market,now+CZ_STATION_MAX_AGE+1).length,0);
  }
@@ -44,7 +52,7 @@ test("six localized guide sections use one existing guarded renderer with no sta
   assert.equal(html.match(/data-eu-station-offers/g)?.length,1,market);
   assert.ok(html.includes('data-station-market="'+market+'"'));
   assert.ok(html.includes('data-station-fallback'));
-  assert.ok(html.includes((market==="pl-PL"?'/src/cz-station-guide-offers.js?v=20270101-pl-p300':'/src/cz-station-guide-offers.js?v=20261229-p300')));
+  assert.ok(html.includes('/src/cz-station-guide-offers.js?v=20270101-station-attribution'));
   assert.ok(html.includes('manuals.ecoflow.com/eu/product/delta-3-max?lang=en_US'));
   assert.equal(html.includes('awin1.com/cread.php'),false);
  }
@@ -71,7 +79,18 @@ for(const [market,locale] of Object.entries(P300_GUIDE_CATALOGS))test(`${market}
  assert.equal(selectCombinedStationGuideOffers(null,fixture,market,now).length,1);
  assert.equal(selectCombinedStationGuideOffers(eu,null,market,now).length,1);
  assert.equal(selectP300GuideOffer(fixture,pl?"sk-SK":"pl-PL",now).length,0);
- if(pl){const link=new URL(stationGuideOfferLink(result[0].product,market)); assert.equal(link.searchParams.get("clickref"),"mps_pl_power_station"); assert.equal(link.searchParams.get("clickref4"),"placement_power_station_guide"); assert.equal(link.searchParams.get("ued"),productUrl); assert.equal(selectP300GuideOffer({...fixture,products:[{...row,priceCurrency:"EUR"}]},market,now).length,0); }
+ const link=new URL(stationGuideOfferLink(result[0].product,market));
+ const marketRef={"sk-SK":"sk","pl-PL":"pl","hu-HU":"hu","pt-PT":"pt","ro-RO":"ro","sl-SI":"si"}[market];
+ assert.equal(link.searchParams.get("clickref"),"mps_"+marketRef+"_power_station");
+ assert.equal(link.searchParams.get("clickref3"),"source_product-card");
+ assert.equal(link.searchParams.get("clickref4"),"placement_power_station_guide");
+ assert.equal(link.searchParams.get("awinmid"),pl?"121776":pt?"125820":"38934");
+ assert.equal(link.searchParams.get("awinaffid"),"3044971");
+ assert.equal(link.searchParams.get("ued"),productUrl);
+ assert.equal(stationGuideOfferLink(result[0].product,"de-DE"),row.affiliateUrl);
+ assert.equal(stationGuideOfferLink(result[0].product,"cs-CZ"),row.affiliateUrl);
+ assert.equal(stationGuideOfferLink({...row,merchant:"unknown"},market),row.affiliateUrl);
+ if(pl)assert.equal(selectP300GuideOffer({...fixture,products:[{...row,priceCurrency:"EUR"}]},market,now).length,0);
  assert.ok(readFileSync(pages[market]+"/index.html","utf8").includes('id="p300-example"'));
 });
 
