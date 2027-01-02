@@ -78,7 +78,7 @@ test("twenty-two CZ, SK, PL and HU buyer pages, exact JS and catalogs are public
   assert.ok(result.czStationCatalog.eligibleOffers<=2);
   assert.equal(result.czStationCatalog.commissionVerified,false);
   assert.equal(fetchImpl.calls.filter(url=>url.includes("/data/cz-station-offers.json")).length,1);
-  assert.ok(result.browserVersions.cz_station_guide.includes("20261209-1"));
+  assert.ok(result.browserVersions.cz_station_guide.includes("20270101-station-attribution"));
   assert.equal(result.plS400Catalog.source, "exact");
   assert.equal(result.plS400Catalog.path, "/data/pl-s400-offers.json");
   assert.equal(result.plS400Catalog.outboundClickVerified, false);
