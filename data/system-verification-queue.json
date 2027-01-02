@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2027-01-02T03:30:28.729Z",
+  "generatedAt": "2027-01-02T15:22:43.245Z",
   "policy": "verification_only_fail_closed_no_publication",
   "actionCount": 2,
   "topAction": {
@@ -118,7 +118,7 @@
       {
         "candidateId": "ampul-eu-inverter-24v-2000w",
         "sourceProductId": "ampul_cz:5577-7392",
-        "generatedAt": "2027-01-02T03:23:43.224Z",
+        "generatedAt": "2027-01-02T15:04:02.214Z",
         "sourceHealthy": true,
         "found": true,
         "available": null,
@@ -289,7 +289,7 @@
         {
           "candidateId": "ampul-eu-inverter-24v-2000w",
           "sourceProductId": "ampul_cz:5577-7392",
-          "generatedAt": "2027-01-02T03:23:43.224Z",
+          "generatedAt": "2027-01-02T15:04:02.214Z",
           "sourceHealthy": true,
           "found": true,
           "available": null,
@@ -454,7 +454,7 @@
         {
           "candidateId": "ampul-eu-dcdc-12v-30a",
           "sourceProductId": "ampul_cz:6195",
-          "generatedAt": "2027-01-02T03:23:43.224Z",
+          "generatedAt": "2027-01-02T15:04:02.214Z",
           "sourceHealthy": true,
           "found": true,
           "available": true,
