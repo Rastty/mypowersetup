@@ -15,6 +15,7 @@ const SKUS = Object.freeze([
     path: "/oxe-powerstation-s400-i-panel-sloneczny-sp100w-torba/",
   }),
 ]);
+const PANEL = Object.freeze({ id: "oxe_pl:OXE8020", label: "SP100W — panel kupowany osobno", path: "/oxe-sp100w-panel-sloneczny-do-elektrowni/" });
 export const PL_S400_COMPACT_CATALOG_PATH = "/data/pl-s400-offers.json";
 const MAX_AGE_MS = 48 * 60 * 60 * 1000;
 const PL_PRICE = new Intl.NumberFormat("pl-PL", { style: "currency", currency: "PLN" });
@@ -50,12 +51,16 @@ export function eligiblePlS400(product) {
   if (!specs || !(specs.capacityWh >= 385 && specs.capacityWh <= 387)
     || specs.powerW !== 400 || specs.solarInputW !== 90
     || specs.dcOutputA !== 8 || specs.pureSine !== true) return false;
+  return exactProductLink(product, reviewed.path);
+}
+
+function exactProductLink(product, path) {
   try {
     const merchant = new URL(product.productUrl);
     const referral = new URL(product.affiliateUrl);
     if (merchant.origin !== "https://www.oxepower.pl"
       || merchant.username || merchant.password || merchant.search || merchant.hash
-      || merchant.pathname !== reviewed.path) return false;
+      || merchant.pathname !== path) return false;
     if (referral.origin !== "https://go.dognet.com" || referral.pathname !== "/"
       || referral.username || referral.password || referral.hash
       || referral.searchParams.getAll("chid").length !== 1
@@ -79,11 +84,40 @@ export function selectPlS400Comparison(catalog, now = Date.now()) {
   return result;
 }
 
+// The optional third offer is exact and independently live-checked. An old
+// feed-only price, missing panel, or unverified link never changes the pair.
+export function eligiblePlS400Panel(product) {
+  return Boolean(product?.id === PANEL.id && product.merchant === "oxe_pl"
+    && product.category === "solar_panel" && product.brand === "OXE"
+    && product.available === true && product.staleSource !== true
+    && product.liveOfferEvidence === "live_in_stock" && product.priceCurrency === "PLN"
+    && Number.isFinite(product.priceCzk) && product.priceCzk > 0 && product.priceCzk <= 100_000
+    && product.specs?.powerW === 100 && exactProductLink(product, PANEL.path));
+}
+export function selectPlS400Panel(catalog, now = Date.now()) {
+  if (selectPlS400Comparison(catalog, now).length !== 2) return null;
+  const matches = catalog.products.filter(p => p?.id === PANEL.id);
+  if (Object.hasOwn(catalog, "panel")) {
+    return matches.length === 0 && eligiblePlS400Panel(catalog.panel) ? catalog.panel : null;
+  }
+  return matches.length === 1 && eligiblePlS400Panel(matches[0]) ? matches[0] : null;
+}
+export function plS400SeparatePrice(catalog, now = Date.now()) {
+  const panel = selectPlS400Panel(catalog, now);
+  if (!panel) return null;
+  const pair = selectPlS400Comparison(catalog, now);
+  const cents = price => Math.round(price * 100);
+  const separate = cents(pair[0].product.priceCzk) + cents(panel.priceCzk);
+  return { separate: separate / 100, bundle: cents(pair[1].product.priceCzk) / 100,
+    saving: (cents(pair[1].product.priceCzk) - separate) / 100 };
+}
+
 // Same reviewed SKU selector for the full Builder source, the published tiny
 // editorial view, display and click guards. Never refresh upstream evidence.
 export function projectPlS400Offers(fullCatalog, now = Date.now()) {
   const source = fullCatalog?.sources?.oxe_pl;
   const eligible = selectPlS400Comparison(fullCatalog, now);
+  const panel = selectPlS400Panel(fullCatalog, now);
   return {
     schemaVersion: 1, projection: "pl_s400", market: "pl-PL",
     generatedAt: typeof fullCatalog?.generatedAt === "string" ? fullCatalog.generatedAt : null,
@@ -107,6 +141,12 @@ export function projectPlS400Offers(fullCatalog, now = Date.now()) {
         pureSine: product.specs.pureSine,
       },
     })) : [],
+    ...(panel ? { panel: {
+      id: panel.id, name: panel.name, brand: panel.brand, merchant: panel.merchant,
+      category: panel.category, available: panel.available, staleSource: panel.staleSource === true,
+      liveOfferEvidence: panel.liveOfferEvidence, priceCzk: panel.priceCzk, priceCurrency: panel.priceCurrency,
+      productUrl: panel.productUrl, affiliateUrl: panel.affiliateUrl, specs: { powerW: panel.specs.powerW },
+    } } : {}),
   };
 }
 
@@ -117,6 +157,7 @@ export function acceptPlS400OffersSnapshot(snapshot, now = Date.now()) {
     || snapshot.market !== "pl-PL" || !Array.isArray(snapshot.products)
     || ![0, 2].includes(snapshot.products.length)
     || !snapshot.sources?.oxe_pl) return false;
+  if (Object.hasOwn(snapshot, "panel") && !selectPlS400Panel(snapshot, now)) return false;
   return snapshot.products.length === 0 || selectPlS400Comparison(snapshot, now).length === 2;
 }
 
@@ -132,15 +173,18 @@ export function mountPlS400Comparison(root, catalog, now = Date.now(), clickNow 
   if (!root) return 0;
   const offers = selectPlS400Comparison(catalog, now);
   root.querySelector(".guide-offer-list")?.remove();
+  root.querySelector(".guide-separate-price")?.remove();
   const fallback = root.querySelector(".guide-offer-fallback");
   root.dataset.liveOffers = "0";
   if (fallback) fallback.hidden = false;
   if (!offers.length) return 0;
+  const panel = selectPlS400Panel(catalog, now);
+  const rows = panel ? [...offers, { ...PANEL, product: panel }] : offers;
 
   const list = document.createElement("ul");
   list.className = "guide-offer-list";
   const expiry = observedAt(catalog.generatedAt) + MAX_AGE_MS;
-  for (const { id, label, product } of offers) {
+  for (const { id, label, product } of rows) {
     const item = document.createElement("li");
     addText(item, "strong", label);
     addText(item, "span", `${PL_PRICE.format(product.priceCzk)} · cena i dostępność sprawdzone w ofercie sklepu`, "guide-offer-price");
@@ -151,11 +195,13 @@ export function mountPlS400Comparison(root, catalog, now = Date.now(), clickNow 
     link.dataset.affiliateClick = "";
     link.dataset.source = "editorial-comparison";
     link.dataset.merchant = "oxe_pl";
-    link.dataset.category = "power_station";
+    link.dataset.category = product.category;
     link.dataset.productId = id;
     link.dataset.offerExpiresAt = String(expiry);
     const guard = (event) => {
-      if (selectPlS400Comparison(catalog, clickNow()).length !== 2) {
+      const at = clickNow();
+      if (selectPlS400Comparison(catalog, at).length !== 2
+        || (id === PANEL.id && !selectPlS400Panel(catalog, at))) {
         event.preventDefault();
         event.stopPropagation();
         mountPlS400Comparison(root, null, clickNow());
@@ -167,9 +213,17 @@ export function mountPlS400Comparison(root, catalog, now = Date.now(), clickNow 
     list.append(item);
   }
   root.append(list);
+  const cost = plS400SeparatePrice(catalog, now);
+  if (cost) {
+    const comparison = cost.saving > 0
+      ? `Zakup osobno jest tańszy o ${PL_PRICE.format(cost.saving)}.`
+      : cost.saving < 0 ? `Zestaw jest tańszy o ${PL_PRICE.format(-cost.saving)}.`
+      : "Obie drogi mają tę samą cenę produktów.";
+    addText(root, "p", `S400 + SP100W kupione osobno: ${PL_PRICE.format(cost.separate)}. Zestaw: ${PL_PRICE.format(cost.bundle)}. ${comparison} Porównanie nie obejmuje dostawy; sprawdź zawartość obu koszyków.`, "guide-separate-price");
+  }
   if (fallback) fallback.hidden = true;
-  root.dataset.liveOffers = "2";
-  return 2;
+  root.dataset.liveOffers = String(rows.length);
+  return rows.length;
 }
 
 export async function refreshPlS400Comparison(root, fetchImpl = fetch, now = Date.now) {
@@ -193,8 +247,9 @@ export function trackPlS400Click(event, analytics, now = Date.now()) {
     : event.type !== "click" || (event.button !== 0 && event.button !== undefined)) return false;
   const link = event.target?.closest?.("[data-pl-s400-offers] a[data-affiliate-click]");
   if (!link || link.dataset.source !== "editorial-comparison"
-    || link.dataset.merchant !== "oxe_pl" || link.dataset.category !== "power_station"
-    || !SKUS.some((sku) => sku.id === link.dataset.productId)
+    || link.dataset.merchant !== "oxe_pl"
+    || !((link.dataset.category === "power_station" && SKUS.some(sku => sku.id === link.dataset.productId))
+      || (link.dataset.category === "solar_panel" && link.dataset.productId === PANEL.id))
     || !Number.isFinite(Number(link.dataset.offerExpiresAt))
     || now > Number(link.dataset.offerExpiresAt)) return false;
   return trackAffiliateClick(link, (name, parameters) => analytics?.track?.(name, parameters));

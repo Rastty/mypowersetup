@@ -109,7 +109,7 @@ test("twenty-two CZ, SK, PL and HU buyer pages, exact JS and catalogs are public
   assert.equal(result.skSolarCatalog.eligible24v450wp, 0);
   assert.equal(result.skSolarCatalog.commissionVerified, false);
   assert.ok(result.browserVersions.battery_runtime.includes("20261130-runtime-goal1"));
-  assert.ok(result.browserVersions.pl_s400_guide.includes("20261121-s400-compact1"));
+  assert.ok(result.browserVersions.pl_s400_guide.includes("20270102-s400-separate1"));
   assert.ok(result.browserVersions.inverter_calculator.includes("20261129-inverter-card1"));
   assert.ok(result.browserVersions.dcdc_calculator.includes("20261129-dcdc-card1"));
   assert.ok(result.browserVersions.mppt_calculator.includes("20261129-mppt-card1"));
@@ -142,7 +142,7 @@ test("twenty-two CZ, SK, PL and HU buyer pages, exact JS and catalogs are public
   assert.ok(result.assets.some(row => row.asset === "src/guide-offer-impressions.js" &&
     row.servedPath.includes("?v=20261115-placement-events1")));
   assert.ok(result.assets.some(row => row.asset === "src/pl-s400-guide-offers.js" &&
-    row.servedPath.includes("?v=20261121-s400-compact1")));
+    row.servedPath.includes("?v=20270102-s400-separate1")));
   assert.ok(result.assets.some(row => row.asset === "src/calculator-offer-catalog.js" &&
     row.servedPath.includes("?v=20261109-lightweight-cz1")));
   for (const row of result.pages) assert.equal(row.http, 200);
@@ -431,7 +431,7 @@ test("PL S400 page script, served browser JS and catalog must all match the publ
   const page = "/pl/poradnik/oxe-s400-czy-zestaw-sp100w-kamper/";
   await assert.rejects(verifyBuyerPathsLive({ fetchImpl: mockFetch({ mutate: async ({ url, file }) => {
     if (url.pathname !== page) return null;
-    return mockResponse(url.href, (await local(file)).replace("20261121-s400-compact1", "old-cached-version"));
+    return mockResponse(url.href, (await local(file)).replace("20270102-s400-separate1", "old-cached-version"));
   } }) }), /PUBLIC_PL_S400_GUIDE_DRIFT/);
   await assert.rejects(verifyBuyerPathsLive({ fetchImpl: mockFetch({ mutate: async ({ url }) => {
     if (url.pathname !== "/src/pl-s400-guide-offers.js") return null;

@@ -69,3 +69,29 @@ test("SK/PL/HU synchronization refuses redirects and stock conflicts, updates PL
     assert.equal(result.source.liveOfferRedirects, fixture.page.redirect ? 1 : 0);
   }
 });
+
+test("only exact Polish standalone SP100W gets a fresh storefront price and live proof", async () => {
+  const panelUrl = "https://www.oxepower.pl/oxe-sp100w-panel-sloneczny-do-elektrowni/";
+  const unrelated = "https://www.oxepower.pl/other-solar-panel/";
+  const item = (id,url) => `<item><g:id>${id}</g:id><g:title>OXE SP100W Panel słoneczny</g:title><g:link>${url}</g:link><g:price>1409.96 PLN</g:price><g:brand>OXE</g:brand><g:availability>in stock</g:availability></item>`;
+  const feed = `<rss xmlns:g="http://base.google.com/ns/1.0"><channel>${item("OXE8020",panelUrl)}${item("OTHER",unrelated)}</channel></rss>`;
+  for (const [stock,price,servedUrl,ok,wantPrice,wantEvidence] of [
+    ["w magazynie","939,35 zł",panelUrl,true,939.35,"live_in_stock"],
+    ["brak na stanie","939,35 zł",panelUrl,false,939.35,"live_out_of_stock"],
+    ["w magazynie","999 RON",panelUrl,false,null,"price_unverified"],
+    ["w magazynie","939,35 zł","https://www.oxepower.pl/",false,null,undefined],
+  ]) {
+    const gets=[];
+    const fetchImpl=async url=>{
+      gets.push(url);
+      if(String(url).endsWith(".xml")) return {ok:true,url:String(url),text:async()=>feed};
+      assert.equal(url,panelUrl);
+      return {ok:true,url:servedUrl,text:async()=>table(stock,price)};
+    };
+    const result=await syncOxeMarket("pl",{},fetchImpl);
+    const panel=result.products.find(p=>p.id==="oxe_pl:OXE8020");
+    assert.equal(panel.available,ok);assert.equal(panel.priceCzk,wantPrice);assert.equal(panel.liveOfferEvidence,wantEvidence);
+    assert.equal(result.products.find(p=>p.id==="oxe_pl:OTHER").priceCzk,1409.96);
+    assert.equal(result.source.liveOfferChecks,1);assert.equal(gets.includes(unrelated),false);
+  }
+});
