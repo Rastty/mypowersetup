@@ -5,7 +5,7 @@
 import { readFile } from "node:fs/promises";
 import { acceptCalculatorOffersSnapshot, acceptDcdcGuideSnapshot, acceptInverterCalculatorSnapshot, acceptSolarCalculatorSnapshot, acceptSkSolarCalculatorSnapshot, acceptMarketSolarCalculatorSnapshot } from "../src/verified-offer-catalog-fetch.js";
 import { selectGuideOffers } from "../src/guide-verified-offers.js";
-import { selectPlS400Comparison, acceptPlS400OffersSnapshot, PL_S400_COMPACT_CATALOG_PATH } from "../src/pl-s400-guide-offers.js";
+import { selectPlS400Comparison, selectPlS400Panel, plS400SeparatePrice, acceptPlS400OffersSnapshot, PL_S400_COMPACT_CATALOG_PATH } from "../src/pl-s400-guide-offers.js";
 import { selectInverterCalculatorOffers } from "../src/inverter-calculator-offers.js";
 import { selectSolarCalculatorOffers } from "../src/solar-calculator-offers.js";
 import { selectSkSolarCalculatorOffers } from "../src/sk-solar-calculator-offers.js";
@@ -259,6 +259,8 @@ export function checkPublicPlS400Catalog(served, local, now = Date.now()) {
     generatedAt: payload.generatedAt,
     sourceStatus: payload.sources?.oxe_pl?.status ?? "unknown",
     eligibleComparisonOffers: eligible.length,
+    eligibleSeparatePanel: Boolean(selectPlS400Panel(payload, now)),
+    separatePurchaseComparison: plS400SeparatePrice(payload, now),
     source: "exact",
     outboundClickVerified: false, commissionVerified: false,
   });
